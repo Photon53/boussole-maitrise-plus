@@ -69,20 +69,20 @@ function Profils() {
         <li className="carte profil">
           <Icone nom="classes" taille={32} />
           <h3>Je suis professeur</h3>
-          <p>Vos classes et vos élèves, la séance en direct, les cours, la banque de questions et les fiches PDF par chapitre.</p>
+          <p>Vos classes et vos élèves, le tableau de bord, la séance en direct, les cours et le suivi de chaque élève.</p>
           <div className="profil-liens">
             <LienEspace href="/enseignant" profil="Professeur">
               Maths
             </LienEspace>
+            {/* Issue #231 : le français ouvre l'espace professeur (tableau de bord), pas l'atelier des dossiers. */}
+            <LienEspace href="/enseignant/francais" profil="Professeur" secondaire>
+              Français
+            </LienEspace>
             <LienEspace href="/anglais" profil="Professeur" secondaire>
               Anglais
             </LienEspace>
-            <LienEspace href="/francais" profil="Professeur" secondaire>
-              Français (préparation)
-            </LienEspace>
           </div>
-          <p className="doux profil-aide">Classes, groupes, séances, packs PDF et ressources.</p>
-          <p className="doux profil-aide">Français : préparation réservée aux adultes habilités, sans accès élève.</p>
+          <p className="doux profil-aide">Maths et français : un seul compte, la matière se choisit dans l'espace professeur.</p>
         </li>
       </ul>
     </section>
