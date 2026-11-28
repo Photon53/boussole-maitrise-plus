@@ -109,11 +109,12 @@ def questions(
     q: str | None = None,
     page: int = 1,
     domaine: str | None = None,
+    taille: admin_contenu.TaillePage = admin_contenu.TAILLE_PAGE,
     enseignant: Validateur = Depends(validateur_maths),
 ) -> PageQuestions:
     # `domaine` (#231) : la file de validation du français ne montre que le français ; le périmètre s'applique toujours.
     return admin_contenu.lister_questions(
-        session, enseignant, domaine=domaine, niveau=niveau, type=type, statut=statut, q=q, page=page,
+        session, enseignant, domaine=domaine, niveau=niveau, type=type, statut=statut, q=q, page=page, taille=taille,
         perimetre=perimetre(enseignant),
     )
 

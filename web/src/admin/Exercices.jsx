@@ -18,7 +18,19 @@ const VIDE = {
   source: "PKP Math", source_url: "", licence_source: "", adaptation: "originale", auteur: "",
 };
 
+// Issue #39 : tailles de page proposées ; 20 par défaut (l'API accepte 1 à 50).
+export const TAILLES_PAGE = [10, 20, 30];
+const TAILLE_DEFAUT = 20;
+
 const FORMES = { "": "Seule la valeur compte", developpee: "Développée", reduite: "Développée et réduite", factorisee: "Factorisée" };
+
+/** « 45 questions · 21 à 40 » : total des résultats et rang des questions affichées (issue #39). */
+export function resume(total, page, taille) {
+  if (!total) return "0 question";
+  const debut = (page - 1) * taille + 1;
+  const fin = Math.min(page * taille, total);
+  return `${total} question${total > 1 ? "s" : ""} · ${debut} à ${fin}`;
+}
 
 /**
  * Banque d'exercices : filtres, édition testée par le moteur, validation, archivage (EA3.15 à EA3.19).
@@ -38,16 +50,17 @@ export default function Exercices({ jeton, onExpire, domaine = "", base = "/admi
       ? new URLSearchParams(window.location.search).get("statut") : "",
   }));
   const [page, setPage] = useState(1);
+  const [taille, setTaille] = useState(TAILLE_DEFAUT);
   const [donnees, setDonnees] = useState(null);
   const [competences, setCompetences] = useState([]);
   const [edition, setEdition] = useState(null);
 
   const charger = useCallback(() => {
-    const params = new URLSearchParams({ page: String(page), archivees: String(filtres.archivees) });
+    const params = new URLSearchParams({ page: String(page), taille: String(taille), archivees: String(filtres.archivees) });
     for (const cle of ["niveau", "type", "statut", "q"]) if (filtres[cle]) params.set(cle, filtres[cle]);
     if (domaine) params.set("domaine", domaine);
     return appeler(`${base}/questions?${params}`).then(setDonnees, () => {});
-  }, [appeler, filtres, page, domaine, base]);
+  }, [appeler, filtres, page, taille, domaine, base]);
 
   useEffect(() => {
     const minuterie = setTimeout(charger, 250);
@@ -139,8 +152,27 @@ export default function Exercices({ jeton, onExpire, domaine = "", base = "/admi
           </label>
         </div>
         <div className="actions" style={{ marginTop: 0, justifyContent: "space-between" }}>
-          <span className="doux petit">{donnees ? `${donnees.total} question(s)` : ""}</span>
+          <span className="doux petit" role="status">
+            {donnees ? resume(donnees.total, donnees.page ?? page, donnees.taille ?? taille) : ""}
+          </span>
           <span className="actions" style={{ marginTop: 0 }}>
+            <label className="case" htmlFor="x-taille" style={{ marginTop: 0 }}>
+              Par page
+              <select
+                id="x-taille"
+                value={taille}
+                onChange={(e) => {
+                  setTaille(Number(e.target.value));
+                  setPage(1);
+                }}
+              >
+                {TAILLES_PAGE.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </label>
             <button className="secondaire" onClick={() => exporterCsv("questions.csv", donnees?.elements ?? [])} disabled={!donnees?.elements.length}>
               CSV
             </button>
@@ -228,7 +260,7 @@ export default function Exercices({ jeton, onExpire, domaine = "", base = "/admi
                 </tbody>
               </table>
             </div>
-            <Pagination page={page} total={donnees.total} onChange={setPage} />
+            <Pagination page={page} total={donnees.total} taille={taille} onChange={setPage} choixPage />
           </>
         )}
       </section>
