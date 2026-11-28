@@ -5,8 +5,9 @@ modifiée ici porte `modifiee_admin_le` ; l'import YAML ne l'écrase plus sans `
 """
 
 from datetime import UTC, date, datetime
+from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Request, Response, status
+from fastapi import APIRouter, HTTPException, Query, Request, Response, status
 from fastapi.concurrency import run_in_threadpool
 from pkp_engine import (
     CorrectionHumaineRequise,
@@ -339,6 +340,10 @@ def _motifs_de_correction(session: SessionDB, vues: list[QuestionAdmin]) -> list
     return vues
 
 
+# Issue #39 : taille de page bornée côté serveur ; hors bornes, l'API répond 422 au lieu de tout renvoyer.
+TaillePage = Annotated[int, Query(ge=1, le=TAILLE_PAGE, description="Nombre de questions par page (1 à 50).")]
+
+
 @router.get("/questions", response_model=PageQuestions)
 def questions(
     admin: AdminCourant,
@@ -353,10 +358,11 @@ def questions(
     archivees: bool = False,
     q: str | None = None,
     page: int = 1,
+    taille: TaillePage = TAILLE_PAGE,
 ) -> PageQuestions:
     return lister_questions(
         session, admin, domaine=domaine, niveau=niveau, chapitre_id=chapitre_id, competence_id=competence_id, type=type,
-        difficulte=difficulte, statut=statut, archivees=archivees, q=q, page=page,
+        difficulte=difficulte, statut=statut, archivees=archivees, q=q, page=page, taille=taille,
     )
 
 
@@ -374,6 +380,7 @@ def lister_questions(
     archivees: bool = False,
     q: str | None = None,
     page: int = 1,
+    taille: int = TAILLE_PAGE,
     perimetre=None,
 ) -> PageQuestions:
     """Banque filtrée ; `perimetre` : condition SQL sur le chapitre (espace validateur du professeur)."""
@@ -394,7 +401,9 @@ def lister_questions(
         filtres.append(models.Question.difficulte == difficulte)
     if statut is not None:
         filtres.append(models.Question.statut_validation == statut)
-    if q:
+    page = max(page, 1)
+    taille = min(max(taille, 1), TAILLE_PAGE)
+    if q and q.strip():
         motif = f"%{q.strip().lower()}%"
         filtres.append(or_(func.lower(models.Question.enonce).like(motif), func.lower(models.Question.code).like(motif)))
     jointure = select(models.Question).join(models.Competence).join(models.Chapitre).where(*filtres)
@@ -407,10 +416,13 @@ def lister_questions(
         .outerjoin(stats, stats.c.question_id == models.Question.id)
         .where(*filtres)
         .order_by(models.Chapitre.niveau, models.Chapitre.ordre, models.Competence.ordre, models.Question.difficulte, models.Question.id)
-        .offset((max(page, 1) - 1) * TAILLE_PAGE)
-        .limit(TAILLE_PAGE)
+        .offset((page - 1) * taille)
+        .limit(taille)
     ).all()
-    return PageQuestions(total=total, elements=_motifs_de_correction(session, [_vue_question(qu, n, c, compte) for qu, n, c in lignes]))
+    return PageQuestions(
+        total=total, page=page, taille=taille,
+        elements=_motifs_de_correction(session, [_vue_question(qu, n, c, compte) for qu, n, c in lignes]),
+    )
 
 
 def _question(session: SessionDB, question_id: int) -> models.Question:

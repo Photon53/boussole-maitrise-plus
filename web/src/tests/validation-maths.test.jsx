@@ -16,7 +16,7 @@ const PAGE = (q) => ({ json: { total: 1, elements: [q] } });
 describe("validation des exercices de maths", () => {
   it("espace validateur : valide sur son périmètre, sans création ni archivage", async () => {
     const appels = fausseApi({
-      "GET /enseignants/validation/questions?page=1&archivees=false": PAGE(QUESTION),
+      "GET /enseignants/validation/questions?page=1&taille=20&archivees=false": PAGE(QUESTION),
       "GET /enseignants/validation/contenu": { json: [] },
       "POST /enseignants/validation/questions/7/validation": { json: { ...QUESTION, statut_validation: "validee" } },
     });
@@ -31,7 +31,7 @@ describe("validation des exercices de maths", () => {
 
   it("un refus de l'API s'affiche sur la ligne de la question", async () => {
     fausseApi({
-      "GET /admin/questions?page=1&archivees=false": PAGE(QUESTION),
+      "GET /admin/questions?page=1&taille=20&archivees=false": PAGE(QUESTION),
       "GET /admin/contenu": { json: [] },
       "POST /admin/questions/7/validation": { status: 422, json: { detail: "Vous êtes l'auteur de cette question." } },
     });
@@ -43,7 +43,7 @@ describe("validation des exercices de maths", () => {
 
   it("sans habilitation de validateur, pas de bouton Valider", async () => {
     fausseApi({
-      "GET /admin/questions?page=1&archivees=false": PAGE({ ...QUESTION, peut_valider: false }),
+      "GET /admin/questions?page=1&taille=20&archivees=false": PAGE({ ...QUESTION, peut_valider: false }),
       "GET /admin/contenu": { json: [] },
     });
     render(<Exercices jeton="j" onExpire={vi.fn()} />);
