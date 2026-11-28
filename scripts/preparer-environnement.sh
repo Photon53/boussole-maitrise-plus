@@ -8,8 +8,9 @@
 #   1. Python : version lue dans .python-version, environnement .venv (le même que scripts/tests.sh),
 #      dépendances installées par la même commande que la CI. .venv est recréé s'il a été créé avec une
 #      autre version de Python.
-#   2. Node : version majeure lue dans .nvmrc ; un Node de cette version déjà présent dans le PATH est
-#      utilisé, sinon la version épinglée ci-dessous est téléchargée. Puis « npm ci » dans web/.
+#   2. Node : version majeure lue dans .nvmrc ; un Node de cette version, au moins NODE_MINIMUM, déjà
+#      présent dans le PATH est utilisé, sinon la version épinglée ci-dessous est téléchargée (un Node
+#      plus ancien, par exemple 20, est signalé et ignoré). Puis « npm ci » dans web/.
 #   3. ShellCheck et Terraform : versions épinglées, empreinte SHA-256 vérifiée avant installation.
 #
 # Le script peut être relancé : ce qui est déjà en place à la bonne version n'est ni retéléchargé ni
@@ -32,6 +33,8 @@ declare -A TERRAFORM_SHA256=(
 # Node : 24.15.0, comme la CI, la publication DEV et deploy/Dockerfile.web (#252).
 # Empreintes tirées de nodejs.org/dist/v24.15.0/SHASUMS256.txt (archives .tar.xz).
 NODE_VERSION=24.15.0
+# Minimum exigé par jsdom 31 et Vitest 5, comme « node-version: ^24.15.0 » de ci.yml (#224).
+NODE_MINIMUM=24.15.0
 declare -A NODE_SHA256=(
   [x64]=472655581fb851559730c48763e0c9d3bc25975c59d518003fc0849d3e4ba0f6
   [arm64]=f3d5a797b5d210ce8e2cb265544c8e482eaedcb8aa409a8b46da7e8595d0dda0
@@ -129,14 +132,23 @@ majeure_node="$(tr -d '[:space:]' < .nvmrc)"
 [[ "${NODE_VERSION%%.*}" == "$majeure_node" ]] \
   || erreur "NODE_VERSION ($NODE_VERSION) ne correspond pas à .nvmrc ($majeure_node)"
 majeure_de() { "$1" --version 2>/dev/null | sed -E 's/^v([0-9]+).*/\1/'; }
+# Vrai si le Node donné est de la majeure de .nvmrc et au moins NODE_MINIMUM.
+node_convient() {
+  local version
+  version="$("$1" --version 2>/dev/null | sed -E 's/^v//')" || return 1
+  [[ "${version%%.*}" == "$majeure_node" ]] \
+    && [[ "$(printf '%s\n%s\n' "$NODE_MINIMUM" "$version" | sort -V | head -1)" == "$NODE_MINIMUM" ]]
+}
 dossier_node="$OUTILS/node-v$NODE_VERSION-linux-$arch_node"
 if [[ -x "$dossier_node/bin/node" ]]; then
   info "Node $NODE_VERSION déjà installé : $dossier_node"
-elif command -v node >/dev/null && [[ "$(majeure_de node)" == "$majeure_node" ]] \
-     && [[ "$(command -v node)" != "$BIN/node" ]]; then
+elif command -v node >/dev/null && node_convient node && [[ "$(command -v node)" != "$BIN/node" ]]; then
   dossier_node=""
   info "Node $(node --version) du PATH utilisé : $(command -v node)"
 else
+  if command -v node >/dev/null && [[ "$(command -v node)" != "$BIN/node" ]]; then
+    info "Node $(node --version) du PATH ignoré ($(command -v node)) : le front exige Node $NODE_MINIMUM ou plus récent en $majeure_node.x"
+  fi
   archive="$TEMP/node.tar.xz"
   telecharger_verifie "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$arch_node.tar.xz" \
     "$archive" "${NODE_SHA256[$arch_node]}"
@@ -146,7 +158,8 @@ fi
 if [[ -n "$dossier_node" ]]; then
   for outil in node npm npx; do ln -sfn "$dossier_node/bin/$outil" "$BIN/$outil"; done
 fi
-[[ "$(majeure_de node)" == "$majeure_node" ]] || erreur "Node $majeure_node attendu, $(node --version) trouvé"
+node_convient node \
+  || erreur "Node $NODE_MINIMUM ou plus récent en $majeure_node.x attendu, $(node --version) trouvé ($(command -v node))"
 if ((avec_dependances)); then
   (cd web && npm ci --no-audit --no-fund --loglevel=error)
   info "dépendances du front installées (npm ci)"
