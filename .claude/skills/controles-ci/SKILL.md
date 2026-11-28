@@ -8,6 +8,8 @@ description: Commandes exactes de la CI à lancer en local, bancs simulés autor
 
 `.github/workflows/ci.yml` fait foi ; si cette liste s'en écarte, corriger cette skill dans la même PR.
 Toutes les commandes se lancent depuis la racine, dans `.venv` (`bash scripts/preparer-environnement.sh` l'installe).
+Versions, comme `ci.yml` : Python **3.12** (`.python-version`) et Node **24.15** ou plus récent en 24.x (`.nvmrc`,
+`engines` de `web/package.json`) ; sous Node 20, Vitest et jsdom ne démarrent pas (#224).
 
 ## Pendant le développement : ciblé
 
