@@ -26,7 +26,7 @@ from app.progression import (
     progression_eleve,
     resume_eleve,
 )
-from app import enfants, inscriptions, parents, permissions
+from app import enfants, inscriptions, parents, permissions, structures
 from app.referentiel import ABREVIATIONS_PARCOURS, domaine_de, matiere_du_domaine
 from app.schemas import (
     EleveRenommage,
@@ -146,7 +146,7 @@ def _resume_classe(session: SessionDB, classe: models.Classe) -> ClasseResume:
     nb = session.scalar(select(func.count()).select_from(models.Eleve).where(models.Eleve.classe_id == classe.id))
     return ClasseResume(
         id=classe.id, code=classe.code, niveau=classe.niveau, parcours=classe.parcours, nb_eleves=nb,
-        matiere=matiere_du_domaine(classe.domaine_code),
+        matiere=matiere_du_domaine(classe.domaine_code), structure_code=classe.structure_code,
     )
 
 
@@ -185,7 +185,7 @@ def ouvrir_classe(session, enseignant: models.Enseignant, corps: ClasseCreation,
             break
     classe = models.Classe(
         code=code, niveau=corps.niveau, parcours=corps.parcours, enseignant=enseignant,
-        domaine_code=domaine,
+        domaine_code=domaine, structure_code=structures.association_de_creation(session, enseignant, corps.structure),
     )
     session.add(classe)
     # Par défaut, tout le programme est ouvert ; l'enseignant ferme ce qu'il ne veut pas encore proposer.

@@ -55,6 +55,13 @@ class HabilitationVue(HabilitationEntree):
     accordee_le: datetime | None = None
 
 
+class AppartenanceVue(BaseModel):
+    """Issue #288 : une association du compte, avec son rôle (professeur, admin ou gestionnaire)."""
+
+    structure: str
+    role: str
+
+
 class EnseignantAdmin(BaseModel):
     id: int
     nom: str
@@ -72,6 +79,7 @@ class EnseignantAdmin(BaseModel):
     nb_eleves_anglais: int = 0
     derniere_connexion: datetime | None
     habilitations: list[HabilitationVue] = []
+    appartenances: list[AppartenanceVue] = []  # Issue #288
     # Permissions du compte (EX.7) : l'admin n'affiche que les espaces permis (EA.3).
     permissions: list[str] = []
 
@@ -86,6 +94,9 @@ class EnseignantEdition(BaseModel):
     referent_anglais: bool = False
     # Fournies : elles remplacent les cases ci-dessus, qui en sont alors déduites.
     habilitations: Annotated[list[HabilitationEntree] | None, Field(max_length=40)] = None
+    # Issue #288 : associations où il est professeur ; non fournies, celles du compte restent (association de
+    # départ pour un nouveau compte).
+    structures: Annotated[list[Annotated[str, Field(max_length=30)]] | None, Field(max_length=20)] = None
 
     @field_validator("email")
     @classmethod
@@ -240,6 +251,7 @@ class ClasseAdmin(BaseModel):
     enseignant: str
     nb_eleves: int
     nb_chapitres_ouverts: int
+    structure_code: str | None = None  # Issue #288
     # Archivage (V3, Lot 3) : None tant que la classe ou le groupe est actif.
     archivee_le: datetime | None = None
     archivee_par: str | None = None
@@ -264,6 +276,7 @@ class GroupeAnglaisAdmin(BaseModel):
     enseignant: str
     eleves: list[EleveAnglaisAdmin]
     domaine_code: str = "anglais-college"
+    structure_code: str | None = None  # Issue #288
     # Archivage (V3, Lot 3) : None tant que la classe ou le groupe est actif.
     archivee_le: datetime | None = None
     archivee_par: str | None = None
@@ -663,3 +676,23 @@ from app.schemas import ArchiveResume
 
 FicheEleve.model_rebuild()
 
+
+class StructureVue(BaseModel):
+    """Issue #288 : une association, avec ses effectifs (membres de l'équipe, classes et groupes actifs)."""
+
+    code: str
+    nom: str
+    active: bool
+    nb_membres: int = 0
+    nb_classes: int = 0
+    nb_groupes_anglais: int = 0
+
+
+class StructureCreation(BaseModel):
+    code: Annotated[str, Field(min_length=2, max_length=30, pattern=r"^[a-z0-9][a-z0-9-]*$")]
+    nom: Annotated[str, Field(min_length=1, max_length=120)]
+
+
+class StructureModification(BaseModel):
+    nom: Annotated[str | None, Field(min_length=1, max_length=120)] = None
+    active: bool | None = None

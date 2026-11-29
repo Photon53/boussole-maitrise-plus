@@ -436,6 +436,8 @@ class ClasseCreation(BaseModel):
     matiere: Literal["maths", "francais"] = "maths"
     niveau: Niveau
     parcours: Parcours | None = None  # par défaut : tronc commun en 2nde, spécialité ensuite
+    # Issue #288 : association de la classe ; facultative si le professeur n'en a qu'une.
+    structure: Annotated[str | None, Field(max_length=30)] = None
 
     @model_validator(mode="after")
     def _parcours_du_niveau(self):
@@ -457,6 +459,7 @@ class ClasseResume(BaseModel):
     parcours: Parcours
     matiere: str = "maths"
     nb_eleves: int
+    structure_code: str | None = None  # Issue #288
 
 
 class EleveResume(BaseModel):

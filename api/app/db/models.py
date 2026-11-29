@@ -1240,6 +1240,18 @@ class MembreStructure(Base):
     structure: Mapped[Structure] = relationship()
 
 
+@event.listens_for(Session, "before_flush")
+def _rattacher_les_nouveaux_comptes(session: Session, _contexte, _instances) -> None:
+    """Issue #288 : tout nouveau compte de l'équipe appartient à au moins une association.
+
+    Sans association choisie, il devient professeur de l'association de départ, comme les comptes existants à la
+    migration 0050 ; quelle que soit la voie de création (administration, import, commande, démonstration).
+    """
+    for objet in session.new:
+        if isinstance(objet, Enseignant) and not objet.appartenances:
+            objet.appartenances.append(MembreStructure(structure_code=STRUCTURE_PAR_DEFAUT, role=RoleStructure.PROFESSEUR.value))
+
+
 class DomainePedagogique(Base):
     """Matière × cycle (Maths lycée, Anglais collège…) : les six domaines existent, chacun s'ouvre à son rythme.
 

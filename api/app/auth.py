@@ -211,3 +211,15 @@ def filtre_domaine(domaine: str | None = None) -> str | None:
 
 
 FiltreDomaine = Annotated[str | None, Depends(filtre_domaine)]
+
+
+def filtre_structure(session: SessionDB, structure: str | None = None) -> str | None:
+    """Issue #288 : filtre `?structure=` des listes de l'admin ; vide = toutes les associations du périmètre."""
+    if not structure:
+        return None
+    if session.get(models.Structure, structure) is None:
+        raise HTTPException(422, f"Association inconnue : {structure}.")
+    return structure
+
+
+FiltreStructure = Annotated[str | None, Depends(filtre_structure)]
