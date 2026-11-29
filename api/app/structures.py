@@ -98,3 +98,68 @@ def rattacher(
 
 def toutes(session: Session) -> list[models.Structure]:
     return list(session.scalars(select(models.Structure).order_by(models.Structure.nom)))
+
+
+# --- Rôles restreints (PR 3 de #288) ---------------------------------------------------------------------------
+# Administrateur d'association (`admin`) et gestionnaire n'agissent que dans leurs associations actives. Toute route
+# d'administration reste réservée au super administrateur (`AdminCourant`) tant qu'elle n'est pas ouverte
+# explicitement à ces rôles, avec son contrôle de périmètre (liste dans `docs/DECISIONS.md`, ARCH-9 quater).
+
+ADMIN_ASSOCIATION = RoleStructure.ADMIN.value
+GESTIONNAIRE = RoleStructure.GESTIONNAIRE.value
+ROLES_GESTION = (ADMIN_ASSOCIATION, GESTIONNAIRE)
+
+
+def codes_actifs(enseignant: models.Enseignant, roles: Iterable[str]) -> set[str]:
+    """Associations actives où il a l'un de ces rôles."""
+    roles = set(roles)
+    return {m.structure_code for m in enseignant.appartenances if m.role in roles and m.structure.active}
+
+
+def perimetre_gestion(enseignant: models.Enseignant, roles: Iterable[str] = ROLES_GESTION) -> set[str] | None:
+    """`None` pour le super administrateur (toutes les associations), sinon celles où il gère avec ces rôles."""
+    return None if enseignant.role == Role.ADMIN else codes_actifs(enseignant, roles)
+
+
+def restreindre(perimetre: set[str] | None, demandee: str | None) -> set[str] | None:
+    """Associations à lister : le filtre `?structure=` dans les limites du périmètre ; `None` = aucune limite.
+
+    Une association hors du périmètre est traitée comme inexistante (404), pour ne rien révéler.
+    """
+    if demandee is not None:
+        if perimetre is not None and demandee not in perimetre:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Association introuvable.")
+        return {demandee}
+    return perimetre
+
+
+def enfant_dans(codes: set[str]):
+    """Condition SQL : l'enfant est inscrit dans une classe ou un groupe de ces associations."""
+    return models.Enfant.inscriptions.any(models.Eleve.classe.has(models.Classe.structure_code.in_(codes))) | (
+        models.Enfant.inscriptions_anglais.any(models.EleveAnglais.groupe.has(models.GroupeAnglais.structure_code.in_(codes)))
+    )
+
+
+def parent_dans(codes: set[str]):
+    """Condition SQL : la famille a un enfant inscrit dans ces associations (ARCH-9 ter)."""
+    return models.Parent.enfants.any(models.Eleve.classe.has(models.Classe.structure_code.in_(codes))) | (
+        models.Parent.famille.any(enfant_dans(codes))
+    )
+
+
+def introuvable(quoi: str) -> HTTPException:
+    return HTTPException(status.HTTP_404_NOT_FOUND, f"{quoi} introuvable.")
+
+
+def verifier_dans(perimetre: set[str] | None, code: str, quoi: str) -> None:
+    """Objet (classe, groupe…) d'une association hors du périmètre : 404, comme s'il n'existait pas."""
+    if perimetre is not None and code not in perimetre:
+        raise introuvable(quoi)
+
+
+def verifier_objet(session: Session, perimetre: set[str] | None, modele, ident: int, condition, quoi: str) -> None:
+    """Enfant ou parent hors du périmètre (aucune inscription dans ses associations) : 404."""
+    if perimetre is None:
+        return
+    if session.scalar(select(modele.id).where(modele.id == ident, condition(perimetre))) is None:
+        raise introuvable(quoi)

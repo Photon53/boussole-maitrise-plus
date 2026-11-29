@@ -16,8 +16,8 @@ from pkp_engine import Niveau
 from pydantic import BaseModel, Field, field_validator, model_validator
 from sqlalchemy import select
 
-from app import cartes_pdf, enfants, journal
-from app.auth import AdminCourant, SessionDB
+from app import cartes_pdf, enfants, journal, structures
+from app.auth import GestionCourante, SessionDB
 from app.db import models
 from app.security import verifier_code_eleve
 
@@ -79,14 +79,17 @@ def _a_imprimer(enfant: models.Enfant, code: str) -> cartes_pdf.CarteAImprimer:
                                      identifiant=enfant.identifiant, code=code)
 
 
-def _choisis(session: SessionDB, corps: Reemission) -> list[models.Enfant]:
+def _choisis(session: SessionDB, corps: Reemission, perimetre: set[str] | None = None) -> list[models.Enfant]:
     requete = select(models.Enfant)
+    if perimetre is not None:  # Issue #288 : rôle restreint, seulement les enfants de ses associations
+        requete = requete.where(structures.enfant_dans(perimetre))
     if corps.ids is not None:
         requete = requete.where(models.Enfant.id.in_(corps.ids))
     elif corps.niveau is not None:
         requete = requete.where(models.Enfant.niveau == corps.niveau)
     else:
-        if session.get(models.Classe, corps.classe_id) is None:
+        classe = session.get(models.Classe, corps.classe_id)
+        if classe is None or (perimetre is not None and classe.structure_code not in perimetre):
             raise HTTPException(404, "Classe introuvable : actualisez la liste.")
         requete = requete.where(models.Enfant.inscriptions.any(models.Eleve.classe_id == corps.classe_id))
     choisis = list(session.scalars(requete))
@@ -100,10 +103,10 @@ def _choisis(session: SessionDB, corps: Reemission) -> list[models.Enfant]:
 
 
 @router.post("/pdf")
-def reemettre(corps: Reemission, admin: AdminCourant, session: SessionDB) -> Response:
+def reemettre(corps: Reemission, admin: GestionCourante, session: SessionDB) -> Response:
     """Nouveau code pour chaque élève choisi, puis le PDF. Tout ou rien : si le PDF échoue, aucun code ne
     change. Les sessions ouvertes avec l'ancien code sont fermées ; inscriptions et progression restent."""
-    choisis = _choisis(session, corps)
+    choisis = _choisis(session, corps, structures.perimetre_gestion(admin))
     cartes = [_a_imprimer(e, enfants.nouveau_code(e)) for e in choisis]
     try:
         reponse = _pdf(cartes, corps, "boussole-cartes-acces.pdf")
@@ -117,14 +120,18 @@ def reemettre(corps: Reemission, admin: AdminCourant, session: SessionDB) -> Res
 
 
 @router.post("/pdf/connues")
-def imprimer_connues(corps: CartesConnues, _: AdminCourant, session: SessionDB) -> Response:
+def imprimer_connues(corps: CartesConnues, admin: GestionCourante, session: SessionDB) -> Response:
     """Cartes qui viennent d'être créées (import, nouvelle famille) : chaque code est vérifié contre son
-    empreinte, rien n'est modifié."""
+    empreinte, rien n'est modifié. Le code en clair n'est connu que de qui vient de créer la carte : un rôle
+    restreint (#288) imprime aussi les cartes d'une famille qu'il vient d'ouvrir, encore inscrite nulle part."""
+    perimetre = structures.perimetre_gestion(admin)
     ids = [c.id for c in corps.cartes]
     trouves = {e.id: e for e in session.scalars(select(models.Enfant).where(models.Enfant.id.in_(ids)))}
     cartes = []
     for c in corps.cartes:
         enfant = trouves.get(c.id)
+        if enfant is not None and perimetre is not None and (enfant.inscriptions or enfant.inscriptions_anglais):
+            structures.verifier_objet(session, perimetre, models.Enfant, enfant.id, structures.enfant_dans, "Élève")
         if enfant is None or not enfant.code_hash or not verifier_code_eleve(c.code, enfant.code_hash):
             nom = enfants.nom_affiche(enfant) if enfant else f"n° {c.id}"
             raise HTTPException(

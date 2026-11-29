@@ -162,6 +162,32 @@ def admin_courant(identifiants: Identifiants, session: SessionDB) -> models.Ense
     return admin
 
 
+def _gestion(identifiants: Identifiants, session: Session, roles: tuple[str, ...]) -> models.Enseignant:
+    from app import structures
+
+    compte = _compte(identifiants, session, ADMIN)
+    if compte.role != Role.ADMIN and not structures.codes_actifs(compte, roles):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux administrateurs.")
+    return compte
+
+
+def gestion_courante(identifiants: Identifiants, session: SessionDB) -> models.Enseignant:
+    """Issue #288 : super administrateur, administrateur d'association ou gestionnaire (même jeton « admin »).
+
+    Chaque route ouverte à ces rôles restreint ensuite ce qu'elle lit ou modifie au périmètre du compte
+    (`structures.perimetre_gestion`)."""
+    from app import structures
+
+    return _gestion(identifiants, session, structures.ROLES_GESTION)
+
+
+def admin_association(identifiants: Identifiants, session: SessionDB) -> models.Enseignant:
+    """Issue #288 : super administrateur ou administrateur d'association (pas le gestionnaire)."""
+    from app import structures
+
+    return _gestion(identifiants, session, (structures.ADMIN_ASSOCIATION,))
+
+
 def _parent(identifiants: Identifiants, session: Session) -> models.Parent:
     lu = identifiants and lire_jeton(identifiants.credentials, PARENT)
     parent = lu and session.get(models.Parent, lu[0])
@@ -195,6 +221,8 @@ EnseignantAnglais = Annotated[models.Enseignant, Depends(enseignant_anglais)]
 EnseignantAuthentifie = Annotated[models.Enseignant, Depends(enseignant_authentifie)]
 AdulteAuthentifie = Annotated[models.Enseignant, Depends(adulte_authentifie)]
 AdminCourant = Annotated[models.Enseignant, Depends(admin_courant)]
+GestionCourante = Annotated[models.Enseignant, Depends(gestion_courante)]  # Issue #288
+AdminAssociation = Annotated[models.Enseignant, Depends(admin_association)]  # Issue #288
 ParentCourant = Annotated[models.Parent, Depends(parent_courant)]
 ParentAuthentifie = Annotated[models.Parent, Depends(parent_authentifie)]
 
