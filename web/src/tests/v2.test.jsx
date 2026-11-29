@@ -79,7 +79,7 @@ describe("administration", () => {
       valide_le: null, auteur: null, nb_reponses: 12, taux_reussite: 0.5,
     };
     fausseApi({
-      "GET /admin/questions?page=1&archivees=false": { json: { total: 1, elements: [question] } },
+      "GET /admin/questions?page=1&taille=20&archivees=false": { json: { total: 1, elements: [question] } },
       "GET /admin/contenu": { json: [{ id: 1, titre: "Nombres", niveau: "2nde", competences: [{ id: 1, libelle: "Fractions" }] }] },
     });
     render(<Exercices jeton="j" onExpire={vi.fn()} />);

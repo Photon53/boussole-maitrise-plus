@@ -66,7 +66,7 @@ describe("page d'accueil : attirer élèves, parents et professeurs", () => {
       "Parent — Espace parent": "/parent",
       "Professeur — Maths": "/enseignant",
       "Professeur — Anglais": "/anglais",
-      "Professeur — Français (préparation)": "/francais",
+      "Professeur — Français": "/enseignant/francais",
     };
     for (const [nom, href] of Object.entries(liens)) expect(screen.getByRole("link", { name: nom })).toHaveAttribute("href", href);
     const eleve = screen.getByRole("heading", { name: "Je suis élève" }).closest("li");

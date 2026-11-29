@@ -20,7 +20,10 @@ if (-not $BaseSeulement) {
     Etape "Vérification des prérequis"
     if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw "Python 3.11+ introuvable : https://www.python.org/downloads/" }
     Executer python @("-c", "import sys; assert sys.version_info >= (3, 11), 'Python 3.11 ou plus requis, trouvé ' + sys.version")
-    if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { throw "Node.js 20+ introuvable : https://nodejs.org/" }
+    if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { throw "Node.js 24.15+ introuvable : https://nodejs.org/" }
+    # Même exigence que « node-version: ^24.15.0 » de ci.yml : jsdom 31 et Vitest 5 refusent Node 20 (#224).
+    $versionNode = [version]((node --version) -replace '^v', '')
+    if ($versionNode.Major -ne 24 -or $versionNode.Minor -lt 15) { throw "Node.js 24.15+ (24.x) requis, v$versionNode trouvé : https://nodejs.org/" }
 
     Etape "Environnement Python (.venv)"
     if (-not (Test-Path $python)) { Executer python @("-m", "venv", ".venv") }
