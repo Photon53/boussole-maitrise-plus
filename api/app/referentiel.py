@@ -172,6 +172,18 @@ class Role(str, Enum):
     ADMIN = "admin"
 
 
+# Issue #288 : association de départ, qui reçoit toutes les classes, tous les groupes et tous les professeurs existants.
+STRUCTURE_PAR_DEFAUT = "principale"
+
+
+class RoleStructure(str, Enum):
+    """Rôle d'un membre de l'équipe dans une association (#288). Le super administrateur reste `Role.ADMIN`."""
+
+    PROFESSEUR = "professeur"
+    ADMIN = "admin"  # administrateur d'association : comptes, classes et suivi de son association
+    GESTIONNAIRE = "gestionnaire"  # tâches courantes : élèves, cartes, codes, rattachement des parents
+
+
 class TypeRessource(str, Enum):
     LIEN = "lien"
     PDF = "pdf"
