@@ -41,7 +41,9 @@ from app.referentiel import (
     Parcours,
     PorteeRessource,
     PublicRessource,
+    STRUCTURE_PAR_DEFAUT,
     Role,
+    RoleStructure,
     RubriqueFrancais,
     StatutObservation,
     StatutValidation,
@@ -148,6 +150,11 @@ class Enseignant(Base):
         foreign_keys="Habilitation.enseignant_id", back_populates="enseignant",
         cascade="all, delete-orphan", passive_deletes=True, order_by="Habilitation.id",
     )
+    # Issue #288 : associations dont il est membre (professeur, administrateur ou gestionnaire), une ou plusieurs.
+    appartenances: Mapped[list["MembreStructure"]] = relationship(
+        foreign_keys="MembreStructure.enseignant_id", back_populates="enseignant",
+        cascade="all, delete-orphan", passive_deletes=True, order_by="MembreStructure.id",
+    )
 
 
 class Classe(Base):
@@ -165,6 +172,11 @@ class Classe(Base):
     # Domaine pédagogique (CDC V2, EX.2) : filtre de l'admin, ouverture au public, droits de validation.
     domaine_code: Mapped[str] = mapped_column(
         ForeignKey("domaine_pedagogique.code", ondelete="RESTRICT"), index=True, default="maths-lycee", server_default="maths-lycee"
+    )
+    # Issue #288 : association de la classe ; une classe appartient à une seule association.
+    structure_code: Mapped[str] = mapped_column(
+        ForeignKey("structure.code", ondelete="RESTRICT"), index=True,
+        default=STRUCTURE_PAR_DEFAUT, server_default=STRUCTURE_PAR_DEFAUT,
     )
     # Archivage (V3, Lot 3) : hors des listes actives, plus de séance ; inscriptions et travail conservés.
     archivee_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
@@ -381,6 +393,11 @@ class GroupeAnglais(Base):
     # Domaine pédagogique (CDC V2, EX.2) : filtre de l'admin, ouverture au public, droits de validation.
     domaine_code: Mapped[str] = mapped_column(
         ForeignKey("domaine_pedagogique.code", ondelete="RESTRICT"), index=True, default="anglais-college", server_default="anglais-college"
+    )
+    # Issue #288 : association du groupe ; un groupe appartient à une seule association.
+    structure_code: Mapped[str] = mapped_column(
+        ForeignKey("structure.code", ondelete="RESTRICT"), index=True,
+        default=STRUCTURE_PAR_DEFAUT, server_default=STRUCTURE_PAR_DEFAUT,
     )
     cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, server_default=func.now())
     # Archivage (V3, Lot 3) : hors des listes actives, plus de séance ; inscriptions et travail conservés.
@@ -1183,6 +1200,44 @@ class DomaineInterdit(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     domaine: Mapped[str] = mapped_column(String(253), unique=True)
+
+
+class Structure(Base):
+    """Association qui accueille des professeurs et des élèves (#288) : chacune ne voit que les siens.
+
+    La banque de contenus, les domaines et les validateurs restent communs à toutes les associations. Seul le
+    super administrateur (`Role.ADMIN`) les voit toutes. Désactiver une association ne supprime rien.
+    """
+
+    __tablename__ = "structure"
+
+    code: Mapped[str] = mapped_column(String(30), primary_key=True)
+    nom: Mapped[str] = mapped_column(String(120))
+    active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, server_default=func.now())
+
+
+class MembreStructure(Base):
+    """Appartenance d'un membre de l'équipe à une association, avec son rôle (#288).
+
+    Un professeur peut appartenir à plusieurs associations et y cumuler plusieurs rôles : une ligne par rôle.
+    """
+
+    __tablename__ = "membre_structure"
+    __table_args__ = (
+        CheckConstraint("role IN ('professeur', 'admin', 'gestionnaire')", name="role"),
+        UniqueConstraint("enseignant_id", "structure_code", "role", name="uq_membre_structure"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    enseignant_id: Mapped[int] = mapped_column(ForeignKey("enseignant.id", ondelete="CASCADE"), index=True)
+    structure_code: Mapped[str] = mapped_column(ForeignKey("structure.code", ondelete="RESTRICT"), index=True)
+    role: Mapped[str] = mapped_column(String(12), default=RoleStructure.PROFESSEUR.value)
+    accorde_par_id: Mapped[int | None] = mapped_column(ForeignKey("enseignant.id", ondelete="SET NULL"))
+    accorde_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, server_default=func.now())
+
+    enseignant: Mapped[Enseignant] = relationship(foreign_keys=[enseignant_id], back_populates="appartenances")
+    structure: Mapped[Structure] = relationship()
 
 
 class DomainePedagogique(Base):
