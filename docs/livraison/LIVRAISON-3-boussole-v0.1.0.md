@@ -86,8 +86,10 @@ production : le déploiement reste une action du propriétaire.
 |---|---|
 | `(cd api && python -m app.contenu verifier)` | valide |
 | `(cd engine && pytest -q)` | 206 passed |
-| `(cd api && pytest -q -n auto -W ignore::DeprecationWarning)` | en cours |
-| `(cd web && npm audit --omit=dev --audit-level=high)`, `npm test`, `npm run build` (Node 24) | en cours |
+| `(cd api && pytest -q -n auto -W ignore::DeprecationWarning)` | 1609 passed |
+| `(cd web && npm audit --omit=dev --audit-level=high)` (Node 24) | 0 vulnérabilité |
+| `(cd web && npm test)` (Node 24) | 298 passed |
+| `(cd web && npm run build)` (Node 24) | réussi |
 
 ## 4. Risques
 
@@ -99,6 +101,9 @@ production : le déploiement reste une action du propriétaire.
 | Tableau « Séance en direct » : la route vérifie la propriété de la classe, pas l'habilitation dans sa discipline | existant, non aggravé | décision **Propriétaire** signalée dans #36 |
 
 ## 5. Retour arrière
+
+**Avant le déploiement** (**Propriétaire**) : sauvegarde chiffrée de la base de production avec
+`deploy/sauvegarde-prod.sh` (script d'exploitation, interdit aux agents), et vérification qu'elle se relit.
 
 Aucune migration : le retour arrière consiste à redéployer l'artefact précédent (images construites depuis
 `8534d40`, en production avant cette livraison), sans action sur la base. Côté Git, `git revert -m 1 <commit de
@@ -122,7 +127,7 @@ précédentes, qui supposerait des versions jamais étiquetées.
 | 3. Dossier de livraison | agent | ce document ; digest des images à relever dans l'exécution DEV n° 122 |
 | 4. **GO humain explicite** | **Propriétaire** | à donner dans #116 |
 | 5. Fusion `develop` → `main`, puis tag `boussole-v0.1.0` sur le commit de fusion et release (notes : [`NOTES-boussole-v0.1.0.md`](NOTES-boussole-v0.1.0.md)) | **Propriétaire** | après GO |
-| 6. Déploiement de l'artefact validé, contrôles de santé et parcours | **Propriétaire** | après tag |
+| 6. Sauvegarde de la base (§ 5), déploiement de l'artefact validé, contrôles de santé et parcours | **Propriétaire** | après tag |
 | 7. Registre de déploiement (`docs/VERSIONNING.md` § 5) | **Propriétaire** | après déploiement |
 
 Le commit de fusion dans `main` diffère du candidat `147895d` par le seul fichier de documentation A-03, absent
@@ -132,3 +137,6 @@ déployer.
 ---
 
 <sub>Dossier préparé par **Claude** (Claude Code), 29/11/2026, Refs #116, #229.</sub>
+
+Contrôles annoncés par `docs/VERSIONNING.md` § 6 (format et unicité du tag, GO obligatoire, digest déployé =
+digest testé) : **aucun n'est encore imposé par la CI**. Ils restent des vérifications manuelles du propriétaire.
