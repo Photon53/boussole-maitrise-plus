@@ -134,9 +134,9 @@ Le commit de fusion dans `main` diffère du candidat `147895d` par le seul fichi
 des images (`.dockerignore` exclut `docs/`) : les images DEV construites depuis `147895d` restent l'artefact à
 déployer.
 
+Contrôles annoncés par `docs/VERSIONNING.md` § 6 (format et unicité du tag, GO obligatoire, digest déployé =
+digest testé) : **aucun n'est encore imposé par la CI**. Ils restent des vérifications manuelles du propriétaire.
+
 ---
 
 <sub>Dossier préparé par **Claude** (Claude Code), 29/11/2026, Refs #116, #229.</sub>
-
-Contrôles annoncés par `docs/VERSIONNING.md` § 6 (format et unicité du tag, GO obligatoire, digest déployé =
-digest testé) : **aucun n'est encore imposé par la CI**. Ils restent des vérifications manuelles du propriétaire.
