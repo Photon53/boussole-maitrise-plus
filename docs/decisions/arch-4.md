@@ -1,0 +1,8 @@
+# ARCH-4
+
+- Rubrique : prises-architecture
+- Rang : 40
+- Date : phase 4 ; précisée le 2026-11-14 (#17, #110)
+- Décision : La bonne réponse n'est révélée qu'après soumission. **Précision du propriétaire** : les corrigés sont réservés aux adultes (professeur, administrateur, parent) ; un élève ou un enfant ne voit le corrigé d'une question qu'après y avoir répondu, réponse enregistrée. Vaut pour les maths, l'anglais et le français. **Mode de correction des quiz** (décisions du propriétaire du 2026-11-14, #110) : (1) le professeur ou l'administrateur le choisit pour un groupe ou pour une séance, le réglage de la séance l'emporte ; par défaut, correction **après chaque question**, sinon **à la fin du quiz** ; (2) anglais dès maintenant, français quand son espace élève existera, maths inchangées (déjà corrigées après chaque question) ; (3) « Try again » ouvre un nouvel essai d'entraînement : le professeur voit le **score du premier essai**, figé, et le meilleur score à côté
+- Conséquence : `QuestionPublique` sans solution ; `ResultatReponse` la renvoie ; fiches PKP Math (`/pkp-math/chapitres`) : `corrige_visible` faux et solution vide côté élève tant qu'aucune réponse n'est enregistrée. Anglais : vue élève sans corrigé ; corrigé du quiz seulement après une réponse à chaque question (#107, corrigé). Mode de correction : `groupe_anglais.mode_correction` et `mode_correction_seance_anglais` (migration `0038`), réponses par question et par essai (`reponse_anglais`), premier score figé (`api/tests/test_mode_correction.py`, #112) ; français : réglage de la classe et du dossier branché depuis #217 (`classe.mode_correction`, `mode_correction_dossier_francais`, migration `0049`)
+- Source : `docs/ARCHITECTURE.md`

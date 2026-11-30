@@ -141,6 +141,13 @@ if printf '%s\n' "${FICHIERS[@]}" | grep -qE '^(docs/CONTENU-INVENTAIRE\.md|docs
    && ! printf '%s\n' "${FICHIERS[@]}" | grep -q '^contenu/'; then
   avertissement "inventaire modifié sans changement de contenu/ : il est généré, ne pas l'éditer à la main"
 fi
+if printf '%s\n' "${FICHIERS[@]}" "${SUPPRIMES[@]}" | grep -qE '^(docs/decisions/|docs/DECISIONS\.md$|scripts/decisions\.py$)' \
+   && [ -f scripts/decisions.py ]; then
+  if ! sortie="$(python3 -I scripts/decisions.py verifier 2>&1)"; then
+    echec "registre des décisions (python3 scripts/decisions.py verifier) : $(grep -v '^AVERTISSEMENT' <<<"$sortie" | tail -n 2 | tr '\n' ' ')"
+  fi
+  while IFS= read -r l; do avertissement "${l#AVERTISSEMENT : }"; done < <(grep '^AVERTISSEMENT' <<<"$sortie")
+fi
 if printf '%s\n' "${FICHIERS[@]}" | grep -q '^contenu/' && [ -x .venv/bin/python ]; then
   if ! sortie="$(cd api && ../.venv/bin/python -m app.contenu verifier 2>&1)"; then
     echec "contenu invalide (python -m app.contenu verifier) : $(tail -n 3 <<<"$sortie" | tr '\n' ' ')"

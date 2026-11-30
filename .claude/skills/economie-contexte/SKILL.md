@@ -12,7 +12,7 @@ L'indicateur suivi : tokens consommés par ticket terminé, testé et stable, re
 
 - Partir de l'issue et du diff concerné ; ouvrir une section (`grep -n` puis lecture par plage), pas un document entier.
 - Ne pas relire un fichier déjà lu dans la session, ni la documentation générale à chaque mission.
-- Décisions : `grep -n "<identifiant>" docs/DECISIONS.md` plutôt que la lecture complète.
+- Décisions : lire `docs/decisions/<identifiant>.md`, ou `grep -n "<identifiant>" docs/DECISIONS.md`, plutôt que le registre entier.
 
 ## Sous-agents
 

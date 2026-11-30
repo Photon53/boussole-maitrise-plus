@@ -33,6 +33,7 @@ comptées ici comme prises (V2-D3, V2-D11 et arbitrages de présentation de V2-D
 
 ### Architecture et produit
 
+<!-- decisions prises-architecture : Id | Date | Décision | Conséquence | Source -->
 | Id | Date | Décision | Conséquence | Source |
 |---|---|---|---|---|
 | ARCH-1 | 2026 (phase 1) | Moteur pédagogique pur, sans dépendance web ni base | `engine/` n'importe ni FastAPI ni SQLAlchemy ; `api/app/db/conversions.py` traduit | `docs/ARCHITECTURE.md` |
@@ -51,21 +52,26 @@ comptées ici comme prises (V2-D3, V2-D11 et arbitrages de présentation de V2-D
 | ARCH-9 bis | 2026-11-29 | **Modèle des associations** (arbitrage d'agent, révisable) : nom technique `structure`, pour accueillir plus tard d'autres structures (centres, lot 1-bis du CDC) ; libellé « Association » à l'écran. Clé texte `structure_code`, comme `domaine_code`. Association de départ `principale`, où la migration range tout l'existant, chaque membre de l'équipe y devenant « professeur ». Un rôle par ligne dans `membre_structure`, pour cumuler professeur et gestionnaire. Option écartée : une colonne d'association sur `enseignant`, incompatible avec l'appartenance à plusieurs associations | Les comptes créés après la migration seront rattachés par les routes de création (PR 2 de #288), avec reprise des comptes sans association | #288 |
 | ARCH-9 ter | 2026-11-29 | **Règles de rattachement aux associations** (arbitrage d'agent, révisable, PR 2 de #288) : (1) tout nouveau compte de l'équipe sans association choisie devient professeur de l'association de départ, quelle que soit la voie de création (règle posée par le modèle, comme la migration `0050` pour l'existant) ; (2) une classe ou un groupe se crée dans une association dont le professeur est membre comme professeur : prise d'office s'il n'en a qu'une, à choisir (422) s'il en a plusieurs, refusée (403) s'il n'en est pas membre ou si elle est désactivée ; (3) on ne retire pas un professeur d'une association où il a encore des classes ou des groupes actifs ; (4) une famille relève des associations où ses enfants sont inscrits ; sans aucune inscription, elle ne relève d'aucune association et seul le super administrateur la voit. Options écartées : rattacher une famille à l'association qui la crée (une famille peut fréquenter deux associations), refuser la création d'un compte sans association (casserait l'import et la création actuels) | Filtre `?structure=` sur l'équipe, les classes, les élèves, les familles, les enfants et les groupes d'anglais ; gestion des associations par le super administrateur (`/admin/structures`) ; l'import de professeurs les range dans l'association de départ, à modifier ensuite | #288 |
 | ARCH-9 quater | 2026-11-29 | **Rôles restreints : routes ouvertes et règles** (arbitrage d'agent, révisable, PR 3 de #288). Sûr par défaut : toute route d'administration reste au super administrateur, sauf celles-ci, chacune limitée aux associations **actives** du compte (hors périmètre : 404, comme si l'objet n'existait pas). **Administrateur d'association et gestionnaire** : connexion à l'administration (même jeton et même second facteur), `/admin/moi`, liste de ses associations, classes, élèves, groupes d'anglais, familles et enfants (une famille partagée ne montre que les enfants de ses associations), nouveau code d'un élève, ouverture d'une famille et inscription de ses enfants dans une classe (enfant inscrit nulle part ou déjà dans ses associations ; adresse d'une famille d'une autre association refusée, 409), cartes PDF. **Administrateur d'association seulement** : liste de l'équipe de ses associations, création d'un professeur dans ses associations (ni administrateur, ni validateur, ni référent), réinitialisation et activation d'un professeur qui n'appartient qu'à ses associations et n'a pas d'autre rôle, création d'une classe pour un professeur de ses associations. **Super administrateur seulement** : nommer ou retirer un administrateur d'association ou un gestionnaire (`/admin/structures/{code}/roles`, journalisé, effet immédiat). Restent au super administrateur pour l'instant : statistiques, journal, recherche globale, exports, suppressions, import, domaines, contenus, classes pilotes | Permissions `association.gerer` et `association.eleves` exposées par `/admin/moi` pour l'interface (PR 4) ; tableaux de bord, journal et recherche par association à ouvrir dans une PR ultérieure de #288 | #288 |
+<!-- /decisions -->
 
 ### Présentation du Français — arbitrages partiels de V2-D12
 
+<!-- decisions prises-francais-presentation : Id | Date | Décision confirmée | Conséquence | Source -->
 | Id | Date | Décision confirmée | Conséquence | Source |
 |---|---|---|---|---|
 | V2-D12 — présentation | 2026-11-14 | Parcours guidé par défaut ; le professeur choisit aussi Bibliothèque ou Objectif brevet, pour un groupe ou une séance. Priorité : séance explicite → groupe → guidé ; option « Hériter du groupe » | À implémenter. Préparation réservée aux adultes, sans ouverture aux élèves. Le reste de V2-D12 demeure en attente | #111 ; [cadrage proposé](francais/CADRAGE-PARCOURS-GUIDE.md) |
 | V2-D12 — validation et ouverture pilote | 2026-11-21 | **Circuit du français aligné sur celui de l'anglais** : file de validation dédiée, interdiction d'auto-validation, décisions journalisées, refus motivé ; seule la **version validée** d'un dossier est diffusée et une révision soumise ou refusée ne la remplace pas ; le professeur **ouvre à sa classe** un dossier validé ; seuls les élèves des classes qui ont accès au domaine (classes pilotes, SEC-D6) le lisent, sans corrigé (ARCH-4) | `/francais/validation`, `/francais/dossiers/{code}/classes`, `/francais/eleve/dossiers` ; table `ouverture_dossier_francais` (migration `0048`). Les autres points de V2-D12 (contrat des activités, saisie des réponses, retour humain dans l'application) restent en attente | #212 (décision du propriétaire du 21/11) |
 | V2-D12 — activité des élèves | 2026-11-23 | **Parcours du français au niveau de l'anglais** : (1) chaque dossier peut porter un **quiz corrigé par la plateforme** (QCM, corrigé après réponse, ARCH-4), avec meilleur score, score du premier essai et nombre d'essais ; (2) les questions rédigées restent au **retour du professeur**, mais l'élève peut y **répondre en ligne** ; (3) auto-évaluation « Je sais » à quatre niveaux ; (4) progression de la classe par dossier ; (5) mode de correction de la classe ou du dossier (#110, branché pour le français) ; (6) l'administrateur **modifie un dossier dans l'application** (brouillon, soumission, validation par un autre) | Contrat `boussole-francais-dossier/1` étendu (`quiz`, `je_sais`), garde-fou #98 « aucune correction automatique » limité aux questions rédigées ; migration `0049` ; `/francais/eleve/dossiers/{code}/quiz|corriger|auto-evaluation|reponses`, `/francais/classes/*`, `/francais/reponses/{id}/retour`, `/francais/dossiers/{code}/source|brouillon|soumettre`. Réponses rédigées sous RGPD-2 (fermées tant que `PKP_REDACTION_ACTIVE` est faux) | #217 (décision du propriétaire du 23/11 : « quiz + réponses rédigées », G2 à G5) |
 | V2-D12 — Mon cours | 2026-11-19 | Rubrique « Mon cours » du français : fiches et liens de la professeure, rattachés aux chapitres et visibles de ses seules classes, au fil de l'ouverture des chapitres. **Pendant le pilote, liens seulement** ; les PDF ne sont pas abandonnés et s'ouvriront après #4 | `GET /cours/mon-cours`, onglet « Mon cours » des classes de français ; PDF refusés côté API pour un chapitre ou une classe de français tant que `PKP_PDF_FRANCAIS_OUVERT` est faux | #180 (décision du propriétaire) |
+<!-- /decisions -->
 
 ### Validation des contenus par l'administrateur
 
+<!-- decisions prises-validation-contenus : Id | Date | Décision confirmée | Conséquence | Source -->
 | Id | Date | Décision confirmée | Conséquence | Source |
 |---|---|---|---|---|
 | V2-D15 | 2026-11-23 | **L'administrateur valide les contenus dans toutes les matières** (maths, anglais, français et toute matière ajoutée), sans habilitation de validateur. La **séparation auteur / validateur** reste absolue : personne, administrateur compris, ne valide un contenu dont il est l'auteur. Les décisions restent journalisées. Remplace EX.9-bis pour l'administrateur ; pour les autres comptes, une habilitation de validateur par domaine (et niveau) reste nécessaire. L'administrateur ouvre l'espace Français avec sa session d'administration | `permissions.peut_valider`, `domaines_valides` et `permissions_de` (`contenu.valider`) ; page « Validation » des maths, files de l'anglais et du français, validation des questions dans l'administration ; `auth.adulte_authentifie` | #217 (décision du propriétaire du 23/11, option « toutes les matières ») |
+<!-- /decisions -->
 
 ### Module Français — arbitrages du 26/11/2026 (#175)
 
@@ -73,6 +79,7 @@ Arbitrages du propriétaire sur l'audit Lot 0 de #175 (points A1 à A7). Statut 
 développement fonctionnel non autorisé** tant que le propriétaire n'a pas validé les livrables de
 [`francais/PREPARATION-175.md`](francais/PREPARATION-175.md).
 
+<!-- decisions prises-francais-26-11 : Id | Date | Décision confirmée | Conséquence | Source -->
 | Id | Date | Décision confirmée | Conséquence | Source |
 |---|---|---|---|---|
 | V2-D12 — formats des contenus (A1) | 2026-11-26 | **Format selon le type de contenu**, sans nouveau moteur : conjugaison, grammaire et orthographe en **chapitres YAML** (l'orthographe est classée dans la rubrique `grammaire`) ; rédaction en **chapitres YAML de la rubrique `redaction`**, avec le circuit de #187 réutilisé tel quel ; compréhension de texte et préparation au brevet en **dossiers** ; « Mon cours » = ressources du professeur. Les quatre rubriques restent les seules. L'interface **masque la différence technique** entre chapitre et dossier. La correction humaine n'alimente jamais le taux de maîtrise (critère R8 de #98, ARCH-5 inchangé) | Aucune migration ; `RubriqueFrancais` inchangée ; tranche le « contrat des activités hors dossiers » laissé en attente dans V2-D12 | #175 (validation du propriétaire du 26/11) |
@@ -84,6 +91,7 @@ développement fonctionnel non autorisé** tant que le propriétaire n'a pas val
 | V2-D12 — recette sur DEV (A7) | 2026-11-26 | La recette sur GCP DEV est **exécutée par le propriétaire** ; aucun agent n'intervient sur DEV | Procédure : [`francais/RECETTE-DEV.md`](francais/RECETTE-DEV.md) | #175, #217 |
 | V2-D12 — recette navigateur en CI (#223) | 2026-11-26 | La recette Playwright **exécute réellement un navigateur**, déclenchée par les modifications susceptibles d'affecter le Français (et pas seulement les fichiers dont le nom contient `francais`), à la demande et avant chaque livraison. Cache des dépendances, annulation des exécutions obsolètes, scénarios non redondants ; ni VM ni runner auto-hébergé | Configuration et coûts à présenter avant implémentation (`francais/PREPARATION-175.md` § 7) | #223 |
 | V2-D12 — refonte de l'interface (#231) | 2026-11-26 | **Cinq PR par ensemble fonctionnel** : suivi parental, accueil et navigation élève, parcours guidé, espaces adultes, passe finale responsive et accessibilité. Responsive et accessibilité intégrés dès la première PR. Suivi parental nécessaire (chapitres, quiz, « Je sais », bilans autorisés, progression ; aucun texte rédigé ; SEC-D6, RGPD-2), **priorité à arbitrer** selon la participation des parents au pilote | Conception : `francais/PREPARATION-175.md` § 4 et § 5 | #231 |
+<!-- /decisions -->
 
 ### Module Français — arbitrages du 27/11/2026 (#177)
 
@@ -91,11 +99,13 @@ Le propriétaire a donné le **GO développement et production des contenus** po
 le « NO GO développement » du 26/11 pour ce périmètre seulement. Il ne remplace ni les contrôles humains ni ceux
 du RGPD. La source fait foi : section « Mise à jour de référence » de la description de #177.
 
+<!-- decisions prises-francais-27-11 : Id | Date | Décision confirmée | Conséquence | Source -->
 | Id | Date | Décision confirmée | Conséquence | Source |
 |---|---|---|---|---|
 | V2-D12 — production des contenus | 2026-11-27 | **Six cours en chapitres YAML** (C1 à C6) et **deux dossiers** (C7, C8) ; quatre sujets de rédaction en chapitres YAML de la rubrique `redaction` (circuit #187). Méthode commune en sept étapes (découvrir, comprendre, appliquer, s'entraîner, approfondir, réinvestir, consolider), portée par les champs existants, sans nouvel écran ni moteur. Pilote : **72 questions autocorrigées distinctes**, 9 par cours, difficultés 1-1-2 / 3-3-3 / 4-4-5, hors rédaction et correction humaine ; 240 plus tard, sans bloquer le pilote. Les révisions de conjugaison sont intégrées aux dossiers de brevet, sans neuvième cours. Tout contenu reste « à valider » ; pas de fusion, de publication ni de fermeture sans accord | Une PR par niveau, une pour les dossiers de 3e, une pour la rédaction ; références du BO dans #55 et dans chaque fiche | #177 (description, 27/11) |
 | V2-D12 — maîtrise des quiz (tranché pour le pilote) | 2026-11-27 | En 3e, des **exercices de compétences transférables**, distincts des quiz de compréhension propres au texte et du retour humain, sont **associés aux dossiers** sous forme de chapitres YAML du moteur commun. Ils comptent dans le quota de 9 questions du cours. Le quiz garde un score distinct, sans effet sur la maîtrise. Le calcul ne change pas (0 à 1, dix dernières réponses, pondération 0,9, seuil 0,8) ; ni correction humaine ni « Je sais » (R8 de #98) ; pas de second moteur | Option M1 de `francais/PREPARATION-175.md` § 10 ; M2 non autorisée ; plan de répartition à faire valider par le professeur | #177 |
 | V2-D12 — dossiers dans le parcours guidé | 2026-11-27 | Les dossiers de 3e sont accessibles dans le **parcours guidé** du pilote, sans attendre la présentation « Objectif brevet » | Navigation à préciser dans #111 et #231, sans développement autorisé ici | #177 |
+<!-- /decisions -->
 
 ### Module Français — refonte de l'interface, arbitrages délégués du 27/11/2026 (#231)
 
@@ -103,6 +113,7 @@ Le propriétaire a délégué ces arbitrages à l'agent (« applique tes recomma
 te délègue les arbitrages »). **Arbitrages d'agent, révisables** (AGENTS.md § 8.2). Détail et options écartées :
 [`francais/refonte-231/README.md`](francais/refonte-231/README.md) § 7.
 
+<!-- decisions prises-francais-refonte : Id | Date | Décision | Conséquence | Source -->
 | Id | Date | Décision | Conséquence | Source |
 |---|---|---|---|---|
 | AGENTS-1 | 2026-11-27 | **L'agent avance par défaut** et ne s'arrête que pour une décision humaine obligatoire : coût financier supplémentaire, juridique et RGPD, sécurité et accès, production, action irréversible, produit et commerce, validation pédagogique, fusion et fermeture. Tout le reste est tranché par l'agent, tracé ici et annoncé dans la PR | `AGENTS.md` § 0, § 8 et § 9 réécrits | #231 (décision du propriétaire) |
@@ -120,9 +131,11 @@ te délègue les arbitrages »). **Arbitrages d'agent, révisables** (AGENTS.md 
 | CI-D1 | 2026-11-28 | **Recette navigateur en CI** (arbitrage d'agent, révisable) : job « navigateur » ajouté à `recette-francais.yml` (le job API reste), Node 24.15 comme `ci.yml` ; déclenché sur les PR touchant `api/`, `engine/`, `web/src/`, `web/package*.json`, `contenu/francais/`, `scripts/recette/` et à la demande ; `playwright` épinglé (1.63.0) dans les `devDependencies` de `web/`, Chromium installé par `npx playwright install --with-deps chromium` sans cache ; audit axe informatif ; contrôle **non requis** (protection de branche : décision du propriétaire). Options écartées : workflow dédié, `npx playwright@<version>` dans le workflow seul, cache des navigateurs, lancement sur chaque PR | Coût : dépôt public, minutes gratuites | #223 |
 | FR-UI-MATIERE | 2026-11-28 | **Arbitrage d'agent, révisable** : un professeur de plusieurs matières choisit la matière dans l'espace professeur (« Maths », « Français », lien « Anglais ») ; le menu ne montre que les pages de la matière choisie, la marque suit ; le choix est gardé pour les pages communes (classes, cours, séance). L'espace des dossiers (`/francais`) renvoie vers l'espace professeur et, pour un administrateur, vers « Administration · Français ». Signalé par le propriétaire sur DEV | Options écartées : un seul menu avec groupes Maths et Français (constat : confus) ; deux comptes distincts par matière | #231 |
 | FR-UI-ORDRE | 2026-11-27 | **L'espace administrateur Français passe en premier**, à la demande du propriétaire, avant l'espace élève | Page « Français » dans l'administration ; voir le découpage du README | #231 (décision du propriétaire) |
+<!-- /decisions -->
 
 ### Sécurité et données personnelles
 
+<!-- decisions prises-securite-rgpd : Id | Date | Décision | Conséquence | Source -->
 | Id | Date | Décision | Conséquence | Source |
 |---|---|---|---|---|
 | SEC-D1 | 2026-10-29 | Chaque élève a un **code personnel** généré par l'enseignant, stocké haché (correction de A-07) | Connexion = prénom + code classe + code personnel ; 5 essais / 15 min par compte ; comptes créés par l'enseignant | `docs/audit/lot-a-securite.md` § « Correction de A-07 (d) » |
@@ -134,9 +147,11 @@ te délègue les arbitrages »). **Arbitrages d'agent, révisables** (AGENTS.md 
 | SEC-D5 | 2026-11-15 | **Échecs de connexion élève limités par adresse** : 60 échecs par adresse et par 15 minutes, toutes routes de connexion élève confondues (carte d'enfant, identifiant, prénom + code classe, anglais), en plus des 300 tentatives par adresse et des 5 échecs par compte. Seuls les échecs comptent : une classe derrière une même adresse n'est pas gênée | `limitation.echecs_eleve_par_ip`, réglage `PKP_CONNEXION_ELEVE_MAX_ECHECS_PAR_IP` ; surveillance globale des échecs et code à 7 caractères non retenus à ce stade (`docs/audit/rgpd-1-limitation-connexion.md`) | #87 (décision du propriétaire) |
 | SEC-D6 | 2026-11-19 | **Classes pilotes** (exception à EX.4) : un domaine actif mais fermé au public n'est accessible qu'aux élèves des classes inscrites par un administrateur dans la liste des classes pilotes. Le contrôle est fait **côté API, route par route** (cours, leçons, ressources, documents de chapitre, séances, réponses), y compris par URL directe. **Règle uniforme** (option a du 19/11) : une classe dont le domaine est fermé et qui n'est pas pilote perd aussi la lecture du contenu, en maths comme en français ; sa propre progression et son historique restent consultables. Accès par niveau (enfant de famille, parent) : domaines publics seulement, d'où **aucun accès des parents** au contenu pilote. **Révocation** : accès coupé immédiatement, séance en cours comprise, rien n'est supprimé. Un professeur ne crée toujours pas de classe dans un domaine fermé. **Précisions du 2026-11-19** : quand l'accès de la classe est refusé, l'historique vu par le **parent** ne contient plus ni énoncé, ni solution, ni correction (la réponse de l'enfant et son résultat restent ; option b), et la **progression** vue par l'élève et son parent se limite aux compétences déjà travaillées ; la vue du professeur n'est pas limitée | Table `classe_pilote` (migration `0042`), `permissions.refus_acces_classe`, `progression.ids_ouverts_eleve`, `/admin/classes-pilotes` (journalisé), écran « Classes pilotes » sous « Domaines » ; avant déploiement, vérifier en lecture qu'aucune classe active n'est rangée dans un domaine fermé | #176 (décisions du propriétaire du 19/11) |
 | DEV-D5 | 2026-11-13 | **Exception D5 (DEV)** : `boussole-dev-tf-plan` peut lister les objets du bucket de déploiement et leurs métadonnées, mais ne doit jamais lire leur contenu | Contrôle `scripts/controle-acces-sauvegardes.sh` affiche « exception D5 acceptée » ; aucun identifiant personnel dans les noms ni métadonnées des sauvegardes ; réduction des droits suivie dans #74 | #65 (commentaires du 13/11) |
+<!-- /decisions -->
 
 ### Pipeline DEV (GitHub → GCP), ticket #65
 
+<!-- decisions prises-pipeline-dev : Id | Date | Décision | Conséquence | Source -->
 | Id | Date | Décision | Conséquence | Source |
 |---|---|---|---|---|
 | DEV-A1 à A8 | 2026-11-11 | Huit arbitrages d'architecture du pipeline : isolation DEV par surcharge Compose, rollback conditionné aux révisions Alembic réelles et aux données, manifestes immuables et pointeur conditionnel dans GCS, rétention Artifact Registry en simulation, fenêtre sans écriture pour sauvegarde et migration, contrôle de version par `docker inspect`, comptes WIF séparés par workflow, réutilisation CI seulement sur le SHA exact | Structure des PR 1 à 4 du ticket | #65, « Arbitrage après revue du 11/11 » |
@@ -144,9 +159,11 @@ te délègue les arbitrages »). **Arbitrages d'agent, révisables** (AGENTS.md 
 | DEV-D2 | 2026-11-12 | Retirer les liaisons IAM historiques du bucket via Terraform, en PR séparée (3a), **option A** : conserver uniquement `projectOwner` → `legacyBucketOwner` | Fait : #71 appliquée, politique vérifiée, PLAN `No changes` | #65, #71 |
 | DEV-D3 | 2026-11-12 | En V1, l'état « version déployée » n'est connu que sur la VM (`active.json`, `--etat`, journaux) | Pas de remontée vers GCS pour l'instant | #65 |
 | DEV-D5 | 2026-11-13 | Voir « Sécurité » ci-dessus | | |
+<!-- /decisions -->
 
 ## Décisions en attente
 
+<!-- decisions attente : Id | Décision à prendre | Recommandation documentée | Qui | Bloque -->
 | Id | Décision à prendre | Recommandation documentée | Qui | Bloque |
 |---|---|---|---|---|
 | V2-D8 | Qui relit le contenu, à quel rythme, pour chaque domaine | **À prendre en premier** : fixe la date de vente | Propriétaire + référent pédagogique | La vente |
@@ -168,22 +185,28 @@ te délègue les arbitrages »). **Arbitrages d'agent, révisables** (AGENTS.md 
 | DEV-TS | Critère d'acceptation des accès aux sauvegardes : code 0 (confirmé par Policy Troubleshooter) exigé, ou dérogation au code 3 (analyse des politiques seule) | Code 0 exigé ; le diagnostic réel du 13/11 a renvoyé une **évaluation incomplète** (`NOT_GRANTED` avec erreurs), à analyser avant toute conclusion | Propriétaire | Première sauvegarde (PR 3b) |
 | CONV-1 | Ajouter un linter et un formateur (ruff, ESLint) en CI | Oui, en PR dédiée après le ticket #65, formatage initial séparé | Propriétaire | Rien |
 | CONV-2 | Licence du dépôt (UNLICENSE héritée de la migration) | À examiner avant commercialisation | Propriétaire | La vente |
+<!-- /decisions -->
 
 Ordre conseillé par le cahier des charges : **V2-D8** et **V2-D5** (elles bloquent la vente), puis **V2-D1**,
 **V2-D7** et **V2-D9** ensemble, puis les autres.
 
 ## Décisions écartées
 
+<!-- decisions ecartees : Id | Option écartée | Raison | Source -->
 | Id | Option écartée | Raison | Source |
 |---|---|---|---|
 | V2-D11 | Compte unique pour tous les utilisateurs (proposition V2.0) | Obligerait à migrer la connexion des élèves, la fonction la plus utilisée et la plus sensible, sans bénéfice | CDC V2 § 3.2 |
 | DEV-D5 option B immédiate | Remplacer tout de suite `iam.securityReviewer` de `tf-plan` par un rôle personnalisé | Touche les droits du PLAN qui fonctionne ; demande un inventaire préalable ; ne bloque pas la mise en service | #65, #74 |
 | DEV (PR 3a) | Autoriser la liste GCS par préfixe avec `objectListPrefix` dans une liaison conditionnelle | Attribut pris en charge seulement dans les Credential Access Boundaries | #65, commit annulé `f4e119a` |
 | Consignes | Code en anglais (`Competency`, `MasteryLevel`…) | Le dépôt est intégralement en français ; deux vocabulaires dans le même code | `docs/CONSIGNES-DEVELOPPEUR.md` |
+<!-- /decisions -->
 
 ## Ajouter une décision
 
-Une entrée tient sur une ligne : identifiant préfixé, date, décision, conséquence dans le code ou
+Une décision est un fichier `docs/decisions/<identifiant>.md` (mode d'emploi : `docs/decisions/README.md`) ; les
+tableaux de ce registre, entre les marqueurs `<!-- decisions … -->`, en sont **générés** par
+`python3 scripts/decisions.py index` et ne s'éditent pas à la main. Le reste du registre (cette prose) s'édite
+normalement. Une entrée tient sur une ligne : identifiant préfixé, date, décision, conséquence dans le code ou
 l'exploitation, source. La discussion et les options comparées restent dans le document ou le ticket source ;
-ce registre ne les duplique pas. Quand une décision en attente est prise, la déplacer dans « Décisions prises »
-en gardant son identifiant.
+ce registre ne les duplique pas. Quand une décision en attente est prise, changer sa « Rubrique » et ses champs
+en gardant son identifiant (#297).
