@@ -79,32 +79,26 @@ commits_md="$(printf -- '- %s\n' "${SUJETS[@]}")"
   echo "## Objet"; echo; echo "$objet"; echo; echo "Commits :"; echo; echo "$commits_md"; echo
   echo "## Tests lancés"; echo
   if ((bilan_ok)); then sed '1,2d' "$BILAN"; else echo "Non exécuté : aucun bilan de \`bash scripts/controles-pr.sh\` au commit \`$SHA\`."; fi
-  echo; echo "Invariants du diff : $bilan_inv"; echo
-  echo "## Migration de base de données"; echo
+  echo
+  echo "## Contrôles automatiques"; echo
+  case_si "$invariants_ok" "\`verifier-diff.sh\` sans échec — $bilan_inv"
+  if dans_diff '^contenu/'; then
+    case_si "$(reussi 'app.contenu verifier' && echo 1 || echo 0)" "Contenu valide, registre de source compris (\`python -m app.contenu verifier\`)"
+  fi
+  echo; echo "## Migration de base de données"; echo
   if ((${#MIGRATIONS[@]} == 0)); then
     case_si 1 "Aucune migration"
   else
     case_si 0 "Migration fournie et relue à la main — nom : $(printf '`%s` ' "${MIGRATIONS[@]##*/}")"
-    case_si "$invariants_ok" "\`sa.false()\` utilisé pour un booléen (\`verifier-diff.sh\` : aucun \`sa.text('0')\`, une seule tête Alembic)"
     alertes+=("migration présente : la relire à la main avant de cocher la case")
   fi
   echo; echo "## Données personnelles (RGPD)"; echo
   echo "<!-- À cocher par l'agent après lecture du diff : aucun script ne juge une donnée personnelle. -->"
-  case_si 0 "Aucune donnée personnelle nouvelle"
-  case_si 0 "Aucun nom de famille ni e-mail d'enfant ou d'élève introduit (décision RGPD-1, AGENTS.md § 3)"
-  if dans_diff '^docs/RGPD\.md$'; then case_si 1 "Données nouvelles décrites et justifiées dans \`docs/RGPD.md\` (modifié)"; fi
-  echo; echo "## Droits d'auteur"; echo
-  case_si "$invariants_ok" "Aucun fichier issu de \`sources/\` dans le diff (\`verifier-diff.sh\`)"
-  if dans_diff '^contenu/'; then
-    case_si "$(reussi 'app.contenu verifier' && echo 1 || echo 0)" "Chaque contenu ajouté renseigne son registre (\`python -m app.contenu verifier\`)"
-  fi
-  echo; echo "## Sécurité"; echo
-  case_si "$invariants_ok" "Aucun secret dans le diff (\`verifier-diff.sh\`)"
-  case_si "$invariants_ok" "Aucun \`eval\` / \`exec\` / \`subprocess\` ajouté dans \`api/\` ou \`engine/\` (\`verifier-diff.sh\`)"
+  case_si 0 "Aucune donnée personnelle nouvelle ; aucun nom de famille ni e-mail d'enfant ou d'élève (RGPD-1, AGENTS.md § 3)"
+  if dans_diff '^docs/RGPD\.md$'; then case_si 0 "Sinon : données décrites dans \`docs/RGPD.md\` (modifié) et décision tracée dans \`docs/DECISIONS.md\`"; fi
   echo; echo "## Agent IA"; echo
   case_si 1 "PR produite ou assistée par un agent — nom réel de l'agent : $AGENT ($OUTIL)"
-  case_si "$invariants_ok" "Commits avec \`Agent: <nom>\` et \`Refs: #N\` (\`verifier-diff.sh\`)"
-  case_si 0 "Commentaire de suivi posté sur l'issue"
+  case_si 0 "Commentaire de traitement posté sur l'issue"
   [ -n "$CHOIX" ] && { echo; echo "Choix d'agent : $CHOIX"; }
   echo; echo "## Relecture"; echo
   case_si "$([ "${BASE##*/}" = develop ] && echo 1 || echo 0)" "Base \`develop\` (jamais \`main\`)"

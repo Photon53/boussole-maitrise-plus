@@ -48,7 +48,7 @@ verif "objet repris" 'grep -qx "Ajoute l'"'"'outil." <<<"$corps"'
 verif "commentaire : numéro de PR" 'grep -qx "## Traitement — PR #12" <<<"$com"'
 verif "commentaire : tests sans durée" 'grep -qF "**Tests** : \`(cd engine && pytest -q)\` → 3 passed" <<<"$com" && ! grep -qF "(1 s)" <<<"$com"'
 verif "commentaire : fait = objet" 'grep -qF "**Fait** : Ajoute l" <<<"$com"'
-verif "sécurité cochée sur preuve" 'grep -qF -- "- [x] Aucun secret" <<<"$corps"'
+verif "invariants cochés sur preuve" 'grep -qF -- "- [x] \`verifier-diff.sh\` sans échec" <<<"$corps"'
 verif "RGPD jamais cochée" 'grep -qF -- "- [ ] Aucune donnée personnelle nouvelle" <<<"$corps"'
 verif "CI jamais cochée" 'grep -qF -- "- [ ] CI verte" <<<"$corps"'
 
@@ -82,7 +82,7 @@ verif "migration : alerte" 'grep -q "relire à la main" <<<"$sortie"'
 
 # 6. Commit sans traçabilité : cases non cochées, code 1.
 nouveau_depot trace; echo z > notes.txt; git add -A && git commit -qm "docs: notes (#7)"; bilan '- [x] ok'; lancer 7
-verif "invariants en échec : sécurité non cochée" '[ "$code" -eq 1 ] && grep -qF -- "- [ ] Aucun secret" <<<"$corps"'
+verif "invariants en échec : case non cochée" '[ "$code" -eq 1 ] && grep -qF -- "- [ ] \`verifier-diff.sh\` sans échec" <<<"$corps"'
 
 # 7. Appel invalide.
 nouveau_depot invalide; lancer; verif "issue absente : code 2" '[ "$code" -eq 2 ]'
