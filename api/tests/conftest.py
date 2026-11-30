@@ -165,3 +165,10 @@ def connecter_admin(client, email: str = "admin@pkp.test", mot_de_passe: str = "
     r = client.post("/admin/connexion", json={"email": email, "mot_de_passe": mot_de_passe, "code_totp": code_totp})
     assert r.status_code == 200, r.text
     return entete(r.json()["jeton"])
+
+
+def offre_complete() -> list[dict]:
+    """Issue #296 : tous les niveaux de tous les domaines, pour créer une structure qui propose tout."""
+    from app.permissions import DOMAINES
+
+    return [{"domaine": d.code, "niveau": n} for d in DOMAINES for n in d.niveaux]

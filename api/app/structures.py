@@ -96,6 +96,66 @@ def rattacher(
         enseignant.appartenances.append(models.MembreStructure(structure_code=code, role=PROFESSEUR, accorde_par_id=par.id if par else None))
 
 
+# --- Matières et niveaux proposés (#296) ------------------------------------------------------------------------
+
+
+def _valeur(niveau) -> str:
+    return getattr(niveau, "value", niveau)
+
+
+def verifier_offre(session: Session, code: str, domaine: str, niveau) -> None:
+    """Une classe ou un groupe ne se crée que dans un domaine et un niveau proposés par sa structure (403 sinon)."""
+    niveau = _valeur(niveau)
+    structure = verifier_existante(session, code)
+    if not any(o.domaine_code == domaine and o.niveau == niveau for o in structure.offre):
+        domaine_vu = session.get(models.DomainePedagogique, domaine)
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            f"« {structure.nom} » ne propose pas {domaine_vu.libelle if domaine_vu else domaine} en {niveau} : "
+            "ajoutez-le dans « Associations et établissements ».",
+        )
+
+
+def occupation(session: Session, code: str) -> dict[tuple[str, str], int]:
+    """Classes et groupes d'anglais actifs de la structure, par (domaine, niveau)."""
+    compte: dict[tuple[str, str], int] = {}
+    for modele in (models.Classe, models.GroupeAnglais):
+        for domaine, niveau in session.execute(
+            select(modele.domaine_code, modele.niveau).where(modele.structure_code == code, modele.archivee_le.is_(None))
+        ):
+            cle = (domaine, _valeur(niveau))
+            compte[cle] = compte.get(cle, 0) + 1
+    return compte
+
+
+def fixer_offre(session: Session, structure: models.Structure, voulue: Iterable[tuple[str, str]]) -> None:
+    """Remplace les matières et niveaux proposés. Au moins un ; chaque niveau doit exister dans son domaine ; on ne
+    retire pas un niveau qui porte encore des classes ou des groupes actifs."""
+    voulue = set(voulue)
+    if not voulue:
+        raise HTTPException(422, "Choisissez au moins une matière et un niveau.")
+    domaines = {d.code: d for d in session.scalars(select(models.DomainePedagogique))}
+    for domaine, niveau in sorted(voulue):
+        if domaine not in domaines:
+            raise HTTPException(422, f"Domaine inconnu : {domaine}.")
+        if niveau not in domaines[domaine].niveaux:
+            raise HTTPException(422, f"Niveau {niveau} absent de {domaines[domaine].libelle}.")
+    occupees = occupation(session, structure.code)
+    retires = [o for o in structure.offre if (o.domaine_code, o.niveau) not in voulue]
+    bloquants = [f"{domaines[o.domaine_code].libelle} {o.niveau}" for o in retires if occupees.get((o.domaine_code, o.niveau))]
+    if bloquants:
+        raise HTTPException(
+            422,
+            f"« {structure.nom} » a encore des classes ou des groupes actifs en {', '.join(bloquants)} : "
+            "archivez-les ou transférez-les d'abord.",
+        )
+    for o in retires:
+        structure.offre.remove(o)
+    actuelle = {(o.domaine_code, o.niveau) for o in structure.offre}
+    for domaine, niveau in sorted(voulue - actuelle):
+        structure.offre.append(models.OffreStructure(domaine_code=domaine, niveau=niveau))
+
+
 def toutes(session: Session) -> list[models.Structure]:
     return list(session.scalars(select(models.Structure).order_by(models.Structure.nom)))
 

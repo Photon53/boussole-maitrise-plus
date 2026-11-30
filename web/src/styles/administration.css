@@ -9,6 +9,9 @@ th.centre, td.centre { text-align: center; }
 .niveaux-valides label.case { margin: 0; align-self: center; }
 .liste-choix, .liste-simple { list-style: none; padding: 0; margin: 8px 0; }
 .liste-choix li, .liste-simple li { padding: 4px 0; border-bottom: 1px solid var(--bordure); }
+/* Issue #296 : niveaux proposés par une structure, sur une ligne. */
+.offre-niveaux { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.offre-niveaux label.case { margin: 0; }
 
 /* --- Bandeau de l'admin : domaine et recherche globale (CDC V2, EA.1, EA.2) ----------------- */
 .bandeau-admin { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-end; margin-bottom: 16px; }

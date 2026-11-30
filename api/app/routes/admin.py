@@ -55,6 +55,7 @@ from app.schemas_admin import (
     Statistiques,
     StructureCreation,
     StructureModification,
+    OffreVue,
     StructureVue,
     Transfert,
 )
@@ -124,13 +125,21 @@ def _vue_structure(session: SessionDB, s: models.Structure) -> StructureVue:
     def compter(requete):
         return session.scalar(select(func.count()).select_from(requete.subquery()))
 
+    occupees = structures.occupation(session, s.code)
+
     return StructureVue(
         code=s.code, nom=s.nom, active=s.active,
         nb_membres=compter(select(models.MembreStructure.enseignant_id).distinct().where(models.MembreStructure.structure_code == s.code)),
         nb_classes=compter(select(models.Classe.id).where(models.Classe.structure_code == s.code, models.Classe.archivee_le.is_(None))),
         nb_groupes_anglais=compter(select(models.GroupeAnglais.id).where(
             models.GroupeAnglais.structure_code == s.code, models.GroupeAnglais.archivee_le.is_(None))),
+        offre=[OffreVue(domaine=o.domaine_code, niveau=o.niveau, nb=occupees.get((o.domaine_code, o.niveau), 0)) for o in s.offre],
     )
+
+
+def _offre(s: models.Structure) -> list[str]:
+    """Issue #296 : offre lisible dans le journal (« maths-college 6e »)."""
+    return [f"{o.domaine_code} {o.niveau}" for o in s.offre]
 
 
 @router.get("/structures", response_model=list[StructureVue])
@@ -144,9 +153,10 @@ def creer_structure(corps: StructureCreation, admin: AdminCourant, session: Sess
     if session.get(models.Structure, corps.code) is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, f"Une association a déjà le code {corps.code}.")
     s = models.Structure(code=corps.code, nom=corps.nom.strip(), active=True)
+    structures.fixer_offre(session, s, [(o.domaine, o.niveau) for o in corps.offre])  # Issue #296
     session.add(s)
     session.flush()
-    journal.noter(session, admin, "creer", "structure", None, apres={"code": s.code, "nom": s.nom})
+    journal.noter(session, admin, "creer", "structure", None, apres={"code": s.code, "nom": s.nom, "offre": _offre(s)})
     session.commit()
     return _vue_structure(session, s)
 
@@ -157,13 +167,15 @@ def modifier_structure(code: str, corps: StructureModification, admin: AdminCour
     s = session.get(models.Structure, code)
     if s is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Association introuvable.")
-    avant = {"nom": s.nom, "active": s.active}
+    avant = {"nom": s.nom, "active": s.active, "offre": _offre(s)}
     if corps.nom is not None:
         s.nom = corps.nom.strip()
     if corps.active is not None:
         s.active = corps.active
+    if corps.offre is not None:  # Issue #296
+        structures.fixer_offre(session, s, [(o.domaine, o.niveau) for o in corps.offre])
     journal.noter(session, admin, "modifier", "structure", None, avant=avant | {"code": s.code},
-                  apres={"nom": s.nom, "active": s.active, "code": s.code})
+                  apres={"nom": s.nom, "active": s.active, "code": s.code, "offre": _offre(s)})
     session.commit()
     return _vue_structure(session, s)
 
