@@ -30,7 +30,7 @@ tableau, par identifiant.
 
 Un identifiant déjà pris donne le même nom de fichier : le conflit Git le révèle à la synchronisation, au lieu
 de deux décisions homonymes dans le registre. `python3 scripts/decisions.py verifier` signale un homonyme dans
-une même rubrique (cas existant : les deux ARCH-9, `arch-9.md` et `arch-9-associations.md`).
+une même rubrique (cas rencontré à la migration : deux ARCH-9, la seconde renumérotée ARCH-10).
 
 ## Contrôles
 
