@@ -18,6 +18,7 @@ import RemarquesAdmin from "./RemarquesAdmin.jsx";
 import PrevalidationIA from "./PrevalidationIA.jsx";
 import Professeurs from "./Professeurs.jsx";
 import RessourcesAdmin from "./RessourcesAdmin.jsx";
+import Structures from "./Structures.jsx";
 import { DOMAINES_PAR_DEFAUT } from "./Qualifications.jsx";
 import TableauDeBord from "./TableauDeBord.jsx";
 import PkpMath from "../pkpmath/PkpMath.jsx";
@@ -47,6 +48,9 @@ const PAGES = [
   { groupe: "Comptes", vers: "/admin/professeurs", libelle: "Équipe", icone: "professeurs", Page: Professeurs, permission: "comptes.gerer" },
   { groupe: "Comptes", vers: "/admin/familles", libelle: "Familles", icone: "eleve", Page: Familles, permission: "parents.gerer" },
   { groupe: "Comptes", vers: "/admin/eleves", libelle: "Élèves et classes", icone: "classes", Page: Eleves, permission: "comptes.gerer" },
+  // Issue #294 : associations et établissements (#288), avec les comptes ; super administrateur seulement
+  // (permission `configuration` : créer, renommer ou désactiver une structure reste à lui seul côté API).
+  { groupe: "Comptes", vers: "/admin/structures", libelle: "Associations et établissements", icone: "accueil", Page: Structures, permission: "configuration" },
   { groupe: "Pédagogie", vers: "/admin/cours", libelle: "Cours", icone: "cours", Page: Contenu, permission: "contenu.modifier", matiere: ["maths", "francais"] },
   { groupe: "Pédagogie", vers: "/admin/exercices", libelle: "Exercices", icone: "exercices", Page: Exercices, permission: "contenu.modifier", matiere: ["maths", "francais"] },
   { groupe: "Pédagogie", vers: "/admin/ressources", libelle: "Ressources", icone: "ressources", Page: RessourcesAdmin, permission: "contenu.modifier", matiere: "maths" },
