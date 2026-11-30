@@ -18,6 +18,7 @@ import RemarquesAdmin from "./RemarquesAdmin.jsx";
 import PrevalidationIA from "./PrevalidationIA.jsx";
 import Professeurs from "./Professeurs.jsx";
 import RessourcesAdmin from "./RessourcesAdmin.jsx";
+import Structures from "./Structures.jsx";
 import { DOMAINES_PAR_DEFAUT } from "./Qualifications.jsx";
 import TableauDeBord from "./TableauDeBord.jsx";
 import PkpMath from "../pkpmath/PkpMath.jsx";
@@ -57,6 +58,8 @@ const PAGES = [
   // et leurs PDF restent dans l'espace Français, ouvert depuis cette page avec la session d'administration (#217).
   { groupe: "Pédagogie", vers: "/admin/francais", libelle: "Boussole Français", icone: "cours", Page: FrancaisAdmin, permission: "contenu.lire" },
   { groupe: "Configuration", vers: "/admin/configuration", libelle: "Domaines", icone: "bouclier", Page: Configuration, permission: "configuration" },
+  // Issue #294 : associations et établissements (#288), super administrateur seulement (permission `configuration`).
+  { groupe: "Configuration", vers: "/admin/structures", libelle: "Associations et établissements", icone: "accueil", Page: Structures, permission: "configuration" },
 ];
 
 /** Page propre à une matière (cours de maths, PKP Anglais) consultée avec un domaine d'une autre matière.
