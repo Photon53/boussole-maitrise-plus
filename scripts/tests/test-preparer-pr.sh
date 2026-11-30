@@ -52,6 +52,18 @@ verif "sécurité cochée sur preuve" 'grep -qF -- "- [x] Aucun secret" <<<"$cor
 verif "RGPD jamais cochée" 'grep -qF -- "- [ ] Aucune donnée personnelle nouvelle" <<<"$corps"'
 verif "CI jamais cochée" 'grep -qF -- "- [ ] CI verte" <<<"$corps"'
 
+# 2 bis. Résumé court pour l'issue, signature de l'outil (option, puis variable d'environnement).
+nouveau_depot signature; bilan '- [x] ok'
+lancer 7 --objet "Objet long de la PR." --resume "Résumé court." --signature $'🤖 Signé\n\nhttps://exemple.invalid/session'
+verif "résumé dans l'issue" 'grep -qxF "**Fait** : Résumé court." <<<"$com"'
+verif "objet long gardé dans la PR" 'grep -qxF "Objet long de la PR." <<<"$corps" && ! grep -qF "Résumé court." <<<"$corps"'
+verif "signature en fin de PR, sur plusieurs lignes" '[ "$(tail -n 1 <<<"$corps")" = "https://exemple.invalid/session" ] && grep -qxF "🤖 Signé" <<<"$corps"'
+verif "signature absente de l'issue" '! grep -qF "Signé" <<<"$com"'
+PREPARER_PR_SIGNATURE="Signature par variable" lancer 7
+verif "signature par variable d'environnement" '[ "$(tail -n 1 <<<"$corps")" = "Signature par variable" ]'
+lancer 7
+verif "sans signature : fin sur la rubrique Relecture" 'grep -qF "fusionne jamais" <<<"$(tail -n 1 <<<"$corps")"'
+
 # 3. Bilan périmé (autre SHA) : refusé.
 nouveau_depot perime; bilan '- [x] ok'; echo y > engine/y.py; printf '# Issue #7 — Y (Banc)\n' > engine/y.py
 git add -A && git commit -qm "feat: y (#7)$TRACE"; lancer 7

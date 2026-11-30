@@ -56,11 +56,11 @@ fichiers ; pas à chaque commit (chaque push relance la CI).
 
 ## Corps de PR et commentaire de traitement
 
-`bash scripts/controles-pr.sh`, puis `bash scripts/preparer-pr.sh <issue> --objet "…" [--choix "…"] [--reste "…"] [--pr <n>]`
+`bash scripts/controles-pr.sh`, puis `bash scripts/preparer-pr.sh <issue> --objet "…" [--resume "…"] [--choix "…"] [--reste "…"] [--pr <n>] [--signature "…"]`
 écrit `pr-corps.md` (rubriques du modèle de PR, cases cochées seulement sur preuve : bilan au SHA courant,
 `verifier-diff.sh`, diff) et `issue-commentaire.md` dans `${JOURNAUX:-/tmp/journaux}`. Rien n'est publié : relire,
 cocher la rubrique RGPD après lecture du diff (aucun script n'en juge), puis publier par `gh api`. Code 1 si le
-bilan manque, est d'un autre commit ou contient un échec : PR en brouillon. Le modèle ci-dessous reste la référence.
+bilan manque, est d'un autre commit ou contient un échec : PR en brouillon. `--resume` donne au commentaire d'issue un « Fait » d'une phrase quand l'objet de la PR est long ; `--signature` (ou `PREPARER_PR_SIGNATURE`) ajoute telle quelle, en fin de PR, l'attribution imposée par l'outil. Le modèle ci-dessous reste la référence.
 
 ## Commentaire de traitement (issue)
 
