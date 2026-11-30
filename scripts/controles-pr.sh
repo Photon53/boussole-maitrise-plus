@@ -64,6 +64,8 @@ echo "Fichiers modifiés par rapport à $BASE : ${#FICHIERS[@]}"
 etape invariants-diff . bash scripts/verifier-diff.sh --base "$BASE"
 touche '^scripts/(verifier-diff\.sh|tests/test-verifier-diff\.sh)$' \
   && etape banc-verifier-diff . bash scripts/tests/test-verifier-diff.sh
+touche '^(scripts/(preparer-pr|verifier-diff)\.sh|scripts/tests/test-preparer-pr\.sh|\.github/pull_request_template\.md)$' \
+  && etape banc-preparer-pr . bash scripts/tests/test-preparer-pr.sh
 
 # --- Moteur, API et contenu --------------------------------------------------------------------------
 if touche '^(api|engine|contenu|referentiels)/'; then
