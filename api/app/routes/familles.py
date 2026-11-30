@@ -10,8 +10,8 @@ from pkp_engine import Niveau
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 
-from app import archives, enfants, inscriptions, journal, parents
-from app.auth import AdminCourant, EnseignantAnglais, EnseignantCourant, FiltreStructure, ParentCourant, SessionDB
+from app import archives, enfants, inscriptions, journal, parents, structures
+from app.auth import AdminAssociation, AdminCourant, EnseignantAnglais, EnseignantCourant, FiltreStructure, GestionCourante, ParentCourant, SessionDB
 from app.db import models
 from app.progression import chapitres_du_programme, resume_eleve
 from app.routes.anglais import ELEVES_PAR_GROUPE, _mon_groupe
@@ -88,10 +88,16 @@ def _parent(session: SessionDB, parent_id: int) -> models.Parent:
 
 
 @router.post("/admin/familles", response_model=FamilleOuverte, status_code=status.HTTP_201_CREATED)
-def creer_famille(corps: FamilleNouvelle, admin: AdminCourant, session: SessionDB) -> FamilleOuverte:
+def creer_famille(corps: FamilleNouvelle, admin: GestionCourante, session: SessionDB) -> FamilleOuverte:
     """Compte parent (mot de passe provisoire, à changer à la première connexion) et ses enfants, chacun avec
     son niveau et sa carte. Si l'adresse a déjà un compte, les enfants s'ajoutent à cette famille."""
     parent = session.scalar(select(models.Parent).where(models.Parent.email == corps.email))
+    perimetre = structures.perimetre_gestion(admin)
+    if parent is not None and perimetre is not None and session.scalar(
+        select(models.Parent.id).where(models.Parent.id == parent.id, structures.parent_dans(perimetre))
+    ) is None:
+        # Issue #288 : un rôle restreint ne complète pas une famille qui ne relève pas de ses associations.
+        raise HTTPException(status.HTTP_409_CONFLICT, "Cette adresse a déjà un compte : voyez le super administrateur.")
     provisoire = None
     if parent is None:
         parent = models.Parent(email=corps.email, mot_de_passe_hash="", mdp_provisoire=True)
@@ -185,12 +191,16 @@ def modifier_parent(parent_id: int, corps: ParentModification, admin: AdminCoura
 
 @router.get("/admin/enfants", response_model=list[EnfantFamille])
 def rechercher_enfants(
-    _: AdminCourant, session: SessionDB, structure: FiltreStructure, q: str = "", niveau: Niveau | None = None,
+    admin: GestionCourante, session: SessionDB, structure: FiltreStructure, q: str = "", niveau: Niveau | None = None,
     sans_classe: bool = False,
 ) -> list[EnfantFamille]:
-    """Enfants des familles, inscrits ou non (les 100 premiers par prénom) ; filtres facultatifs."""
+    """Enfants des familles, inscrits ou non (les 100 premiers par prénom) ; filtres facultatifs.
+
+    Rôle restreint (#288) : seulement les enfants inscrits dans ses associations ; `sans_classe` n'a alors rien à
+    montrer (un enfant inscrit nulle part ne relève d'aucune association, ARCH-9 ter)."""
+    codes = structures.restreindre(structures.perimetre_gestion(admin), structure)
     return [enfants.decrire(e) for e in enfants.rechercher(
-        session, niveau, q, limite=100, sans_classe=sans_classe, structure=structure)]
+        session, niveau, q, limite=100, sans_classe=sans_classe, structures=codes)]
 
 
 @router.get("/admin/enfants/{enfant_id}", response_model=EnfantFamille)
@@ -260,9 +270,18 @@ def supprimer_enfant(enfant_id: int, confirmation: str, admin: AdminCourant, ses
 
 
 @router.post("/admin/classes", response_model=ClasseResume, status_code=status.HTTP_201_CREATED)
-def creer_classe_admin(corps: ClasseAdminCreation, admin: AdminCourant, session: SessionDB) -> ClasseResume:
-    """L'administrateur crée une classe pour un professeur de la matière (habilitation revérifiée par `ouvrir_classe`)."""
+def creer_classe_admin(corps: ClasseAdminCreation, admin: AdminAssociation, session: SessionDB) -> ClasseResume:
+    """L'administrateur crée une classe pour un professeur de la matière (habilitation revérifiée par `ouvrir_classe`).
+
+    Administrateur d'association (#288) : dans l'une de ses associations, pour un professeur qui en est membre."""
     enseignant = session.get(models.Enseignant, corps.enseignant_id)
+    perimetre = structures.perimetre_gestion(admin, [structures.ADMIN_ASSOCIATION])
+    if perimetre is not None and (enseignant is None or not structures.codes_de(enseignant) & perimetre):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Professeur introuvable.")
+    if perimetre is not None:
+        if corps.structure is None and len(perimetre & structures.codes_de(enseignant, structures.PROFESSEUR)) == 1:
+            corps.structure = next(iter(perimetre & structures.codes_de(enseignant, structures.PROFESSEUR)))
+        structures.verifier_dans(perimetre, corps.structure or "", "Association")
     if enseignant is None or not enseignant.actif or (corps.matiere == "maths" and not enseignant.enseigne_maths):
         raise HTTPException(422, "Choisissez un professeur de mathématiques actif.")
     classe = ouvrir_classe(session, enseignant, corps)
@@ -282,18 +301,25 @@ def _classe(session: SessionDB, classe_id: int) -> models.Classe:
     return classe
 
 
+def _classe_geree(session: SessionDB, admin: models.Enseignant, classe_id: int) -> models.Classe:
+    """Issue #288 : classe du périmètre de gestion du compte ; hors périmètre, elle « n'existe pas » (404)."""
+    classe = _classe(session, classe_id)
+    structures.verifier_dans(structures.perimetre_gestion(admin), classe.structure_code, "Classe")
+    return classe
+
+
 def _vue_classe(c: models.Classe) -> ClasseAdmin:
     return ClasseAdmin(
         id=c.id, code=c.code, niveau=c.niveau, parcours=c.parcours, domaine_code=c.domaine_code,
         enseignant_id=c.enseignant_id, enseignant=c.enseignant.nom, nb_eleves=len(c.eleves),
-        nb_chapitres_ouverts=len(c.chapitres_proposes),
+        nb_chapitres_ouverts=len(c.chapitres_proposes), structure_code=c.structure_code,
         archivee_le=c.archivee_le, archivee_par=c.archivee_par, motif_archivage=c.motif_archivage,
     )
 
 
 @router.get("/admin/classes/{classe_id}", response_model=ClasseAdmin)
-def classe_admin(classe_id: int, _: AdminCourant, session: SessionDB) -> ClasseAdmin:
-    return _vue_classe(_classe(session, classe_id))
+def classe_admin(classe_id: int, admin: GestionCourante, session: SessionDB) -> ClasseAdmin:
+    return _vue_classe(_classe_geree(session, admin, classe_id))
 
 
 @router.patch("/admin/classes/{classe_id}", response_model=ClasseAdmin)
@@ -312,8 +338,8 @@ def modifier_classe_admin(classe_id: int, corps: ClasseModification, admin: Admi
 
 
 @router.get("/admin/classes/{classe_id}/eleves", response_model=list[EleveResume])
-def eleves_classe_admin(classe_id: int, _: AdminCourant, session: SessionDB) -> list[EleveResume]:
-    classe = _classe(session, classe_id)
+def eleves_classe_admin(classe_id: int, admin: GestionCourante, session: SessionDB) -> list[EleveResume]:
+    classe = _classe_geree(session, admin, classe_id)
     return [resume_eleve(session, e) for e in sorted(classe.eleves, key=lambda e: e.prenom)]
 
 
@@ -368,10 +394,16 @@ def _ajout(session: SessionDB, ids: list[int], inscrire) -> ResultatAjoutEnfants
 
 
 @router.post("/admin/classes/{classe_id}/enfants", response_model=ResultatAjoutEnfants)
-def inscrire_en_classe_admin(classe_id: int, corps: AjoutEnfants, admin: AdminCourant, session: SessionDB) -> ResultatAjoutEnfants:
-    classe = session.get(models.Classe, classe_id)
-    if classe is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Classe introuvable.")
+def inscrire_en_classe_admin(classe_id: int, corps: AjoutEnfants, admin: GestionCourante, session: SessionDB) -> ResultatAjoutEnfants:
+    classe = _classe_geree(session, admin, classe_id)
+    perimetre = structures.perimetre_gestion(admin)
+    if perimetre is not None:
+        # Issue #288 : un enfant d'une autre association reste invisible ; seul un enfant déjà inscrit dans ses
+        # associations, ou inscrit nulle part (famille qui vient d'être créée), peut l'être ici.
+        for enfant_id in corps.enfant_ids:
+            enfant = session.get(models.Enfant, enfant_id)
+            if enfant is not None and (enfant.inscriptions or enfant.inscriptions_anglais):
+                structures.verifier_objet(session, perimetre, models.Enfant, enfant_id, structures.enfant_dans, "Enfant")
     journal.noter(session, admin, "inscrire", "classe", classe.id, apres={"enfants": corps.enfant_ids})
     return _ajout(session, corps.enfant_ids, lambda e: enfants.inscrire_maths(session, e, classe))
 

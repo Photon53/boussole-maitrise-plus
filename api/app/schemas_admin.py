@@ -693,6 +693,13 @@ class StructureCreation(BaseModel):
     nom: Annotated[str, Field(min_length=1, max_length=120)]
 
 
+class RoleAssociation(BaseModel):
+    """Issue #288 : nommer un membre de l'équipe administrateur d'association ou gestionnaire."""
+
+    enseignant_id: int
+    role: Literal["admin", "gestionnaire"]
+
+
 class StructureModification(BaseModel):
     nom: Annotated[str | None, Field(min_length=1, max_length=120)] = None
     active: bool | None = None
