@@ -85,7 +85,9 @@ describe("associations et établissements (#294)", () => {
     ]);
   });
 
-  it("n'apparaît qu'au super administrateur (permission configuration)", () => {
+  it("se range dans « Comptes », après « Élèves et classes », pour le seul super administrateur", () => {
+    const comptes = pagesPermises(null).filter((p) => p.groupe === "Comptes").map((p) => p.libelle);
+    expect(comptes).toEqual(["Équipe", "Familles", "Élèves et classes", "Associations et établissements"]);
     const vers = (permissions) => pagesPermises(permissions).map((p) => p.vers);
     expect(vers(["configuration"])).toContain("/admin/structures");
     expect(vers(["association.gerer", "association.eleves", "comptes.gerer"])).not.toContain("/admin/structures");

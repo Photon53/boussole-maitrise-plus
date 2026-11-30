@@ -48,6 +48,9 @@ const PAGES = [
   { groupe: "Comptes", vers: "/admin/professeurs", libelle: "Équipe", icone: "professeurs", Page: Professeurs, permission: "comptes.gerer" },
   { groupe: "Comptes", vers: "/admin/familles", libelle: "Familles", icone: "eleve", Page: Familles, permission: "parents.gerer" },
   { groupe: "Comptes", vers: "/admin/eleves", libelle: "Élèves et classes", icone: "classes", Page: Eleves, permission: "comptes.gerer" },
+  // Issue #294 : associations et établissements (#288), avec les comptes ; super administrateur seulement
+  // (permission `configuration` : créer, renommer ou désactiver une structure reste à lui seul côté API).
+  { groupe: "Comptes", vers: "/admin/structures", libelle: "Associations et établissements", icone: "accueil", Page: Structures, permission: "configuration" },
   { groupe: "Pédagogie", vers: "/admin/cours", libelle: "Cours", icone: "cours", Page: Contenu, permission: "contenu.modifier", matiere: ["maths", "francais"] },
   { groupe: "Pédagogie", vers: "/admin/exercices", libelle: "Exercices", icone: "exercices", Page: Exercices, permission: "contenu.modifier", matiere: ["maths", "francais"] },
   { groupe: "Pédagogie", vers: "/admin/ressources", libelle: "Ressources", icone: "ressources", Page: RessourcesAdmin, permission: "contenu.modifier", matiere: "maths" },
@@ -58,8 +61,6 @@ const PAGES = [
   // et leurs PDF restent dans l'espace Français, ouvert depuis cette page avec la session d'administration (#217).
   { groupe: "Pédagogie", vers: "/admin/francais", libelle: "Boussole Français", icone: "cours", Page: FrancaisAdmin, permission: "contenu.lire" },
   { groupe: "Configuration", vers: "/admin/configuration", libelle: "Domaines", icone: "bouclier", Page: Configuration, permission: "configuration" },
-  // Issue #294 : associations et établissements (#288), super administrateur seulement (permission `configuration`).
-  { groupe: "Configuration", vers: "/admin/structures", libelle: "Associations et établissements", icone: "accueil", Page: Structures, permission: "configuration" },
 ];
 
 /** Page propre à une matière (cours de maths, PKP Anglais) consultée avec un domaine d'une autre matière.
