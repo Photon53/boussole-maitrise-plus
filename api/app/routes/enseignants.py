@@ -183,9 +183,11 @@ def ouvrir_classe(session, enseignant: models.Enseignant, corps: ClasseCreation,
         code = f"{prefixe}-" + "".join(secrets.choice(ALPHABET_CODE) for _ in range(5))
         if not session.scalar(select(models.Classe).where(models.Classe.code == code)):
             break
+    structure = structures.association_de_creation(session, enseignant, corps.structure)
+    structures.verifier_offre(session, structure, domaine, corps.niveau)  # Issue #296
     classe = models.Classe(
         code=code, niveau=corps.niveau, parcours=corps.parcours, enseignant=enseignant,
-        domaine_code=domaine, structure_code=structures.association_de_creation(session, enseignant, corps.structure),
+        domaine_code=domaine, structure_code=structure,
     )
     session.add(classe)
     # Par défaut, tout le programme est ouvert ; l'enseignant ferme ce qu'il ne veut pas encore proposer.
