@@ -12,8 +12,8 @@ from fastapi import APIRouter, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, or_, select
 
-from app import archives, anglais_contenu, correction, inscriptions, journal, limitation, parents, permissions, ressources, statistiques
-from app.auth import ADMIN, AdminCourant, FiltreDomaine, SessionDB
+from app import archives, anglais_contenu, correction, inscriptions, journal, limitation, parents, permissions, ressources, statistiques, structures
+from app.auth import ADMIN, AdminCourant, FiltreDomaine, FiltreStructure, SessionDB
 from app.config import settings
 from app.db import models
 from app.progression import export_eleve
@@ -26,6 +26,7 @@ from app.schemas_admin import (
     SeanceAnglaisEdition,
     TAILLE_PAGE,
     Activation,
+    AppartenanceVue,
     ClasseAdmin,
     ConnexionAdmin,
     Deplacement,
@@ -51,6 +52,9 @@ from app.schemas_admin import (
     PageJournal,
     RattachementEnfant,
     Statistiques,
+    StructureCreation,
+    StructureModification,
+    StructureVue,
     Transfert,
 )
 from app.security import (
@@ -69,7 +73,8 @@ CHAMPS_ENSEIGNANT = ("nom", "email", "role", "enseigne_maths", "enseigne_anglais
 def _instantane(e: models.Enseignant) -> dict:
     """Pour le journal : les champs du compte et ses habilitations (« validateur maths-lycee 1re »)."""
     return journal.instantane(e, CHAMPS_ENSEIGNANT) | {
-        "habilitations": [" ".join(filter(None, p)) for p in permissions.portees(e)]
+        "habilitations": [" ".join(filter(None, p)) for p in permissions.portees(e)],
+        "associations": sorted(f"{m.role} {m.structure_code}" for m in e.appartenances),  # Issue #288
     }
 
 
@@ -109,6 +114,58 @@ def moi(admin: AdminCourant, session: SessionDB) -> EnseignantAdmin:
     return vue
 
 
+# --- Associations (#288) -------------------------------------------------------------------
+# Réservé au super administrateur (`AdminCourant`) : créer, renommer, désactiver une association. Les rôles
+# d'administrateur d'association et de gestionnaire viennent dans la PR 3 de #288.
+
+
+def _vue_structure(session: SessionDB, s: models.Structure) -> StructureVue:
+    def compter(requete):
+        return session.scalar(select(func.count()).select_from(requete.subquery()))
+
+    return StructureVue(
+        code=s.code, nom=s.nom, active=s.active,
+        nb_membres=compter(select(models.MembreStructure.enseignant_id).distinct().where(models.MembreStructure.structure_code == s.code)),
+        nb_classes=compter(select(models.Classe.id).where(models.Classe.structure_code == s.code, models.Classe.archivee_le.is_(None))),
+        nb_groupes_anglais=compter(select(models.GroupeAnglais.id).where(
+            models.GroupeAnglais.structure_code == s.code, models.GroupeAnglais.archivee_le.is_(None))),
+    )
+
+
+@router.get("/structures", response_model=list[StructureVue])
+def lister_structures(_: AdminCourant, session: SessionDB) -> list[StructureVue]:
+    return [_vue_structure(session, s) for s in structures.toutes(session)]
+
+
+@router.post("/structures", response_model=StructureVue, status_code=status.HTTP_201_CREATED)
+def creer_structure(corps: StructureCreation, admin: AdminCourant, session: SessionDB) -> StructureVue:
+    if session.get(models.Structure, corps.code) is not None:
+        raise HTTPException(status.HTTP_409_CONFLICT, f"Une association a déjà le code {corps.code}.")
+    s = models.Structure(code=corps.code, nom=corps.nom.strip(), active=True)
+    session.add(s)
+    session.flush()
+    journal.noter(session, admin, "creer", "structure", None, apres={"code": s.code, "nom": s.nom})
+    session.commit()
+    return _vue_structure(session, s)
+
+
+@router.patch("/structures/{code}", response_model=StructureVue)
+def modifier_structure(code: str, corps: StructureModification, admin: AdminCourant, session: SessionDB) -> StructureVue:
+    """Renommer ou désactiver : rien n'est supprimé ; une association désactivée n'accepte plus de nouvelle classe."""
+    s = session.get(models.Structure, code)
+    if s is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Association introuvable.")
+    avant = {"nom": s.nom, "active": s.active}
+    if corps.nom is not None:
+        s.nom = corps.nom.strip()
+    if corps.active is not None:
+        s.active = corps.active
+    journal.noter(session, admin, "modifier", "structure", None, avant=avant | {"code": s.code},
+                  apres={"nom": s.nom, "active": s.active, "code": s.code})
+    session.commit()
+    return _vue_structure(session, s)
+
+
 # --- Professeurs -------------------------------------------------------------------------
 
 
@@ -128,6 +185,7 @@ def _vue_enseignant(session: SessionDB, e: models.Enseignant) -> EnseignantAdmin
                             libelle=permissions.LIBELLES.get(h.domaine_code, h.domaine_code), accordee_le=h.accordee_le)
             for h in e.habilitations
         ],
+        appartenances=[AppartenanceVue(structure=m.structure_code, role=m.role) for m in e.appartenances],
     )
 
 
@@ -171,9 +229,11 @@ def _email_libre(session: SessionDB, email: str, sauf_id: int | None = None) -> 
 
 @router.get("/enseignants", response_model=list[EnseignantAdmin])
 def enseignants(
-    admin: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: str | None = None
+    admin: AdminCourant, session: SessionDB, domaine: FiltreDomaine, structure: FiltreStructure, q: str | None = None
 ) -> list[EnseignantAdmin]:
     requete = select(models.Enseignant).order_by(models.Enseignant.nom)
+    if structure:
+        requete = requete.where(models.Enseignant.appartenances.any(models.MembreStructure.structure_code == structure))
     if domaine:
         requete = requete.where(models.Enseignant.habilitations.any(models.Habilitation.domaine_code == domaine))
     if q:
@@ -193,6 +253,8 @@ def creer_enseignant(corps: EnseignantEdition, admin: AdminCourant, session: Ses
     )
     session.add(e)
     _habiliter(session, e, corps, admin)
+    if corps.structures is not None:  # sinon, association de départ (`models._rattacher_les_nouveaux_comptes`)
+        structures.rattacher(session, e, corps.structures, admin)
     session.flush()
     journal.noter(session, admin, "creer", "enseignant", e.id, apres=_instantane(e))
     session.commit()
@@ -212,6 +274,8 @@ def modifier_enseignant(
     avant = _instantane(e)
     e.nom, e.email, e.role = corps.nom.strip(), corps.email, corps.role
     _habiliter(session, e, corps, admin)
+    if corps.structures is not None:
+        structures.rattacher(session, e, corps.structures, admin)
     journal.noter(session, admin, "modifier", "enseignant", e.id, avant, _instantane(e))
     session.commit()
     return _vue_enseignant(session, e)
@@ -297,6 +361,7 @@ def eleves(
     _: AdminCourant,
     session: SessionDB,
     domaine: FiltreDomaine,
+    structure: FiltreStructure,
     q: str | None = None,
     classe_id: int | None = None,
     enseignant_id: int | None = None,
@@ -320,6 +385,8 @@ def eleves(
         filtres.append(models.Classe.enseignant_id == enseignant_id)
     if domaine:
         filtres.append(models.Classe.domaine_code == domaine)
+    if structure:
+        filtres.append(models.Classe.structure_code == structure)
     base = select(models.Eleve).join(models.Classe).where(*filtres)
     total = session.scalar(select(func.count()).select_from(base.subquery()))
     lignes = session.execute(
@@ -366,7 +433,7 @@ def deplacer(eleve_id: int, corps: Deplacement, admin: AdminCourant, session: Se
     eleve.classe = cible
     journal.noter(session, admin, "deplacer", "eleve", eleve.id, avant, {"classe": cible.code})
     session.commit()
-    return eleves(admin, session, None, classe_id=cible.id, q=eleve.prenom).elements[0]
+    return eleves(admin, session, None, None, classe_id=cible.id, q=eleve.prenom).elements[0]
 
 
 @router.delete("/eleves/{eleve_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -434,8 +501,8 @@ def _parent(session: SessionDB, parent_id: int) -> models.Parent:
 
 @router.get("/parents", response_model=PageFamilles)
 def familles(
-    _: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: str | None = None, classe_id: int | None = None,
-    page: int = 1,
+    _: AdminCourant, session: SessionDB, domaine: FiltreDomaine, structure: FiltreStructure, q: str | None = None,
+    classe_id: int | None = None, page: int = 1,
 ) -> PageFamilles:
     """Comptes parents, les plus récents d'abord ; filtres facultatifs : e-mail, nom ou prénom du responsable,
     classe d'un enfant, domaine.
@@ -462,6 +529,19 @@ def familles(
                     models.EleveAnglais.groupe.has(models.GroupeAnglais.domaine_code == domaine)
                 )
                 | (~models.Enfant.inscriptions.any() & ~models.Enfant.inscriptions_anglais.any())
+            )
+        )
+    if structure:
+        # Issue #288 (ARCH-9 ter) : famille d'un enfant inscrit dans l'association ; sans inscription, elle ne
+        # relève encore d'aucune association et ne sort que sans filtre (super administrateur).
+        dans_l_association = models.Eleve.classe.has(models.Classe.structure_code == structure)
+        filtres.append(
+            models.Parent.enfants.any(dans_l_association)
+            | models.Parent.famille.any(
+                models.Enfant.inscriptions.any(dans_l_association)
+                | models.Enfant.inscriptions_anglais.any(
+                    models.EleveAnglais.groupe.has(models.GroupeAnglais.structure_code == structure)
+                )
             )
         )
     total = session.scalar(select(func.count(models.Parent.id)).where(*filtres))
@@ -587,10 +667,12 @@ def archivage(objet) -> dict:
 
 @router.get("/classes", response_model=list[ClasseAdmin])
 def classes(
-    _: AdminCourant, session: SessionDB, domaine: FiltreDomaine, enseignant_id: int | None = None,
-    etat: EtatClasse = "actives",
+    _: AdminCourant, session: SessionDB, domaine: FiltreDomaine, structure: FiltreStructure,
+    enseignant_id: int | None = None, etat: EtatClasse = "actives",
 ) -> list[ClasseAdmin]:
     requete = filtrer_etat(select(models.Classe).order_by(models.Classe.code), models.Classe, etat)
+    if structure:
+        requete = requete.where(models.Classe.structure_code == structure)
     if domaine:
         requete = requete.where(models.Classe.domaine_code == domaine)
     if enseignant_id is not None:
@@ -600,7 +682,7 @@ def classes(
             id=c.id, code=c.code, niveau=c.niveau, parcours=c.parcours, domaine_code=c.domaine_code,
             enseignant_id=c.enseignant_id,
             enseignant=c.enseignant.nom, nb_eleves=len(c.eleves), nb_chapitres_ouverts=len(c.chapitres_proposes),
-            **archivage(c),
+            structure_code=c.structure_code, **archivage(c),
         )
         for c in session.scalars(requete)
     ]
@@ -617,7 +699,7 @@ def _vue_groupe(g: models.GroupeAnglais) -> GroupeAnglaisAdmin:
             EleveAnglaisAdmin(id=e.id, prenom=e.prenom, identifiant=anglais.identifiant_de(e), a_un_code=e.code_hash is not None)
             for e in sorted(g.eleves, key=lambda e: e.prenom.lower())
         ],
-        domaine_code=g.domaine_code, **archivage(g),
+        domaine_code=g.domaine_code, structure_code=g.structure_code, **archivage(g),
     )
 
 
@@ -630,9 +712,11 @@ def _groupe_anglais(session: SessionDB, groupe_id: int) -> models.GroupeAnglais:
 
 @router.get("/anglais/groupes", response_model=list[GroupeAnglaisAdmin])
 def groupes_anglais(
-    _: AdminCourant, session: SessionDB, domaine: FiltreDomaine, etat: EtatClasse = "actives"
+    _: AdminCourant, session: SessionDB, domaine: FiltreDomaine, structure: FiltreStructure, etat: EtatClasse = "actives"
 ) -> list[GroupeAnglaisAdmin]:
     requete = filtrer_etat(select(models.GroupeAnglais), models.GroupeAnglais, etat)
+    if structure:
+        requete = requete.where(models.GroupeAnglais.structure_code == structure)
     if domaine:
         requete = requete.where(models.GroupeAnglais.domaine_code == domaine)
     groupes = session.scalars(requete)

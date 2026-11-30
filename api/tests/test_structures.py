@@ -38,9 +38,8 @@ def test_classes_et_groupes_rangés_par_defaut_dans_l_association_de_depart(sess
 
 def test_un_professeur_appartient_a_plusieurs_associations_avec_plusieurs_roles(session):
     session.add(models.Structure(code="asso-b", nom="Association B"))
-    prof = _prof(session, "p2@x.test")
-    prof.appartenances = [
-        models.MembreStructure(structure_code=STRUCTURE_PAR_DEFAUT, role=RoleStructure.PROFESSEUR.value),
+    prof = _prof(session, "p2@x.test")  # déjà professeur de l'association de départ
+    prof.appartenances += [
         models.MembreStructure(structure_code="asso-b", role=RoleStructure.PROFESSEUR.value),
         models.MembreStructure(structure_code="asso-b", role=RoleStructure.GESTIONNAIRE.value),
     ]
@@ -49,6 +48,11 @@ def test_un_professeur_appartient_a_plusieurs_associations_avec_plusieurs_roles(
     assert sorted((m.structure_code, m.role) for m in prof.appartenances) == [
         ("asso-b", "gestionnaire"), ("asso-b", "professeur"), (STRUCTURE_PAR_DEFAUT, "professeur"),
     ]
+
+
+def test_nouveau_compte_rattache_a_l_association_de_depart(session):
+    prof = _prof(session, "p0@x.test")
+    assert [(m.structure_code, m.role) for m in prof.appartenances] == [(STRUCTURE_PAR_DEFAUT, "professeur")]
 
 
 def test_meme_role_deux_fois_dans_la_meme_association_refuse(session):
@@ -87,8 +91,7 @@ def test_association_avec_des_classes_non_supprimable(session):
 
 def test_supprimer_un_professeur_retire_ses_appartenances(session):
     prof = _prof(session, "p7@x.test")
-    session.add(models.MembreStructure(enseignant=prof, structure_code=STRUCTURE_PAR_DEFAUT))
-    session.flush()
+    assert prof.appartenances
     session.delete(prof)
     session.flush()
     assert session.scalars(select(models.MembreStructure).where(models.MembreStructure.enseignant_id == prof.id)).all() == []

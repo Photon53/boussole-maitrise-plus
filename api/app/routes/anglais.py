@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import archives, anglais_contenu, correction, enfants, journal, permissions
+from app import archives, anglais_contenu, correction, enfants, journal, permissions, structures
 from app.anglais_pdf import produire_pdf
 from app.anglais_pictos import image_svg
 from app.auth import EnseignantAnglais, EnseignantAuthentifie, SessionDB
@@ -183,6 +183,8 @@ class GroupeRenommage(BaseModel):
 
 class GroupeCreation(GroupeRenommage):
     niveau: Annotated[str, Field(max_length=4)]
+    # Issue #288 : association du groupe ; facultative si le professeur n'en a qu'une.
+    structure: Annotated[str | None, Field(max_length=30)] = None
 
 
 class EleveAnglaisResume(BaseModel):
@@ -300,7 +302,10 @@ def ouvrir_groupe(session: Session, enseignant: models.Enseignant, corps: Groupe
             status.HTTP_403_FORBIDDEN,
             f"{enseignant.nom} n'est pas habilité pour {permissions.LIBELLES[domaine]} : accordez-le dans « Équipe ».",
         )
-    groupe = models.GroupeAnglais(nom=corps.nom, niveau=corps.niveau, enseignant=enseignant, domaine_code=domaine)
+    groupe = models.GroupeAnglais(
+        nom=corps.nom, niveau=corps.niveau, enseignant=enseignant, domaine_code=domaine,
+        structure_code=structures.association_de_creation(session, enseignant, corps.structure),
+    )
     session.add(groupe)
     session.flush()
     return groupe

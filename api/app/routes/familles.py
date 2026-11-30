@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 
 from app import archives, enfants, inscriptions, journal, parents
-from app.auth import AdminCourant, EnseignantAnglais, EnseignantCourant, ParentCourant, SessionDB
+from app.auth import AdminCourant, EnseignantAnglais, EnseignantCourant, FiltreStructure, ParentCourant, SessionDB
 from app.db import models
 from app.progression import chapitres_du_programme, resume_eleve
 from app.routes.anglais import ELEVES_PAR_GROUPE, _mon_groupe
@@ -185,10 +185,12 @@ def modifier_parent(parent_id: int, corps: ParentModification, admin: AdminCoura
 
 @router.get("/admin/enfants", response_model=list[EnfantFamille])
 def rechercher_enfants(
-    _: AdminCourant, session: SessionDB, q: str = "", niveau: Niveau | None = None, sans_classe: bool = False
+    _: AdminCourant, session: SessionDB, structure: FiltreStructure, q: str = "", niveau: Niveau | None = None,
+    sans_classe: bool = False,
 ) -> list[EnfantFamille]:
     """Enfants des familles, inscrits ou non (les 100 premiers par prénom) ; filtres facultatifs."""
-    return [enfants.decrire(e) for e in enfants.rechercher(session, niveau, q, limite=100, sans_classe=sans_classe)]
+    return [enfants.decrire(e) for e in enfants.rechercher(
+        session, niveau, q, limite=100, sans_classe=sans_classe, structure=structure)]
 
 
 @router.get("/admin/enfants/{enfant_id}", response_model=EnfantFamille)
