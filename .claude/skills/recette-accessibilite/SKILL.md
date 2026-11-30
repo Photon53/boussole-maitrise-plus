@@ -11,8 +11,10 @@ Toujours contre la **pile locale jetable** ; vers une instance partagée, ces sc
 | Besoin | Commande | Référence |
 |---|---|---|
 | Recette Français multi-rôles (Chromium, base SQLite temporaire) | `bash scripts/recette/pile-locale.sh` | `docs/RECETTE_AUTOMATIQUE_FRANCAIS.md`, `docs/francais/RECETTE-DEV.md` |
-| Audit d'accessibilité (axe-core, recomposition 320 px, clavier) | `scripts/recette/accessibilite-francais.mjs` sur la pile locale | `docs/francais/refonte-231/ACCESSIBILITE.md` |
+| Audit d'accessibilité (axe-core, recomposition 320 px, clavier) | `ACCESSIBILITE=1 bash scripts/recette/pile-locale.sh`, ou `scripts/recette/accessibilite-francais.mjs` sur une pile locale déjà lancée | `docs/francais/refonte-231/ACCESSIBILITE.md` |
 
-- Chromium et Playwright sont préinstallés dans les sessions cloud : ne pas réinstaller Playwright.
+- Playwright est épinglé dans les `devDependencies` de `web/` (`npm ci` l'installe) ; Chromium est préinstallé dans les
+  sessions cloud : ne pas le réinstaller. Sur GitHub Actions, le job « navigateur » de `recette-francais.yml` lance
+  `npx playwright install --with-deps chromium` puis la même commande (#223).
 - Une PR d'interface Français : recette locale réussie, ou « non exécuté » avec la raison.
 - Une capture n'entre dans le dépôt que si un document la cite.

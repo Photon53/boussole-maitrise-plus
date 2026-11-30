@@ -26,7 +26,15 @@ bash scripts/recette/pile-locale.sh /chemin/du/rapport
 
 Base SQLite temporaire (jamais `api/pkp.db`), migrations, démo et import du contenu comme au déploiement, API et front
 locaux, puis la recette en **mode complet** (validation et ouverture comprises). Aucun accès cloud. Prérequis :
-`bash scripts/preparer-environnement.sh` et Playwright avec Chromium sur le poste.
+`bash scripts/preparer-environnement.sh` (Playwright est épinglé dans `web/package.json`) et Chromium pour Playwright
+(`(cd web && npx playwright install chromium)` s'il manque). `ACCESSIBILITE=1` enchaîne l'audit axe sur la même pile
+(rapport dans `<dossier>/accessibilite`, informatif).
+
+Sur GitHub Actions, le job « Recette Francais - navigateur » de `.github/workflows/recette-francais.yml` lance
+exactement `ACCESSIBILITE=1 bash scripts/recette/pile-locale.sh rapports/recette-francais` avec `VERSION` = SHA testé,
+affiche le tableau des étapes dans le résumé du job et conserve rapport et captures 14 jours (artefact
+`recette-francais-navigateur`), même en cas d'échec. Une étape KO fait échouer le job ; une étape N/A non (#223).
+Ce job prouve le code, pas l'instance déployée : la recette sur DEV reste celle du § 2.
 
 ## 2. Instance DEV (propriétaire uniquement)
 

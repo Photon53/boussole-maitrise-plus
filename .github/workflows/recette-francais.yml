@@ -2,10 +2,17 @@ name: Recette automatique Francais
 
 on:
   pull_request:
+    # #223 : tout changement qui peut modifier le parcours Français, même hors fichiers nommés « francais ».
     paths:
       - "api/**"
       - "engine/**"
+      - "web/src/**"
+      - "web/index.html"
+      - "web/vite.config.*"
+      - "web/package.json"
+      - "web/package-lock.json"
       - "contenu/francais/**"
+      - "scripts/recette/**"
       - ".github/workflows/recette-francais.yml"
   workflow_dispatch:
 
@@ -46,5 +53,69 @@ jobs:
         with:
           name: recette-francais-api
           path: rapports/francais-api.xml
+          if-no-files-found: warn
+          retention-days: 14
+
+  # #223 : recette multi-rôles dans un vrai Chromium sur une pile locale jetable (SQLite temporaire, API et front
+  # du runner), puis audit d'accessibilité axe. Aucun secret, aucun accès GCP, aucune instance partagée.
+  recette-navigateur:
+    name: Recette Francais - navigateur (Chromium) et accessibilite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RAPPORT: rapports/recette-francais
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            api/pyproject.toml
+            engine/pyproject.toml
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "^24.15.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Installer moteur et API dans .venv (utilise par la pile locale)
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -e "./engine[dev]" -e "./api[dev]"
+      - name: Installer le front (Playwright epingle dans web/package-lock.json)
+        working-directory: web
+        run: npm ci --no-audit --no-fund
+      - name: Installer Chromium pour Playwright
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Recette multi-roles et audit d'accessibilite
+        env:
+          VERSION: ${{ github.sha }}
+          ACCESSIBILITE: "1"
+        run: bash scripts/recette/pile-locale.sh "$RAPPORT"
+      - name: Resume du rapport
+        if: always()
+        run: |
+          {
+            if [ -f "$RAPPORT/rapport.md" ]; then
+              # Les captures sont dans l'artefact : le résumé garde le tableau sans les images.
+              sed -E 's/!\[\]\([^)]*\)//g' "$RAPPORT/rapport.md"
+            else
+              echo "# Recette Français : aucun rapport produit (voir le journal de l'étape précédente)"
+            fi
+            echo
+            if [ -f "$RAPPORT/accessibilite/rapport.md" ]; then
+              echo "## Accessibilité (informatif)"
+              head -n 1 "$RAPPORT/accessibilite/rapport.md" | sed 's/^# //'
+              echo
+              echo "Détail : artefact \`recette-francais-navigateur\`, dossier \`accessibilite/\`."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Conserver rapport et captures meme en cas d'echec
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: recette-francais-navigateur
+          path: ${{ env.RAPPORT }}
           if-no-files-found: warn
           retention-days: 14
