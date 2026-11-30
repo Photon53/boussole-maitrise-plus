@@ -35,7 +35,9 @@
       "Bash(git rev-parse *)",
       "Bash(bash scripts/verifier-diff.sh)",
       "Bash(bash scripts/verifier-diff.sh *)",
-      "Bash(bash scripts/tests/test-verifier-diff.sh)"
+      "Bash(bash scripts/tests/test-verifier-diff.sh)",
+      "Bash(bash scripts/controles-pr.sh)",
+      "Bash(bash scripts/controles-pr.sh *)"
     ],
     "deny": [
       "Read(**/.env)",

@@ -19,6 +19,8 @@ Versions, comme `ci.yml` : Python **3.12** (`.python-version`) et Node **24.15**
 
 ## Avant de pousser pour relecture : complet
 
+`bash scripts/controles-pr.sh` lance les commandes du tableau ci-dessous **concernées par les fichiers modifiés** (commits depuis `origin/develop`, arbre de travail, fichiers non suivis), chacune par `resume-commande.sh`, avec sa durée, et écrit dans `${JOURNAUX:-/tmp/journaux}/controles-pr.md` le bilan à coller tel quel dans « Tests lancés » (réussis, échecs avec journal, non exécutés avec raison et job CI). Options : `--tout` (tous les jobs), `--recette` (recette Français dans Chromium), `--base <réf>`. Code 1 au moindre échec. Lancer les commandes à la main seulement pour reproduire un échec.
+
 | Job CI | Commandes |
 |---|---|
 | Moteur, API et contenu | `(cd api && python -m app.contenu verifier)` · `(cd engine && pytest -q)` · `(cd api && pytest -q -n auto -W ignore::DeprecationWarning)` |

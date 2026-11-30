@@ -46,7 +46,7 @@ le travail qui n'en dépend pas.
   Tout nouveau script de ce type s'ajoute à cette liste dans sa PR.
 
 **Autorisé** : `scripts/tests.sh`, `scripts/preparer-environnement.sh`, `scripts/synchroniser-branche.sh`,
-`scripts/resume-commande.sh`, `scripts/verifier-diff.sh`, les bancs simulés (faux `gcloud`, GCS, `docker`) et la pile locale de recette listés
+`scripts/resume-commande.sh`, `scripts/verifier-diff.sh`, `scripts/controles-pr.sh`, les bancs simulés (faux `gcloud`, GCS, `docker`) et la pile locale de recette listés
 dans la skill `controles-ci`, `bash -n` sur tout script, `terraform fmt|validate` et `init -backend=false`,
 `scripts/charge_classe.py` et `scripts/mesure_import.py` contre une base locale de démonstration, `gh` en lecture,
 création d'issues et de PR. `scripts/installer-dev.sh` **supprime `api/pkp.db`** : seulement si cette base est
