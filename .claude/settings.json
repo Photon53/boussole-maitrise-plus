@@ -37,7 +37,9 @@
       "Bash(bash scripts/verifier-diff.sh *)",
       "Bash(bash scripts/tests/test-verifier-diff.sh)",
       "Bash(bash scripts/controles-pr.sh)",
-      "Bash(bash scripts/controles-pr.sh *)"
+      "Bash(bash scripts/controles-pr.sh *)",
+      "Bash(bash scripts/preparer-pr.sh *)",
+      "Bash(bash scripts/tests/test-preparer-pr.sh)"
     ],
     "deny": [
       "Read(**/.env)",
