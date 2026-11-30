@@ -7,25 +7,31 @@
 #   - le commentaire de traitement de l'issue (modèle de la skill integration-git).
 # L'agent n'écrit que l'objet, ses choix et le reste à faire ; il relit, puis publie lui-même (gh api).
 #
-#   bash scripts/preparer-pr.sh <issue> [--objet <texte>] [--choix <texte>] [--reste <texte>]
-#        [--pr <numéro>] [--agent <nom>] [--outil <outil>] [--base <réf>]
+#   bash scripts/preparer-pr.sh <issue> [--objet <texte>] [--resume <texte>] [--choix <texte>] [--reste <texte>]
+#        [--pr <numéro>] [--agent <nom>] [--outil <outil>] [--signature <texte>] [--base <réf>]
+#
+# --resume : « Fait » du commentaire d'issue, en une phrase (par défaut : l'objet, sinon les sujets des commits).
+# --signature : lignes ajoutées à la fin du corps de PR, telles quelles (attribution imposée par l'outil) ;
+#   par défaut, la variable PREPARER_PR_SIGNATURE si elle est définie.
 #
 # Sorties : ${JOURNAUX:-${TMPDIR:-/tmp}/journaux}/pr-corps.md et issue-commentaire.md.
 # Code de retour : 0 ; 1 si un contrôle a échoué ou si le bilan manque (textes produits quand même) ; 2 si appel invalide.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-ISSUE=""; OBJET=""; CHOIX=""; RESTE=""; PR=""; AGENT="Claude"; OUTIL="Claude Code"; BASE=origin/develop
+ISSUE=""; OBJET=""; RESUME=""; SIGNATURE="${PREPARER_PR_SIGNATURE:-}"; CHOIX=""; RESTE=""; PR=""; AGENT="Claude"; OUTIL="Claude Code"; BASE=origin/develop
 while (($#)); do
   case "$1" in
     --objet) OBJET="${2?}"; shift 2 ;;
     --choix) CHOIX="${2?}"; shift 2 ;;
     --reste) RESTE="${2?}"; shift 2 ;;
     --pr)    PR="${2?}"; shift 2 ;;
+    --resume) RESUME="${2?}"; shift 2 ;;
+    --signature) SIGNATURE="${2?}"; shift 2 ;;
     --agent) AGENT="${2?}"; shift 2 ;;
     --outil) OUTIL="${2?}"; shift 2 ;;
     --base)  BASE="${2?}"; shift 2 ;;
-    -h|--help) sed -n '4,15p' "$0"; exit 0 ;;
+    -h|--help) sed -n '4,20p' "$0"; exit 0 ;;
     -*) echo "Option inconnue : $1" >&2; exit 2 ;;
     *) ISSUE="${1#\#}"; shift ;;
   esac
@@ -104,12 +110,14 @@ commits_md="$(printf -- '- %s\n' "${SUJETS[@]}")"
   case_si "$([ "${BASE##*/}" = develop ] && echo 1 || echo 0)" "Base \`develop\` (jamais \`main\`)"
   case_si 0 "CI verte"
   case_si 0 "Une personne relit et fusionne — l'agent ne fusionne jamais"
+  [ -n "$SIGNATURE" ] && { echo; printf '%s\n' "$SIGNATURE"; }
 } > "$CORPS"
 
 # --- Commentaire de traitement de l'issue (skill integration-git) ---------------------------------------
 {
   echo "## Traitement — PR #${PR:-<n>}"
-  fait="$OBJET"
+  fait="$RESUME"
+  [ -n "$fait" ] || fait="$OBJET"
   [ -n "$fait" ] || fait="$(printf '%s ; ' "${SUJETS[@]}" | sed 's/ ; $//')"
   echo "**Fait** : $fait"
   liste="$(printf '`%s`, ' "${FICHIERS[@]:0:15}" | sed 's/, $//')"
