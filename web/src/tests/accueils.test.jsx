@@ -10,7 +10,7 @@ import { fausseApi } from "./setup.js";
 
 const QUESTION = { id: 7, competence_id: 4, enonce: "Développer (x + 3)².", type: "expression", difficulte: 2 };
 // Routes et ancres réellement servies par l'application (App.jsx) : aucun lien de l'accueil ne sort de cette liste.
-const ROUTES = ["/eleve", "/anglais/eleve", "/parent", "/enseignant", "/anglais", "/francais", "/methode", "#titre-methode", "#titre-exemple"];
+const ROUTES = ["/eleve", "/anglais/eleve", "/parent", "/enseignant", "/enseignant/francais", "/anglais", "/francais", "/methode", "#titre-methode", "#titre-exemple"];
 
 describe("choix de la variante", () => {
   it("prend Boussole par défaut, y compris pour une valeur inconnue", () => {
@@ -59,9 +59,11 @@ describe.each([
   it("n'ouvre pas le français aux élèves ni aux parents", () => {
     fausseApi({});
     render(<Accueil marque={marque} />);
-    const francais = screen.getAllByRole("link").filter((l) => l.getAttribute("href") === "/francais");
+    // #231 : le français des professeurs ouvre leur espace (tableau de bord), jamais un espace élève.
+    const francais = screen.getAllByRole("link").filter((l) => /Français/.test(l.getAttribute("aria-label") ?? l.textContent));
     expect(francais).toHaveLength(1);
-    expect(francais[0]).toHaveAccessibleName("Professeur — Français (préparation)");
+    expect(francais[0]).toHaveAccessibleName("Professeur — Français");
+    expect(francais[0]).toHaveAttribute("href", "/enseignant/francais");
   });
 });
 

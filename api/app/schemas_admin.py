@@ -401,6 +401,8 @@ class QuestionAdmin(BaseModel):
 class PageQuestions(BaseModel):
     total: int
     elements: list[QuestionAdmin]
+    page: int = 1
+    taille: int = TAILLE_PAGE
 
 
 class QuestionEdition(BaseModel):

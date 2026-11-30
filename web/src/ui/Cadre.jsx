@@ -9,7 +9,8 @@ import Icone, { Monogramme } from "./Icone.jsx";
  * `groupe` : titre affiché au-dessus du premier lien de chaque groupe.
  * `pied` : contenu du bas de la navigation (compte, déconnexion). `marque` : « Éducation » (par défaut), « Maths » ou « Anglais ».
  */
-export function CadreApplication({ espace, liens, cheminActif, pied, marque = "Éducation", children }) {
+/** `selecteur` (#231) : contenu placé sous le nom de l'espace, avant les liens (choix de la matière d'un professeur). */
+export function CadreApplication({ espace, liens, cheminActif, pied, marque = "Éducation", selecteur = null, children }) {
   const [ouverte, setOuverte] = useState(false);
   const actif = liens
     .filter((l) => cheminActif === l.vers || cheminActif.startsWith(`${l.vers}/`))
@@ -27,6 +28,7 @@ export function CadreApplication({ espace, liens, cheminActif, pied, marque = "�
           </span>
         </a>
         <div className="espace">{espace}</div>
+        {selecteur}
         {liens.map((l, i) => (
           <Fragment key={l.vers}>
             {l.groupe && l.groupe !== liens[i - 1]?.groupe && <div className="groupe-nav">{l.groupe}</div>}
@@ -97,7 +99,8 @@ export function Vide({ icone = "recherche", children }) {
   );
 }
 
-export function Pagination({ page, total, taille = 50, onChange }) {
+/** `choixPage` (issue #39) : liste déroulante pour aller directement à une page. */
+export function Pagination({ page, total, taille = 50, onChange, choixPage = false }) {
   const pages = Math.max(1, Math.ceil(total / taille));
   if (pages <= 1) return null;
   return (
@@ -105,9 +108,26 @@ export function Pagination({ page, total, taille = 50, onChange }) {
       <button className="secondaire petit" disabled={page <= 1} onClick={() => onChange(page - 1)}>
         Précédent
       </button>
-      <span className="chiffres">
-        Page {page} / {pages}
-      </span>
+      {choixPage ? (
+        <span className="chiffres">
+          <label className="visuellement-cache" htmlFor="pagination-page">
+            Aller à la page
+          </label>
+          Page{" "}
+          <select id="pagination-page" value={page} onChange={(e) => onChange(Number(e.target.value))}>
+            {Array.from({ length: pages }, (_, i) => (
+              <option key={i + 1} value={i + 1}>
+                {i + 1}
+              </option>
+            ))}
+          </select>{" "}
+          / {pages}
+        </span>
+      ) : (
+        <span className="chiffres">
+          Page {page} / {pages}
+        </span>
+      )}
       <button className="secondaire petit" disabled={page >= pages} onClick={() => onChange(page + 1)}>
         Suivant
       </button>

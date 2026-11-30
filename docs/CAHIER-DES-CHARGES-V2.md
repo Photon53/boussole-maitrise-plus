@@ -1,6 +1,6 @@
 # Cahier des charges — PKP Éducation V2
 
-**Statut :** version 2.4 de cadrage, à valider · **Date :** 3 novembre 2026 (historique en § 17)
+**Statut :** version 2.5 de cadrage, à valider · **Date :** 3 novembre 2026, synthèse d'avancement au 28 novembre 2026 (§ 1.1 et § 1.2, historique en § 17)
 **Objet :** préparer PKP à devenir un service payant, multi-matières et multi-rôles, en s'appuyant sur ce qui
 existe déjà. Ce document fusionne le cahier des charges commercial du 30 octobre (v1.1) et la proposition
 d'architecture « PKP Éducation V2.0 » du 3 novembre, confrontés au code. Il fixe le périmètre, l'ordre des lots,
@@ -47,6 +47,44 @@ leçons, validation de l'anglais et tableau de bord existent. Ce qui manque est 
 2. **une administration utilisable au quotidien** (parents, comptes, tableau de bord multi-matières) ;
 3. **ce qui permet d'encaisser** (contenu validé et corrigé, inscription, paiement, documents juridiques).
 
+### 1.1 Synthèse d'avancement au 28/11/2026
+
+Instantané daté, vérifié sur `develop` (commit `d94eea6`). Le tableau du § 1 reste l'état de départ du 03/11. **Le
+suivi détaillé par lot est dans l'issue [#57](https://github.com/Photon53/boussole-maitrise-plus/issues/57)** ; au
+quotidien, les issues et les PR font foi (`AGENTS.md` § 4).
+
+- **Lot A** terminé (§ 6.5). **Lots B et C** partiels : circuit de validation commun à toutes les matières, mais
+  questions non versionnées (EB.1) ; tableaux de bord par domaine, par professeur et de la validation à faire.
+- **Lot 0** : l'outillage est en place et 2 003 questions sur 2 004 ont une correction détaillée, mais **aucune
+  validation n'est enregistrée dans le dépôt**. Les validations faites dans l'application restent dans la base de
+  l'instance utilisée ; elles ne remontent pas dans les fichiers YAML (#29, #57).
+- **Lot 1** non commencé : ni inscription, ni e-mail, ni paiement. **Lot 2** : contenu seulement. **Lot D** :
+  Maths collège rédigé, Français collège ouvert aux seules classes pilotes.
+- **Production** : aucune version candidate ni tag (#116).
+
+Le chemin critique de la vente n'est plus technique : il passe par les décisions **V2-D8** et **V2-D5**, et par la
+validation d'un premier sous-ensemble de la banque, enregistrée dans le dépôt.
+
+### 1.2 Prochaines étapes (au 28/11/2026)
+
+Ordre proposé, **à valider par le propriétaire** (`PILOT-1` dans `docs/DECISIONS.md`).
+
+| # | Étape | Qui | Tickets | Débloque |
+|---|---|---|---|---|
+| 1 | Prendre **V2-D8** (qui relit, à quel rythme) et **V2-D5** (statut, TVA), puis **V2-D1** (premier client), **V2-D7** (domaines vendus au lancement) et **V2-D9** (offre Découverte) ensemble | Propriétaire | § 15 | La date de vente, le périmètre du lot 1 |
+| 2 | **Rapatrier dans le dépôt les validations faites dans l'application** (export de la base vers les YAML, revu en PR), puis les propager entre environnements | Développement ; export lancé par le propriétaire | #29, #73, #57 | Un inventaire juste ; des validations qui survivent au passage en production |
+| 3 | Choisir un **premier sous-ensemble à valider à 100 %** (par exemple Maths 2nde) et achever sa relecture | Propriétaire, référent | #24, #35 | E0.7, le seuil V2-D13 |
+| 4 | **Versionner les questions** (EB.1), puis la file de relecture unique (EB.3) et la restauration (EB.5) | Développement | #44, #73 | Corriger une question sans changer ce que voient les élèves |
+| 5 | **Pilote de janvier 2027** : mobile, accessibilité, domaines, HTTPS et courriels, charte, bilan à 60 jours | Développement, propriétaire | #153, #154, #157, #183, #155, #228 | L'ouverture pilote |
+| 6 | **Première version candidate** : périmètre, durcissement, migrations sur PostgreSQL 16, restauration testée, PR en brouillon vers `main` | Développement ; GO du propriétaire | #116, #126 | La mise en production |
+| 7 | Tableaux de bord par domaine, par professeur et de la validation | Développement | Lot C | Piloter avec des chiffres fiables |
+| 8 | Lot 1 : inscription, e-mails, mot de passe oublié, droits, Stripe, pages juridiques, supervision | Développement, après l'étape 1 | #156, #23 | La vente |
+| 9 | Lot 2 : `docs/EXAMENS.md`, exercices d'examen, devoirs, simulations | Développement, référent | #48, #52 | L'offre différenciante |
+| 10 | Fermer les tickets déjà livrés sur `develop`, après vérification de leurs critères | Propriétaire | — | Un backlog lisible (117 ouverts, 23 fermés) |
+
+Les étapes 1, 3, 6 (GO) et 10 relèvent de décisions humaines (`AGENTS.md` § 1). Les étapes 2, 4, 5 et 7 peuvent
+avancer sans les attendre.
+
 ---
 
 ## 2. Cible et offres
@@ -87,9 +125,9 @@ et **public** (ouvert aux élèves et à la vente).
 |---|---|---|---|
 | Maths lycée | 2nde, 1re, Tle | Complet | Vague 1 |
 | Anglais collège | 4e, 3e (6e, 5e à ajouter) | Complet pour 4e et 3e | Vague 1 |
-| Maths collège | 6e à 3e | Rien (le moteur sert tel quel) | Vague 2, selon le contenu produit |
+| Maths collège | 6e à 3e | Contenu 6e à 3e et diagnostics rédigés, à valider (28/11) | Vague 2, selon le contenu produit |
 | Anglais lycée | 2nde, 1re, Tle | Rien (le modèle anglais sert tel quel) | Vague 2 |
-| Français collège | 6e à 3e | Rien | Vague 3 |
+| Français collège | 6e à 3e | Module propre, 8 cours pilotes ; ouvert aux seules classes pilotes (28/11) | Vague 3 |
 | Français lycée | 2nde, 1re (épreuve anticipée) | Rien | Vague 3 |
 
 - **EX.1** Nouvelle table `domaine` (`code`, `matiere`, `cycle`, `niveaux`, `actif`, `public`, `ordre`), remplie par la
@@ -664,6 +702,9 @@ S'y ajoutent des entretiens avec les 10 premiers enseignants : temps gagné, fon
 
 Ordre conseillé : **D8** et **D5** (elles bloquent la vente), puis **D1**, **D7** et **D9** ensemble, puis les autres.
 
+**État au 28/11/2026 :** le registre `docs/DECISIONS.md` fait foi, sous les identifiants `V2-D1` à `V2-D14`. D3 et
+D11 sont prises ; D12 l'est en partie (français) ; les autres sont en attente, dont D8 et D5.
+
 ---
 
 ## 16. Risques et effort
@@ -707,3 +748,4 @@ Ordre conseillé : **D8** et **D5** (elles bloquent la vente), puis **D1**, **D7
 | 2.2 | 03/11/2026 | Validateurs qualifiés par matière (EX.9-bis) : une, deux matières ou plus, par cycle et éventuellement par niveau ; le rôle admin ne donne plus le droit de valider ; contenu sans validateur habilité laissé `soumis` ; migration des admins actuels en validateurs de Maths lycée (EX.8) ; grille de qualifications dans l'écran des comptes (EA.5) ; contrôle serveur EB.0, file de relecture filtrée (EB.3), recette 2-bis |
 | 2.3 | 03/11/2026 | Premier incrément du lot A réalisé (§ 6.5). Le rôle admin reste sur `enseignant.role` (EX.6) ; EX.2 reporté ; familles cherchées par e-mail ou par classe, sans liste complète (EA.8) |
 | 2.4 | 03/11/2026 | Lot A terminé (§ 6.5) : domaine enregistré (EX.2, migration 0024), sélecteur de domaine et recherche globale (EA.1, EA.2, recette 5), table des permissions (EX.7, EA.3), export des données d'un parent (EA.12), accès des validateurs non enseignants à la validation d'anglais ; EA.4 sans objet |
+| 2.5 | 28/11/2026 | Synthèse d'avancement datée (§ 1.1) et prochaines étapes à valider (§ 1.2, `PILOT-1`) ; état des domaines (§ 3.1) et des décisions (§ 15). Suivi détaillé par lot reporté dans l'issue #57 |
