@@ -23,8 +23,8 @@ export default function GroupesAnglais({ jeton, onExpire }) {
   const [codes, setCodes] = useState(null);
   const [progression, setProgression] = useState(null);
 
-  // Issue #303 : associations du professeur (null : pas encore chargées, l'API choisit comme avant).
-  const [associations, setAssociations] = useState(null);
+  // Issue #303 : associations du professeur (undefined : en chargement ; null : route indisponible, l'API choisit).
+  const [associations, setAssociations] = useState(undefined);
   const [association, setAssociation] = useState("");
 
   const charger = useCallback(() => appeler("/anglais/groupes").then(setGroupes, ignorer), [appeler]);
@@ -34,7 +34,7 @@ export default function GroupesAnglais({ jeton, onExpire }) {
   }, [charger]);
 
   useEffect(() => {
-    api("/enseignants/associations", { jeton }).then(setAssociations, ignorer);
+    api("/enseignants/associations", { jeton }).then(setAssociations, () => setAssociations(null));
   }, [jeton]);
 
   const groupe = groupes?.find((g) => g.id === groupeId);
@@ -196,7 +196,7 @@ export default function GroupesAnglais({ jeton, onExpire }) {
             onChange={setAssociation}
             id="association-groupe"
           />
-          <button type="submit" className="secondaire" disabled={!nom.trim() || (associations !== null && !association)}>
+          <button type="submit" className="secondaire" disabled={!nom.trim() || (associations === undefined || (associations !== null && !association))}>
             Créer le groupe
           </button>
         </form>

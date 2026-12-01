@@ -42,8 +42,8 @@ export default function Classes({ jeton, onExpire, maths = true, francais = fals
   const [liens, setLiens] = useState(null);
   const [parentsDe, setParentsDe] = useState(null); // id de l'élève dont on gère les comptes parents
 
-  // Issue #303 : associations du professeur (null : pas encore chargées, l'API choisit comme avant).
-  const [associations, setAssociations] = useState(null);
+  // Issue #303 : associations du professeur (undefined : en chargement ; null : route indisponible, l'API choisit).
+  const [associations, setAssociations] = useState(undefined);
   const [association, setAssociation] = useState("");
   const chargerClasses = useCallback(() => appeler("/enseignants/classes").then(setClasses, ignorer), [appeler]);
   const chargerEleves = useCallback(
@@ -56,7 +56,7 @@ export default function Classes({ jeton, onExpire, maths = true, francais = fals
   }, [chargerClasses]);
 
   useEffect(() => {
-    api("/enseignants/associations", { jeton }).then(setAssociations, ignorer);
+    api("/enseignants/associations", { jeton }).then(setAssociations, () => setAssociations(null));
   }, [jeton]);
 
   function choisir(id) {
@@ -323,7 +323,7 @@ export default function Classes({ jeton, onExpire, maths = true, francais = fals
             valeur={association}
             onChange={setAssociation}
           />
-          <button type="submit" className="secondaire" disabled={associations !== null && !association}>
+          <button type="submit" className="secondaire" disabled={associations === undefined || (associations !== null && !association)}>
             Créer une classe
           </button>
         </form>
