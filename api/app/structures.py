@@ -1,6 +1,6 @@
 """Associations (#288) : à quelles associations appartient un membre de l'équipe, et ce qu'il peut y voir.
 
-Règles (ARCH-9, ARCH-9 ter) :
+Règles (ARCH-10, ARCH-9 ter) :
 - le super administrateur (`Role.ADMIN`) voit toutes les associations : son périmètre est « tout » (`None`) ;
 - tout autre membre de l'équipe ne voit que les associations dont il est membre, quel que soit son rôle ;
 - une classe ou un groupe se crée dans une association dont le professeur est membre comme « professeur ». S'il

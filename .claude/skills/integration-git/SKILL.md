@@ -29,6 +29,7 @@ la skill `livraison-pkp`. Aucune branche `deploy` n'existe : ne pas en créer (g
 | `docs/*/README.md` avec tableau d'avancement | ne plus y ajouter de ligne d'avancement : l'avancement va dans l'issue et la PR |
 | `web/src/styles/*.css` | une feuille par écran ; `web/src/styles.css` ne contient que les `@import`, dans l'ordre de la cascade. Règles d'un écran existant : dans sa feuille ; nouvel écran : nouvelle feuille et un `@import` à sa place (après les feuilles qu'elle surcharge) |
 | `docs/CONTENU-INVENTAIRE.md`, `docs/audit/CORRIGES-INVENTAIRE.md`, `web/package-lock.json` | générés : jamais édités ni fusionnés à la main, régénérés |
+| `docs/DECISIONS.md` | tableaux générés depuis `docs/decisions/*.md` (une décision par fichier) : ajouter un fichier puis `python3 scripts/decisions.py index` ; la prose seule s'édite à la main, dans une PR à part (en conflit, `synchroniser-branche.sh` reprend celle de `develop`) |
 | `api/migrations/versions/` | une seule tête Alembic : après synchronisation, `(cd api && alembic heads)` ; si deux têtes, renuméroter la sienne et corriger `down_revision` vers la tête de `develop` |
 | `scripts/recette/recette-francais.mjs`, `web/src/eleve/EspaceEleve.jsx` | modifications courtes et localisées ; pas de réindentation ni de réordonnancement |
 

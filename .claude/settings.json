@@ -39,7 +39,9 @@
       "Bash(bash scripts/controles-pr.sh)",
       "Bash(bash scripts/controles-pr.sh *)",
       "Bash(bash scripts/preparer-pr.sh *)",
-      "Bash(bash scripts/tests/test-preparer-pr.sh)"
+      "Bash(bash scripts/tests/test-preparer-pr.sh)",
+      "Bash(python3 scripts/decisions.py index)",
+      "Bash(python3 scripts/decisions.py verifier)"
     ],
     "deny": [
       "Read(**/.env)",

@@ -1,0 +1,8 @@
+# SEC-D6
+
+- Rubrique : prises-securite-rgpd
+- Rang : 80
+- Date : 2026-11-19
+- Décision : **Classes pilotes** (exception à EX.4) : un domaine actif mais fermé au public n'est accessible qu'aux élèves des classes inscrites par un administrateur dans la liste des classes pilotes. Le contrôle est fait **côté API, route par route** (cours, leçons, ressources, documents de chapitre, séances, réponses), y compris par URL directe. **Règle uniforme** (option a du 19/11) : une classe dont le domaine est fermé et qui n'est pas pilote perd aussi la lecture du contenu, en maths comme en français ; sa propre progression et son historique restent consultables. Accès par niveau (enfant de famille, parent) : domaines publics seulement, d'où **aucun accès des parents** au contenu pilote. **Révocation** : accès coupé immédiatement, séance en cours comprise, rien n'est supprimé. Un professeur ne crée toujours pas de classe dans un domaine fermé. **Précisions du 2026-11-19** : quand l'accès de la classe est refusé, l'historique vu par le **parent** ne contient plus ni énoncé, ni solution, ni correction (la réponse de l'enfant et son résultat restent ; option b), et la **progression** vue par l'élève et son parent se limite aux compétences déjà travaillées ; la vue du professeur n'est pas limitée
+- Conséquence : Table `classe_pilote` (migration `0042`), `permissions.refus_acces_classe`, `progression.ids_ouverts_eleve`, `/admin/classes-pilotes` (journalisé), écran « Classes pilotes » sous « Domaines » ; avant déploiement, vérifier en lecture qu'aucune classe active n'est rangée dans un domaine fermé
+- Source : #176 (décisions du propriétaire du 19/11)

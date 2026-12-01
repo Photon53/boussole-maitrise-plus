@@ -70,6 +70,21 @@ nouveau_depot sujet;  echo x > notes.txt; commit "notes$TRACE"; lancer; attendu 
 nouveau_depot entete; printf 'x = 1\n' > engine/y.py; commit "feat: y (#2)$TRACE"; lancer; attendu "fichier créé sans en-tête refusé" 1 "en-tête"
 nouveau_depot css;    mkdir -p web; printf 'a { color: #333; }\n' > web/x.css; commit "feat: y (#2)$TRACE"; lancer; attendu "couleur CSS n'est pas un en-tête" 1 "en-tête"
 
+# Registre des décisions (#297) : fichier ajouté sans régénérer le registre → échec ; régénéré → accepté.
+registre() {
+  mkdir -p docs/decisions; cp "$ICI/../decisions.py" scripts/
+  printf '# Registre\n\n<!-- decisions prises : Id | Date | Décision -->\n<!-- /decisions -->\n' > docs/DECISIONS.md
+}
+nouveau_depot decision-perimee; registre
+printf '# ARCH-1\n\n- Rubrique : prises\n- Date : 2026-01-01\n- Décision : d\n' > docs/decisions/arch-1.md
+commit "docs: d (#2)$TRACE"; lancer; attendu "registre périmé refusé" 1 "registre des décisions"
+nouveau_depot decision-ok; registre
+printf '# ARCH-1\n\n- Rubrique : prises\n- Date : 2026-01-01\n- Décision : d\n' > docs/decisions/arch-1.md
+python3 scripts/decisions.py index >/dev/null; commit "docs: d (#2)$TRACE"; lancer; attendu "registre régénéré accepté" 0 "0 échec"
+nouveau_depot decision-inconnue; registre
+printf '# ARCH-1\n\n- Rubrique : inexistante\n' > docs/decisions/arch-1.md
+commit "docs: d (#2)$TRACE"; lancer; attendu "rubrique inconnue refusée" 1 "rubrique absente"
+
 nouveau_depot base; echo x > notes.txt; commit "docs: n (#2)$TRACE"
 sortie="$(bash scripts/verifier-diff.sh --base inexistante 2>&1)"; code=$?; attendu "base inconnue" 2 "introuvable"
 
