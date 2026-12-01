@@ -15,6 +15,7 @@ import {
   libelleNiveauParcours,
 } from "../parcours.js";
 import AjoutEnfants from "../ui/AjoutEnfants.jsx";
+import ChoixAssociation, { domaineDe } from "../ui/ChoixAssociation.jsx";
 import ParentsEleve from "./ParentsEleve.jsx";
 import { useApi } from "./useApi.js";
 
@@ -41,6 +42,9 @@ export default function Classes({ jeton, onExpire, maths = true, francais = fals
   const [liens, setLiens] = useState(null);
   const [parentsDe, setParentsDe] = useState(null); // id de l'élève dont on gère les comptes parents
 
+  // Issue #303 : associations du professeur (undefined : en chargement ; null : route indisponible, l'API choisit).
+  const [associations, setAssociations] = useState(undefined);
+  const [association, setAssociation] = useState("");
   const chargerClasses = useCallback(() => appeler("/enseignants/classes").then(setClasses, ignorer), [appeler]);
   const chargerEleves = useCallback(
     (id) => appeler(`/enseignants/classes/${id}/eleves`).then(setEleves, ignorer),
@@ -50,6 +54,10 @@ export default function Classes({ jeton, onExpire, maths = true, francais = fals
   useEffect(() => {
     chargerClasses();
   }, [chargerClasses]);
+
+  useEffect(() => {
+    api("/enseignants/associations", { jeton }).then(setAssociations, () => setAssociations(null));
+  }, [jeton]);
 
   function choisir(id) {
     setClasseId(id);
@@ -108,7 +116,7 @@ export default function Classes({ jeton, onExpire, maths = true, francais = fals
   async function creer(e) {
     e.preventDefault();
     try {
-      const corps = enFrancais ? { matiere, niveau } : { niveau, parcours };
+      const corps = { ...(enFrancais ? { matiere, niveau } : { niveau, parcours }), ...(association ? { structure: association } : {}) };
       const classe = await appeler("/enseignants/classes", { methode: "POST", corps });
       await chargerClasses();
       choisir(classe.id);
@@ -308,7 +316,14 @@ export default function Classes({ jeton, onExpire, maths = true, francais = fals
               </select>
             </>
           )}
-          <button type="submit" className="secondaire">
+          <ChoixAssociation
+            associations={associations}
+            domaine={domaineDe(enFrancais ? "francais" : "maths", niveau)}
+            niveau={niveau}
+            valeur={association}
+            onChange={setAssociation}
+          />
+          <button type="submit" className="secondaire" disabled={associations === undefined || (associations !== null && !association)}>
             Créer une classe
           </button>
         </form>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api.js";
 import { Erreur } from "../composants.jsx";
 import AjoutEnfants from "../ui/AjoutEnfants.jsx";
+import ChoixAssociation, { domaineDe } from "../ui/ChoixAssociation.jsx";
 import { FicheCodes } from "../enseignant/Classes.jsx";
 import { useApi } from "../enseignant/useApi.js";
 
@@ -22,11 +23,19 @@ export default function GroupesAnglais({ jeton, onExpire }) {
   const [codes, setCodes] = useState(null);
   const [progression, setProgression] = useState(null);
 
+  // Issue #303 : associations du professeur (undefined : en chargement ; null : route indisponible, l'API choisit).
+  const [associations, setAssociations] = useState(undefined);
+  const [association, setAssociation] = useState("");
+
   const charger = useCallback(() => appeler("/anglais/groupes").then(setGroupes, ignorer), [appeler]);
 
   useEffect(() => {
     charger();
   }, [charger]);
+
+  useEffect(() => {
+    api("/enseignants/associations", { jeton }).then(setAssociations, () => setAssociations(null));
+  }, [jeton]);
 
   const groupe = groupes?.find((g) => g.id === groupeId);
 
@@ -59,7 +68,7 @@ export default function GroupesAnglais({ jeton, onExpire }) {
   async function creer(e) {
     e.preventDefault();
     try {
-      const cree = await appeler("/anglais/groupes", { methode: "POST", corps: { nom, niveau } });
+      const cree = await appeler("/anglais/groupes", { methode: "POST", corps: { nom, niveau, ...(association ? { structure: association } : {}) } });
       setNom("");
       await charger();
       choisir(cree.id);
@@ -179,7 +188,15 @@ export default function GroupesAnglais({ jeton, onExpire }) {
               </option>
             ))}
           </select>
-          <button type="submit" className="secondaire" disabled={!nom.trim()}>
+          <ChoixAssociation
+            associations={associations}
+            domaine={domaineDe("anglais", niveau)}
+            niveau={niveau}
+            valeur={association}
+            onChange={setAssociation}
+            id="association-groupe"
+          />
+          <button type="submit" className="secondaire" disabled={!nom.trim() || (associations === undefined || (associations !== null && !association))}>
             Créer le groupe
           </button>
         </form>

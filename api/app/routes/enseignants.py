@@ -29,6 +29,8 @@ from app.progression import (
 from app import enfants, inscriptions, parents, permissions, structures
 from app.referentiel import ABREVIATIONS_PARCOURS, domaine_de, matiere_du_domaine
 from app.schemas import (
+    AssociationProfesseur,
+    NiveauPropose,
     EleveRenommage,
     ChangementMotDePasse,
     ChapitreProgramme,
@@ -148,6 +150,20 @@ def _resume_classe(session: SessionDB, classe: models.Classe) -> ClasseResume:
         id=classe.id, code=classe.code, niveau=classe.niveau, parcours=classe.parcours, nb_eleves=nb,
         matiere=matiere_du_domaine(classe.domaine_code), structure_code=classe.structure_code,
     )
+
+
+@router.get("/associations", response_model=list[AssociationProfesseur])
+def mes_associations(enseignant: EnseignantAuthentifie) -> list[AssociationProfesseur]:
+    """Issue #303 : associations actives où il est professeur, pour choisir celle d'une nouvelle classe ou d'un
+    nouveau groupe (l'API revérifie à la création : `structures.association_de_creation`, `verifier_offre`)."""
+    siennes = sorted(
+        (m.structure for m in enseignant.appartenances if m.role == structures.PROFESSEUR and m.structure.active),
+        key=lambda s: s.nom.lower(),
+    )
+    return [
+        AssociationProfesseur(code=s.code, nom=s.nom, offre=[NiveauPropose(domaine=o.domaine_code, niveau=o.niveau) for o in s.offre])
+        for s in siennes
+    ]
 
 
 @router.get("/classes", response_model=list[ClasseResume])

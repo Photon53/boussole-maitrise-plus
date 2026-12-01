@@ -391,6 +391,21 @@ class ConnexionEnseignant(BaseModel):
         return v.strip().lower()
 
 
+class NiveauPropose(BaseModel):
+    """Issue #303 : une matière et un niveau proposés par une association."""
+
+    domaine: str
+    niveau: str
+
+
+class AssociationProfesseur(BaseModel):
+    """Issue #303 : association active où le professeur peut créer des classes ou des groupes, avec son offre."""
+
+    code: str
+    nom: str
+    offre: list[NiveauPropose]
+
+
 class JetonEnseignant(BaseModel):
     jeton: str
     nom: str

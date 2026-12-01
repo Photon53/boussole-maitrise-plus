@@ -8,6 +8,7 @@ import Icone from "../ui/Icone.jsx";
 import { BarreSelection, CaseLigne, CaseTout, ConfirmationSuppression, useSelection } from "../ui/Selection.jsx";
 import SeancesAnglaisAdmin from "./SeancesAnglaisAdmin.jsx";
 import { avecDomaine, parametre } from "./BandeauAdmin.jsx";
+import ChoixAssociation, { associationsDuProfesseur, domaineDe } from "../ui/ChoixAssociation.jsx";
 
 const pluriel = (n) => `${n} élève${n > 1 ? "s" : ""}`;
 
@@ -228,12 +229,19 @@ export function NouveauGroupe({ profs, appeler, onFermer, onCree }) {
   const [niveau, setNiveau] = useState("4e");
   const [prof, setProf] = useState(profs[0]?.id ?? "");
   const [erreur, setErreur] = useState(null);
+  const [structures, setStructures] = useState(null); // Issue #303
+  const [association, setAssociation] = useState("");
+
+  useEffect(() => {
+    appeler("/admin/structures").then(setStructures, () => {});
+  }, [appeler]);
+  const associations = associationsDuProfesseur(structures, profs.find((p) => String(p.id) === String(prof)));
 
   async function creer(e) {
     e.preventDefault();
     setErreur(null);
     try {
-      onCree(await appeler("/admin/anglais/groupes", { methode: "POST", corps: { nom, niveau, enseignant_id: Number(prof) } }));
+      onCree(await appeler("/admin/anglais/groupes", { methode: "POST", corps: { nom, niveau, enseignant_id: Number(prof), ...(association ? { structure: association } : {}) } }));
     } catch (err) {
       setErreur(err.message);
     }
@@ -261,9 +269,18 @@ export function NouveauGroupe({ profs, appeler, onFermer, onCree }) {
               </option>
             ))}
           </select>
+          <ChoixAssociation
+            associations={associations}
+            domaine={domaineDe("anglais", niveau)}
+            niveau={niveau}
+            valeur={association}
+            onChange={setAssociation}
+            id="ng-association"
+            admin
+          />
           <Erreur message={erreur} />
           <div className="actions">
-            <button type="submit" disabled={!nom.trim() || !prof}>
+            <button type="submit" disabled={!nom.trim() || !prof || (associations !== null && !association)}>
               Créer le groupe
             </button>
           </div>
