@@ -631,7 +631,7 @@ def familles(
                 | (~models.Enfant.inscriptions.any() & ~models.Enfant.inscriptions_anglais.any())
             )
         )
-    # Issue #288 (ARCH-9 ter) : famille d'un enfant inscrit dans l'association ; sans inscription, elle ne relève
+    # Issue #288 (ARCH-10 ter) : famille d'un enfant inscrit dans l'association ; sans inscription, elle ne relève
     # encore d'aucune association et ne sort que pour le super administrateur, sans filtre.
     codes = structures.restreindre(structures.perimetre_gestion(admin), structure)
     if codes is not None:
