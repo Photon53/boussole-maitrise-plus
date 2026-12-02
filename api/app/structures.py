@@ -1,6 +1,6 @@
 """Associations (#288) : à quelles associations appartient un membre de l'équipe, et ce qu'il peut y voir.
 
-Règles (ARCH-10, ARCH-9 ter) :
+Règles (ARCH-10, ARCH-10 ter) :
 - le super administrateur (`Role.ADMIN`) voit toutes les associations : son périmètre est « tout » (`None`) ;
 - tout autre membre de l'équipe ne voit que les associations dont il est membre, quel que soit son rôle ;
 - une classe ou un groupe se crée dans une association dont le professeur est membre comme « professeur ». S'il
@@ -163,7 +163,7 @@ def toutes(session: Session) -> list[models.Structure]:
 # --- Rôles restreints (PR 3 de #288) ---------------------------------------------------------------------------
 # Administrateur d'association (`admin`) et gestionnaire n'agissent que dans leurs associations actives. Toute route
 # d'administration reste réservée au super administrateur (`AdminCourant`) tant qu'elle n'est pas ouverte
-# explicitement à ces rôles, avec son contrôle de périmètre (liste dans `docs/DECISIONS.md`, ARCH-9 quater).
+# explicitement à ces rôles, avec son contrôle de périmètre (liste dans `docs/DECISIONS.md`, ARCH-10 quater).
 
 ADMIN_ASSOCIATION = RoleStructure.ADMIN.value
 GESTIONNAIRE = RoleStructure.GESTIONNAIRE.value
@@ -201,7 +201,7 @@ def enfant_dans(codes: set[str]):
 
 
 def parent_dans(codes: set[str]):
-    """Condition SQL : la famille a un enfant inscrit dans ces associations (ARCH-9 ter)."""
+    """Condition SQL : la famille a un enfant inscrit dans ces associations (ARCH-10 ter)."""
     return models.Parent.enfants.any(models.Eleve.classe.has(models.Classe.structure_code.in_(codes))) | (
         models.Parent.famille.any(enfant_dans(codes))
     )

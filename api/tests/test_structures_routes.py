@@ -171,7 +171,7 @@ class TestFiltresDeL_administration:
         assert [f["email"] for f in familles] == ["famille-b@x.test"]
         enfants = client.get("/admin/enfants", headers=admin, params={"structure": "asso-b"}).json()
         assert [e["prenom"] for e in enfants] == ["Basile"]
-        # Une famille sans aucune inscription ne relève encore d'aucune association (ARCH-9 ter).
+        # Une famille sans aucune inscription ne relève encore d'aucune association (ARCH-10 ter).
         client.post("/admin/familles", headers=admin, json={"email": "seule@x.test", "enfants": [{"prenom": "Solal", "niveau": "4e"}]})
         emails = {f["email"] for f in client.get("/admin/parents", headers=admin, params={"structure": "asso-b"}).json()["elements"]}
         assert "seule@x.test" not in emails
