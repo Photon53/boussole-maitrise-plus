@@ -5,7 +5,8 @@ import { Modale, Pagination, Vide, exporterCsv, formaterDate } from "../ui/Cadre
 import Icone from "../ui/Icone.jsx";
 import { BarreSelection, CaseLigne, CaseTout, ConfirmationSuppression, useSelection } from "../ui/Selection.jsx";
 import { avecDomaine, parametre } from "./BandeauAdmin.jsx";
-import { LIBELLES_PARCOURS, NIVEAUX, PARCOURS_PAR_NIVEAU } from "../parcours.js";
+import { LIBELLES_PARCOURS, NIVEAUX, PARCOURS_PAR_NIVEAU, domaineMaths } from "../parcours.js";
+import ChoixAssociation, { associationsDuProfesseur } from "../ui/ChoixAssociation.jsx";
 import { GererClasse, parcoursCourt } from "./GestionClasses.jsx";
 import { NouveauGroupe } from "./AnglaisAdmin.jsx";
 import NouvelleClasseFrancais from "./NouvelleClasseFrancais.jsx";
@@ -531,16 +532,20 @@ function NouvelleClasse({ appeler, onFermer, onCreee }) {
   const [niveau, setNiveau] = useState("6e");
   const [parcours, setParcours] = useState("tronc-commun");
   const [erreur, setErreur] = useState(null);
+  const [structures, setStructures] = useState(null); // Issue #303
+  const [association, setAssociation] = useState("");
 
   useEffect(() => {
     appeler("/admin/enseignants").then((liste) => setProfesseurs(liste.filter((p) => p.actif && p.enseigne_maths !== false)), () => {});
+    appeler("/admin/structures").then(setStructures, () => {});
   }, [appeler]);
+  const associations = associationsDuProfesseur(structures, professeurs.find((p) => String(p.id) === enseignantId));
 
   async function soumettre(e) {
     e.preventDefault();
     setErreur(null);
     try {
-      onCreee(await appeler("/admin/classes", { methode: "POST", corps: { niveau, parcours, enseignant_id: Number(enseignantId) } }));
+      onCreee(await appeler("/admin/classes", { methode: "POST", corps: { niveau, parcours, enseignant_id: Number(enseignantId), ...(association ? { structure: association } : {}) } }));
     } catch (err) {
       setErreur(err.message);
     }
@@ -579,9 +584,18 @@ function NouvelleClasse({ appeler, onFermer, onCreee }) {
           Un même élève peut suivre plusieurs parcours de son niveau (tronc commun, excellence, mise à niveau) : créez une
           classe par parcours et inscrivez-le dans chacune.
         </p>
+        <ChoixAssociation
+          associations={associations}
+          domaine={domaineMaths(niveau)}
+          niveau={niveau}
+          valeur={association}
+          onChange={setAssociation}
+          id="nc-association"
+          admin
+        />
         <Erreur message={erreur} />
         <div className="actions">
-          <button type="submit" disabled={!enseignantId}>Créer la classe</button>
+          <button type="submit" disabled={!enseignantId || (associations !== null && !association)}>Créer la classe</button>
         </div>
       </form>
     </Modale>

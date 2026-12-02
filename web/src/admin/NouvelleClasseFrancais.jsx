@@ -10,6 +10,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Modale } from "../ui/Cadre.jsx";
 import { naviguer } from "../navigation.js";
+import ChoixAssociation, { associationsDuProfesseur } from "../ui/ChoixAssociation.jsx";
 
 export default function NouvelleClasseFrancais({ appeler, onFermer, onCreee }) {
   const [domaines, setDomaines] = useState(null);
@@ -20,6 +21,8 @@ export default function NouvelleClasseFrancais({ appeler, onFermer, onCreee }) {
   const [motif, setMotif] = useState("");
   const [erreur, setErreur] = useState(null);
   const [envoi, setEnvoi] = useState(false);
+  const [structures, setStructures] = useState(null); // Issue #303
+  const [association, setAssociation] = useState("");
 
   useEffect(() => {
     appeler("/admin/domaines").then(
@@ -32,7 +35,12 @@ export default function NouvelleClasseFrancais({ appeler, onFermer, onCreee }) {
     );
   }, [appeler]);
 
+  useEffect(() => {
+    appeler("/admin/structures").then(setStructures, () => {});
+  }, [appeler]);
+
   const choisi = useMemo(() => domaines?.find((d) => d.code === domaine), [domaines, domaine]);
+  const associations = associationsDuProfesseur(structures, professeurs.find((p) => String(p.id) === professeur));
   const pilote = choisi && !choisi.public;
 
   useEffect(() => {
@@ -47,7 +55,7 @@ export default function NouvelleClasseFrancais({ appeler, onFermer, onCreee }) {
     setErreur(null);
     setEnvoi(true);
     try {
-      const corps = { matiere: "francais", niveau, enseignant_id: Number(professeur) };
+      const corps = { matiere: "francais", niveau, enseignant_id: Number(professeur), ...(association ? { structure: association } : {}) };
       const classe = pilote
         ? await appeler("/admin/classes-pilotes", { methode: "POST", corps: { ...corps, motif: motif.trim() } })
         : await appeler("/admin/classes", { methode: "POST", corps: { ...corps, parcours: "tronc-commun" } });
@@ -114,8 +122,19 @@ export default function NouvelleClasseFrancais({ appeler, onFermer, onCreee }) {
                 onChange={(e) => setMotif(e.target.value)} />
             </>
           )}
+          {niveau && (
+            <ChoixAssociation
+              associations={associations}
+              domaine={domaine}
+              niveau={niveau}
+              valeur={association}
+              onChange={setAssociation}
+              id="ncf-association"
+              admin
+            />
+          )}
           <div className="actions">
-            <button type="submit" disabled={envoi || !niveau || !professeur || (pilote && motif.trim().length < 3)}>
+            <button type="submit" disabled={envoi || !niveau || !professeur || (pilote && motif.trim().length < 3) || (associations !== null && !association)}>
               Créer la classe
             </button>
             <button type="button" className="secondaire" onClick={onFermer}>Annuler</button>
