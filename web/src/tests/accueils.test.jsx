@@ -106,11 +106,15 @@ describe("accueil élève connecté", () => {
     expect(screen.getByRole("heading", { name: "Ta séance t'attend" })).toBeInTheDocument();
     expect(screen.getByText(/déjà répondu à 2 questions/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Choisir un autre chapitre" })).toBeInTheDocument();
-    expect(appels).toHaveLength(0); // rien n'est demandé avant le choix de l'élève
+    // Avant le choix de l'élève : aucune séance ni question, seulement les lectures du résumé (#306).
+    expect(appels.map((a) => a.cle).sort()).toEqual(["GET /eleves/moi/historique", "GET /eleves/moi/progression"]);
 
     await userEvent.click(screen.getByRole("button", { name: "Reprendre ma séance" }));
     expect(await screen.findByText("Développer (x + 3)².")).toBeInTheDocument();
-    expect(appels.map((a) => a.cle)).toEqual(["GET /seances/3/question"]);
+    // Seule lecture ajoutée (#306) : la progression, pour afficher la notion de la question.
+    // Lectures ajoutées (#306) : historique et progression, pour le résumé et la notion de la question.
+    const lectures = new Set(["GET /eleves/moi/historique", "GET /eleves/moi/progression"]);
+    expect(appels.map((a) => a.cle).filter((c) => !lectures.has(c))).toEqual(["GET /seances/3/question"]);
     expect(sessionStorage.getItem("pkp.seance")).toBe("3");
   });
 
