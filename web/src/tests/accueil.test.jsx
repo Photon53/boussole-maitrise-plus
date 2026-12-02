@@ -106,16 +106,26 @@ describe("page d'accueil : attirer élèves, parents et professeurs", () => {
     render(<Accueil />);
     const verifier = await screen.findByRole("button", { name: "Vérifier ma réponse" }, { timeout: 15_000 }); // KaTeX chargé à la demande
     expect(verifier).toBeDisabled();
+    // Chaque proposition a un nom lisible, la formule KaTeX seule n'en donnant pas (#306, axe « label »).
+    expect(screen.getByRole("radio", { name: "x au carré plus 6x plus 9" })).toBeInTheDocument();
     const choix = screen.getAllByRole("radio");
     await userEvent.click(choix[0]); // x² + 9 : le piège
     await userEvent.click(verifier);
     expect(screen.getByText("Pas tout à fait.")).toBeInTheDocument();
     expect(screen.getByText(/oublie le double produit/)).toBeInTheDocument();
+    // Issue #306 : la réponse choisie et la bonne réponse restent repérables par un libellé, pas seulement par la couleur.
+    expect(screen.getAllByRole("radio")[0].closest("label")).toHaveTextContent("Ta réponse");
+    expect(screen.getAllByRole("radio")[1].closest("label")).toHaveTextContent("Bonne réponse");
+    expect(screen.getAllByRole("radio").every((r) => r.disabled)).toBe(true);
+    expect(screen.getByRole("radio", { name: "x au carré plus 9, ta réponse" })).toBeChecked();
+    const essai = screen.getAllByRole("radio")[0].closest("form");
+    expect(within(essai).getByRole("link", { name: "J'ai mon code élève" })).toHaveAttribute("href", "/eleve");
 
     await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
     await userEvent.click(screen.getAllByRole("radio")[1]);
     await userEvent.click(screen.getByRole("button", { name: "Vérifier ma réponse" }));
     expect(screen.getByText("Bravo, c'est juste !")).toBeInTheDocument();
+    expect(screen.getAllByRole("radio")[1].closest("label")).toHaveTextContent("Ta réponse, juste");
     // Rien n'est envoyé au serveur : seules les lectures publiques de l'accueil (#171 : état de la collecte).
     expect(new Set(appels.map((a) => a.cle))).toEqual(new Set(["GET /domaines/publics", "GET /domaines/chiffres", "GET /collaboration/etat"]));
   });

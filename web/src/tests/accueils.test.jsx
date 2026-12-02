@@ -27,15 +27,31 @@ describe.each([
 ])("accueil public %s", (code, titre, parcours, absent) => {
   const marque = marqueDe(code);
 
-  it("met en avant une seule action principale vers l'espace élève", () => {
+  // Issue #306 : l'action principale ouvre l'essai sans compte ; l'élève d'une classe garde un raccourci vers son code.
+  it("met en avant une seule action principale, l'essai d'un exercice", () => {
     fausseApi({});
     render(<Accueil marque={marque} />);
     expect(screen.getByRole("heading", { level: 1, name: titre })).toBeInTheDocument();
     const hero = screen.getByRole("heading", { level: 1 }).closest("section");
-    const principales = within(hero).getAllByRole("link").filter((l) => !l.classList.contains("secondaire"));
+    const liens = within(hero).getAllByRole("link");
+    const principales = liens.filter((l) => !l.classList.contains("secondaire"));
     expect(principales).toHaveLength(1);
-    expect(principales[0]).toHaveTextContent("Commencer à travailler");
-    expect(principales[0]).toHaveAttribute("href", "/eleve");
+    expect(principales[0]).toHaveTextContent("Essayer un exercice");
+    expect(principales[0]).toHaveAttribute("href", "#titre-exemple");
+    expect(within(hero).getByRole("link", { name: "J'ai mon code élève" })).toHaveAttribute("href", "/eleve");
+    expect(liens).toHaveLength(2);
+    expect(document.getElementById("titre-exemple")).toHaveTextContent("Essaie un exercice");
+  });
+
+  it("montre un aperçu fictif d'une séance, décrit par sa légende et sans élément actif", () => {
+    fausseApi({});
+    render(<Accueil marque={marque} />);
+    const apercu = screen.getByText("Aperçu d'une séance, avec des données fictives").closest("figure");
+    const fenetre = apercu.querySelector(".apercu-fenetre");
+    expect(fenetre).toHaveAttribute("aria-hidden", "true");
+    expect(fenetre.querySelectorAll("a, button, input, select, textarea")).toHaveLength(0);
+    // La question de l'aperçu n'est pas celle de l'essai : il n'en donne pas la réponse.
+    expect(fenetre.textContent).not.toMatch(/x \+ 3|6x \+ 9/);
   });
 
   it("présente la méthode en cinq étapes courtes", () => {

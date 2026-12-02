@@ -134,6 +134,20 @@ te délègue les arbitrages »). **Arbitrages d'agent, révisables** (AGENTS.md 
 | FR-UI-ORDRE | 2026-11-27 | **L'espace administrateur Français passe en premier**, à la demande du propriétaire, avant l'espace élève | Page « Français » dans l'administration ; voir le découpage du README | #231 (décision du propriétaire) |
 <!-- /decisions -->
 
+### Refonte de l'accueil à la première séance, arbitrages du 02/12/2026 (#306)
+
+Décisions du propriétaire sur la maquette du livrable 2 (commentaire de #306). État des lieux et recette :
+[`refonte-306/`](refonte-306/).
+
+<!-- decisions prises-refonte-306 : Id | Date | Décision confirmée | Conséquence | Source -->
+| Id | Date | Décision confirmée | Conséquence | Source |
+|---|---|---|---|---|
+| UX-D1 | 2026-12-02 | **Accueil** : orange `#f2a65a` conservé, aperçu fictif d'une séance, raccourci « J'ai mon code élève ». Tant que l'action principale ouvre une seule question, elle s'appelle « Essayer un exercice » ; « Découvrir un cours » reste réservé à la maquette, puis à l'intégration si #158 l'autorise. L'essai fonctionne sans compte, sans envoi ni enregistrement | PR 1 de #306 ; aucune nouvelle route ni donnée | #306 (décision du propriétaire) |
+| UX-D2 | 2026-12-02 | **QCM : choisir, puis valider.** L'élève peut changer sa sélection avant l'envoi ; une sélection seule ne soumet rien, une double activation ne crée pas deux réponses. Après l'envoi, « Ta réponse » et « Bonne réponse » sont marquées par un libellé et une icône (ARCH-4 inchangé). « Question suivante » par défaut ; « Essayer une question similaire » seulement si le parcours existant peut servir une question de la même notion | appliqué à l'essai de l'accueil (PR 1), puis à l'exercice de l'élève (PR 2) | #306 (décision du propriétaire) |
+| UX-D3 | 2026-12-02 | **Espace élève en maths** : navigation à cinq entrées (Accueil, Cours, S'entraîner, Progrès, Plus), barre basse sur mobile, masquée pendant la séance où « Quitter la séance » reste. La reprise devient l'accueil de l'élève en maths, avec et sans séance en cours ; notions travaillées ou à revoir quand l'historique et la progression le permettent, sans nouvelle collecte. Révise FR-UI-D5 pour les maths | PR 2 (séance et reprise) et PR 3 (navigation commune) de #306 | #306 (décision du propriétaire) |
+| UX-D4 | 2026-12-02 | **Jeton `--ko-texte` `#a61e1e`** (6,5:1 sur `--ko-doux`) pour le texte d'erreur ; contraste à revérifier sur le fond réellement utilisé à la recette. **Livraison en trois PR vers `develop`** : accueil et découverte, puis séance et reprise, puis navigation commune ; builds Boussole et `VITE_MARQUE=pkp` vérifiés à chaque PR | jeton ajouté à `web/src/theme.css` (clair et sombre) dans la PR 1 | #306 (décision du propriétaire) |
+<!-- /decisions -->
+
 ### Sécurité et données personnelles
 
 <!-- decisions prises-securite-rgpd : Id | Date | Décision | Conséquence | Source -->
