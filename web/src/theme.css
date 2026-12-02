@@ -27,6 +27,7 @@
   /* Texte des badges sur fond doux (#231, #154) : contraste ≥ 5,5:1 ; --ok, --alerte et --accent restent pour les traits. */
   --ok-texte: #1e6b31;
   --alerte-texte: #8a4600;
+  --ko-texte: #a61e1e;            /* #306 : texte d'erreur sur --ko-doux, 6,5:1 (#c92a2a n'y donne que 4,8:1) */
   --accent-texte: #9a4a0c;
 
   /* Neutres */
@@ -99,6 +100,7 @@
     --ko-doux: #3a1d1f;
     --ok-texte: #63c27a;
     --alerte-texte: #f0b35a;
+    --ko-texte: #ff8787;
     --accent-texte: #f2a65a;
     --texte: #e8eaf2;
     --texte-doux: #a2a8bd;

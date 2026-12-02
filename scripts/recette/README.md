@@ -53,3 +53,9 @@ BASE_URL=http://127.0.0.1:<port du tunnel> VERSION=<SHA actif de boussole-dev-sy
   réel est une décision pédagogique humaine : à n'utiliser qu'avec l'accord du propriétaire.
 - Le code TOTP expire en 30 secondes : lancer la commande juste après l'avoir lu.
 - Joindre `rapport.md` et les captures à #217.
+
+## Poids et temps d'affichage de l'accueil (#306)
+
+`mesure-accueil.mjs` mesure l'accueil servi par le build de production en local (médiane de 5 passages, ordinateur
+et mobile) : octets transférés, requêtes, scripts, polices, FCP et LCP. Il refuse toute adresse non locale. Mode
+d'emploi en tête du script ; valeurs de référence dans `docs/refonte-306/ETAT-DES-LIEUX.md`.

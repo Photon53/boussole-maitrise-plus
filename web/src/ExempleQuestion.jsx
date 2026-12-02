@@ -6,6 +6,8 @@ const QUESTION = {
   niveau: "Seconde",
   enonce: "Développe l'expression $(x + 3)^2$.",
   choix: ["$x^2 + 9$", "$x^2 + 6x + 9$", "$x^2 + 3x + 9$", "$2x + 6$"],
+  // Nom accessible de chaque proposition (#306) : le libellé ne contient que la formule KaTeX, sans nom calculable (axe « label »).
+  choixLus: ["x au carré plus 9", "x au carré plus 6x plus 9", "x au carré plus 3x plus 9", "2x plus 6"],
   bonne: 1,
   correction:
     "On applique l'identité remarquable $(a + b)^2 = a^2 + 2ab + b^2$ avec $a = x$ et $b = 3$ :\n\n" +
@@ -35,19 +37,37 @@ export default function ExempleQuestion() {
           <span className="badge">{QUESTION.niveau}</span> <Maths texte={QUESTION.enonce} enLigne />
         </legend>
         <div className="exemple-choix">
-          {QUESTION.choix.map((texte, i) => (
-            <label key={texte} className={verifie && i === QUESTION.bonne ? "exemple-bonne" : undefined}>
-              <input
-                type="radio"
-                name="exemple"
-                value={i}
-                checked={choix === i}
-                disabled={verifie}
-                onChange={() => setChoix(i)}
-              />
-              <Maths texte={texte} enLigne />
-            </label>
-          ))}
+          {QUESTION.choix.map((texte, i) => {
+            // Issue #306 : après validation, la réponse choisie et la bonne réponse restent repérables, sans dépendre de la couleur.
+            const bonne = verifie && i === QUESTION.bonne;
+            const fausse = verifie && i === choix && !juste;
+            return (
+              <label key={texte} className={bonne ? "exemple-bonne" : fausse ? "exemple-fausse" : undefined}>
+                <input
+                  type="radio"
+                  name="exemple"
+                  value={i}
+                  checked={choix === i}
+                  disabled={verifie}
+                  aria-label={[QUESTION.choixLus[i], bonne && (choix === i ? "ta réponse, juste" : "bonne réponse"), fausse && "ta réponse"]
+                    .filter(Boolean)
+                    .join(", ")}
+                  onChange={() => setChoix(i)}
+                />
+                <Maths texte={texte} enLigne />
+                {bonne && (
+                  <span className="exemple-etiquette">
+                    <span aria-hidden="true">✓</span> {choix === i ? "Ta réponse, juste" : "Bonne réponse"}
+                  </span>
+                )}
+                {fausse && (
+                  <span className="exemple-etiquette">
+                    <span aria-hidden="true">✗</span> Ta réponse
+                  </span>
+                )}
+              </label>
+            );
+          })}
         </div>
       </fieldset>
 
@@ -63,11 +83,21 @@ export default function ExempleQuestion() {
         )}
       </div>
 
+      {verifie && (
+        <p className="exemple-suite">
+          Pour t'entraîner sur tout le programme et garder ta progression, connecte-toi avec le code remis par ton professeur.
+        </p>
+      )}
       <div className="actions">
         {verifie ? (
-          <button type="button" className="secondaire" onClick={recommencer}>
-            Réessayer
-          </button>
+          <>
+            <a className="bouton" href="/eleve">
+              J'ai mon code élève
+            </a>
+            <button type="button" className="secondaire" onClick={recommencer}>
+              Réessayer
+            </button>
+          </>
         ) : (
           <button type="submit" disabled={choix === null}>
             Vérifier ma réponse

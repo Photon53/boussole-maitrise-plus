@@ -29,7 +29,7 @@ h1, h2, .accueil h3, .profil h3, .app-entete h1, .logo, .chiffres-cles strong {
 .accueil-hero {
   position: relative; padding: 64px 0 48px;
 }
-/* Sections sombres consécutives : 1 px de recouvrement, pour qu'aucun liseré clair n'apparaisse entre elles. */
+/* Sections sombres : 1 px de recouvrement, pour qu'aucun liseré clair n'apparaisse au raccord avec l'en-tête. */
 .accueil-hero, .accueil-methode { clip-path: inset(-1px -100vmax); }
 .accueil-hero h1 { color: #ffffff; font-size: clamp(2.25rem, 6vw, 3.4rem); line-height: 1.05; max-width: 15ch; margin: 18px 0 20px; }
 .accueil-hero p { color: var(--sur-nuit-doux); }
@@ -49,21 +49,65 @@ h1, h2, .accueil h3, .profil h3, .app-entete h1, .logo, .chiffres-cles strong {
   box-shadow: 0 8px 24px rgb(242 166 90 / 22%);
 }
 .accueil-hero .bouton.bouton-principal:hover { background: #f5b877; border-color: #f5b877; color: var(--nord-texte); }
-.rose-des-vents { display: none; }
+/* Aperçu d'une séance (#306) : une fenêtre claire, comme l'espace de travail, posée sur le fond nuit.
+   Remplace la rose des vents ; données fictives, masqué aux lecteurs d'écran (la légende est lue). */
+.apercu-seance { margin: 36px 0 0; max-width: 460px; }
 @media (min-width: 900px) {
-  .accueil-hero { padding-right: 280px; }
-  .rose-des-vents {
-    display: block; position: absolute; right: 0; top: 56px; width: 250px; height: 250px; border-radius: 50%;
-    background: radial-gradient(circle, var(--nuit-claire) 0%, rgb(27 47 85 / 0%) 70%); /* lueur contenue dans la rose */
-  }
+  .accueil-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: center; }
+  .apercu-seance { margin: 0; justify-self: end; width: 100%; }
 }
+.apercu-fenetre {
+  background: var(--fond); color: var(--texte); border-radius: 18px; overflow: hidden; font-size: var(--t-s);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 35%), 0 0 0 1px rgb(255 255 255 / 8%);
+}
+.apercu-barre {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 18px; background: var(--surface); border-bottom: 1px solid var(--bordure);
+}
+.apercu-barre strong { display: block; font-size: var(--t-m); }
+.apercu-chapitre { display: block; font-size: var(--t-xs); font-weight: 600; color: var(--texte-doux); }
+.apercu-avancement {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  font-size: var(--t-xs); font-weight: 600; color: var(--texte-doux); white-space: nowrap;
+}
+.apercu-jauge { display: block; width: 110px; height: 8px; border-radius: 99px; background: var(--bordure); overflow: hidden; }
+.apercu-jauge > span { display: block; height: 100%; border-radius: inherit; background: var(--action); }
+.apercu-rail { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 12px 18px 0; }
+.apercu-rail li {
+  font-size: var(--t-xs); font-weight: 600; padding: 4px 10px; border-radius: 99px;
+  background: var(--surface-2); color: var(--texte-doux);
+}
+.apercu-rail li.fait { background: var(--ok-doux); color: var(--ok-texte); }
+.apercu-rail li.fait::before { content: "✓ "; }
+.apercu-rail li.actif { background: var(--primaire); color: var(--primaire-texte); }
+.apercu-corps { display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 18px; }
+.apercu-corps .apercu-jauge { width: 100%; }
+.accueil-hero .apercu-fenetre p { margin: 0; max-width: none; font-size: inherit; color: var(--texte); }
+.accueil-hero .apercu-fenetre .apercu-enonce { font-size: var(--t-m); font-weight: 600; }
+.apercu-formule { font-family: Georgia, "Times New Roman", serif; white-space: nowrap; }
+.apercu-option {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 12px;
+  border: 1.5px solid var(--bordure); background: var(--surface); color: var(--texte-doux);
+}
+.apercu-option.juste { border-color: var(--ok); background: var(--ok-doux); color: var(--texte); }
+.apercu-lettre {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+  font-weight: 700; background: var(--surface-2); color: var(--primaire);
+}
+.apercu-option.juste .apercu-lettre { background: var(--ok); color: #ffffff; }
+.apercu-etiquette { margin-left: auto; font-size: var(--t-xs); font-weight: 700; color: var(--ok-texte); white-space: nowrap; }
+.accueil-hero .apercu-fenetre .apercu-verdict { background: var(--ok-doux); color: var(--ok-texte); border-radius: 10px; padding: 10px 12px; font-weight: 600; }
+.apercu-maitrise { display: flex; justify-content: space-between; font-size: var(--t-xs); font-weight: 600; color: var(--texte-doux); }
+.apercu-maitrise strong { color: var(--primaire); }
+.accueil-hero figcaption { margin-top: 12px; text-align: center; font-size: var(--t-s); color: var(--sur-nuit-doux); }
 @media (max-width: 560px) {
   .accueil-hero { padding: 40px 0 32px; }
   .accueil-hero .actions .bouton { flex: 1 1 100%; }
 }
 
-.accueil > .accueil-hero { margin-bottom: 0; }
-.accueil > .accueil-methode { padding: 8px 0 56px; margin-bottom: 48px; }
+.accueil > .accueil-hero { margin-bottom: 48px; }
+/* Depuis #306, la méthode suit l'essai et les profils : bande sombre autonome, plus collée à l'accueil. */
+.accueil > .accueil-methode { padding: 40px 0 56px; margin: 48px 0; }
 .accueil-methode h2 { color: #ffffff; margin-top: 0; }
 .accueil-methode a { color: var(--lien-nuit); font-weight: 600; }
 .accueil-methode a:hover { color: #ffffff; }
