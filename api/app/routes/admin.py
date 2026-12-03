@@ -1083,8 +1083,9 @@ def regler_domaine(code: str, corps: DomaineEdition, admin: AdminCourant, sessio
 
 @router.get("/journal", response_model=PageJournal)
 def lire_journal(
-    _: AdminCourant,
+    admin: AdminAssociation,
     session: SessionDB,
+    structure: FiltreStructure,
     objet: str | None = None,
     action: str | None = None,
     admin_id: int | None = None,
@@ -1097,6 +1098,10 @@ def lire_journal(
         filtres.append(models.JournalAdmin.action == action)
     if admin_id is not None:
         filtres.append(models.JournalAdmin.admin_id == admin_id)
+    # Issue #288 : l'administrateur d'association ne lit que les actions rattachées à ses associations.
+    codes = structures.restreindre(structures.perimetre_gestion(admin, [structures.ADMIN_ASSOCIATION]), structure)
+    if codes is not None:
+        filtres.append(models.JournalAdmin.structure_code.in_(codes))
     total = session.scalar(select(func.count(models.JournalAdmin.id)).where(*filtres))
     lignes = session.scalars(
         select(models.JournalAdmin)
@@ -1110,7 +1115,7 @@ def lire_journal(
         elements=[
             EntreeJournal(
                 id=j.id, le=j.le, admin=j.admin.nom if j.admin else None, action=j.action, objet=j.objet,
-                objet_id=j.objet_id, avant=j.avant, apres=j.apres,
+                objet_id=j.objet_id, avant=j.avant, apres=j.apres, structure_code=j.structure_code,
             )
             for j in lignes
         ],
@@ -1118,10 +1123,12 @@ def lire_journal(
 
 
 @router.get("/statistiques", response_model=Statistiques)
-def lire_statistiques(_: AdminCourant, session: SessionDB, periode: int = 30) -> Statistiques:
+def lire_statistiques(admin: AdminAssociation, session: SessionDB, structure: FiltreStructure, periode: int = 30) -> Statistiques:
+    """Tableau de bord ; l'administrateur d'association ne voit que ses associations (#288), le gestionnaire rien."""
     if periode not in statistiques.PERIODES:
         raise HTTPException(422, f"Période possible : {', '.join(map(str, statistiques.PERIODES))} jours.")
-    return statistiques.calculer(session, periode, maintenant=datetime.now(UTC))
+    codes = structures.restreindre(structures.perimetre_gestion(admin, [structures.ADMIN_ASSOCIATION]), structure)
+    return statistiques.calculer(session, periode, maintenant=datetime.now(UTC), structures=codes)
 
 
 # --- Recherche globale (CDC V2, EA.1) ------------------------------------------------------------------
@@ -1134,10 +1141,13 @@ def _vers(page: str, **params) -> str:
 
 
 @router.get("/recherche", response_model=list[ResultatRecherche])
-def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: str = "") -> list[ResultatRecherche]:
+def recherche(
+    _: AdminCourant, session: SessionDB, domaine: FiltreDomaine, structure: FiltreStructure, q: str = ""
+) -> list[ResultatRecherche]:
     """Comptes, familles, élèves, classes, groupes et contenus dont le nom, l'e-mail, le code ou le titre contient `q`.
 
     Les familles ne sortent qu'à partir de 3 caractères de leur e-mail, comme dans leur écran (EA.8).
+    `structure` (#288) : comptes, familles, élèves, classes et groupes de cette association ; contenus communs.
     """
     q = " ".join(q.split()).lower()
     if len(q) < 2:
@@ -1152,6 +1162,8 @@ def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: st
     )
     if domaine:
         requete = requete.where(models.Enseignant.habilitations.any(models.Habilitation.domaine_code == domaine))
+    if structure:
+        requete = requete.where(models.Enseignant.appartenances.any(models.MembreStructure.structure_code == structure))
     for e in session.scalars(requete.order_by(models.Enseignant.nom).limit(PAR_TYPE)):
         trouves.append(ResultatRecherche(type="Équipe", libelle=e.nom, detail=e.email, vers=_vers("professeurs", q=e.email)))
 
@@ -1161,12 +1173,16 @@ def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: st
             requete = requete.where(
                 models.Parent.enfants.any(models.Eleve.classe.has(models.Classe.domaine_code == domaine))
             )
+        if structure:
+            requete = requete.where(structures.parent_dans({structure}))
         for p in session.scalars(requete.order_by(models.Parent.email).limit(PAR_TYPE)):
             enfants = ", ".join(sorted(e.prenom for e in p.enfants)) or "aucun enfant rattaché"
             trouves.append(ResultatRecherche(type="Famille", libelle=p.email, detail=enfants, vers=_vers("familles", q=p.email)))
 
     if maths:
         filtre_classe = [models.Classe.domaine_code == domaine] if domaine else []
+        if structure:
+            filtre_classe.append(models.Classe.structure_code == structure)
         requete = (
             select(models.Eleve).join(models.Classe)
             .where(or_(func.lower(models.Eleve.prenom).like(motif), func.lower(models.Eleve.identifiant).like(motif)))
@@ -1206,6 +1222,8 @@ def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: st
         requete = select(models.GroupeAnglais).where(func.lower(models.GroupeAnglais.nom).like(motif))
         if domaine:
             requete = requete.where(models.GroupeAnglais.domaine_code == domaine)
+        if structure:
+            requete = requete.where(models.GroupeAnglais.structure_code == structure)
         for g in session.scalars(requete.order_by(models.GroupeAnglais.nom).limit(PAR_TYPE)):
             trouves.append(ResultatRecherche(
                 type="Groupe d'anglais", libelle=g.nom, detail=f"{g.niveau} · {g.enseignant.nom}", vers=_vers("anglais"),
@@ -1218,6 +1236,8 @@ def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: st
         )
         if domaine:
             requete = requete.where(models.GroupeAnglais.domaine_code == domaine)
+        if structure:
+            requete = requete.where(models.GroupeAnglais.structure_code == structure)
         for e in session.scalars(requete.order_by(models.EleveAnglais.prenom).limit(PAR_TYPE)):
             trouves.append(ResultatRecherche(
                 type="Élève d'anglais", libelle=e.prenom, detail=e.groupe.nom, vers=_vers("anglais"),

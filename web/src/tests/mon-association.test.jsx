@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { avecDomaine, fixerAssociation } from "../admin/BandeauAdmin.jsx";
 import { estRestreint, pagesPermises } from "../admin/EspaceAdmin.jsx";
+import Journal from "../admin/Journal.jsx";
 import MonAssociation from "../admin/MonAssociation.jsx";
 import { fausseApi } from "./setup.js";
 
@@ -25,7 +26,7 @@ describe("pages de l'administration selon le rôle (#288)", () => {
   it("un gestionnaire ou un administrateur d'association n'a que « Mon association »", () => {
     expect(estRestreint(["association.eleves"])).toBe(true);
     expect(libelles(["association.eleves"])).toEqual(["Mon association"]);
-    expect(libelles(["association.gerer", "association.eleves"])).toEqual(["Mon association"]);
+    expect(libelles(["association.gerer", "association.eleves"])).toEqual(["Mon association", "Tableau de bord", "Journal"]);
     // Aussi professeurs : leurs droits de lecture du contenu ne leur ouvrent pas les écrans du super administrateur.
     expect(libelles(["association.eleves", "contenu.lire", "contenu.soumettre", "pilotage.domaine"])).toEqual(["Mon association"]);
   });
@@ -114,5 +115,19 @@ describe("Mon association (#288)", () => {
     const ligne = (await screen.findByText("Mme Gestion")).closest("tr");
     expect(ligne).toHaveTextContent("Professeur, Gestionnaire");
     expect(within(ligne).queryByRole("button")).not.toBeInTheDocument();
+  });
+});
+
+describe("journal par association (#288)", () => {
+  it("lit le journal de l'association choisie dans le bandeau", async () => {
+    fixerAssociation("asso-b");
+    const appels = fausseApi({
+      "GET /admin/journal?page=1&structure=asso-b": {
+        json: { total: 1, elements: [{ id: 1, le: "2026-12-03T10:00:00Z", admin: "Recette admin", action: "creer", objet: "enseignant", objet_id: 4, avant: null, apres: null, structure_code: "asso-b" }] },
+      },
+    });
+    render(<Journal jeton="j" onExpire={vi.fn()} />);
+    expect(await screen.findByText("Recette admin")).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toEqual(["GET /admin/journal?page=1&structure=asso-b"]);
   });
 });

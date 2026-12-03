@@ -8,6 +8,9 @@ import { naviguer } from "../navigation.js";
 // Les routes qui ne la connaissent pas l'ignorent ; celles qui filtrent par association la vérifient côté serveur.
 let associationChoisie = "";
 
+/** Rôle restreint (#288) : administrateur d'association ou gestionnaire, sans les droits du super administrateur. */
+export const estRestreint = (permissions) => Boolean(permissions?.includes("association.eleves") && !permissions.includes("configuration"));
+
 /** Fixe l'association du bandeau (vide : toutes celles du compte). */
 export function fixerAssociation(code) {
   associationChoisie = code || "";
@@ -55,6 +58,7 @@ export default function BandeauAdmin({
     const minuterie = setTimeout(() => {
       const params = new URLSearchParams({ q });
       if (domaine) params.set("domaine", domaine);
+      ajouterAssociation(params); // Issue #288 : recherche limitée à l'association choisie
       appeler(`/admin/recherche?${params}`).then(
         (r) => {
           setResultats(r);

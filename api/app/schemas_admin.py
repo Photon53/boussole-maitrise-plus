@@ -493,6 +493,7 @@ class EntreeJournal(BaseModel):
     objet_id: int | None
     avant: dict | None
     apres: dict | None
+    structure_code: str | None = None  # Issue #288
 
 
 class PageJournal(BaseModel):

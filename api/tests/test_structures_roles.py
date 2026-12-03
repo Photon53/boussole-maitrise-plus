@@ -146,7 +146,7 @@ class TestIsolation:
         assert any(f.startswith("Zoé") for f in client.get(f"/admin/parents/{monde['parent_b']}", headers=sup).json()["famille"])
 
     @pytest.mark.parametrize("methode,route", [
-        ("get", "/admin/statistiques"), ("get", "/admin/journal"), ("get", "/admin/domaines"), ("get", "/admin/recherche?q=lina"),
+        ("get", "/admin/domaines-interdits"), ("get", "/admin/domaines"), ("get", "/admin/recherche?q=lina"),
         ("post", "/admin/structures"), ("get", "/admin/eleves/1/export"), ("delete", "/admin/eleves/1"),
         ("get", "/admin/classes-pilotes"), ("post", "/admin/import/professeurs"),
     ])

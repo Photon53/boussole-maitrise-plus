@@ -6,7 +6,7 @@ import { CadreApplication, EntetePage } from "../ui/Cadre.jsx";
 import Icone, { Logo } from "../ui/Icone.jsx";
 import AccueilDemandes from "./AccueilDemandes.jsx";
 import AnglaisAdmin from "./AnglaisAdmin.jsx";
-import BandeauAdmin, { fixerAssociation, libelleDomaine } from "./BandeauAdmin.jsx";
+import BandeauAdmin, { estRestreint, fixerAssociation, libelleDomaine } from "./BandeauAdmin.jsx";
 import Configuration from "./Configuration.jsx";
 import Contenu from "./Contenu.jsx";
 import Eleves from "./Eleves.jsx";
@@ -44,6 +44,10 @@ const PAGES = [
   // Issue #288 : administrateur d'association et gestionnaire (`restreint`) : un écran bâti sur leurs seules routes.
   // Le super administrateur garde les écrans complets ci-dessous, filtrés par le sélecteur « Association ».
   { groupe: "Comptes", vers: "/admin/association", libelle: "Mon association", icone: "classes", Page: MonAssociation, permission: "association.eleves", restreint: true },
+  // Tableau de bord et journal de ses associations : administrateur d'association seulement (l'API limite et refuse
+  // le gestionnaire).
+  { groupe: "Pilotage", vers: "/admin/association/tableau", libelle: "Tableau de bord", icone: "tableau", Page: TableauDeBord, permission: "association.gerer", restreint: true },
+  { groupe: "Pilotage", vers: "/admin/association/journal", libelle: "Journal", icone: "journal", Page: Journal, permission: "association.gerer", restreint: true },
   { groupe: "Pilotage", vers: "/admin", libelle: "Tableau de bord", icone: "tableau", Page: TableauDeBord, permission: "pilotage.global" },
   { groupe: "Pilotage", vers: "/admin/journal", libelle: "Journal", icone: "journal", Page: Journal, permission: "pilotage.global" },
   { groupe: "Pilotage", vers: "/admin/remarques", libelle: "Remarques", icone: "crayon", Page: RemarquesAdmin, permission: "pilotage.global" },
@@ -76,8 +80,7 @@ function horsMatiere(page, domaine, domaines) {
   return Boolean(matieres.length && choisi && !matieres.includes(choisi.matiere));
 }
 
-/** Rôle restreint (#288) : administrateur d'association ou gestionnaire, sans les droits du super administrateur. */
-export const estRestreint = (permissions) => Boolean(permissions?.includes("association.eleves") && !permissions.includes("configuration"));
+export { estRestreint };
 
 /** Pages permises : toutes tant que /admin/moi n'a pas répondu (l'API refuse de toute façon ce qui n'est pas permis).
  * Les pages `restreint` ne servent qu'aux rôles restreints, et ces rôles n'ont qu'elles : leurs autres permissions

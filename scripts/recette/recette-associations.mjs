@@ -181,11 +181,11 @@ async function recette() {
 
     // 2. Administrateur d'association --------------------------------------------------------------------------
     const adm = await connecterAdministration(navigateur, ctx.admin.email, MDP);
-    await etape("admin-association", "Ne voit que « Mon association », sans recherche globale", async () => {
+    await etape("admin-association", "Menu réduit à son association (Mon association, Tableau de bord, Journal), sans recherche globale", async () => {
       await visible(adm.getByRole("heading", { name: NOM_ASSO }));
       const liens = await menu(adm).getByRole("link").allTextContents();
       verifier(liens.some((l) => l.includes("Mon association")), `menu : ${liens.join(", ")}`);
-      const autres = liens.filter((l) => l.trim() && !/Mon association|Espace professeur|Se déconnecter|^Boussole (Éducation|Maîtrise)/.test(l.trim()));
+      const autres = liens.filter((l) => l.trim() && !/Mon association|Tableau de bord|Journal|Espace professeur|Se déconnecter|^Boussole (Éducation|Maîtrise)/.test(l.trim()));
       verifier(autres.length === 0, `menu trop large : ${autres.join(", ")}`);
       verifier((await adm.getByLabel("Recherche globale").count()) === 0, "la recherche globale est affichée");
     }, { page: adm });
@@ -206,13 +206,17 @@ async function recette() {
         ["/admin/classes?structure=principale", 404],
         [`/admin/classes/${ctx.classeDepart.id}`, 404],
         [`/admin/classes/${ctx.classeDepart.id}/eleves`, 404],
-        ["/admin/statistiques", 403],
-        ["/admin/journal", 403],
+        ["/admin/statistiques?structure=principale", 404],
+        ["/admin/journal?structure=principale", 404],
         ["/admin/recherche?q=lina", 403],
       ]) {
         const r = await api(chemin, { jeton });
         if (r.status !== attendu) refus.push(`${chemin} → ${r.status} (attendu ${attendu})`);
       }
+      const journal = (await apiOk("/admin/journal", { jeton })).elements;
+      verifier(journal.length > 0 && journal.every((e) => e.structure_code === ASSO), "journal hors de l'association");
+      const stats = await apiOk("/admin/statistiques", { jeton });
+      verifier(stats.repartition.every((r) => r.classes <= 2), "statistiques hors de l'association");
       const classes = await apiOk("/admin/classes", { jeton });
       verifier(classes.every((c) => c.structure_code === ASSO), "une classe d'une autre association est listée");
       verifier(refus.length === 0, refus.join(" ; "));
