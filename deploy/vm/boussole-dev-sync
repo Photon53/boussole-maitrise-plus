@@ -73,8 +73,12 @@ attention() { journal ATTENTION "$@"; }
 erreur()    { journal ERREUR "$@"; }
 refus()     { journal REFUS "$@"; exit 3; }
 
-RESTAURATION=""; CONTROLE=""
+RESTAURATION=""; CONTROLE=""; VERROUILLE=""
+# Identifiants du registre (jeton du compte de la VM) écrits par « docker login » : effacés dès la fin des
+# téléchargements et à la sortie. Seulement par le cycle qui tient le verrou : jamais sous un cycle concurrent (#312).
+oublier_registre() { [[ -n "$VERROUILLE" ]] && rm -f -- "$ETAT/docker/config.json"; return 0; }
 nettoyer() {
+  oublier_registre
   if [[ "$CONTROLE" == boussole-controle-web-* ]]; then $DOCKER rm -f "$CONTROLE" >/dev/null 2>&1 || true; fi
   if [[ "$RESTAURATION" == boussole-restauration-* ]]; then   # jamais un conteneur ou volume du projet
     $DOCKER rm -f "$RESTAURATION" >/dev/null 2>&1 || true
@@ -83,6 +87,9 @@ nettoyer() {
   [[ -n "$TRAVAIL" && -d "$TRAVAIL" ]] && rm -rf -- "$TRAVAIL"; return 0
 }
 trap nettoyer EXIT
+# Signaux interceptables : sortie explicite (codes 128 + n), donc passage par nettoyer, quel que soit le shell.
+# SIGKILL ne s'intercepte pas : ses résidus sont purgés au lancement suivant (purger_residus, #312).
+trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
 # Toute commande en échec non traitée est journalisée (le texte de la commande, jamais ses valeurs).
 trap 'journal ERREUR "Commande en échec (ligne $LINENO) : $BASH_COMMAND"' ERR
 
@@ -138,11 +145,12 @@ conserver_sortie() {   # conserver_sortie <fichier capturé> <nom> [contexte] : 
 # changement d'étape de en-cours.json (donc par l'étape interrompue, jamais par un cycle plus ancien) est conservée.
 conserver_sortie_interrompue() {   # conserver_sortie_interrompue <étape>
   local fichier="" f
-  case "$1" in migration) fichier=migration.txt ;; import) fichier=import.txt ;; controles|exposition) fichier=up.txt ;; *) return 0 ;; esac
+  case "$1" in migration) fichier=migration.txt ;; import) fichier=import.txt ;; controles|exposition) fichier=up.txt ;; *) purger_travail_ancien; return 0 ;; esac
   f="$(find "$ETAT" -maxdepth 2 -path "$ETAT/travail.*/$fichier" ! -path "$TRAVAIL/*" -newer "$ETAT/en-cours.json" -printf '%T@ %p\n' 2>/dev/null \
     | sort -rn | head -1 | cut -d' ' -f2-)" || true
-  [[ -n "$f" ]] || { attention "Aucune sortie de l'étape « $1 » retrouvée pour le cycle interrompu"; return 0; }
+  [[ -n "$f" ]] || { attention "Aucune sortie de l'étape « $1 » retrouvée pour le cycle interrompu"; purger_travail_ancien; return 0; }
   conserver_sortie "$f" "$1" "sortie partielle de l'étape « $1 » (cycle interrompu)"
+  purger_travail_ancien   # sortie partielle conservée (masquée) : la copie brute et son dossier ne servent plus (#312)
 }
 
 # --- JSON (python3 est présent sur Ubuntu) -----------------------------------------------------------------
@@ -177,7 +185,7 @@ jeton() {   # jeton du compte de la VM ; transmis à curl par un fichier d'en-t�
   JETON="$(curl -fsS --connect-timeout 5 --max-time 15 -H 'Metadata-Flavor: Google' \
     "$METADATA_URL/computeMetadata/v1/instance/service-accounts/default/token" \
     | python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')" || { erreur "Jeton du compte de la VM indisponible"; return 1; }
-  printf 'Authorization: Bearer %s\n' "$JETON" > "$TRAVAIL/entete"
+  ( umask 077; printf 'Authorization: Bearer %s\n' "$JETON" > "$TRAVAIL/entete" ) && chmod 600 "$TRAVAIL/entete"
 }
 encode() { python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$1"; }
 gcs() {   # gcs <sortie> <méthode> <url> [args curl] : affiche le code HTTP (000 si réseau)
@@ -262,13 +270,15 @@ manifeste_charger() {   # manifeste_charger <sha> : M_* ; refuse tout manifeste 
 images_tirer() {   # préchargement par digest, sans interruption de service
   local hote="${REGISTRY%%/*}" ref
   jeton || return 1
-  mkdir -p "$ETAT/docker"
+  mkdir -p "$ETAT/docker"; chmod 700 "$ETAT/docker"
   printf '%s' "$JETON" | DOCKER_CONFIG="$ETAT/docker" $DOCKER login -u oauth2accesstoken --password-stdin "https://$hote" >/dev/null 2>&1 \
-    || { erreur "Connexion au registre $hote refusée"; return 1; }
+    || { oublier_registre; erreur "Connexion au registre $hote refusée"; return 1; }
+  [[ ! -f "$ETAT/docker/config.json" ]] || chmod 600 "$ETAT/docker/config.json"
   for ref in "$M_API" "$M_WEB"; do
-    DOCKER_CONFIG="$ETAT/docker" $DOCKER pull -q "$ref" >/dev/null 2>&1 || { erreur "Téléchargement impossible : $ref"; return 1; }
-    image_porte_digest "$ref" "$ref" || { erreur "Digest non vérifié après téléchargement : $ref"; return 1; }
+    DOCKER_CONFIG="$ETAT/docker" $DOCKER pull -q "$ref" >/dev/null 2>&1 || { oublier_registre; erreur "Téléchargement impossible : $ref"; return 1; }
+    image_porte_digest "$ref" "$ref" || { oublier_registre; erreur "Digest non vérifié après téléchargement : $ref"; return 1; }
   done
+  oublier_registre
 }
 disque_ok() {
   local libre; libre="$(df -BG --output=avail "$ETAT" | tail -1 | tr -dc '0-9')"
@@ -539,7 +549,26 @@ deployer() {   # deployer <sha> <normal|version>
 }
 
 # --- Commandes ---------------------------------------------------------------------------------------------
-verrouiller() { exec 9>"$VERROU"; flock -n 9 || { info "Synchronisation déjà en cours : rien à faire"; exit 0; }; }
+verrouiller() {
+  exec 9>"$VERROU"; flock -n 9 || { info "Synchronisation déjà en cours : rien à faire"; exit 0; }
+  VERROUILLE=1; purger_residus
+}
+# Résidus d'un cycle tué sans nettoyage (SIGKILL, délai systemd, arrêt de la VM) : sous le verrou seulement, donc
+# jamais le dossier d'un cycle en cours. Jeton (entete, identifiants du registre) supprimé tout de suite ; anciens
+# dossiers de travail supprimés, sauf tant qu'un cycle interrompu doit encore y relire sa sortie partielle
+# (conserver_sortie_interrompue, qui les purge ensuite). Ni noms ni contenus journalisés (#312).
+purger_residus() {
+  local d n=0
+  for d in "$ETAT"/travail.*; do
+    [[ -d "$d" && "$d" != "$TRAVAIL" ]] || continue
+    rm -f -- "$d/entete"; n=$((n + 1))
+    [[ -f "$ETAT/en-cours.json" ]] || rm -rf -- "$d"
+  done
+  oublier_registre
+  (( n == 0 )) || info "Résidus d'un cycle interrompu purgés ($n dossier(s) de travail ; jeton supprimé)"
+  return 0
+}
+purger_travail_ancien() { local d; for d in "$ETAT"/travail.*; do [[ -d "$d" && "$d" != "$TRAVAIL" ]] && rm -rf -- "$d"; done; return 0; }
 preparer() {
   [[ $EUID -eq 0 || "${BOUSSOLE_SYNC_TEST:-}" == 1 ]] || { echo "À lancer en root (sudo)"; exit 3; }
   [[ -n "$BUCKET" && -n "$REGISTRY" ]] || refus "Configuration absente ou incomplète : $CONFIG (BUCKET, REGISTRY)"

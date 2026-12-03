@@ -148,10 +148,11 @@ if [[ -z "${BANC_BLOC:-}" ]]; then
     '[[ -s "$T/toutes-requetes.log" ]] && ! grep -qE "^GET /storage/v1/b/[^/]+/o(\?| )" "$T/toutes-requetes.log"'
   CODE=0; verif "Tous scénarios : toutes les requêtes GCS portent le jeton" 0 "" \
     '! grep -E "^(GET|POST) /(upload/)?storage" "$T/toutes-requetes.log" | grep -q "auth=non"'
-  # Journaux de tous les blocs ; état final de chaque bloc, hors dossiers de travail « travail.* » laissés par les
-  # interruptions brutales simulées (l'ancien contrôle séquentiel ne regardait que le dernier environnement).
-  CODE=0; verif "Ni jeton ni secret dans les journaux (tous blocs) ni dans l'état" 0 "" \
-    '[[ -n "$(ls "$R"/*/journal.log 2>/dev/null)" ]] && ! grep -rqE --exclude-dir="travail.*" "faux-jeton|secret-de-test|mdp-de-test" "$R"/*/journal.log "$R"/*/etat'
+  # Journaux et état final de tous les blocs, dossiers de travail compris (purgés depuis #312) ; jeton en clair ou
+  # sous la forme base64 des identifiants du registre ; aucun config.json du registre laissé.
+  B64="$(printf 'oauth2accesstoken:faux-jeton-de-test' | base64)"
+  CODE=0; verif "Ni jeton ni secret dans les journaux ni dans l'état (tous blocs)" 0 "" \
+    '[[ -n "$(ls "$R"/*/journal.log 2>/dev/null)" ]] && ! grep -rqE "faux-jeton|$B64|secret-de-test|mdp-de-test" "$R"/*/journal.log "$R"/*/etat && ! ls "$R"/*/etat/docker/config.json >/dev/null 2>&1'
   if [[ $EUID -ne 0 ]]; then
     CODE=0; env -i PATH="$PATH" bash "$SYNC" --etat > "$T/sortie" 2>&1 || CODE=$?
     verif "Hors banc de test : exécution refusée sans root" 3 "À lancer en root"
@@ -570,6 +571,63 @@ json.dump(m, open(sys.argv[1], "w"))
 PY
 marquer; sync --appliquer
 verif "Image hors du registre DEV refusée avant tout arrêt" 1 "hors du registre DEV" '! appels_depuis | grep -qE "^(stop|pull)"'
+fi
+
+if bloc_suivant; then
+# ===================================================================================================================
+echo "== Jeton : nettoyage à la sortie normale (#312)"
+initialiser
+publier v1 "$META_0031"; pointer v1
+sync --adopter; sync --appliquer
+publier j1 "$META_0031"; pointer j1
+marquer; sync --appliquer
+verif "Sortie normale après téléchargement : ni dossier de travail ni identifiants du registre" 0 "ACTIVE" \
+  'appels_depuis | grep -q "^login " && ! ls -d "$E/etat"/travail.* >/dev/null 2>&1 && [[ ! -e "$E/etat/docker/config.json" ]]'
+fi
+if bloc_suivant; then
+# ===================================================================================================================
+echo "== Jeton : arrêt brutal (SIGKILL) pendant le téléchargement, puis lancement suivant (#312)"
+initialiser
+publier v1 "$META_0031"; pointer v1
+sync --adopter; sync --appliquer
+publier j2 "$META_0031"; pointer j2
+etat_py "e['tuer_si'] = 'pull -q'"
+sync --appliquer
+RESIDU="$(ls -d "$E/etat"/travail.* 2>/dev/null | head -1)"
+verif "SIGKILL : résidus présents (non interceptable), permissions restrictives" 137 "" \
+  '[[ -n "$RESIDU" && "$(stat -c %a "$RESIDU")" == 700 && "$(stat -c %a "$RESIDU/entete")" == 600 && "$(stat -c %a "$E/etat")" == 700 ]] && [[ "$(stat -c %a "$E/etat/docker")" == 700 && "$(stat -c %a "$E/etat/docker/config.json")" == 600 ]]'
+sync --appliquer
+verif "Lancement suivant : jeton et identifiants du registre purgés, dossier de travail supprimé" 0 "Résidus d'un cycle interrompu purgés" \
+  '[[ ! -e "$RESIDU" && ! -e "$E/etat/docker/config.json" ]] && ! ls -d "$E/etat"/travail.* >/dev/null 2>&1 && [[ "$(jv "$E/etat/active.json" sha)" == "$SHA_j2" ]]'
+verif "Purge : ni jeton ni nom de dossier dans le journal" 0 "" \
+  '! grep -qE "faux-jeton|$(printf "oauth2accesstoken:faux-jeton-de-test" | base64)|travail\." "$E/journal.log"'
+fi
+if bloc_suivant; then
+# ===================================================================================================================
+echo "== Jeton : arrêt demandé (SIGTERM) pendant le téléchargement (#312)"
+initialiser
+publier v1 "$META_0031"; pointer v1
+sync --adopter; sync --appliquer
+publier j3 "$META_0031"; pointer j3
+etat_py "e['tuer_si'] = 'pull -q'" "e['signal_tuer'] = 'TERM'"
+sync --appliquer
+verif "SIGTERM : sortie 143, dossier de travail et identifiants du registre supprimés à la sortie" 143 "" \
+  '! ls -d "$E/etat"/travail.* >/dev/null 2>&1 && [[ ! -e "$E/etat/docker/config.json" ]] && [[ "$(jv "$E/etat/active.json" sha)" == "$SHA_v1" ]]'
+fi
+if bloc_suivant; then
+# ===================================================================================================================
+echo "== Jeton : la purge ne touche jamais le dossier d'un cycle concurrent (#312)"
+initialiser
+publier v1 "$META_0031"; pointer v1
+sync --adopter; sync --appliquer
+mkdir -m 700 "$E/etat/travail.concurrent"; printf 'Authorization: Bearer x\n' > "$E/etat/travail.concurrent/entete"
+( exec 8>"$E/verrou"; flock 8; exec sleep 30 ) & TENEUR=$!   # un seul processus tient le verrou
+for _ in $(seq 50); do flock -n "$E/verrou" true 2>/dev/null || break; sleep 0.1; done
+sync --appliquer
+verif "Verrou tenu par un autre cycle : rien purgé" 0 "déjà en cours" '[[ -f "$E/etat/travail.concurrent/entete" ]]'
+kill "$TENEUR" 2>/dev/null; wait "$TENEUR" 2>/dev/null
+sync --appliquer
+verif "Verrou libéré : résidu du cycle concurrent arrêté purgé" 0 "Résidus d'un cycle interrompu purgés" '[[ ! -e "$E/etat/travail.concurrent" ]]'
 fi
 
 # --- Bilan du bloc, lu par le pilote : compte, requêtes GCS, journal et état du dernier environnement (#309) ----------
