@@ -99,6 +99,7 @@ describe("exercice de français", () => {
     expect(premier).toHaveFocus();
     expect(screen.getByText("Les enfants jouent dans la cour.").closest("p")).toHaveClass("phrase-exercice");
     await userEvent.click(screen.getByRole("button", { name: /la cour/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Valider ma réponse" })); // #306 : choisir puis valider
     expect((await screen.findByText("Ta réponse", { selector: ".badge" })).closest("li")).toHaveTextContent("B) la cour");
     expect(screen.getByText("Bonne réponse").closest("li")).toHaveTextContent("A) Les enfants");
   });

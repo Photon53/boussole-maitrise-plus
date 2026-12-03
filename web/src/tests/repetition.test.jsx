@@ -20,7 +20,7 @@ describe("banque épuisée", () => {
     expect(await screen.findByText(/Tu as réussi toutes les questions/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Réviser les questions réussies" }));
     expect(await screen.findByText("Calculer 2 + 2.")).toBeInTheDocument();
-    expect(appels.at(-1).cle).toBe("GET /seances/3/question?revision=true");
+    expect(appels.filter((a) => a.cle !== "GET /eleves/moi/progression").at(-1).cle).toBe("GET /seances/3/question?revision=true");
   });
 
   it("aucune question : pas de bouton de révision", async () => {
