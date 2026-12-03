@@ -4,7 +4,7 @@ import { useApi } from "../enseignant/useApi.js";
 import { Modale, Pagination, Vide, exporterCsv, formaterDate } from "../ui/Cadre.jsx";
 import Icone from "../ui/Icone.jsx";
 import { BarreSelection, CaseLigne, CaseTout, ConfirmationSuppression, useSelection } from "../ui/Selection.jsx";
-import { avecDomaine, parametre } from "./BandeauAdmin.jsx";
+import { ajouterAssociation, avecDomaine, parametre } from "./BandeauAdmin.jsx";
 import { LIBELLES_PARCOURS, NIVEAUX, PARCOURS_PAR_NIVEAU, domaineMaths } from "../parcours.js";
 import ChoixAssociation, { associationsDuProfesseur } from "../ui/ChoixAssociation.jsx";
 import { GererClasse, parcoursCourt } from "./GestionClasses.jsx";
@@ -53,6 +53,7 @@ function ListeEleves({ jeton, onExpire, domaine }) {
     const params = new URLSearchParams({ page: String(page) });
     if (recherche.trim()) params.set("q", recherche.trim());
     if (domaine) params.set("domaine", domaine);
+    ajouterAssociation(params);
     return appeler(`/admin/eleves?${params}`).then(setDonnees, () => {});
   }, [appeler, page, recherche, domaine]);
 
