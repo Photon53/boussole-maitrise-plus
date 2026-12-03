@@ -73,7 +73,7 @@ RECETTE=recette-associations bash scripts/recette/pile-locale.sh [dossier-du-rap
 
 | Rôle | Ce qui est vérifié |
 |---|---|
-| Super administrateur | Nomme un gestionnaire depuis « Associations et établissements » ; le sélecteur « Association » filtre « Élèves et classes » |
+| Super administrateur | Nomme un gestionnaire depuis « Associations et établissements » (« Équipe et rôles ») ; le sélecteur « Association » filtre « Élèves et classes » |
 | Administrateur d'association | Menu réduit à « Mon association », sans recherche globale ; crée un professeur dans son association ; isolation par l'API (404 sur l'association de départ, 403 sur statistiques, journal et recherche) |
 | Gestionnaire | Pas d'onglet Équipe ; ouvre une famille et inscrit l'enfant dans la classe ; donne un nouveau code |
 | Professeur | Retrouve sa classe et l'élève inscrit par le gestionnaire |

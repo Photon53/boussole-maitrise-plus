@@ -135,3 +135,74 @@ describe("structures (#294) : matières et niveaux (#296)", () => {
     expect(vers(["association.gerer", "association.eleves", "comptes.gerer"])).not.toContain("/admin/structures");
   });
 });
+
+// Issue #313 — Nommer un administrateur d'association ou un gestionnaire depuis l'écran (Claude)
+describe("équipe et rôles d'une structure (#313)", () => {
+  const membre = (id, nom, roles, extra = {}) => ({
+    id, nom, email: `${id}@x.test`, role: "enseignant", actif: true,
+    appartenances: roles.map((role) => ({ structure: "college-jean-moulin", role })), ...extra,
+  });
+  const EQUIPE = [
+    membre(1, "Mme Admin", ["professeur"], { role: "admin" }),
+    membre(2, "M. Prof", ["professeur"]),
+    membre(3, "Mme Gest", ["professeur", "gestionnaire"]),
+    membre(4, "M. Parti", ["professeur"], { actif: false }),
+  ];
+  const ouvrir = async () => {
+    const ligne = (await screen.findByText("Collège Jean-Moulin")).closest("tr");
+    await userEvent.click(within(ligne).getByRole("button", { name: "Équipe et rôles de Collège Jean-Moulin" }));
+    return screen.findByRole("group", { name: "Équipe et rôles de Collège Jean-Moulin" });
+  };
+
+  it("nomme un administrateur d'association, retire un gestionnaire après confirmation", async () => {
+    const appels = fausseApi({
+      "GET /admin/structures": { json: [COLLEGE] },
+      "GET /admin/enseignants?structure=college-jean-moulin": { json: EQUIPE },
+      "POST /admin/structures/college-jean-moulin/roles": (corps) => ({ json: { ...EQUIPE[1], appartenances: [...EQUIPE[1].appartenances, { structure: "college-jean-moulin", role: corps.role }] } }),
+      "DELETE /admin/structures/college-jean-moulin/roles/3/gestionnaire": { json: membre(3, "Mme Gest", ["professeur"]) },
+    });
+    const confirmer = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    rendre();
+    const panneau = await ouvrir();
+    expect(within(panneau).getByText("Super administrateur : tous les droits")).toBeInTheDocument();
+    expect(within(panneau).queryByLabelText("Mme Admin : Gestionnaire")).not.toBeInTheDocument();
+    expect(within(panneau).getByLabelText("M. Parti : Gestionnaire")).toBeDisabled(); // compte désactivé
+
+    await userEvent.click(within(panneau).getByLabelText("M. Prof : Administrateur d'association"));
+    expect(await screen.findByRole("status")).toHaveTextContent("M. Prof est maintenant administrateur d'association de « Collège Jean-Moulin ».");
+    expect(within(panneau).getByLabelText("M. Prof : Administrateur d'association")).toBeChecked();
+    expect(appels.find((a) => a.cle.startsWith("POST")).corps).toEqual({ enseignant_id: 2, role: "admin" });
+
+    const gest = within(panneau).getByLabelText("Mme Gest : Gestionnaire");
+    expect(gest).toBeChecked();
+    await userEvent.click(gest);
+    expect(appels.some((a) => a.cle.startsWith("DELETE"))).toBe(false); // confirmation refusée
+    await userEvent.click(gest);
+    expect(await screen.findByRole("status")).toHaveTextContent("Mme Gest n'est plus gestionnaire de « Collège Jean-Moulin ».");
+    expect(gest).not.toBeChecked();
+    expect(confirmer).toHaveBeenCalledTimes(2);
+  });
+
+  it("affiche le refus de l'API", async () => {
+    fausseApi({
+      "GET /admin/structures": { json: [COLLEGE] },
+      "GET /admin/enseignants?structure=college-jean-moulin": { json: [EQUIPE[1]] },
+      "POST /admin/structures/college-jean-moulin/roles": { status: 422, json: { detail: "M. Prof n'est pas membre de l'association « Collège Jean-Moulin » : rattachez-le d'abord." } },
+    });
+    rendre();
+    const panneau = await ouvrir();
+    await userEvent.click(within(panneau).getByLabelText("M. Prof : Gestionnaire"));
+    expect(await screen.findByText(/n'est pas membre de l'association/)).toBeInTheDocument();
+    expect(within(panneau).getByLabelText("M. Prof : Gestionnaire")).not.toBeChecked();
+  });
+
+  it("structure sans membre : renvoie vers « Équipe »", async () => {
+    fausseApi({
+      "GET /admin/structures": { json: [COLLEGE] },
+      "GET /admin/enseignants?structure=college-jean-moulin": { json: [] },
+    });
+    rendre();
+    const panneau = await ouvrir();
+    expect(within(panneau).getByText(/Personne n'est encore rattaché/)).toBeInTheDocument();
+  });
+});

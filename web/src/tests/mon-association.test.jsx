@@ -5,7 +5,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { avecDomaine, fixerAssociation } from "../admin/BandeauAdmin.jsx";
 import { estRestreint, pagesPermises } from "../admin/EspaceAdmin.jsx";
 import MonAssociation from "../admin/MonAssociation.jsx";
-import Structures from "../admin/Structures.jsx";
 import { fausseApi } from "./setup.js";
 
 const ASSO_B = { code: "asso-b", nom: "Association B", active: true, nb_membres: 3, nb_classes: 1, nb_groupes_anglais: 0, offre: [] };
@@ -115,36 +114,5 @@ describe("Mon association (#288)", () => {
     const ligne = (await screen.findByText("Mme Gestion")).closest("tr");
     expect(ligne).toHaveTextContent("Professeur, Gestionnaire");
     expect(within(ligne).queryByRole("button")).not.toBeInTheDocument();
-  });
-});
-
-describe("responsables d'une structure (#288)", () => {
-  it("le super administrateur nomme puis retire un gestionnaire", async () => {
-    const membre = { id: 6, nom: "Mme Gestion", appartenances: [{ structure: "asso-b", role: "professeur" }] };
-    let nomme = false;
-    const appels = fausseApi({
-      "GET /admin/structures": { json: [ASSO_B] },
-      "GET /admin/enseignants?structure=asso-b": () => ({
-        json: [{ ...membre, appartenances: [...membre.appartenances, ...(nomme ? [{ structure: "asso-b", role: "gestionnaire" }] : [])] }],
-      }),
-      "POST /admin/structures/asso-b/roles": () => {
-        nomme = true;
-        return { json: { ...membre } };
-      },
-      "DELETE /admin/structures/asso-b/roles/6/gestionnaire": () => {
-        nomme = false;
-        return { json: { ...membre } };
-      },
-    });
-    vi.spyOn(window, "confirm").mockReturnValue(true);
-    render(<Structures jeton="j" onExpire={vi.fn()} domaines={[]} />);
-    await userEvent.click(await screen.findByRole("button", { name: "Responsables de Association B" }));
-    expect(await screen.findByText("Aucun responsable : vous seul gérez cette structure.")).toBeInTheDocument();
-    await userEvent.selectOptions(screen.getByLabelText("Membre de la structure"), "6");
-    await userEvent.click(screen.getByRole("button", { name: "Nommer" }));
-    expect(await screen.findByRole("button", { name: "Retirer Mme Gestion (Gestionnaire)" })).toBeInTheDocument();
-    expect(appels.find((a) => a.cle === "POST /admin/structures/asso-b/roles").corps).toEqual({ enseignant_id: 6, role: "gestionnaire" });
-    await userEvent.click(screen.getByRole("button", { name: "Retirer Mme Gestion (Gestionnaire)" }));
-    expect(await screen.findByText("Aucun responsable : vous seul gérez cette structure.")).toBeInTheDocument();
   });
 });

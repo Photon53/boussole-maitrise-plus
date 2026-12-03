@@ -3,7 +3,7 @@
 //
 // Rejoue dans Chromium le parcours des cinq rôles de #288 sur une pile LOCALE jetable, et produit un rapport
 // (Markdown + JSON) avec une capture par étape :
-//   super administrateur  crée une association, y nomme un gestionnaire, filtre les listes par association ;
+//   super administrateur  crée une association, y nomme un gestionnaire (« Équipe et rôles », #313), filtre les listes par association ;
 //   administrateur        ne voit que « Mon association », crée un professeur dans son association ;
 //   gestionnaire          ouvre une famille, l'inscrit dans une classe, donne un nouveau code ;
 //   professeur            retrouve sa classe et l'élève inscrit ;
@@ -162,12 +162,11 @@ async function recette() {
     const sup = await connecterAdministration(navigateur, process.env.ADMIN_EMAIL, process.env.ADMIN_MDP);
     await etape("super-admin", "Nomme un gestionnaire depuis « Associations et établissements »", async () => {
       await sup.goto(`${BASE_URL}/admin/structures`);
-      await sup.getByRole("button", { name: `Responsables de ${NOM_ASSO}` }).click();
-      await sup.getByLabel("Membre de la structure").selectOption(String(ctx.gestion.id));
-      await sup.getByLabel("Rôle").selectOption("gestionnaire");
-      await sup.getByRole("button", { name: "Nommer", exact: true }).click();
-      await visible(sup.getByRole("button", { name: `Retirer ${ctx.gestion.nom} (Gestionnaire)` }));
-      await visible(sup.getByText(`${ctx.admin.nom} — Administrateur`));
+      await sup.getByRole("button", { name: `Équipe et rôles de ${NOM_ASSO}` }).click();
+      await sup.getByRole("checkbox", { name: `${ctx.gestion.nom} : Gestionnaire` }).click(); // case cochée à la réponse de l'API
+      await visible(sup.getByText(`${ctx.gestion.nom} est maintenant gestionnaire de « ${NOM_ASSO} »`));
+      verifier(await sup.getByRole("checkbox", { name: `${ctx.admin.nom} : Administrateur d'association` }).isChecked(),
+        "l'administrateur nommé par l'API n'apparaît pas coché");
     }, { page: sup });
 
     await etape("super-admin", "Le sélecteur « Association » filtre « Élèves et classes »", async () => {

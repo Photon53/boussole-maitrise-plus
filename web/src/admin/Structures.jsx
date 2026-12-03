@@ -1,8 +1,9 @@
 // Issue #294 — Écran de création et de gestion des structures (Claude)
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Erreur } from "../composants.jsx";
 import { useApi } from "../enseignant/useApi.js";
 import { DOMAINES_PAR_DEFAUT } from "./Qualifications.jsx";
+import RolesStructure from "./RolesStructure.jsx";
 
 /** Code technique proposé à partir du nom : minuscules sans accent, chiffres et tirets (règle de l'API, #288). */
 export function codeDepuisNom(nom) {
@@ -27,101 +28,6 @@ const versListe = (ensemble) =>
     return { domaine, niveau };
   });
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
-
-// Issue #288 : rôles de responsable d'une structure, nommés par le super administrateur seulement.
-export const ROLES_RESPONSABLES = { admin: "Administrateur", gestionnaire: "Gestionnaire" };
-
-/** Responsables d'une structure : administrateurs (équipe, classes, familles) et gestionnaires (élèves, familles,
- * cartes). Seul un membre de la structure peut l'être ; il se connecte à l'administration avec son second facteur. */
-export function Responsables({ structure, appeler }) {
-  const [membres, setMembres] = useState(null);
-  const [choix, setChoix] = useState("");
-  const [role, setRole] = useState("gestionnaire");
-  const [message, setMessage] = useState(null);
-
-  const charger = useCallback(() => {
-    appeler(`/admin/enseignants?structure=${encodeURIComponent(structure.code)}`).then(setMembres, () => setMembres([]));
-  }, [appeler, structure.code]);
-  useEffect(charger, [charger]);
-
-  const rolesDe = (m) =>
-    (m.appartenances ?? []).filter((a) => a.structure === structure.code && ROLES_RESPONSABLES[a.role]).map((a) => a.role);
-  const responsables = (membres ?? []).flatMap((m) => rolesDe(m).map((r) => ({ membre: m, role: r })));
-
-  async function nommer(e) {
-    e.preventDefault();
-    setMessage(null);
-    try {
-      const m = await appeler(`/admin/structures/${structure.code}/roles`, {
-        methode: "POST",
-        corps: { enseignant_id: Number(choix), role },
-      });
-      setMessage(`${m.nom} est ${ROLES_RESPONSABLES[role].toLowerCase()} de « ${structure.nom} ».`);
-      setChoix("");
-      charger();
-    } catch {
-      // erreur déjà affichée
-    }
-  }
-
-  async function retirer({ membre, role: r }) {
-    if (!window.confirm(`Retirer à ${membre.nom} le rôle ${ROLES_RESPONSABLES[r].toLowerCase()} ? L'effet est immédiat.`)) return;
-    setMessage(null);
-    try {
-      await appeler(`/admin/structures/${structure.code}/roles/${membre.id}/${r}`, { methode: "DELETE" });
-      setMessage(`${membre.nom} n'est plus ${ROLES_RESPONSABLES[r].toLowerCase()} de « ${structure.nom} ».`);
-      charger();
-    } catch {
-      // erreur déjà affichée
-    }
-  }
-
-  if (membres === null) return <p className="doux">Chargement…</p>;
-  return (
-    <div aria-label={`Responsables de ${structure.nom}`} role="group">
-      {message && <p className="succes" role="status">{message}</p>}
-      {responsables.length === 0 ? (
-        <p className="doux">Aucun responsable : vous seul gérez cette structure.</p>
-      ) : (
-        <ul>
-          {responsables.map((r) => (
-            <li key={`${r.membre.id}-${r.role}`}>
-              {r.membre.nom} — {ROLES_RESPONSABLES[r.role]}{" "}
-              <button className="secondaire" onClick={() => retirer(r)} aria-label={`Retirer ${r.membre.nom} (${ROLES_RESPONSABLES[r.role]})`}>
-                Retirer
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {membres.length === 0 ? (
-        <p className="aide">Rattachez d'abord un professeur à cette structure depuis « Équipe ».</p>
-      ) : (
-        <form onSubmit={nommer} className="ligne-champs">
-          <label>
-            Membre de la structure
-            <select value={choix} onChange={(e) => setChoix(e.target.value)} required>
-              <option value="">Choisir…</option>
-              {membres.map((m) => <option key={m.id} value={m.id}>{m.nom}</option>)}
-            </select>
-          </label>
-          <label>
-            Rôle
-            <select value={role} onChange={(e) => setRole(e.target.value)}>
-              {Object.entries(ROLES_RESPONSABLES).map(([r, libelle]) => <option key={r} value={r}>{libelle}</option>)}
-            </select>
-          </label>
-          <button type="submit" disabled={!choix}>Nommer</button>
-        </form>
-      )}
-      <p className="aide">
-        L'administrateur gère l'équipe, les classes et les familles de la structure ; le gestionnaire, ses élèves, ses familles
-        et les cartes. Ni l'un ni l'autre ne voit les autres structures, les contenus ou les statistiques. Le second facteur
-        se configure comme pour vous : <code>python -m app.admin totp --email …</code>.
-      </p>
-    </div>
-  );
-}
 
 /** Matières et niveaux : une ligne par domaine pédagogique, une case par niveau. Les domaines viennent de l'API :
  * une matière ajoutée plus tard apparaît ici sans changement de code. */
@@ -240,7 +146,7 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
   const [offre, setOffre] = useState(() => new Set());
   const [envoi, setEnvoi] = useState(false);
   const [edition, setEdition] = useState(null); // { code, offre: Set }
-  const [responsables, setResponsables] = useState(null); // code de la structure dont on montre les responsables
+  const [roles, setRoles] = useState(null); // Issue #313 : code de la structure dont l'équipe est ouverte
 
   useEffect(() => {
     appeler("/admin/structures").then(setListe, () => {});
@@ -345,18 +251,24 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                       <button
                         className="secondaire"
                         aria-expanded={enEdition}
-                        onClick={() => setEdition(enEdition ? null : { code: s.code, offre: versEnsemble(s.offre ?? []) })}
+                        onClick={() => {
+                          setRoles(null);
+                          setEdition(enEdition ? null : { code: s.code, offre: versEnsemble(s.offre ?? []) });
+                        }}
                         aria-label={`Matières et niveaux de ${s.nom}`}
                       >
                         Matières et niveaux
                       </button>{" "}
                       <button
                         className="secondaire"
-                        aria-expanded={responsables === s.code}
-                        onClick={() => setResponsables(responsables === s.code ? null : s.code)}
-                        aria-label={`Responsables de ${s.nom}`}
+                        aria-expanded={roles === s.code}
+                        onClick={() => {
+                          setEdition(null);
+                          setRoles(roles === s.code ? null : s.code);
+                        }}
+                        aria-label={`Équipe et rôles de ${s.nom}`}
                       >
-                        Responsables
+                        Équipe et rôles
                       </button>{" "}
                       <button className="secondaire" onClick={() => renommer(s)} aria-label={`Renommer ${s.nom}`}>
                         Renommer
@@ -366,13 +278,6 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                       </button>
                     </td>
                   </tr>,
-                  responsables === s.code && (
-                    <tr key={`${s.code}-responsables`}>
-                      <td colSpan={6}>
-                        <Responsables structure={s} appeler={appeler} />
-                      </td>
-                    </tr>
-                  ),
                   enEdition && (
                     <tr key={`${s.code}-offre`}>
                       <td colSpan={6}>
@@ -387,6 +292,14 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                           Enregistrer
                         </button>{" "}
                         <button className="secondaire" onClick={() => setEdition(null)}>Annuler</button>
+                      </td>
+                    </tr>
+                  ),
+                  roles === s.code && (
+                    <tr key={`${s.code}-roles`}>
+                      <td colSpan={6}>
+                        <RolesStructure structure={s} appeler={appeler} onMessage={setMessage} />
+                        <button className="secondaire" onClick={() => setRoles(null)}>Fermer</button>
                       </td>
                     </tr>
                   ),
