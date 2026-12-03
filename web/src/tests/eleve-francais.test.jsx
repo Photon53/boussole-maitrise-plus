@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import EspaceEleve from "../eleve/EspaceEleve.jsx";
 import { AccueilFrancais, CoursFrancais } from "../eleve/FrancaisEleve.jsx";
-import { fausseApi } from "./setup.js";
+import { chercherEntreeNav, entreeNav, entreesNav, fausseApi, trouverEntreeNav } from "./setup.js";
 
 const ETAPES = ["Découvrir", "Comprendre", "Appliquer", "S'entraîner", "Approfondir", "Réinvestir", "Consolider"];
 const FONCTIONS = {
@@ -105,8 +105,8 @@ describe("navigation de l'élève de français (#231, FR-UI-D5)", () => {
     fausseApi({ "GET /francais/eleve/accueil": { json: ACCUEIL }, "GET /cours/mon-cours": { json: [] } });
     render(<EspaceEleve />);
     expect(await screen.findByRole("heading", { name: "Mon espace Français" })).toBeInTheDocument();
-    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Accueil", "Mes cours", "S'entraîner", "Ma progression", "Plus"]);
-    expect(screen.getByRole("tab", { name: "Accueil" })).toHaveAttribute("aria-selected", "true");
+    expect(entreesNav()).toEqual(["Accueil", "Mes cours", "S'entraîner", "Ma progression", "Plus"]);
+    expect(entreeNav("Accueil")).toHaveAttribute("aria-current", "page");
     sessionStorage.clear();
   });
 
@@ -123,18 +123,19 @@ describe("navigation de l'élève de français (#231, FR-UI-D5)", () => {
     render(<EspaceEleve />);
     const reprise = (await screen.findByRole("heading", { name: IMPARFAIT.titre, level: 3 })).closest("section");
     await userEvent.click(within(reprise).getByRole("button", { name: /Commencer/ }));
-    expect(screen.getByRole("tab", { name: "Mes cours" })).toHaveAttribute("aria-selected", "true");
+    expect(entreeNav("Mes cours")).toHaveAttribute("aria-current", "page");
     expect(await screen.findByText(/Le décor à l'imparfait/)).toBeInTheDocument();
     sessionStorage.clear();
   });
 
-  it("les élèves de maths gardent leurs onglets", async () => {
+  // Issue #306 (UX-D3) : les maths prennent la même navigation, l'accueil étant la reprise de séance.
+  it("les élèves de maths ont la même navigation, avec « Cours » et leurs pages sous « Plus »", async () => {
     session("maths");
     fausseApi({});
     render(<EspaceEleve />);
-    expect(await screen.findByRole("tab", { name: "S'entraîner" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.queryByRole("tab", { name: "Accueil" })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Cours" })).toBeInTheDocument();
+    expect(await trouverEntreeNav("Accueil")).toHaveAttribute("aria-current", "page");
+    expect(entreesNav()).toEqual(["Accueil", "Cours", "S'entraîner", "Ma progression", "Plus"]);
+    expect(chercherEntreeNav("Mes cours")).not.toBeInTheDocument();
     sessionStorage.clear();
   });
 });

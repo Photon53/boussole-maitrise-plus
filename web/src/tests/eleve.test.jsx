@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import EspaceEleve, { lireCarte } from "../eleve/EspaceEleve.jsx";
 import Exercice, { decouperQcm } from "../eleve/Exercice.jsx";
-import { fausseApi } from "./setup.js";
+import { entreeNav, fausseApi } from "./setup.js";
 
 const QUESTION = { id: 7, enonce: "Développer (x + 3)².", type: "expression", difficulte: 2 };
 
@@ -61,7 +61,7 @@ describe("connexion élève", () => {
     await userEvent.click(screen.getByRole("button", { name: "Commencer" }));
     expect(appels[0].corps).toEqual({ prenom: "lina", code_classe: "2NDE-A-DEMO", code_personnel: "PKP222" });
     expect(await screen.findByText("Lina")).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "S'entraîner" })).toHaveAttribute("aria-selected", "true");
+    expect(entreeNav("Accueil")).toHaveAttribute("aria-current", "page"); // #306 : l'accueil de séance d'abord
   });
 });
 
@@ -153,7 +153,8 @@ describe("enfant d'une famille : une carte, puis la matière", () => {
     await userEvent.click(boutons[1]);
     expect(await screen.findByRole("button", { name: "← Mes matières" })).toBeInTheDocument();
     expect(appels.some((a) => a.cle === "POST /enfants/moi/maths/12")).toBe(true);
-    expect(screen.getByRole("tab", { name: "Fiches et PDF" })).toBeInTheDocument();
+    await userEvent.click(entreeNav("Plus")); // #306 : pages secondaires sous « Plus »
+    expect(screen.getByRole("button", { name: /Fiches et PDF/ })).toBeInTheDocument();
   });
 });
 
