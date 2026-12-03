@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Erreur } from "../composants.jsx";
 import { useApi } from "../enseignant/useApi.js";
 import { DOMAINES_PAR_DEFAUT } from "./Qualifications.jsx";
+import RolesStructure from "./RolesStructure.jsx";
 
 /** Code technique proposé à partir du nom : minuscules sans accent, chiffres et tirets (règle de l'API, #288). */
 export function codeDepuisNom(nom) {
@@ -145,6 +146,7 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
   const [offre, setOffre] = useState(() => new Set());
   const [envoi, setEnvoi] = useState(false);
   const [edition, setEdition] = useState(null); // { code, offre: Set }
+  const [roles, setRoles] = useState(null); // Issue #313 : code de la structure dont l'équipe est ouverte
 
   useEffect(() => {
     appeler("/admin/structures").then(setListe, () => {});
@@ -249,10 +251,24 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                       <button
                         className="secondaire"
                         aria-expanded={enEdition}
-                        onClick={() => setEdition(enEdition ? null : { code: s.code, offre: versEnsemble(s.offre ?? []) })}
+                        onClick={() => {
+                          setRoles(null);
+                          setEdition(enEdition ? null : { code: s.code, offre: versEnsemble(s.offre ?? []) });
+                        }}
                         aria-label={`Matières et niveaux de ${s.nom}`}
                       >
                         Matières et niveaux
+                      </button>{" "}
+                      <button
+                        className="secondaire"
+                        aria-expanded={roles === s.code}
+                        onClick={() => {
+                          setEdition(null);
+                          setRoles(roles === s.code ? null : s.code);
+                        }}
+                        aria-label={`Équipe et rôles de ${s.nom}`}
+                      >
+                        Équipe et rôles
                       </button>{" "}
                       <button className="secondaire" onClick={() => renommer(s)} aria-label={`Renommer ${s.nom}`}>
                         Renommer
@@ -276,6 +292,14 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                           Enregistrer
                         </button>{" "}
                         <button className="secondaire" onClick={() => setEdition(null)}>Annuler</button>
+                      </td>
+                    </tr>
+                  ),
+                  roles === s.code && (
+                    <tr key={`${s.code}-roles`}>
+                      <td colSpan={6}>
+                        <RolesStructure structure={s} appeler={appeler} onMessage={setMessage} />
+                        <button className="secondaire" onClick={() => setRoles(null)}>Fermer</button>
                       </td>
                     </tr>
                   ),

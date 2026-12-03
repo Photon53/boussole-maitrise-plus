@@ -7,6 +7,7 @@ import { Correction } from "../ui/Pedagogie.jsx";
 import { ecrire, lire } from "../stockage.js";
 import { CONSEILS } from "../methodeEtapes.js";
 import ConseilsTravail from "./ConseilsTravail.jsx";
+import TravailRecent from "./TravailRecent.jsx";
 import { ClavierAccents, CorrectionFrancais, EnonceFrancais } from "./ExerciceFrancais.jsx";
 
 export const CLE_SEANCE = "pkp.seance";
@@ -29,6 +30,20 @@ export function decouperQcm(enonce) {
     intitule: enonce.slice(0, options[0].index).trim(),
     options: options.map((m) => ({ lettre: m[1], texte: m[2].trim() })),
   };
+}
+
+/**
+ * État d'une proposition de QCM (#306) : sélectionnée avant l'envoi ; après la réponse, la bonne réponse et la
+ * réponse de l'élève sont marquées par un libellé et une icône, les autres sont estompées. `resultat` vaut null
+ * tant que l'élève n'a pas répondu : la solution n'est connue qu'avec lui (ARCH-4).
+ */
+export function etatOption(lettre, selection, resultat) {
+  if (!resultat) return { classe: selection === lettre ? "choisie" : undefined };
+  const bonne = String(resultat.solution ?? "").trim().toUpperCase() === lettre;
+  const sienne = selection === lettre;
+  if (bonne) return { classe: "juste", icone: "✓", etiquette: sienne ? "Ta réponse, juste" : "Bonne réponse" };
+  if (sienne) return { classe: "fausse", icone: "✗", etiquette: "Ta réponse" };
+  return { classe: "estompee" };
 }
 
 /**
@@ -56,6 +71,11 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
   const [epuisement, setEpuisement] = useState(null);
   const champ = useRef(null);
   const choix = useRef(null);
+  // Issue #306 (UX-D2) : au QCM, l'élève choisit puis valide ; la garde empêche qu'une double activation envoie deux réponses.
+  const [selection, setSelection] = useState(null);
+  const envoiEnCours = useRef(false);
+  // Libellé et chapitre de chaque notion, pour situer la question (maths) : lus dans la progression déjà fournie.
+  const [notions, setNotions] = useState(null);
 
   function changerSeance(id, visee = null) {
     ecrire(CLE_SEANCE, id);
@@ -83,6 +103,7 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
       const q = await appeler(`/seances/${id}/question${enRevision ? "?revision=true" : ""}`);
       setResultat(null);
       setSaisie("");
+      setSelection(null);
       if (q === null) {
         setEpuisement(await appeler(`/seances/${id}/epuisement`).catch(() => null));
         setEtape("epuise");
@@ -108,6 +129,7 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
       const q = await appeler(`/seances/${seanceId}/variante`, { methode: "POST", corps: { question_id: question.id } });
       setResultat(null);
       setSaisie("");
+      setSelection(null);
       setQuestion(q);
       setEtape("question");
     } catch (err) {
@@ -126,6 +148,19 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
     // Issue #154 : en français, le focus va au premier choix d'un QCM (au clavier, plus besoin de traverser la page).
     if (etape === "question" && francais) choix.current?.querySelector("button")?.focus();
   }, [etape, question]);
+
+  useEffect(() => {
+    if (francais || etape !== "question" || notions) return;
+    let actif = true;
+    api("/eleves/moi/progression", { jeton }).then(
+      (liste) => actif && setNotions(new Map(liste.map((n) => [n.competence_id, n]))),
+      () => {}, // sans la notion, la question reste utilisable
+    );
+    return () => {
+      actif = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [etape, francais]);
 
   // Le compteur suit la séance mémorisée : un rechargement ne le remet pas à zéro.
   useEffect(() => {
@@ -190,6 +225,8 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
   }, [cible?.n]);
 
   async function repondre(valeur) {
+    if (envoiEnCours.current) return;
+    envoiEnCours.current = true;
     try {
       const r = await appeler(`/seances/${seanceId}/reponses`, {
         methode: "POST",
@@ -202,6 +239,8 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
     } catch (err) {
       if (err.status === 409) await chargerQuestion(seanceId);
       else if (err.status !== 401) setErreur(err.message);
+    } finally {
+      envoiEnCours.current = false;
     }
   }
 
@@ -241,6 +280,8 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
             Choisir un autre chapitre
           </button>
         </div>
+        {/* Issue #306 (UX-D3) : la reprise est l'accueil de l'élève en maths, avec ce qui a été travaillé. */}
+        {!francais && <TravailRecent jeton={jeton} seanceId={seanceId} onVoirCours={onVoirCours} />}
         <ConseilsTravail />
       </section>
     );
@@ -279,6 +320,8 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
             </button>
           )}
         </div>
+        {/* Sans séance en cours : la dernière séance et les notions à revoir, avant le choix des chapitres (#306). */}
+        {!francais && <TravailRecent jeton={jeton} seanceId={null} onVoirCours={onVoirCours} />}
         {chapitres === null ? (
           <p className="doux">Chargement des chapitres…</p>
         ) : chapitres.length === 0 ? (
@@ -319,6 +362,8 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
       </span>
     </div>
   );
+  // Issue #306 : la notion travaillée reste affichée pendant la question et la correction (maths).
+  const notion = !francais && question ? notions?.get(question.competence_id) : null;
 
   if (etape === "epuise") {
     return (
@@ -365,6 +410,11 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
         </p>
       )}
       <article className={francais ? "carte exercice-fr" : "carte"}>
+        {notion && (
+          <p className="notion-question">
+            <span className="doux">{notion.chapitre}</span> <strong>{notion.libelle}</strong>
+          </p>
+        )}
         <div className="meta">
           <span className="badge">{LIBELLES_TYPE[question.type]}</span>
           <Difficulte niveau={question.difficulte} />
@@ -383,14 +433,43 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
         )}
 
         {options ? (
-          <div className="options" ref={choix}>
-            {options.map((o) => (
-              <button key={o.lettre} onClick={() => repondre(o.lettre)} disabled={envoi || repondue}>
-                <span className="lettre">{o.lettre}</span>
-                <Maths enLigne texte={o.texte} />
-              </button>
-            ))}
-          </div>
+          <>
+            {/* Issue #306 (UX-D2) : choisir puis valider. Une sélection seule n'envoie rien ; après la réponse,
+                « Ta réponse » et « Bonne réponse » sont marquées par une icône et un libellé (ARCH-4 : la solution
+                n'arrive qu'avec le résultat). */}
+            <div className="options" ref={choix} role="group" aria-label="Propositions">
+              {options.map((o) => {
+                // En français, la correction expliquée liste déjà « Ta réponse » et « Bonne réponse » (#231).
+                const etat = etatOption(o.lettre, selection, repondue && !francais ? resultat : null);
+                return (
+                  <button
+                    key={o.lettre}
+                    type="button"
+                    className={etat.classe}
+                    aria-pressed={!repondue ? selection === o.lettre : undefined}
+                    onClick={() => setSelection(o.lettre)}
+                    disabled={envoi || repondue}
+                  >
+                    <span className="lettre">{o.lettre}</span>
+                    <Maths enLigne texte={o.texte} />
+                    {etat.etiquette && (
+                      <span className="etiquette-option">
+                        <span aria-hidden="true">{etat.icone}</span> {etat.etiquette}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+            {!repondue && (
+              <div className="actions">
+                <button type="button" onClick={() => repondre(selection)} disabled={envoi || selection === null}>
+                  Valider ma réponse
+                </button>
+                <span className="aide">{selection === null ? "Choisis une proposition." : "Tu peux encore changer d'avis."}</span>
+              </div>
+            )}
+          </>
         ) : (
           <form
             onSubmit={(e) => {
@@ -451,10 +530,16 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
             </>
           ) : (
             <>
-              <p className="verdict">{resultat.correcte ? "Bonne réponse !" : "Pas tout à fait."}</p>
+              <p className="verdict">
+                <span className="pastille-verdict" aria-hidden="true">
+                  {resultat.correcte ? "✓" : "✗"}
+                </span>
+                {resultat.correcte ? "Bonne réponse !" : "Pas tout à fait."}
+              </p>
               {resultat.remarque && <p className="avertissement">{resultat.remarque}</p>}
               {!resultat.correcte && <p className="aide conseil">{CONSEILS.erreur}</p>}
-              {!resultat.correcte && (
+              {/* Au QCM, la bonne réponse est déjà marquée sur les propositions (#306). */}
+              {!resultat.correcte && !options && (
                 <p>
                   Réponse attendue : <code>{solutionLisible(question.type, resultat.solution)}</code>
                 </p>
@@ -490,23 +575,15 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
             </details>
           )}
           <BarreMaitrise valeur={resultat.maitrise} maitrisee={resultat.maitrisee} libelle="Maîtrise de cette compétence" />
+          {/* Issue #306 (UX-D2) : « Question suivante » est toujours l'action principale. La question similaire n'est
+              proposée que si le parcours sait en servir une : même exercice, autres nombres (question variable). */}
           <div className="actions">
-            {question.variable && !resultat.correcte && (
-              <button autoFocus onClick={refaireAvecDAutresNombres} disabled={envoi}>
-                Refaire avec d'autres nombres
-              </button>
-            )}
-            <button
-              autoFocus={!(question.variable && !resultat.correcte)}
-              className={question.variable && !resultat.correcte ? "secondaire" : undefined}
-              onClick={() => chargerQuestion(seanceId)}
-              disabled={envoi}
-            >
+            <button autoFocus onClick={() => chargerQuestion(seanceId)} disabled={envoi}>
               Question suivante
             </button>
-            {question.variable && resultat.correcte && (
+            {question.variable && (
               <button className="secondaire" onClick={refaireAvecDAutresNombres} disabled={envoi}>
-                Encore un, avec d'autres nombres
+                Essayer une question similaire
               </button>
             )}
             {onVoirCours && (
