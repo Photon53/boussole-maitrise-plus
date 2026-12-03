@@ -53,7 +53,20 @@ export function etatOption(lettre, selection, resultat) {
  */
 /** `francais` (#231, FR-UI-D5) : présentation propre au français (phrase étudiée, clavier d'accents, correction
  * expliquée) ; le tirage, la correction et la maîtrise sont les mêmes pour toutes les matières. */
-export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais = false }) {
+/** Issue #306 (UX-D3) : `vue` — « accueil » (reprise, travail récent, démarrage direct), « choix » (choix des
+ * chapitres) ou « complet » (les deux, par défaut). `onQuitter` : quitter la séance sans la clore, pour la reprendre
+ * plus tard ; `onEnSeance(vrai)` signale une question à l'écran (la navigation se retire). */
+export default function Exercice({
+  jeton,
+  onExpire,
+  onVoirCours,
+  cible,
+  francais = false,
+  vue = "complet",
+  onChoisirChapitres,
+  onQuitter,
+  onEnSeance,
+}) {
   const [seanceId, setSeanceId] = useState(() => lire(CLE_SEANCE));
   const [etape, setEtape] = useState(seanceId ? "reprise" : "accueil");
   // Message d'information sur l'écran d'accueil (séance précédente close entre-temps).
@@ -161,6 +174,18 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [etape, francais]);
+
+  const questionALEcran = etape === "question" || etape === "resultat";
+  useEffect(() => {
+    onEnSeance?.(questionALEcran);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questionALEcran]);
+
+  /** Quitter sans clore : la séance reste en cours et se reprend depuis l'accueil (#306). */
+  function quitterSeance() {
+    setEtape("reprise");
+    onQuitter?.();
+  }
 
   // Le compteur suit la séance mémorisée : un rechargement ne le remet pas à zéro.
   useEffect(() => {
@@ -276,12 +301,19 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
           <button onClick={reprendre} disabled={envoi}>
             Reprendre ma séance
           </button>
-          <button className="secondaire" onClick={() => setEtape("accueil")} disabled={envoi}>
+          <button
+            className="secondaire"
+            onClick={() => {
+              setEtape("accueil");
+              onChoisirChapitres?.();
+            }}
+            disabled={envoi}
+          >
             Choisir un autre chapitre
           </button>
         </div>
         {/* Issue #306 (UX-D3) : la reprise est l'accueil de l'élève en maths, avec ce qui a été travaillé. */}
-        {!francais && <TravailRecent jeton={jeton} seanceId={seanceId} onVoirCours={onVoirCours} />}
+        {!francais && vue !== "choix" && <TravailRecent jeton={jeton} seanceId={seanceId} onVoirCours={onVoirCours} />}
         <ConseilsTravail />
       </section>
     );
@@ -302,10 +334,17 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
         ) : (
           <>
             <h2>Prêt·e à t'entraîner ?</h2>
-            <p className="doux">
-              Les chapitres ouverts par ton professeur sont déjà cochés : tu peux commencer tout de suite, ou n'en garder que
-              certains. Les questions s'adaptent à ton niveau : on travaille d'abord ce qui est le moins maîtrisé.
-            </p>
+            {vue === "accueil" ? (
+              <p className="doux">
+                Tu peux commencer tout de suite sur les chapitres ouverts par ton professeur, ou choisir tes chapitres. Les
+                questions s'adaptent à ton niveau : on travaille d'abord ce qui est le moins maîtrisé.
+              </p>
+            ) : (
+              <p className="doux">
+                Les chapitres ouverts par ton professeur sont déjà cochés : tu peux commencer tout de suite, ou n'en garder que
+                certains. Les questions s'adaptent à ton niveau : on travaille d'abord ce qui est le moins maîtrisé.
+              </p>
+            )}
           </>
         )}
         {info && <p className="info petit">{info}</p>}
@@ -319,10 +358,17 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
               Reprendre ma séance
             </button>
           )}
+          {vue === "accueil" && onChoisirChapitres && (
+            <button className="lien" onClick={onChoisirChapitres}>
+              Choisir mes chapitres
+            </button>
+          )}
         </div>
         {/* Sans séance en cours : la dernière séance et les notions à revoir, avant le choix des chapitres (#306). */}
-        {!francais && <TravailRecent jeton={jeton} seanceId={null} onVoirCours={onVoirCours} />}
-        {chapitres === null ? (
+        {!francais && vue !== "choix" && <TravailRecent jeton={jeton} seanceId={null} onVoirCours={onVoirCours} />}
+        {vue === "accueil" ? (
+          chapitres?.length === 0 && <p className="doux">Ton professeur n'a pas encore ouvert de chapitre.</p>
+        ) : chapitres === null ? (
           <p className="doux">Chargement des chapitres…</p>
         ) : chapitres.length === 0 ? (
           <p className="doux">Ton professeur n'a pas encore ouvert de chapitre.</p>
@@ -401,6 +447,14 @@ export default function Exercice({ jeton, onExpire, onVoirCours, cible, francais
 
   return (
     <>
+      {onQuitter && (
+        <div className="barre-quitter">
+          <button className="lien" onClick={quitterSeance}>
+            ← Quitter la séance
+          </button>
+          <span className="doux petit">Tu pourras la reprendre depuis l'accueil.</span>
+        </div>
+      )}
       {enCours}
       {competenceVisee && (
         <p className="info petit">

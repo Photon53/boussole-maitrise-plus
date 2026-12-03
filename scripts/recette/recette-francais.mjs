@@ -109,6 +109,11 @@ async function connecterProfesseur(navigateur, chemin, email) {
   return page;
 }
 
+/** Issue #306 : entrée de la navigation de l'élève (<nav> « Espace élève », boutons), plus des onglets ARIA. */
+function navEleve(page, nom) {
+  return page.getByRole("navigation", { name: "Espace élève" }).getByRole("button", { name: nom, exact: true });
+}
+
 async function connecterEleve(navigateur, prenom, codeClasse, codePersonnel) {
   const page = await (await navigateur.newContext()).newPage();
   await page.goto(`${BASE_URL}/eleve`);
@@ -121,7 +126,7 @@ async function connecterEleve(navigateur, prenom, codeClasse, codePersonnel) {
   await page.getByLabel("Code personnel").fill(codePersonnel);
   await page.getByRole("button", { name: "Commencer" }).click();
   // Issue #231 : l'élève de français arrive sur l'accueil ; ses cours sont dans « Mes cours ».
-  await page.getByRole("tab", { name: "Mes cours", exact: true }).waitFor({ timeout: 15_000 });
+  await navEleve(page, "Mes cours").waitFor({ timeout: 15_000 });
   return page;
 }
 
@@ -300,7 +305,7 @@ async function recette() {
     {
       const page = await connecterEleve(navigateur, "Recette", ctx.pilote.code, ctx.pilote.codePersonnel);
       await etape("élève pilote", "Dossier lisible dans « Mes cours », sans aucun corrigé", async () => {
-        await page.getByRole("tab", { name: "Mes cours", exact: true }).click();
+        await navEleve(page, "Mes cours").click();
         if (!ouvert) throw nonApplicable("mode lecture : la classe de recette n'a aucun dossier ouvert");
         // Issue #231 : chapitres et dossiers ont la même carte ; un dossier est dans « Lire et comprendre ».
         const carte = page.locator("article").filter({ hasText: "Lire et comprendre" }).first();
@@ -361,7 +366,7 @@ async function recette() {
         const r = await api(`/francais/eleve/dossiers/${CODE}`, { jeton });
         verifier(r.status === 403, `adresse directe : ${r.status} au lieu de 403`);
         if (page) {
-          await page.getByRole("tab", { name: "Mes cours", exact: true }).click();
+          await navEleve(page, "Mes cours").click();
           await page.waitForTimeout(1_000);
           verifier(!(await page.locator("article").filter({ hasText: "Lire et comprendre" }).count()), "dossier affiché");
         }

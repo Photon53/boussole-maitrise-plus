@@ -112,11 +112,17 @@ async function connexionAdulte(page, chemin, email, mdp = MDP) {
 }
 
 const rail = (page) => page.getByRole("navigation", { name: "Étapes du cours" });
+/** Issue #306 : navigation de l'élève ; pendant une question elle se retire, on quitte d'abord la séance (sans la clore). */
+async function allerA(page, nom) {
+  const quitter = page.getByRole("button", { name: "← Quitter la séance" });
+  if (await quitter.isVisible()) { await quitter.click(); await page.waitForTimeout(300); }
+  await page.getByRole("navigation", { name: "Espace élève" }).getByRole("button", { name: nom, exact: true }).click();
+}
 
 /** Écrans audités : nom, rôle et chemin pour y arriver depuis une page connectée. */
 const ECRANS = [
   ["eleve", "Accueil Français", async () => {}],
-  ["eleve", "Mes cours", async (p) => { await p.getByRole("tab", { name: "Mes cours" }).click(); await p.waitForTimeout(500); }],
+  ["eleve", "Mes cours", async (p) => { await allerA(p, "Mes cours"); await p.waitForTimeout(500); }],
   ["eleve", "Dossier · Découvrir", async (p) => {
     await p.locator("article").filter({ hasText: "Lire et comprendre" }).first().getByRole("button", { name: /Commencer|Reprendre|Revoir/ }).click();
     await rail(p).waitFor();
@@ -125,7 +131,7 @@ const ECRANS = [
   ["eleve", "Dossier · S'entraîner (texte et questions)", async (p) => { await rail(p).getByRole("button", { name: /S'entraîner/ }).click(); }],
   ["eleve", "Dossier · Consolider", async (p) => { await rail(p).getByRole("button", { name: /Consolider/ }).click(); }],
   ["eleve", "Cours · Comprendre", async (p) => {
-    await p.getByRole("tab", { name: "Mes cours" }).click(); await p.waitForTimeout(500);
+    await allerA(p, "Mes cours"); await p.waitForTimeout(500);
     await p.locator("article").filter({ hasText: "Grammaire" }).first().getByRole("button").last().click();
     await rail(p).waitFor();
     const comprendre = rail(p).getByRole("button", { name: /Comprendre/ });
@@ -134,9 +140,12 @@ const ECRANS = [
   ["eleve", "Cours · S'entraîner", async (p) => { await rail(p).getByRole("button", { name: /S'entraîner/ }).click(); }],
   ["eleve", "Exercice", async (p) => { await p.getByRole("button", { name: /Commencer les exercices|Continuer l'entraînement/ }).click(); await p.waitForTimeout(1200); }],
   ["eleve", "Correction", async (p) => {
-    // QCM : un bouton par choix (le clic répond) ; sinon une réponse courte puis « Valider ».
+    // QCM : choisir puis « Valider ma réponse » (#306) ; sinon une réponse courte puis « Valider ».
     const choix = p.locator(".options button").first();
-    if (await choix.count()) await choix.click();
+    if (await choix.count()) {
+      await choix.click();
+      await p.getByRole("button", { name: "Valider ma réponse" }).click();
+    }
     else {
       await p.getByRole("textbox").first().fill("x");
       await p.getByRole("button", { name: /^Valider/ }).click();
@@ -144,14 +153,14 @@ const ECRANS = [
     await p.waitForTimeout(1000);
   }],
   ["eleve", "Rédaction · atelier", async (p) => {
-    await p.getByRole("tab", { name: "Mes cours" }).click(); await p.waitForTimeout(500);
+    await allerA(p, "Mes cours"); await p.waitForTimeout(500);
     await p.locator("article").filter({ hasText: "Rédaction" }).filter({ hasText: "sujet" }).first().getByRole("button").last().click();
     await rail(p).waitFor();
     await rail(p).getByRole("button", { name: /Appliquer/ }).click();
     await p.locator(".consigne-redaction").first().waitFor();
   }],
-  ["eleve", "Ma progression", async (p) => { await p.getByRole("tab", { name: "Ma progression" }).click(); await p.waitForTimeout(800); }],
-  ["eleve", "Plus", async (p) => { await p.getByRole("tab", { name: "Plus" }).click(); }],
+  ["eleve", "Ma progression", async (p) => { await allerA(p, "Ma progression"); await p.waitForTimeout(800); }],
+  ["eleve", "Plus", async (p) => { await allerA(p, "Plus"); }],
 ];
 
 async function auditer(page, nom, taille) {
@@ -260,6 +269,10 @@ async function parcoursClavier(navigateur, d) {
       detail = champ.appuis === 0 ? "focus déjà dans le champ de réponse, puis « Valider »" : `${champ.appuis} appuis jusqu'au champ`;
     } else {
       detail = `QCM : ${champ.appuis} appuis jusqu'au choix « ${champ.texte.replace(/\s+/g, " ").slice(0, 20)} » ; focus visible : ${champ.focusVisible ? "oui" : "NON"}`;
+      // #306 : Entrée choisit sans envoyer ; l'envoi passe par « Valider ma réponse ».
+      await page.keyboard.press("Enter");
+      const valider = await tabulerJusqua(page, (a) => /^Valider ma réponse/.test(a.texte));
+      detail += ` ; Entrée choisit, puis ${valider.appuis} appui(s) jusqu'à « Valider ma réponse »`;
     }
     await page.keyboard.press("Enter");
     await page.waitForTimeout(1200);
@@ -269,7 +282,12 @@ async function parcoursClavier(navigateur, d) {
     return `${detail} ; correction affichée ; focus ensuite sur « ${focus.trim()} »`;
   });
   await etape("Progression au clavier", async () => {
+    // #306 : pendant la séance, la navigation se retire ; « Quitter la séance » la rend.
+    const q = await tabulerJusqua(page, (a) => /Quitter la séance/.test(a.texte));
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(500);
     const b = await tabulerJusqua(page, (a) => a.texte === "Ma progression");
+    b.appuis += q.appuis;
     await page.keyboard.press("Enter");
     await page.waitForTimeout(800);
     return `${b.appuis} appuis`;
