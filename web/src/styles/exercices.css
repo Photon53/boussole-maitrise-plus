@@ -49,3 +49,35 @@
 .erreur-frequente { padding: 10px 14px; border-left: 4px solid var(--alerte); background: var(--surface-2); border-radius: var(--rayon-petit); }
 .erreur-frequente ul { margin: 6px 0 0; padding-left: 20px; }
 .correction-francais > .lien { margin-top: 12px; }
+
+/* --- Issue #306 (UX-D2) : QCM « choisir puis valider », réponse marquée après l'envoi ------------------------
+   La couleur n'est qu'un repère : chaque état marqué porte aussi une icône et un libellé. Après la réponse, les
+   propositions sont désactivées mais restent lisibles (pas d'opacité réduite sur la bonne réponse ni sur la sienne). */
+.options button.choisie { border-color: var(--action); background: var(--action-doux); color: var(--texte); box-shadow: inset 0 0 0 1px var(--action); }
+.options button.choisie .lettre { font-weight: 700; }
+.options button:disabled.juste, .options button:disabled.fausse { opacity: 1; cursor: default; }
+.options button.juste { border-color: var(--ok); background: var(--ok-doux); color: var(--texte); }
+.options button.fausse { border-color: var(--ko); background: var(--ko-doux); color: var(--texte); }
+.options button.estompee:disabled { opacity: 0.6; }
+.etiquette-option { margin-left: auto; padding-left: 8px; font-size: var(--t-s); font-weight: 700; white-space: nowrap; }
+.juste .etiquette-option { color: var(--ok-texte); }
+.fausse .etiquette-option { color: var(--ko-texte); }
+.pastille-verdict {
+  display: inline-grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  font-size: 1rem; color: #ffffff; background: var(--ok);
+}
+.resultat.ko .pastille-verdict { background: var(--ko); }
+.resultat.ko .verdict { color: var(--ko-texte); }
+.resultat.ok .verdict { color: var(--ok-texte); }
+.notion-question { margin: 0 0 8px; font-size: var(--t-s); display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.notion-question strong { color: var(--primaire); }
+
+/* Issue #306 (UX-D3) : accueil de séance en maths, travail récent et notions à revoir. */
+.travail-recent { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); margin: 20px 0 8px; }
+.travail-recent section { background: var(--surface-2); border-radius: var(--rayon-petit); padding: 16px; }
+.travail-recent h3 { margin: 0 0 4px; font-size: var(--t-m); color: var(--primaire); }
+.travail-recent h3 .doux { font-weight: 400; }
+.notions-travaillees, .a-revoir { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.notions-travaillees li { display: grid; gap: 2px; }
+.a-revoir li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+.a-revoir .badge { margin-left: 4px; }
