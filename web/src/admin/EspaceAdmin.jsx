@@ -35,6 +35,7 @@ const VueEleveAdmin = ({ jeton, onExpire }) => <VueEleve jeton={jeton} onExpire=
 
 const CLE_COMPTE = "pkp.admin";
 const CLE_DOMAINE = "pkp.admin.domaine";
+const CLE_STRUCTURE = "pkp.admin.structure"; // Issue #315
 
 // Quatre espaces (CDC V2, § 6.1) : piloter, gérer les comptes, produire le contenu, configurer.
 // `permission` : chaque page n'apparaît qu'aux comptes qui l'ont (EX.7, EA.3) ; l'API la revérifie.
@@ -93,6 +94,9 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
   const [domaine, setDomaine] = useState(() => lire(CLE_DOMAINE) ?? "");
   const [domaines, setDomaines] = useState(DOMAINES_PAR_DEFAUT);
   const [permissions, setPermissions] = useState(null);
+  // Issue #315 : association choisie dans le bandeau, mémorisée pour l'onglet comme le domaine.
+  const [structure, setStructure] = useState(() => lire(CLE_STRUCTURE) ?? "");
+  const [structures, setStructures] = useState([]);
   // Incrémenté à chaque résultat de recherche ouvert : la page se recharge avec le filtre de son adresse.
   const [ouverture, setOuverture] = useState(0);
   const valide = compte && compte.expire_le >= Date.now();
@@ -103,11 +107,24 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
     const erreur = (err) => err.status === 401 && deconnecter();
     api("/admin/moi", { jeton }).then((m) => setPermissions(m.permissions ?? null), erreur);
     api("/admin/domaines", { jeton }).then(setDomaines, erreur);
+    api("/admin/structures", { jeton }).then(
+      (liste) => {
+        setStructures(liste);
+        // Une association mémorisée hors du périmètre du compte (autre session) est oubliée.
+        setStructure((s) => (s && !liste.some((x) => x.code === s) ? "" : s));
+      },
+      erreur,
+    );
   }, [jeton]);
 
   function choisirDomaine(code) {
     ecrire(CLE_DOMAINE, code || null);
     setDomaine(code);
+  }
+
+  function choisirStructure(code) {
+    ecrire(CLE_STRUCTURE, code || null);
+    setStructure(code);
   }
 
   if (!valide) return <ConnexionAdmin onConnexion={connecter} expiree={!!compte} />;
@@ -142,6 +159,9 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
         domaine={domaine}
         onDomaine={choisirDomaine}
         onOuvrir={() => setOuverture((n) => n + 1)}
+        structures={structures}
+        structure={structure}
+        onStructure={choisirStructure}
       />
       {page ? (
         <>
@@ -164,6 +184,7 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
             domaine={domaine}
             domaines={domaines}
             onDomaine={choisirDomaine}
+            structure={structure}
           />
         </>
       ) : (

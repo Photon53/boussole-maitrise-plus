@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
 from app import enfants, journal, parents, repertoire
-from app.auth import AdminCourant, FiltreDomaine, SessionDB
+from app.auth import AdminCourant, FiltreDomaine, FiltreStructure, SessionDB
 from app.db import models
 from app.schemas import ResponsableAjout
 from app.schemas_admin import ChangementNiveau, FicheEleve, PageRepertoire, ResponsableRattache
@@ -32,6 +32,7 @@ def lister(
     _: AdminCourant,
     session: SessionDB,
     domaine: FiltreDomaine,
+    structure: FiltreStructure,  # Issue #315
     q: str = "",
     niveau: str | None = None,
     classe_id: int | None = None,
@@ -45,7 +46,7 @@ def lister(
 ) -> PageRepertoire:
     """Tous les élèves, 50 par page : recherche (prénom, nom, identifiant, classe, groupe, responsable) et filtres."""
     return repertoire.chercher(
-        session, q=q, niveau=niveau, domaine=domaine, classe_id=classe_id, groupe_id=groupe_id, statut=statut,
+        session, q=q, niveau=niveau, domaine=domaine, structure=structure, classe_id=classe_id, groupe_id=groupe_id, statut=statut,
         sans_responsable=sans_responsable, sans_classe=sans_classe, a_verifier=a_verifier, tri=tri, page=page,
     )
 

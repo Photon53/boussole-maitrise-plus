@@ -38,7 +38,7 @@ const ligneCsv = (e) => ({
   a_verifier: e.alertes.join(" ; "),
 });
 
-export default function Repertoire({ appeler, erreur, domaine = "", jeton, onExpire }) {
+export default function Repertoire({ appeler, erreur, domaine = "", structure = "", jeton, onExpire }) {
   const [q, setQ] = useState(() => parametre("eleve_q"));
   const [filtres, setFiltres] = useState({ niveau: "", statut: "", sans_responsable: false, sans_classe: false, a_verifier: false });
   const [tri, setTri] = useState("nom");
@@ -56,19 +56,20 @@ export default function Repertoire({ appeler, erreur, domaine = "", jeton, onExp
     const params = new URLSearchParams({ page: String(page), tri });
     if (q.trim()) params.set("q", q.trim());
     if (domaine) params.set("domaine", domaine);
+    if (structure) params.set("structure", structure); // Issue #315
     if (filtres.niveau) params.set("niveau", filtres.niveau);
     if (filtres.statut) params.set("statut", filtres.statut);
     for (const cle of ["sans_responsable", "sans_classe", "a_verifier"]) if (filtres[cle]) params.set(cle, "true");
     return appeler(`/admin/repertoire?${params}`).then(setDonnees, () => {});
-  }, [appeler, q, filtres, tri, page, domaine]);
+  }, [appeler, q, filtres, tri, page, domaine, structure]);
 
   useEffect(() => {
     const t = setTimeout(charger, 250);
     return () => clearTimeout(t);
   }, [charger]);
   useEffect(() => {
-    appeler(avecDomaine("/admin/classes", domaine)).then(setClasses, () => {});
-  }, [appeler, domaine]);
+    appeler(avecDomaine("/admin/classes", domaine, structure)).then(setClasses, () => {});
+  }, [appeler, domaine, structure]);
 
   const filtrer = (cle, valeur) => {
     setFiltres((f) => ({ ...f, [cle]: valeur }));

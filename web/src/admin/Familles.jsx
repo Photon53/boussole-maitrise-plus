@@ -14,7 +14,7 @@ const nomEnfant = (e) => `${e.prenom} (${e.classe})`;
 /** Familles (CDC V2, EA.8 à EA.12) : liste filtrable, création une par une ou en masse (fichier Excel),
  * rattachement et détachement des enfants, historique, mot de passe oublié, blocage et suppression (aussi
  * par cases à cocher). */
-export default function Familles({ jeton, onExpire, domaine = "" }) {
+export default function Familles({ jeton, onExpire, domaine = "", structure = "" }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [recherche, setRecherche] = useState(() => parametre("q"));
   const [classeId, setClasseId] = useState("");
@@ -26,16 +26,17 @@ export default function Familles({ jeton, onExpire, domaine = "" }) {
   const selection = useSelection();
 
   useEffect(() => {
-    appeler(avecDomaine("/admin/classes", domaine)).then(setClasses, () => {});
-  }, [appeler, domaine]);
+    appeler(avecDomaine("/admin/classes", domaine, structure)).then(setClasses, () => {});
+  }, [appeler, domaine, structure]);
 
   const charger = useCallback(() => {
     const params = new URLSearchParams({ page: String(page) });
     if (recherche.trim()) params.set("q", recherche.trim());
     if (classeId !== "") params.set("classe_id", classeId);
     if (domaine) params.set("domaine", domaine);
+    if (structure) params.set("structure", structure); // Issue #315
     return appeler(`/admin/parents?${params}`).then(setResultats, () => {});
-  }, [appeler, page, recherche, classeId, domaine]);
+  }, [appeler, page, recherche, classeId, domaine, structure]);
 
   useEffect(() => {
     const minuterie = setTimeout(charger, 250);

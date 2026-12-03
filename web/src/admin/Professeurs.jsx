@@ -9,7 +9,7 @@ import ImportProfesseurs from "./ImportProfesseurs.jsx";
 
 /** Comptes de l'équipe (professeurs, validateurs, administrateurs) : création, qualifications par matière,
  * désactivation, transfert, suppression (EA3.1 à EA3.6, CDC V2 EA.5 à EA.7). */
-export default function Professeurs({ jeton, onExpire, domaine = "" }) {
+export default function Professeurs({ jeton, onExpire, domaine = "", structure = "" }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [liste, setListe] = useState(null);
   const [recherche, setRecherche] = useState(() => parametre("q"));
@@ -23,11 +23,11 @@ export default function Professeurs({ jeton, onExpire, domaine = "" }) {
 
   const charger = useCallback(
     () =>
-      appeler(avecDomaine(`/admin/enseignants${recherche ? `?q=${encodeURIComponent(recherche)}` : ""}`, domaine)).then(
+      appeler(avecDomaine(`/admin/enseignants${recherche ? `?q=${encodeURIComponent(recherche)}` : ""}`, domaine, structure)).then(
         setListe,
         () => {},
       ),
-    [appeler, recherche, domaine],
+    [appeler, recherche, domaine, structure],
   );
 
   useEffect(() => {

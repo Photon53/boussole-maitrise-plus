@@ -1,13 +1,16 @@
 // Bandeau commun à toutes les pages de l'admin (CDC V2, § 6.1) : sélecteur de domaine, qui filtre les listes
-// (EA.2, recette 5), et recherche globale (EA.1).
+// (EA.2, recette 5), sélecteur d'association (#315) et recherche globale (EA.1).
 import { useEffect, useRef, useState } from "react";
 import { useApi } from "../enseignant/useApi.js";
 import { naviguer } from "../navigation.js";
 
-/** Ajoute `domaine=` à un chemin d'API quand un domaine est choisi. */
-export function avecDomaine(chemin, domaine) {
-  if (!domaine) return chemin;
-  return `${chemin}${chemin.includes("?") ? "&" : "?"}domaine=${encodeURIComponent(domaine)}`;
+/** Ajoute `domaine=` (et `structure=`, #315) à un chemin d'API quand un domaine ou une association est choisi. */
+export function avecDomaine(chemin, domaine, structure = "") {
+  let resultat = chemin;
+  for (const [cle, valeur] of [["domaine", domaine], ["structure", structure]]) {
+    if (valeur) resultat = `${resultat}${resultat.includes("?") ? "&" : "?"}${cle}=${encodeURIComponent(valeur)}`;
+  }
+  return resultat;
 }
 
 /** Paramètre de l'adresse de la page (`?q=`, `?onglet=`…), posé par un résultat de la recherche globale. */
@@ -18,7 +21,9 @@ export function libelleDomaine(domaines, code) {
   return domaines.find((d) => d.code === code)?.libelle ?? code;
 }
 
-export default function BandeauAdmin({ jeton, onExpire, domaines, domaine, onDomaine, onOuvrir }) {
+export default function BandeauAdmin({
+  jeton, onExpire, domaines, domaine, onDomaine, onOuvrir, structures = [], structure = "", onStructure = () => {},
+}) {
   const { appeler } = useApi(jeton, onExpire);
   const [saisie, setSaisie] = useState("");
   const [resultats, setResultats] = useState(null);
@@ -72,6 +77,21 @@ export default function BandeauAdmin({ jeton, onExpire, domaines, domaine, onDom
           ))}
         </select>
       </div>
+      {/* Issue #315 : masqué quand le compte ne voit qu'une association (rien à filtrer). */}
+      {structures.length > 1 && (
+        <div className="bandeau-domaine">
+          <label htmlFor="admin-structure">Association</label>
+          <select id="admin-structure" value={structure} onChange={(e) => onStructure(e.target.value)}>
+            <option value="">Toutes les associations</option>
+            {structures.map((s) => (
+              <option key={s.code} value={s.code}>
+                {s.nom}
+                {s.active ? "" : " (désactivée)"}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       <div className="bandeau-recherche" ref={zone}>
         <label htmlFor="admin-recherche">Recherche globale</label>
         <input
