@@ -101,3 +101,5 @@
 .atouts div { padding: 4px 0; }
 .atouts strong { display: block; margin-bottom: 4px; }
 .accueil-exemple > h2 { scroll-margin-top: 24px; } /* #306 : cible de l'action principale, pas collée au bord */
+/* #306 : explication propre à l'erreur commise, avant la correction pas à pas. */
+.exemple-retour .exemple-piege { background: var(--alerte-doux); color: var(--alerte-texte); border-radius: var(--rayon-petit); padding: 8px 12px; }

@@ -11,8 +11,15 @@ const QUESTION = {
   bonne: 1,
   correction:
     "On applique l'identité remarquable $(a + b)^2 = a^2 + 2ab + b^2$ avec $a = x$ et $b = 3$ :\n\n" +
-    "$$(x + 3)^2 = x^2 + 2 \\times x \\times 3 + 3^2 = x^2 + 6x + 9$$\n\n" +
-    "Piège classique : $x^2 + 9$ oublie le double produit $2ab$",
+    "$$(x + 3)^2 = x^2 + 2 \\times x \\times 3 + 3^2 = x^2 + 6x + 9$$",
+  // Issue #306 : l'explication de l'erreur suit la réponse choisie (avant : toujours le piège « x² + 9 »).
+  pieges: {
+    0: "Piège classique : $x^2 + 9$ oublie le double produit $2ab = 6x$. Le carré d'une somme n'est pas la somme des carrés.",
+    2: "Le double produit vaut $2 \\times x \\times 3 = 6x$, pas $3x$ : il ne faut pas oublier le facteur 2.",
+    3: "$(x + 3)^2$ n'est pas $2 \\times (x + 3)$ : le carré multiplie l'expression par elle-même, $(x + 3)(x + 3)$.",
+  },
+  // Réponse juste : le piège le plus fréquent, pour s'en souvenir.
+  aEviter: "À éviter : $x^2 + 9$, qui oublie le double produit $2ab$.",
 };
 
 export default function ExempleQuestion() {
@@ -78,7 +85,17 @@ export default function ExempleQuestion() {
               <strong>{juste ? "Bravo, c'est juste !" : "Pas tout à fait."}</strong>{" "}
               {juste ? "Voici la correction détaillée :" : "Regarde la correction pas à pas :"}
             </p>
+            {!juste && QUESTION.pieges[choix] && (
+              <p className="exemple-piege">
+                <Maths texte={QUESTION.pieges[choix]} enLigne />
+              </p>
+            )}
             <Maths texte={QUESTION.correction} />
+            {juste && (
+              <p className="doux">
+                <Maths texte={QUESTION.aEviter} enLigne />
+              </p>
+            )}
           </div>
         )}
       </div>
