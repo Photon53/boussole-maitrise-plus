@@ -80,11 +80,13 @@ function horsMatiere(page, domaine, domaines) {
 export const estRestreint = (permissions) => Boolean(permissions?.includes("association.eleves") && !permissions.includes("configuration"));
 
 /** Pages permises : toutes tant que /admin/moi n'a pas répondu (l'API refuse de toute façon ce qui n'est pas permis).
- * Les pages `restreint` ne servent qu'aux rôles restreints : le super administrateur a les écrans complets. */
+ * Les pages `restreint` ne servent qu'aux rôles restreints, et ces rôles n'ont qu'elles : leurs autres permissions
+ * (lire le contenu, comme professeur) se servent dans l'espace professeur, les écrans d'administration
+ * correspondants appelant des routes réservées au super administrateur (#288). */
 export const pagesPermises = (permissions) => {
   if (!permissions) return PAGES.filter((p) => !p.restreint);
   const restreint = estRestreint(permissions);
-  return PAGES.filter((p) => permissions.includes(p.permission) && (!p.restreint || restreint));
+  return PAGES.filter((p) => permissions.includes(p.permission) && Boolean(p.restreint) === restreint);
 };
 
 /** Espace administrateur (module 1) : session de 30 minutes, second facteur en production. */

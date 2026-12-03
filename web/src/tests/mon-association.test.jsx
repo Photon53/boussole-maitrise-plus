@@ -27,6 +27,8 @@ describe("pages de l'administration selon le rôle (#288)", () => {
     expect(estRestreint(["association.eleves"])).toBe(true);
     expect(libelles(["association.eleves"])).toEqual(["Mon association"]);
     expect(libelles(["association.gerer", "association.eleves"])).toEqual(["Mon association"]);
+    // Aussi professeurs : leurs droits de lecture du contenu ne leur ouvrent pas les écrans du super administrateur.
+    expect(libelles(["association.eleves", "contenu.lire", "contenu.soumettre", "pilotage.domaine"])).toEqual(["Mon association"]);
   });
 
   it("le super administrateur garde les écrans complets, sans « Mon association »", () => {
