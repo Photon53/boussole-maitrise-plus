@@ -25,7 +25,6 @@ import json
 import os
 import signal
 import sys
-import tarfile
 
 ETAT = os.environ["FAUX_DOCKER_ETAT"]
 
@@ -354,6 +353,7 @@ def main():
             print(";  Archive created")
             return
     if cmd == "run" and "tar" in args:
+        import tarfile   # importé ici seulement : coûteux, et inutile aux autres commandes (banc plus rapide)
         tampon = io.BytesIO()
         with tarfile.open(fileobj=tampon, mode="w:gz") as t:
             donnees = b"pdf de test"
