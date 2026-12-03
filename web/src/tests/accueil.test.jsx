@@ -130,6 +130,31 @@ describe("page d'accueil : attirer élèves, parents et professeurs", () => {
     expect(new Set(appels.map((a) => a.cle))).toEqual(new Set(["GET /domaines/publics", "GET /domaines/chiffres", "GET /collaboration/etat"]));
   });
 
+  // Issue #306 : l'explication de l'erreur suit la réponse choisie ; avant, le piège « x² + 9 » s'affichait toujours.
+  it("explique l'erreur réellement commise dans l'essai", async () => {
+    fausseApi({});
+    render(<Accueil />);
+    const repondre = async (i) => {
+      await userEvent.click((await screen.findAllByRole("radio", {}, { timeout: 15_000 }))[i]);
+      await userEvent.click(screen.getByRole("button", { name: "Vérifier ma réponse" }));
+    };
+    const piege = () => document.querySelector(".exemple-piege")?.textContent ?? "";
+
+    await repondre(2); // x² + 3x + 9
+    expect(piege()).toMatch(/il ne faut pas oublier le facteur 2/);
+    expect(screen.queryByText(/oublie le double produit/)).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+    await repondre(3); // 2x + 6
+    expect(piege()).toMatch(/le carré multiplie l'expression par elle-même/);
+    expect(screen.queryByText(/oublie le double produit/)).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+    await repondre(1); // juste : pas d'erreur à expliquer, seulement le piège à éviter
+    expect(piege()).toBe("");
+    expect(screen.getByText(/À éviter/)).toBeInTheDocument();
+  });
+
   it("répond aux questions fréquentes des familles", async () => {
     fausseApi({});
     render(<Accueil />);
