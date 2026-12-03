@@ -6,7 +6,7 @@ import { CadreApplication, EntetePage } from "../ui/Cadre.jsx";
 import Icone, { Logo } from "../ui/Icone.jsx";
 import AccueilDemandes from "./AccueilDemandes.jsx";
 import AnglaisAdmin from "./AnglaisAdmin.jsx";
-import BandeauAdmin, { libelleDomaine } from "./BandeauAdmin.jsx";
+import BandeauAdmin, { fixerAssociation, libelleDomaine } from "./BandeauAdmin.jsx";
 import Configuration from "./Configuration.jsx";
 import Contenu from "./Contenu.jsx";
 import Eleves from "./Eleves.jsx";
@@ -14,6 +14,7 @@ import Exercices from "./Exercices.jsx";
 import Familles from "./Familles.jsx";
 import FrancaisAdmin from "./FrancaisAdmin.jsx";
 import Journal from "./Journal.jsx";
+import MonAssociation from "./MonAssociation.jsx";
 import RemarquesAdmin from "./RemarquesAdmin.jsx";
 import PrevalidationIA from "./PrevalidationIA.jsx";
 import Professeurs from "./Professeurs.jsx";
@@ -35,10 +36,14 @@ const VueEleveAdmin = ({ jeton, onExpire }) => <VueEleve jeton={jeton} onExpire=
 
 const CLE_COMPTE = "pkp.admin";
 const CLE_DOMAINE = "pkp.admin.domaine";
+const CLE_ASSOCIATION = "pkp.admin.association";
 
 // Quatre espaces (CDC V2, § 6.1) : piloter, gérer les comptes, produire le contenu, configurer.
 // `permission` : chaque page n'apparaît qu'aux comptes qui l'ont (EX.7, EA.3) ; l'API la revérifie.
 const PAGES = [
+  // Issue #288 : administrateur d'association et gestionnaire (`restreint`) : un écran bâti sur leurs seules routes.
+  // Le super administrateur garde les écrans complets ci-dessous, filtrés par le sélecteur « Association ».
+  { groupe: "Comptes", vers: "/admin/association", libelle: "Mon association", icone: "classes", Page: MonAssociation, permission: "association.eleves", restreint: true },
   { groupe: "Pilotage", vers: "/admin", libelle: "Tableau de bord", icone: "tableau", Page: TableauDeBord, permission: "pilotage.global" },
   { groupe: "Pilotage", vers: "/admin/journal", libelle: "Journal", icone: "journal", Page: Journal, permission: "pilotage.global" },
   { groupe: "Pilotage", vers: "/admin/remarques", libelle: "Remarques", icone: "crayon", Page: RemarquesAdmin, permission: "pilotage.global" },
@@ -71,8 +76,16 @@ function horsMatiere(page, domaine, domaines) {
   return Boolean(matieres.length && choisi && !matieres.includes(choisi.matiere));
 }
 
-/** Pages permises : toutes tant que /admin/moi n'a pas répondu (l'API refuse de toute façon ce qui n'est pas permis). */
-export const pagesPermises = (permissions) => (permissions ? PAGES.filter((p) => permissions.includes(p.permission)) : PAGES);
+/** Rôle restreint (#288) : administrateur d'association ou gestionnaire, sans les droits du super administrateur. */
+export const estRestreint = (permissions) => Boolean(permissions?.includes("association.eleves") && !permissions.includes("configuration"));
+
+/** Pages permises : toutes tant que /admin/moi n'a pas répondu (l'API refuse de toute façon ce qui n'est pas permis).
+ * Les pages `restreint` ne servent qu'aux rôles restreints : le super administrateur a les écrans complets. */
+export const pagesPermises = (permissions) => {
+  if (!permissions) return PAGES.filter((p) => !p.restreint);
+  const restreint = estRestreint(permissions);
+  return PAGES.filter((p) => permissions.includes(p.permission) && (!p.restreint || restreint));
+};
 
 /** Espace administrateur (module 1) : session de 30 minutes, second facteur en production. */
 export default function EspaceAdmin({ chemin = "/admin" }) {
@@ -82,6 +95,7 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
     const avecExpiration = { ...nouveau, expire_le: Date.now() + nouveau.expire_dans_min * 60_000 };
     ecrire(CLE_COMPTE, avecExpiration);
     setCompte(avecExpiration);
+    choisirAssociation(""); // un autre compte n'a peut-être pas accès à l'association choisie avant
   }
 
   function deconnecter() {
@@ -93,6 +107,10 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
   const [domaine, setDomaine] = useState(() => lire(CLE_DOMAINE) ?? "");
   const [domaines, setDomaines] = useState(DOMAINES_PAR_DEFAUT);
   const [permissions, setPermissions] = useState(null);
+  // Issue #288 : association choisie dans le bandeau, mémorisée pour la session de l'onglet ; vide = toutes.
+  const [association, setAssociation] = useState(() => lire(CLE_ASSOCIATION) ?? "");
+  const [associations, setAssociations] = useState([]);
+  fixerAssociation(association);
   // Incrémenté à chaque résultat de recherche ouvert : la page se recharge avec le filtre de son adresse.
   const [ouverture, setOuverture] = useState(0);
   const valide = compte && compte.expire_le >= Date.now();
@@ -103,7 +121,14 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
     const erreur = (err) => err.status === 401 && deconnecter();
     api("/admin/moi", { jeton }).then((m) => setPermissions(m.permissions ?? null), erreur);
     api("/admin/domaines", { jeton }).then(setDomaines, erreur);
+    api("/admin/structures", { jeton }).then(setAssociations, erreur);
   }, [jeton]);
+
+  function choisirAssociation(code) {
+    ecrire(CLE_ASSOCIATION, code || null);
+    fixerAssociation(code);
+    setAssociation(code);
+  }
 
   function choisirDomaine(code) {
     ecrire(CLE_DOMAINE, code || null);
@@ -142,6 +167,10 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
         domaine={domaine}
         onDomaine={choisirDomaine}
         onOuvrir={() => setOuverture((n) => n + 1)}
+        associations={associations}
+        association={association}
+        onAssociation={choisirAssociation}
+        recherche={!estRestreint(permissions)}
       />
       {page ? (
         <>
@@ -157,13 +186,14 @@ export default function EspaceAdmin({ chemin = "/admin" }) {
             </p>
           )}
           <page.Page
-            key={`${page.vers}:${ouverture}`}
+            key={`${page.vers}:${ouverture}:${association}`}
             jeton={compte.jeton}
             onExpire={deconnecter}
             chemin={chemin}
             domaine={domaine}
             domaines={domaines}
             onDomaine={choisirDomaine}
+            permissions={permissions ?? []}
           />
         </>
       ) : (
