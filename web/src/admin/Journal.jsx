@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import { Erreur } from "../composants.jsx";
 import { useApi } from "../enseignant/useApi.js";
 import { Pagination, Vide, formaterDate } from "../ui/Cadre.jsx";
+import { ajouterAssociation } from "./BandeauAdmin.jsx";
 
 const OBJETS = ["enseignant", "parent", "eleve", "chapitre", "competence", "lecon", "question", "ressource", "domaine", "groupe_anglais", "eleve_anglais", "seance_anglais"];
 
@@ -16,6 +17,7 @@ export default function Journal({ jeton, onExpire, domaine = "" }) {
   useEffect(() => {
     const params = new URLSearchParams({ page: String(page) });
     if (objet) params.set("objet", objet);
+    ajouterAssociation(params); // Issue #288 : journal de l'association choisie
     appeler(`/admin/journal?${params}`).then(setDonnees, () => {});
   }, [appeler, objet, page]);
 

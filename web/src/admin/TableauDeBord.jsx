@@ -6,7 +6,7 @@ import { NIVEAUX } from "../parcours.js";
 import { Vide, exporterCsv, formaterDate, pourcentage } from "../ui/Cadre.jsx";
 import { Barres, Courbe } from "../ui/Graphiques.jsx";
 import Icone from "../ui/Icone.jsx";
-import { libelleDomaine } from "./BandeauAdmin.jsx";
+import { avecDomaine, estRestreint, libelleDomaine } from "./BandeauAdmin.jsx";
 
 const PERIODES = [
   [7, "7 jours"],
@@ -18,14 +18,16 @@ const NOMS_NIVEAUX = Object.fromEntries(NIVEAUX);
 const ORDRE_NIVEAUX = NIVEAUX.map(([v]) => v);
 
 /** Statistiques globales du site, uniquement agrégées (EA3.20). */
-export default function TableauDeBord({ jeton, onExpire, domaine = "", domaines = [] }) {
+export default function TableauDeBord({ jeton, onExpire, domaine = "", domaines = [], permissions = [] }) {
+  // Issue #288 : un administrateur d'association n'a pas l'écran des exercices ; les questions restent sans lien.
+  const versExercices = !estRestreint(permissions);
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [periode, setPeriode] = useState(30);
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
     setStats(null);
-    appeler(`/admin/statistiques?periode=${periode}`).then(setStats, () => {});
+    appeler(avecDomaine(`/admin/statistiques?periode=${periode}`, "")).then(setStats, () => {}); // association du bandeau (#288)
   }, [appeler, periode]);
 
 
@@ -152,7 +154,11 @@ function Contenu({ stats }) {
                 {stats.questions_difficiles.map((q) => (
                   <tr key={q.question_id}>
                     <td>
-                      <Lien vers={`/admin/exercices?q=${encodeURIComponent(q.code ?? q.enonce.slice(0, 30))}`}>{q.code ?? `#${q.question_id}`}</Lien>
+                      {versExercices ? (
+                        <Lien vers={`/admin/exercices?q=${encodeURIComponent(q.code ?? q.enonce.slice(0, 30))}`}>{q.code ?? `#${q.question_id}`}</Lien>
+                      ) : (
+                        q.code ?? `#${q.question_id}`
+                      )}
                       <div className="aide">{q.chapitre}</div>
                     </td>
                     <td className="nombre">{q.reponses}</td>
