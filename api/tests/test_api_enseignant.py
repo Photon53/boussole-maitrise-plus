@@ -103,6 +103,29 @@ class TestQuestions:
         assert (len(actives), len(toutes)) == (NB_QUESTIONS_ACTIVES, NB_QUESTIONS)
         assert all("solution" in q for q in actives)
 
+    def test_banque_paginee_et_limitee_a_la_matiere(self, client):
+        """Issue #329 : la banque du professeur se lit page par page, une matière à la fois."""
+        h = connecter_enseignant(client)
+        page1 = client.get("/enseignants/banque", headers=h).json()
+        assert page1["page"] == 1 and len(page1["elements"]) == page1["taille"] == 50
+        assert all("solution" in q for q in page1["elements"])
+        page2 = client.get("/enseignants/banque?page=2", headers=h).json()
+        assert not {q["id"] for q in page1["elements"]} & {q["id"] for q in page2["elements"]}
+        maths = page1["total"]
+        francais = client.get("/enseignants/banque?matiere=francais", headers=h).json()["total"]
+        assert maths and francais and maths + francais == NB_QUESTIONS_ACTIVES
+        # Les compétences proposées en filtre suivent la même matière.
+        ids_maths = {c["id"] for c in client.get("/enseignants/competences?matiere=maths", headers=h).json()}
+        assert {q["competence_id"] for q in page1["elements"]} <= ids_maths
+        competence = page1["elements"][0]["competence_id"]
+        filtre = client.get(f"/enseignants/banque?competence_id={competence}&taille=5", headers=h).json()
+        assert len(filtre["elements"]) <= 5 and all(q["competence_id"] == competence for q in filtre["elements"])
+        assert client.get("/enseignants/banque?taille=500", headers=h).status_code == 422
+        assert client.get("/enseignants/banque?matiere=anglais", headers=h).status_code == 422
+
+    def test_banque_reservee_aux_professeurs(self, client):
+        assert client.get("/enseignants/banque").status_code == 401
+
     @pytest.mark.parametrize("route", ["/enseignants/questions", "/enseignants/questions/1/archiver"])
     def test_ecriture_de_la_banque_fermee_aux_enseignants(self, client, route):
         """Faille E1.0 : la banque est commune, seul l'administrateur l'écrit (routes /admin)."""

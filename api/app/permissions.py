@@ -46,6 +46,11 @@ DOMAINES = (
 LIBELLES = {d.code: d.libelle for d in DOMAINES}
 MATIERES = {d.code: d.matiere for d in DOMAINES}
 
+
+def domaines_de_la_matiere(matiere: str) -> tuple[str, ...]:
+    """Codes des domaines d'une matière (« maths » : collège et lycée) ; vide pour une matière inconnue (#329)."""
+    return tuple(d.code for d in DOMAINES if d.matiere == matiere)
+
 # Domaine donné aux nouvelles classes et aux nouveaux groupes par les espaces actuels ; chaque classe, chapitre,
 # groupe et séance d'anglais porte ensuite son domaine (colonne `domaine_code`, EX.2).
 DOMAINE_CLASSES, DOMAINE_GROUPES_ANGLAIS = MATHS_LYCEE, ANGLAIS_COLLEGE

@@ -20,7 +20,9 @@ dependencies = [
     # Issue #4 : analyse des PDF déposés (app/controle_pdf.py). Version récente : correctifs de sécurité de l'analyseur.
     "pypdf>=6.1",
     # Sécurité (#126) : tirée par FastAPI ≥ 0.142 ; 1.45.2 borne la taille de `traceparent` (GHSA-mf5v-w3w3-f6cg).
-    "opentelemetry-api>=1.45.2",
+    # < 1.46 (#329) : la 1.46.0 change la signature de `_logs.get_logger`, que FastAPI 0.165.1 appelle encore en
+    # positionnel (TypeError à chaque requête tracée). Lever la borne quand une version de FastAPI la suit.
+    "opentelemetry-api>=1.45.2,<1.46",
 ]
 
 [project.optional-dependencies]

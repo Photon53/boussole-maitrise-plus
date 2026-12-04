@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import { Erreur } from "../composants.jsx";
 import { naviguer } from "../navigation.js";
@@ -6,7 +6,7 @@ import { ecrire, lire } from "../stockage.js";
 import { CadreApplication, EntetePage } from "../ui/Cadre.jsx";
 import Icone, { Logo } from "../ui/Icone.jsx";
 import Classes from "./Classes.jsx";
-import CoursEnseignant from "./CoursEnseignant.jsx";
+import CoursEnseignant, { ADRESSE_COURS } from "./CoursEnseignant.jsx";
 import EnDirect from "./EnDirect.jsx";
 import PkpMath from "../pkpmath/PkpMath.jsx";
 import Questions from "./Questions.jsx";
@@ -46,7 +46,8 @@ function pagesFrancais({ accueil, validateur }) {
   return [
     fr({ vers: accueil, libelle: "Tableau de bord", icone: "tableau" }),
     fr({ ...parVers["/enseignant"], vers: "/enseignant/classes", libelle: "Mes classes" }),
-    fr(parVers["/enseignant/cours"]),
+    // Issue #329 : cours de français à leur propre adresse, filtrés sur la matière.
+    fr({ ...parVers["/enseignant/cours"], vers: ADRESSE_COURS.francais }),
     // L'espace des dossiers (#212, #217) garde sa page ; il s'ouvre avec la même session.
     fr({ vers: "/francais", libelle: "Dossiers et PDF", icone: "pdf" }),
     fr(REDACTIONS),
@@ -60,8 +61,10 @@ function pagesFrancais({ accueil, validateur }) {
 
 // Issue #231 : un professeur de plusieurs matières choisit la matière ; le menu ne montre que ses pages.
 export const CLE_MATIERE = "pkp.enseignant.matiere";
-const PAGES_FRANCAIS = ["/enseignant/francais", "/enseignant/redactions"];
-const PAGES_MATHS = ["/enseignant/pkp-math", "/enseignant/banque"];
+// « Mes classes » n'existe que dans le menu de français (celui des maths a « Classes et élèves », #329).
+const PAGES_FRANCAIS = ["/enseignant/francais", "/enseignant/redactions", "/enseignant/classes"];
+// « /enseignant/cours » : cours de maths ; ceux de français sont sous « /enseignant/francais/cours » (#329).
+const PAGES_MATHS = ["/enseignant/pkp-math", "/enseignant/banque", "/enseignant/cours"];
 
 /** Matière affichée : celle de la page ouverte si elle est propre à une matière, sinon le dernier choix. */
 export function matiereDeLaPage(chemin, preferee) {
@@ -88,6 +91,13 @@ function SelecteurMatiere({ matiere, anglais }) {
 
 export default function EspaceEnseignant({ chemin = "/enseignant" }) {
   const [compte, setCompte] = useState(() => lire(CLE_COMPTE));
+  // Matière de la page propre à une matière : mémorisée, pour que les pages communes (séance, ressources,
+  // remarques…) restent dans cette matière au lieu de revenir aux maths (#329).
+  const matierePropre = matiereDeLaPage(chemin, null);
+  const pagePropre = matierePropre === "francais" || PAGES_MATHS.some((v) => chemin === v || chemin.startsWith(`${v}/`));
+  useEffect(() => {
+    if (pagePropre) ecrire(CLE_MATIERE, matierePropre);
+  }, [pagePropre, matierePropre]);
 
   function connecter(nouveau) {
     ecrire(CLE_COMPTE, nouveau);
@@ -184,9 +194,10 @@ export default function EspaceEnseignant({ chemin = "/enseignant" }) {
         <Classes {...props} maths={compte.enseigne_maths !== false} francais={Boolean(compte.enseigne_francais)} />
       )}
       {page.vers === "/enseignant/seance" && <EnDirect {...props} />}
-      {page.vers === "/enseignant/cours" && <CoursEnseignant {...props} chemin={chemin} />}
+      {page.vers === ADRESSE_COURS.maths && <CoursEnseignant {...props} chemin={chemin} matiere="maths" />}
+      {page.vers === ADRESSE_COURS.francais && <CoursEnseignant {...props} chemin={chemin} matiere="francais" />}
       {page.vers === "/enseignant/ressources" && <RessourcesEnseignant {...props} />}
-      {page.vers === "/enseignant/banque" && <Questions {...props} />}
+      {page.vers === "/enseignant/banque" && <Questions {...props} matiere="maths" />}
       {page.vers === "/enseignant/remarques" && <Remarques {...props} />}
       {page.vers === "/enseignant/redactions" && <Redactions {...props} />}
       {page.vers === "/enseignant/vue-eleve" && <VueEleve {...props} role="enseignant" />}

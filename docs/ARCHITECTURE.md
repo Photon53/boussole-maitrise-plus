@@ -110,6 +110,7 @@ et la durée est mesurée par le serveur, pas déclarée par le navigateur.
 | `GET /enseignants/eleves/{id}/progression` | Détail par compétence |
 | `DELETE /enseignants/eleves/{id}` | Effacement RGPD (séances et réponses en cascade, jeton invalidé) |
 | `GET /enseignants/competences`, `GET/POST /enseignants/questions` | Banque de questions commune ; solution vérifiée par le moteur à la création (422 sinon) |
+| `GET /enseignants/banque?matiere=&page=` | Banque de l'espace professeur, 50 questions par page, une matière à la fois (#329) ; `matiere` filtre aussi `GET /enseignants/cours` et `/enseignants/competences` |
 | `POST /enseignants/questions/{id}/archiver` | Retire la question des tirages, sans la supprimer |
 
 Cloisonnement : un enseignant ne voit que ses classes et leurs élèves ; sinon 404.
