@@ -9,7 +9,7 @@ import Icone from "./ui/Icone.jsx";
 const ExempleQuestion = lazy(() => import("./ExempleQuestion.jsx"));
 
 /** Lit une route publique de l'accueil ; garde `initial` si l'API ne répond pas. */
-function useDonneePublique(chemin, initial, valide) {
+export function useDonneePublique(chemin, initial, valide) {
   const [valeur, setValeur] = useState(initial);
   useEffect(() => {
     let actif = true;
@@ -183,6 +183,12 @@ function Parcours({ marque }) {
   return (
     <section aria-labelledby="titre-parcours" className="accueil-parcours">
       <h2 id="titre-parcours">Les parcours</h2>
+      {/* Issue #327 : le bandeau garde ses deux actions (#306) ; la présentation des matières part d'ici et de l'en-tête. */}
+      <p>
+        <a className="bouton secondaire" href="/enseignements">
+          Nos enseignements : maths, anglais, français
+        </a>
+      </p>
 
       <h3 id="titre-prets">Prêts : ouverts aux élèves</h3>
       <ul className="matieres" aria-labelledby="titre-prets">
