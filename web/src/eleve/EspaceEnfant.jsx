@@ -106,6 +106,7 @@ export default function EspaceEnfant({ session, onOuvrirMaths, onDeconnexion }) 
               jeton={session.jeton}
               onExpire={expire}
               niveauParDefaut={espace.niveau}
+              matiere="maths"
               intro={`Les cours de ${niveau} : résumé, cours complet, fiche d'exercices et corrigé, à lire ici ou à exporter en PDF.`}
             />
           </section>
