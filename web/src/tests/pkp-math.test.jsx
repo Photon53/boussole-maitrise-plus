@@ -228,3 +228,40 @@ describe("Boussole Maths de l'espace professeur (#329)", () => {
     sessionStorage.removeItem("pkp.enseignant.matiere");
   });
 });
+
+describe("fiches PDF des familles, une matière à la fois (#329)", () => {
+  const FRANCAIS = [
+    { id: 7, code: "FR6-NAT", titre: "La nature des mots", matiere: "francais", rubrique: "grammaire", niveau: "6e", parcours: "tronc-commun",
+      libelle_parcours: "Tronc commun", ordre: 1, nb_competences: 1, nb_questions: 9, valide: true },
+  ];
+  const MELANGE = [...CATALOGUE.map((c) => ({ ...c, matiere: "maths" })), ...FRANCAIS];
+
+  it("sans matière imposée (parent), les maths d'abord, puis le français au choix", async () => {
+    fausseApi({ "GET /pkp-math/catalogue": { json: MELANGE } });
+    render(<PkpMath jeton="j" onExpire={vi.fn()} adulte />);
+    expect(await screen.findByText("Fractions")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Boussole Maths" })).toBeInTheDocument();
+    expect(screen.queryByText("La nature des mots")).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Rubrique" })).toBeNull();
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Matière" }), "francais");
+    expect(screen.getByText("La nature des mots")).toBeInTheDocument();
+    expect(screen.queryByText("Fractions")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Boussole Français" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Rubrique" })).toBeInTheDocument();
+  });
+
+  it("une seule matière disponible : pas de choix de matière", async () => {
+    fausseApi({ "GET /pkp-math/catalogue": { json: CATALOGUE } });
+    render(<PkpMath jeton="j" onExpire={vi.fn()} />);
+    expect(await screen.findByText("Fractions")).toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Matière" })).toBeNull();
+  });
+
+  it("élève d'une classe de français : ses fiches de français, à la marque Boussole Français", async () => {
+    const appels = fausseApi({ "GET /pkp-math/catalogue?matiere=francais": { json: FRANCAIS } });
+    render(<PkpMath jeton="j" onExpire={vi.fn()} niveauParDefaut="6e" matiere="francais" />);
+    expect(await screen.findByText("La nature des mots")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Boussole Français" })).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toEqual(["GET /pkp-math/catalogue?matiere=francais"]);
+  });
+});

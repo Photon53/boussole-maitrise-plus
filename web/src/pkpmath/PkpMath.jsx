@@ -42,6 +42,11 @@ export const RUBRIQUES = [
   ["mon_cours", "Mon cours"],
 ];
 
+const MATIERES = [
+  ["maths", "Maths"],
+  ["francais", "Français"],
+];
+
 function rang(ch) {
   const niveaux = NIVEAUX.map(([v]) => v);
   return [niveaux.indexOf(ch.niveau), (PARCOURS_PAR_NIVEAU[ch.niveau] ?? []).indexOf(ch.parcours), ch.ordre];
@@ -62,6 +67,7 @@ export default function PkpMath({ jeton, onExpire, niveauParDefaut = null, intro
   const [niveau, setNiveau] = useState(niveauParDefaut ?? "");
   const [parcours, setParcours] = useState("");
   const [rubrique, setRubrique] = useState("");
+  const [choixMatiere, setChoixMatiere] = useState("");
   const [ouvert, setOuvert] = useState(null);
 
   useEffect(() => {
@@ -82,12 +88,26 @@ export default function PkpMath({ jeton, onExpire, niveauParDefaut = null, intro
   if (erreur) return <Erreur message={erreur} />;
   if (!chapitres) return <p className="doux">Chargement des chapitres…</p>;
 
-  const niveaux = [...new Set(chapitres.map((c) => c.niveau))];
-  const visibles = chapitres.filter(
+  // Issue #329 : une seule matière à la fois. Sans `matiere` imposée (parent d'un enfant inscrit en maths et en
+  // français), le lecteur choisit la matière ; les maths d'abord.
+  const matiereDe = (c) => c.matiere ?? "maths";
+  const matieresDispo = MATIERES.filter(([v]) => chapitres.some((c) => matiereDe(c) === v));
+  const matiereVue =
+    matiere ?? (matieresDispo.some(([v]) => v === choixMatiere) ? choixMatiere : matieresDispo[0]?.[0] ?? "maths");
+  const deLaMatiere = chapitres.filter((c) => matiereDe(c) === matiereVue);
+  const niveaux = [...new Set(deLaMatiere.map((c) => c.niveau))];
+  const visibles = deLaMatiere.filter(
     (c) => (!niveau || c.niveau === niveau) && (!parcours || c.parcours === parcours) && (!rubrique || c.rubrique === rubrique),
   );
-  const rubriquesDispo = RUBRIQUES.filter(([v]) => chapitres.some((c) => c.rubrique === v));
-  const parcoursDispo = [...new Map(chapitres.filter((c) => !niveau || c.niveau === niveau).map((c) => [c.parcours, c.libelle_parcours]))];
+  const rubriquesDispo = RUBRIQUES.filter(([v]) => deLaMatiere.some((c) => c.rubrique === v));
+  const parcoursDispo = [...new Map(deLaMatiere.filter((c) => !niveau || c.niveau === niveau).map((c) => [c.parcours, c.libelle_parcours]))];
+  const changerMatiere = (m) => {
+    setChoixMatiere(m);
+    setRubrique("");
+    setParcours("");
+    const niveauxDe = new Set(chapitres.filter((c) => matiereDe(c) === m).map((c) => c.niveau));
+    setNiveau(niveauParDefaut && niveauxDe.has(niveauParDefaut) ? niveauParDefaut : niveauxDe.size === 1 ? [...niveauxDe][0] : "");
+  };
   const groupes = [];
   for (const ch of visibles) {
     const cle = `${ch.niveau} · ${ch.libelle_parcours}`;
@@ -98,7 +118,7 @@ export default function PkpMath({ jeton, onExpire, niveauParDefaut = null, intro
   return (
     <section className="pkp-math" aria-labelledby="titre-pkp-math">
       <div className="pkp-math-entete">
-        <h2 id="titre-pkp-math">Boussole Maths</h2>
+        <h2 id="titre-pkp-math">{matiereVue === "francais" ? "Boussole Français" : "Boussole Maths"}</h2>
         <p className="doux">
           {intro ?? "Pour chaque chapitre : le résumé de cours, le cours complet, une fiche d'exercices et son corrigé, à lire ici ou à exporter en PDF."}
         </p>
@@ -108,6 +128,14 @@ export default function PkpMath({ jeton, onExpire, niveauParDefaut = null, intro
       ) : (
         <>
           <div className="filtres-pkp">
+            {!matiere && matieresDispo.length > 1 && (
+              <label>
+                Matière
+                <select value={matiereVue} onChange={(e) => changerMatiere(e.target.value)}>
+                  {matieresDispo.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </select>
+              </label>
+            )}
             {rubriquesDispo.length > 0 && (
               <label>
                 Rubrique

@@ -409,6 +409,8 @@ export default function EspaceEleve() {
           jeton={compte.jeton}
           onExpire={deconnecter}
           niveauParDefaut={compte.eleve.niveau}
+          // Issue #329 : les fiches de la matière de sa classe seulement.
+          matiere={francais ? "francais" : "maths"}
           intro="Les chapitres ouverts par ton professeur : résumé de cours, cours complet, fiche d'exercices et corrigé, à lire ici ou à exporter en PDF."
         />
       )}
