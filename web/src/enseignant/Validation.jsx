@@ -18,9 +18,17 @@ const RACINE = "/enseignant/validation";
  * Issue #231 : /enseignant/validation/francais : file de validation du français (aperçu élève, corrigé, décision) ;
  * c'est la page d'arrivée d'un validateur qui ne valide que le français. Les maths gardent leur tableau (FR-UI-D5).
  */
-export default function Validation({ jeton, onExpire, chemin = RACINE }) {
+// `matiere` (#329) : professeur de plusieurs matières ; la page ne montre que la matière choisie dans son espace.
+// Absente (une seule matière, ou validateur qui n'enseigne pas) : tout le périmètre de validation.
+const DE_LA_MATIERE = { maths: (d) => d.startsWith("maths"), francais: (d) => d.startsWith("francais") };
+
+export default function Validation({ jeton, onExpire, chemin = RACINE, matiere = null }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
-  const [perimetre, setPerimetre] = useState(null);
+  const [toutLePerimetre, setPerimetre] = useState(null);
+  const perimetre = useMemo(
+    () => (toutLePerimetre && matiere ? toutLePerimetre.filter((p) => DE_LA_MATIERE[matiere]?.(p.domaine)) : toutLePerimetre),
+    [toutLePerimetre, matiere],
+  );
   const morceaux = chemin.split("/");
   const competenceId = morceaux[3] === "cours" ? Number(morceaux[4]) || null : null;
   useEffect(() => {
@@ -47,7 +55,9 @@ export default function Validation({ jeton, onExpire, chemin = RACINE }) {
         <p className="doux" style={{ marginTop: 0 }}>
           Vous validez :{" "}
           {perimetre
-            ? perimetre.map((p) => `${p.libelle}${p.niveau ? ` (${p.niveau})` : " (tous niveaux)"}`).join(", ")
+            ? perimetre.length
+              ? perimetre.map((p) => `${p.libelle}${p.niveau ? ` (${p.niveau})` : " (tous niveaux)"}`).join(", ")
+              : `rien en ${matiere === "francais" ? "français" : "maths"}`
             : "…"}
           . Une question validée que vous modifiez repart « à valider ». Vous ne pouvez pas valider une question dont vous êtes
           l'auteur.
@@ -68,21 +78,22 @@ export default function Validation({ jeton, onExpire, chemin = RACINE }) {
       {volet === "francais" ? (
         <FileValidation jeton={jeton} onExpire={onExpire} domaines={domainesFr} />
       ) : volet === "exercices" ? (
-        <Exercices jeton={jeton} onExpire={onExpire} base={BASE} />
+        <Exercices jeton={jeton} onExpire={onExpire} base={BASE} matiere={matiere ?? ""} />
       ) : (
-        <CoursAValider jeton={jeton} onExpire={onExpire} />
+        <CoursAValider jeton={jeton} onExpire={onExpire} matiere={matiere} />
       )}
     </>
   );
 }
 
-function CoursAValider({ jeton, onExpire }) {
+function CoursAValider({ jeton, onExpire, matiere }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [chapitres, setChapitres] = useState(null);
 
   useEffect(() => {
-    appeler(`${BASE}/contenu`).then(setChapitres, () => {});
-  }, [appeler]);
+    setChapitres(null);
+    appeler(`${BASE}/contenu${matiere ? `?matiere=${matiere}` : ""}`).then(setChapitres, () => {});
+  }, [appeler, matiere]);
 
   return (
     <section className="carte">

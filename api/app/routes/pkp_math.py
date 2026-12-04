@@ -224,10 +224,17 @@ def _competences(chapitre: models.Chapitre) -> list[models.Competence]:
 @router.get("/catalogue", response_model=list[ChapitreCatalogue])
 def catalogue(
     identifiants: Identifiants, session: SessionDB, niveau: Niveau | None = None, rubrique: RubriqueFrancais | None = None,
+    matiere: Literal["maths", "francais"] | None = None,
 ) -> list[ChapitreCatalogue]:
-    """Chapitres que le lecteur peut lire ; `rubrique` (français, #177) filtre sur tous les niveaux à la fois."""
+    """Chapitres que le lecteur peut lire ; `rubrique` (français, #177) filtre sur tous les niveaux à la fois.
+
+    `matiere` (#329) : seulement les chapitres de cette matière ; la page « Boussole Maths » de l'espace professeur
+    et de l'administration l'envoie, pour ne plus mêler les chapitres de français aux fiches de maths.
+    """
     lecteur = _lecteur(identifiants, session)
     requete = select(models.Chapitre).where(models.Chapitre.masque.is_(False))
+    if matiere is not None:
+        requete = requete.where(models.Chapitre.domaine_code.in_(permissions.domaines_de_la_matiere(matiere)))
     if niveau is not None:
         requete = requete.where(models.Chapitre.niveau == niveau)
     if rubrique is not None:

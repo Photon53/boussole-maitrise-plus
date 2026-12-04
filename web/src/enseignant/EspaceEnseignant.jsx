@@ -73,18 +73,39 @@ export function matiereDeLaPage(chemin, preferee) {
   return preferee === "francais" ? "francais" : "maths";
 }
 
-function SelecteurMatiere({ matiere, anglais }) {
-  const choisir = (m, vers) => {
-    ecrire(CLE_MATIERE, m);
-    naviguer(vers);
+/** Matières que le compte enseigne, dans l'ordre du sélecteur (#329). Une session ouverte avant l'ajout des
+ * disciplines n'a pas `enseigne_maths` : c'est un compte de maths. */
+export function matieresDuCompte(compte) {
+  return [
+    ...(compte.enseigne_maths !== false ? ["maths"] : []),
+    ...(compte.enseigne_francais ? ["francais"] : []),
+    ...(compte.enseigne_anglais || compte.referent_anglais ? ["anglais"] : []),
+  ];
+}
+
+const LIBELLES_MATIERES = { maths: "Maths", francais: "Français", anglais: "Anglais" };
+
+/** Sélecteur de matière d'un professeur de plusieurs matières (#231), le même dans l'espace professeur (maths,
+ * français) et dans l'espace Boussole Anglais (#329) : il mène à l'accueil de chaque matière. */
+export function SelecteurMatiere({ matiere, compte }) {
+  const matieres = matieresDuCompte(compte);
+  if (matieres.length < 2) return null;
+  const accueil = {
+    maths: "/enseignant",
+    francais: matieres.includes("maths") ? "/enseignant/francais" : "/enseignant",
+    anglais: "/anglais",
+  };
+  const choisir = (m) => {
+    if (m !== "anglais") ecrire(CLE_MATIERE, m);
+    naviguer(accueil[m]);
   };
   return (
     <div className="selecteur-matiere" role="group" aria-label="Matière">
-      <button type="button" aria-pressed={matiere === "maths"} onClick={() => choisir("maths", "/enseignant")}>Maths</button>
-      <button type="button" aria-pressed={matiere === "francais"} onClick={() => choisir("francais", "/enseignant/francais")}>
-        Français
-      </button>
-      {anglais && <a href="/anglais">Anglais</a>}
+      {matieres.map((m) => (
+        <button key={m} type="button" aria-pressed={matiere === m} onClick={() => choisir(m)}>
+          {LIBELLES_MATIERES[m]}
+        </button>
+      ))}
     </div>
   );
 }
@@ -167,7 +188,7 @@ export default function EspaceEnseignant({ chemin = "/enseignant" }) {
       espace="Espace professeur"
       marque={matiere === "francais" ? "Français" : "Maths"}
       liens={pages}
-      selecteur={plusieurs ? <SelecteurMatiere matiere={matiere} anglais={Boolean(compte.enseigne_anglais)} /> : null}
+      selecteur={enseigne ? <SelecteurMatiere matiere={matiere} compte={compte} /> : null}
       cheminActif={chemin}
       pied={
         <>
@@ -201,8 +222,8 @@ export default function EspaceEnseignant({ chemin = "/enseignant" }) {
       {page.vers === "/enseignant/remarques" && <Remarques {...props} />}
       {page.vers === "/enseignant/redactions" && <Redactions {...props} />}
       {page.vers === "/enseignant/vue-eleve" && <VueEleve {...props} role="enseignant" />}
-      {page.vers === "/enseignant/validation" && <Validation {...props} chemin={chemin} />}
-      {page.vers === "/enseignant/pkp-math" && <section className="carte"><PkpMath {...props} adulte /></section>}
+      {page.vers === "/enseignant/validation" && <Validation {...props} chemin={chemin} matiere={plusieurs ? matiere : null} />}
+      {page.vers === "/enseignant/pkp-math" && <section className="carte"><PkpMath {...props} adulte matiere="maths" /></section>}
     </CadreApplication>
   );
 }

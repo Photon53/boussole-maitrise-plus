@@ -27,7 +27,7 @@ import VueEleve from "../ui/VueEleve.jsx";
 
 const PkpMathAdmin = ({ jeton, onExpire }) => (
   <section className="carte">
-    <PkpMath jeton={jeton} onExpire={onExpire} adulte />
+    <PkpMath jeton={jeton} onExpire={onExpire} adulte matiere="maths" />
   </section>
 );
 

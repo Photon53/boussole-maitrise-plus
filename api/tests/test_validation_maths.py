@@ -150,3 +150,26 @@ def test_l_administrateur_ouvre_la_page_validation_des_maths_sans_habilitation(c
     assert client.get("/enseignants/validation/perimetre", headers=h).status_code == 200
     page = client.get("/enseignants/validation/questions?niveau=2nde", headers=h)
     assert page.status_code == 200 and page.json()["elements"]
+
+
+def test_validation_limitee_a_la_matiere_choisie(client, session):
+    """Issue #329 : dans l'espace « Français », la banque d'exercices et les cours à valider sont ceux du français."""
+    assert client.post(
+        "/admin/domaines/francais-college", headers=connecter_admin(client), json={"actif": True, "public": False}
+    ).status_code == 200
+    habiliter(session, [
+        permissions.Portee(permissions.VALIDATEUR, "maths-lycee", None),
+        permissions.Portee(permissions.VALIDATEUR, "francais-college", None),
+    ])
+    h = connecter_enseignant(client)
+    ids = {m: {c["id"] for c in client.get(f"/enseignants/competences?matiere={m}", headers=h).json()} for m in ("maths", "francais")}
+    tout = client.get(f"{BASE}/questions", headers=h).json()["total"]
+    totaux = {}
+    for matiere in ("maths", "francais"):
+        page = client.get(f"{BASE}/questions", headers=h, params={"matiere": matiere, "taille": 50}).json()
+        totaux[matiere] = page["total"]
+        assert page["total"] > 0 and {q["competence_id"] for q in page["elements"]} <= ids[matiere]
+        chapitres = client.get(f"{BASE}/contenu", headers=h, params={"matiere": matiere}).json()
+        assert chapitres and {c["id"] for ch in chapitres for c in ch["competences"]} <= ids[matiere]
+    assert totaux["maths"] + totaux["francais"] == tout
+    assert client.get(f"{BASE}/questions?matiere=anglais", headers=h).status_code == 422

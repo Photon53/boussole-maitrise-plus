@@ -54,8 +54,9 @@ function trier(chapitres) {
   });
 }
 
-/** Catalogue des chapitres puis document du chapitre choisi. `niveauParDefaut` : niveau de l'élève. */
-export default function PkpMath({ jeton, onExpire, niveauParDefaut = null, intro = null, adulte = false }) {
+/** Catalogue des chapitres puis document du chapitre choisi. `niveauParDefaut` : niveau de l'élève.
+ * `matiere` (#329) : seulement les chapitres de cette matière (« maths » dans l'espace professeur et l'administration). */
+export default function PkpMath({ jeton, onExpire, niveauParDefaut = null, intro = null, adulte = false, matiere = null }) {
   const [chapitres, setChapitres] = useState(null);
   const [erreur, setErreur] = useState(null);
   const [niveau, setNiveau] = useState(niveauParDefaut ?? "");
@@ -64,7 +65,7 @@ export default function PkpMath({ jeton, onExpire, niveauParDefaut = null, intro
   const [ouvert, setOuvert] = useState(null);
 
   useEffect(() => {
-    api("/pkp-math/catalogue", { jeton }).then(
+    api(`/pkp-math/catalogue${matiere ? `?matiere=${matiere}` : ""}`, { jeton }).then(
       (liste) => {
         const tries = trier(liste);
         setChapitres(tries);
@@ -74,7 +75,7 @@ export default function PkpMath({ jeton, onExpire, niveauParDefaut = null, intro
       },
       (err) => (err.status === 401 && onExpire ? onExpire() : setErreur(err.message)),
     );
-  }, [jeton, onExpire]);
+  }, [jeton, onExpire, matiere]);
 
   if (ouvert)
     return <DocumentChapitre id={ouvert} jeton={jeton} onExpire={onExpire} adulte={adulte} onRetour={() => setOuvert(null)} />;

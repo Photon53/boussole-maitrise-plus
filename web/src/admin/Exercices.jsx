@@ -37,7 +37,8 @@ export function resume(total, page, taille) {
  * `base` : « /admin » (administration) ou « /enseignants/validation » (page Validation d'un professeur
  * validateur, ticket #29 : ni création ni archivage, seulement son périmètre).
  */
-export default function Exercices({ jeton, onExpire, domaine = "", base = "/admin" }) {
+// `matiere` (#329) : banque d'exercices de la validation limitée à la matière choisie par le professeur.
+export default function Exercices({ jeton, onExpire, domaine = "", base = "/admin", matiere = "" }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const administration = base === "/admin";
   // Retour de la dernière action, affiché sur la ligne de la question (jamais hors de l'écran).
@@ -59,8 +60,9 @@ export default function Exercices({ jeton, onExpire, domaine = "", base = "/admi
     const params = new URLSearchParams({ page: String(page), taille: String(taille), archivees: String(filtres.archivees) });
     for (const cle of ["niveau", "type", "statut", "q"]) if (filtres[cle]) params.set(cle, filtres[cle]);
     if (domaine) params.set("domaine", domaine);
+    if (matiere) params.set("matiere", matiere);
     return appeler(`${base}/questions?${params}`).then(setDonnees, () => {});
-  }, [appeler, filtres, page, taille, domaine, base]);
+  }, [appeler, filtres, page, taille, domaine, base, matiere]);
 
   useEffect(() => {
     const minuterie = setTimeout(charger, 250);

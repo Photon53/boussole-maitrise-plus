@@ -12,6 +12,8 @@ de l'administration (mêmes fonctions) :
 Archiver, créer ou réorganiser restent réservés à l'administration.
 """
 
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from pkp_engine import TypeQuestion
 from sqlalchemy import and_, false, or_
@@ -92,12 +94,30 @@ def mon_perimetre(enseignant: Validateur = Depends(validateur_maths)) -> list[di
     ]
 
 
+# Issue #329 : un professeur de plusieurs matières valide dans la matière choisie dans son espace ; sans `matiere`,
+# tout son périmètre (validateur d'une seule matière, ou qui n'enseigne pas).
+Matiere = Literal["maths", "francais"]
+
+
+def _perimetre_matiere(enseignant: models.Enseignant, matiere: Matiere | None):
+    condition = perimetre(enseignant)
+    if matiere is None:
+        return condition
+    return and_(condition, models.Chapitre.domaine_code.in_(permissions.domaines_de_la_matiere(matiere)))
+
+
 @router.get("/contenu", response_model=list[ChapitreArbre])
-def arbre(session: SessionDB, niveau: Niveau | None = None, enseignant: Validateur = Depends(validateur_maths)):
-    return [
-        ch for ch in admin_contenu.arbre(enseignant, session, None, niveau)
-        if _dans_le_perimetre(enseignant, session.get(models.Chapitre, ch.id))
-    ]
+def arbre(
+    session: SessionDB, niveau: Niveau | None = None, matiere: Matiere | None = None,
+    enseignant: Validateur = Depends(validateur_maths),
+):
+    domaines = permissions.domaines_de_la_matiere(matiere) if matiere else None
+    resultat = []
+    for ch in admin_contenu.arbre(enseignant, session, None, niveau):
+        chapitre = session.get(models.Chapitre, ch.id)
+        if _dans_le_perimetre(enseignant, chapitre) and (domaines is None or chapitre.domaine_code in domaines):
+            resultat.append(ch)
+    return resultat
 
 
 @router.get("/questions", response_model=PageQuestions)
@@ -109,13 +129,15 @@ def questions(
     q: str | None = None,
     page: int = 1,
     domaine: str | None = None,
+    matiere: Matiere | None = None,
     taille: admin_contenu.TaillePage = admin_contenu.TAILLE_PAGE,
     enseignant: Validateur = Depends(validateur_maths),
 ) -> PageQuestions:
     # `domaine` (#231) : la file de validation du français ne montre que le français ; le périmètre s'applique toujours.
+    # `matiere` (#329) : la banque d'exercices de l'espace « Français » ne montre plus les questions de maths.
     return admin_contenu.lister_questions(
         session, enseignant, domaine=domaine, niveau=niveau, type=type, statut=statut, q=q, page=page, taille=taille,
-        perimetre=perimetre(enseignant),
+        perimetre=_perimetre_matiere(enseignant, matiere),
     )
 
 
