@@ -186,7 +186,15 @@ def resume_eleve(session: Session, eleve: models.Eleve) -> EleveResume:
 
 def export_eleve(session: Session, eleve: models.Eleve) -> JSONResponse:
     """Droit d'accès et de portabilité (RGPD) : toutes les données d'un élève, en JSON."""
-    donnees = {
+    donnees = donnees_eleve(session, eleve)
+    nom = f"pkp-{eleve.classe.code}-{eleve.prenom}.json".replace(" ", "_")
+    # filename* (RFC 5987) : les prénoms accentués restent lisibles.
+    return JSONResponse(donnees, headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(nom)}"})
+
+
+def donnees_eleve(session: Session, eleve: models.Eleve) -> dict:
+    """Toutes les données d'une inscription d'élève (export de l'élève, et de son association, #288)."""
+    return {
         "exporte_le": datetime.now(UTC).isoformat(),
         "eleve": {
             "prenom": eleve.prenom,
@@ -272,9 +280,6 @@ def export_eleve(session: Session, eleve: models.Eleve) -> JSONResponse:
             )
         ],
     }
-    nom = f"pkp-{eleve.classe.code}-{eleve.prenom}.json".replace(" ", "_")
-    # filename* (RFC 5987) : les prénoms accentués restent lisibles.
-    return JSONResponse(donnees, headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(nom)}"})
 
 
 def historique_reponses(

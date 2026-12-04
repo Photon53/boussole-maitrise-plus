@@ -1,5 +1,6 @@
 // Issue #294 — Écran de création et de gestion des structures (Claude)
 import { useEffect, useState } from "react";
+import { ApiError, telechargerFichier } from "../api.js";
 import { Erreur } from "../composants.jsx";
 import { useApi } from "../enseignant/useApi.js";
 import { DOMAINES_PAR_DEFAUT } from "./Qualifications.jsx";
@@ -136,6 +137,39 @@ function ResumeOffre({ offre, domaines }) {
 /** Associations et établissements (#288, #294, #296) : le super administrateur les crée avec leurs matières et
  * leurs niveaux, les renomme, les désactive. Rien n'est supprimé ; une structure désactivée n'accepte plus de
  * nouvelle classe ni de nouveau groupe. */
+const LIBELLES_PURGE = {
+  classes: "classes", groupes_anglais: "groupes d'anglais", inscriptions_eleves: "inscriptions d'élèves", seances: "séances",
+  enfants_inscrits_seulement_ici: "enfants inscrits seulement ici", familles_seulement_ici: "familles seulement ici",
+  enfants_aussi_ailleurs: "enfants inscrits aussi ailleurs", familles_aussi_ailleurs: "familles présentes aussi ailleurs",
+  membres_aussi_ailleurs: "membres de l'équipe présents aussi ailleurs",
+  membres_seulement_ici: "membres de l'équipe seulement ici", professeurs_seulement_ici: "dont professeurs",
+};
+
+function ListePurge({ titre, valeurs }) {
+  return (
+    <>
+      <h4>{titre}</h4>
+      <ul>
+        {Object.entries(valeurs).map(([cle, n]) => <li key={cle}>{n} {LIBELLES_PURGE[cle] ?? cle}</li>)}
+      </ul>
+    </>
+  );
+}
+
+/** Issue #288 : rapport de simulation de purge d'une structure. Rien n'est supprimé : la purge réelle attend la
+ * décision du propriétaire sur ses règles (familles et professeurs partagés, délais). */
+export function RapportPurge({ rapport }) {
+  return (
+    <div role="region" aria-label={`Simulation de purge de ${rapport.association.nom}`}>
+      <p className="info">Simulation : rien n'a été supprimé.</p>
+      <ListePurge titre="Serait supprimé" valeurs={rapport.supprimes} />
+      <ListePurge titre="Serait seulement détaché (partagé avec une autre structure)" valeurs={rapport.detaches} />
+      <ListePurge titre="À décider" valeurs={rapport.a_decider} />
+      <p className="aide">Conservé : {rapport.conserve.join(", ")}.</p>
+    </div>
+  );
+}
+
 export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DEFAUT }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [liste, setListe] = useState(null);
@@ -147,6 +181,28 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
   const [envoi, setEnvoi] = useState(false);
   const [edition, setEdition] = useState(null); // { code, offre: Set }
   const [roles, setRoles] = useState(null); // Issue #313 : code de la structure dont l'équipe est ouverte
+  const [simulation, setSimulation] = useState(null); // Issue #288 : rapport de simulation de purge affiché
+
+  // Issue #288 (RGPD-4) : toutes les données de la structure, en JSON ; accès journalisé par l'API.
+  async function exporter(s) {
+    setMessage(null);
+    try {
+      await telechargerFichier(`/admin/structures/${s.code}/export`, jeton, `boussole-association-${s.code}.json`);
+      setMessage(`Données de « ${s.nom} » exportées.`);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) onExpire();
+      else setMessage(err.message);
+    }
+  }
+
+  async function simuler(s) {
+    setMessage(null);
+    try {
+      setSimulation(await appeler(`/admin/structures/${s.code}/purge/simulation`));
+    } catch {
+      // erreur déjà affichée
+    }
+  }
 
   useEffect(() => {
     appeler("/admin/structures").then(setListe, () => {});
@@ -275,6 +331,12 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                       </button>{" "}
                       <button className="secondaire" onClick={() => basculer(s)} aria-label={`${s.active ? "Désactiver" : "Réactiver"} ${s.nom}`}>
                         {s.active ? "Désactiver" : "Réactiver"}
+                      </button>{" "}
+                      <button className="secondaire" onClick={() => exporter(s)} aria-label={`Exporter les données de ${s.nom}`}>
+                        Exporter
+                      </button>{" "}
+                      <button className="secondaire" onClick={() => simuler(s)} aria-label={`Simuler la purge de ${s.nom}`}>
+                        Simuler la purge
                       </button>
                     </td>
                   </tr>,
@@ -292,6 +354,14 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                           Enregistrer
                         </button>{" "}
                         <button className="secondaire" onClick={() => setEdition(null)}>Annuler</button>
+                      </td>
+                    </tr>
+                  ),
+                  simulation?.association.code === s.code && (
+                    <tr key={`${s.code}-purge`}>
+                      <td colSpan={6}>
+                        <RapportPurge rapport={simulation} />
+                        <button className="secondaire" onClick={() => setSimulation(null)}>Fermer</button>
                       </td>
                     </tr>
                   ),
