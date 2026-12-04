@@ -162,6 +162,15 @@ class TestFiltresDeL_administration:
         eleves = client.get("/admin/eleves", headers=admin, params={"structure": "asso-b"}).json()["elements"]
         assert {e["prenom"] for e in eleves} == {"Bastien", "Bérénice", "Basile"}
 
+    def test_repertoire_des_eleves(self, client, admin, classe_b):
+        """Issue #315 : « Tous les élèves » (enfants des familles) filtré par association, comme les autres listes."""
+        client.post("/admin/familles", headers=admin, json={"email": "famille-c@x.test", "enfants": [{"prenom": "Capucine", "niveau": "6e"}]})
+        prenoms = lambda params: {e["prenom"] for e in client.get("/admin/repertoire", headers=admin, params=params).json()["elements"]}  # noqa: E731
+        assert {"Basile", "Capucine"} <= prenoms({})
+        assert prenoms({"structure": "asso-b"}) == {"Basile"}  # Capucine n'est inscrite nulle part
+        assert not prenoms({"structure": STRUCTURE_PAR_DEFAUT}) & {"Basile", "Capucine"}
+        assert client.get("/admin/repertoire", headers=admin, params={"structure": "inconnue"}).status_code == 422
+
     def test_equipe(self, client, admin, classe_b):
         equipe = client.get("/admin/enseignants", headers=admin, params={"structure": "asso-b"}).json()
         assert [e["email"] for e in equipe] == [DEMO]
