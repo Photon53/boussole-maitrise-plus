@@ -145,3 +145,14 @@ def test_version_eleve_retire_aussi_les_corriges_deja_debloques(client, session)
     assert la_question("complete")["corrige_visible"] is True
     eleve = la_question("eleve")
     assert eleve["corrige_visible"] is False and eleve["solution"] == "" and eleve["correction"] is None
+
+
+def test_catalogue_limite_a_la_matiere(client):
+    """Issue #329 : la page « Boussole Maths » ne montre plus les chapitres de français (ni leurs rubriques)."""
+    for h in (connecter_enseignant(client), connecter_admin(client)):
+        tous = client.get("/pkp-math/catalogue", headers=h).json()
+        maths = client.get("/pkp-math/catalogue?matiere=maths", headers=h).json()
+        francais = client.get("/pkp-math/catalogue?matiere=francais", headers=h).json()
+        assert maths and francais and len(maths) + len(francais) == len(tous)
+        assert {c["matiere"] for c in maths} == {"maths"} and not any(c["rubrique"] for c in maths)
+        assert {c["matiere"] for c in francais} == {"francais"}

@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import EspaceEnseignant from "../enseignant/EspaceEnseignant.jsx";
 import EspaceParent from "../parent/EspaceParent.jsx";
 import PkpMath from "../pkpmath/PkpMath.jsx";
 import { fausseApi } from "./setup.js";
@@ -203,5 +204,27 @@ describe("espace parent : enfants de la famille", () => {
     await userEvent.click(screen.getByRole("button", { name: "Générer un nouveau code" }));
     expect(await screen.findByText("NEW234")).toBeInTheDocument();
     expect(appels.find((a) => a.cle === "POST /parents/famille/7/acces").corps).toEqual({});
+  });
+});
+
+describe("Boussole Maths de l'espace professeur (#329)", () => {
+  it("ne demande que les chapitres de maths", async () => {
+    const appels = fausseApi({ "GET /pkp-math/catalogue?matiere=maths": { json: CATALOGUE } });
+    render(<PkpMath jeton="j" onExpire={vi.fn()} adulte matiere="maths" />);
+    expect(await screen.findByText(CATALOGUE[0].titre)).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toEqual(["GET /pkp-math/catalogue?matiere=maths"]);
+  });
+
+  it("l'espace professeur ouvre la page sur les seules maths", async () => {
+    sessionStorage.setItem(
+      "pkp.enseignant",
+      JSON.stringify({ jeton: "j", nom: "M. Prof", role: "enseignant", mdp_provisoire: false, enseigne_maths: true, enseigne_francais: true }),
+    );
+    const appels = fausseApi({ "GET /pkp-math/catalogue?matiere=maths": { json: CATALOGUE } });
+    render(<EspaceEnseignant chemin="/enseignant/pkp-math" />);
+    expect(await screen.findByText(CATALOGUE[0].titre)).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toContain("GET /pkp-math/catalogue?matiere=maths");
+    sessionStorage.removeItem("pkp.enseignant");
+    sessionStorage.removeItem("pkp.enseignant.matiere");
   });
 });

@@ -52,7 +52,7 @@ describe("espace professeur de français (#231)", () => {
     let navigation = screen.getByRole("navigation", { name: "Navigation Espace professeur" });
     const selecteur = within(navigation).getByRole("group", { name: "Matière" });
     expect(within(selecteur).getByRole("button", { name: "Maths" })).toHaveAttribute("aria-pressed", "true");
-    expect(within(selecteur).getByRole("link", { name: "Anglais" })).toHaveAttribute("href", "/anglais");
+    expect(within(selecteur).getByRole("button", { name: "Anglais" })).toHaveAttribute("aria-pressed", "false");
     expect(within(navigation).getByRole("link", { name: "Classes et élèves" })).toHaveAttribute("aria-current", "page");
     expect(within(navigation).getByRole("link", { name: "Boussole Maths (fiches PDF)" })).toBeInTheDocument();
     expect(within(navigation).queryByRole("link", { name: "Rédactions" })).toBeNull(); // rien du français ici
