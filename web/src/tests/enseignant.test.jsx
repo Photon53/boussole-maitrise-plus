@@ -178,17 +178,38 @@ describe("codes personnels des élèves", () => {
 });
 
 describe("banque de questions", () => {
+  const question = (id) => ({
+    id, competence_id: 3, enonce: `Développer $(x+${id})^2$.`, type: "expression", solution: `solution-${id}`, difficulte: 2,
+    archivee: false, statut_validation: "validee", adaptation: "originale", source: "PKP Math",
+  });
+
   it("est en lecture seule pour le professeur", async () => {
     fausseApi({
-      "GET /enseignants/competences": { json: [{ id: 3, code: "2NDE-DEV", libelle: "Développer", chapitre: "Calcul littéral", niveau: "2nde" }] },
-      "GET /enseignants/questions?archivees=false": {
-        json: [{ id: 1, competence_id: 3, enonce: "Développer $(x+1)^2$.", type: "expression", solution: "x^2+2x+1", difficulte: 2,
-                 archivee: false, statut_validation: "validee", adaptation: "originale", source: "PKP Math" }],
+      "GET /enseignants/competences?matiere=maths": { json: [{ id: 3, code: "2NDE-DEV", libelle: "Développer", chapitre: "Calcul littéral", niveau: "2nde" }] },
+      "GET /enseignants/banque?matiere=maths&archivees=false&page=1": {
+        json: { total: 1, page: 1, taille: 50, elements: [{ ...question(1), solution: "x^2+2x+1" }] },
       },
     });
     render(<Questions jeton="j" onExpire={vi.fn()} />);
     expect(await screen.findByText("x^2+2x+1")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Ajouter" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Archiver" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Pagination" })).not.toBeInTheDocument();
+  });
+
+  it("se lit page par page, en maths seulement (#329)", async () => {
+    const appels = fausseApi({
+      "GET /enseignants/competences?matiere=maths": { json: [] },
+      "GET /enseignants/banque?matiere=maths&archivees=false&page=1": { json: { total: 120, page: 1, taille: 50, elements: [question(1)] } },
+      "GET /enseignants/banque?matiere=maths&archivees=false&page=2": { json: { total: 120, page: 2, taille: 50, elements: [question(51)] } },
+    });
+    render(<Questions jeton="j" onExpire={vi.fn()} />);
+    expect(await screen.findByText("solution-1")).toBeInTheDocument();
+    expect(screen.getByText("120 questions")).toBeInTheDocument();
+    const pagination = screen.getByRole("navigation", { name: "Pagination" });
+    await userEvent.click(within(pagination).getByRole("button", { name: "Suivant" }));
+    expect(await screen.findByText("solution-51")).toBeInTheDocument();
+    expect(screen.queryByText("solution-1")).not.toBeInTheDocument();
+    expect(appels.every((a) => !a.cle.startsWith("GET /enseignants/questions"))).toBe(true);
   });
 });

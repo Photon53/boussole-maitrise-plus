@@ -561,6 +561,15 @@ class QuestionEnseignant(_Modele):
     correction: dict | None = None
 
 
+class PageQuestionsEnseignant(BaseModel):
+    """Banque de questions du professeur, page par page (#329) : la banque entière ne se charge plus d'un bloc."""
+
+    total: int
+    page: int
+    taille: int
+    elements: list[QuestionEnseignant]
+
+
 # --- Parents --------------------------------------------------------------------
 
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")

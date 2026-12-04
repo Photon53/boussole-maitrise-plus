@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Difficulte, Erreur, LIBELLES_TYPE } from "../composants.jsx";
 import { Maths } from "../maths.jsx";
 import { NIVEAUX } from "../parcours.js";
+import { Pagination } from "../ui/Cadre.jsx";
 import { useApi } from "./useApi.js";
 
 const ignorer = () => {};
@@ -21,30 +22,40 @@ function CompetencesOptions({ competences }) {
   ));
 }
 
-export default function Questions({ jeton, onExpire }) {
+// Issue #329 : la banque se lit page par page (50 questions) et seulement dans la matière de l'espace ;
+// la charger d'un bloc (près de 2 000 questions) rendait la page très lente.
+export default function Questions({ jeton, onExpire, matiere = "maths" }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [competences, setCompetences] = useState([]);
   const [filtre, setFiltre] = useState("");
   const [archivees, setArchivees] = useState(false);
-  const [questions, setQuestions] = useState(null);
+  const [page, setPage] = useState(1);
+  const [resultat, setResultat] = useState(null);
 
   useEffect(() => {
-    appeler("/enseignants/competences").then((reponse) => {
+    appeler(`/enseignants/competences?matiere=${matiere}`).then((reponse) => {
       const rang = (c) => NIVEAUX.findIndex(([n]) => n === c.niveau);
       const liste = [...reponse].sort((a, b) => rang(a) - rang(b));
       setCompetences(liste);
     }, ignorer);
-  }, [appeler]);
+  }, [appeler, matiere]);
 
   const charger = useCallback(() => {
-    const params = new URLSearchParams({ archivees: String(archivees) });
+    const params = new URLSearchParams({ matiere, archivees: String(archivees), page: String(page) });
     if (filtre) params.set("competence_id", filtre);
-    return appeler(`/enseignants/questions?${params}`).then(setQuestions, ignorer);
-  }, [appeler, filtre, archivees]);
+    setResultat(null);
+    return appeler(`/enseignants/banque?${params}`).then(setResultat, ignorer);
+  }, [appeler, matiere, filtre, archivees, page]);
 
   useEffect(() => {
     charger();
   }, [charger]);
+
+  const questions = resultat?.elements ?? null;
+  const changerPage = (n) => {
+    setPage(n);
+    window.scrollTo?.(0, 0);
+  };
 
   const libelleCompetence = (id) => competences.find((c) => c.id === id)?.libelle ?? "";
 
@@ -61,15 +72,35 @@ export default function Questions({ jeton, onExpire }) {
         <div className="ligne">
           <div>
             <label htmlFor="filtre">Compétence</label>
-            <select id="filtre" value={filtre} onChange={(e) => setFiltre(e.target.value)}>
+            <select
+              id="filtre"
+              value={filtre}
+              onChange={(e) => {
+                setFiltre(e.target.value);
+                setPage(1);
+              }}
+            >
               <option value="">Toutes</option>
               <CompetencesOptions competences={competences} />
             </select>
           </div>
           <label className="case">
-            <input type="checkbox" checked={archivees} onChange={(e) => setArchivees(e.target.checked)} /> Afficher les questions archivées
+            <input
+              type="checkbox"
+              checked={archivees}
+              onChange={(e) => {
+                setArchivees(e.target.checked);
+                setPage(1);
+              }}
+            />{" "}
+            Afficher les questions archivées
           </label>
         </div>
+        {resultat && resultat.total > 0 && (
+          <p className="doux" aria-live="polite">
+            {resultat.total} question{resultat.total > 1 ? "s" : ""}
+          </p>
+        )}
         {questions === null ? (
           <p className="doux">Chargement…</p>
         ) : questions.length === 0 ? (
@@ -113,6 +144,9 @@ export default function Questions({ jeton, onExpire }) {
               </tbody>
             </table>
           </div>
+        )}
+        {resultat && (
+          <Pagination page={resultat.page} total={resultat.total} taille={resultat.taille} onChange={changerPage} choixPage />
         )}
       </section>
     </>

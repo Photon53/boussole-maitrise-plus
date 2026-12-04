@@ -270,6 +270,16 @@ class TestCoursProfesseur:
         assert sommaire and len(sommaire) < len(tous)
         assert client.get("/enseignants/cours?q=terme-introuvable", headers=entetes).json() == []
 
+    def test_cours_d_une_seule_matiere(self, client):
+        """Issue #329 : les cours de maths du professeur ne montrent plus les chapitres de français."""
+        entetes = connecter_enseignant(client)
+        tous = client.get("/enseignants/cours", headers=entetes).json()
+        maths = client.get("/enseignants/cours?matiere=maths", headers=entetes).json()
+        francais = client.get("/enseignants/cours?matiere=francais", headers=entetes).json()
+        assert maths and francais and len(maths) + len(francais) == len(tous)
+        assert not {ch["id"] for ch in maths} & {ch["id"] for ch in francais}
+        assert client.get("/enseignants/cours?matiere=anglais", headers=entetes).status_code == 422
+
     def test_exercices_avec_solutions_sous_le_cours(self, client):
         questions = client.get("/enseignants/cours/1/questions", headers=connecter_enseignant(client)).json()
         assert questions and all("solution" in q for q in questions)

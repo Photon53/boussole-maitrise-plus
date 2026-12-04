@@ -7,18 +7,23 @@ import { useApi } from "./useApi.js";
 
 export { NIVEAUX };
 
+// Issue #329 : adresse des cours de chaque matière ; l'adresse dit la matière, même ouverte dans un nouvel onglet.
+export const ADRESSE_COURS = { maths: "/enseignant/cours", francais: "/enseignant/francais/cours" };
+
 /**
- * Tous les cours de la banque, y compris les chapitres pas encore ouverts aux élèves (module 2).
- * L'adresse /enseignant/cours/<id> ouvre une leçon : elle peut être partagée ou mise en favori.
+ * Tous les cours de la banque d'une matière, y compris les chapitres pas encore ouverts aux élèves (module 2).
+ * L'adresse /enseignant/cours/<id> (maths) ou /enseignant/francais/cours/<id> ouvre une leçon : elle peut être
+ * partagée ou mise en favori.
  */
-export default function CoursEnseignant({ jeton, onExpire, chemin }) {
+export default function CoursEnseignant({ jeton, onExpire, chemin, matiere = "maths" }) {
+  const adresse = ADRESSE_COURS[matiere] ?? ADRESSE_COURS.maths;
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [niveau, setNiveau] = useState("");
   const [parcours, setParcours] = useState("");
   const [recherche, setRecherche] = useState("");
   const [terme, setTerme] = useState("");
   const [sommaire, setSommaire] = useState(null);
-  const competenceId = Number(chemin.split("/")[3]) || null;
+  const competenceId = Number(chemin.slice(adresse.length + 1).split("/")[0]) || null;
 
   // Recherche lancée 300 ms après la dernière frappe.
   useEffect(() => {
@@ -27,15 +32,15 @@ export default function CoursEnseignant({ jeton, onExpire, chemin }) {
   }, [recherche]);
 
   useEffect(() => {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams({ matiere });
     if (niveau) params.set("niveau", niveau);
     if (parcours) params.set("parcours", parcours);
     if (terme) params.set("q", terme);
     setSommaire(null);
-    appeler(`/enseignants/cours${params.size ? `?${params}` : ""}`).then(setSommaire, () => setSommaire([]));
-  }, [appeler, niveau, parcours, terme]);
+    appeler(`/enseignants/cours?${params}`).then(setSommaire, () => setSommaire([]));
+  }, [appeler, matiere, niveau, parcours, terme]);
 
-  const choisir = (id, ancre) => naviguer(id == null ? "/enseignant/cours" : `/enseignant/cours/${id}${ancre ? `#${ancre}` : ""}`);
+  const choisir = (id, ancre) => naviguer(id == null ? adresse : `${adresse}/${id}${ancre ? `#${ancre}` : ""}`);
 
   return (
     <>
@@ -59,7 +64,7 @@ export default function CoursEnseignant({ jeton, onExpire, chemin }) {
               ))}
             </select>
           </div>
-          {PARCOURS_PAR_NIVEAU[niveau]?.length > 1 && (
+          {matiere === "maths" && PARCOURS_PAR_NIVEAU[niveau]?.length > 1 && (
             <div>
               <label htmlFor="cours-parcours">Parcours</label>
               <select id="cours-parcours" value={parcours} onChange={(e) => setParcours(e.target.value)}>
@@ -77,7 +82,7 @@ export default function CoursEnseignant({ jeton, onExpire, chemin }) {
             <input
               id="cours-recherche"
               type="search"
-              placeholder="ex. logarithme, second degré, vecteurs…"
+              placeholder={matiere === "francais" ? "ex. présent, nature des mots, récit…" : "ex. logarithme, second degré, vecteurs…"}
               value={recherche}
               onChange={(e) => setRecherche(e.target.value)}
             />
