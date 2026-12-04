@@ -183,8 +183,11 @@ function Parcours({ marque }) {
   return (
     <section aria-labelledby="titre-parcours" className="accueil-parcours">
       <h2 id="titre-parcours">Les parcours</h2>
+      {/* Issue #327 : le bandeau garde ses deux actions (#306) ; la présentation des matières part d'ici et de l'en-tête. */}
       <p>
-        <a href="/enseignements">Comment s'enseignent les maths, l'anglais et le français</a>
+        <a className="bouton secondaire" href="/enseignements">
+          Nos enseignements : maths, anglais, français
+        </a>
       </p>
 
       <h3 id="titre-prets">Prêts : ouverts aux élèves</h3>
@@ -385,10 +388,6 @@ export default function Accueil({ marque = MARQUE }) {
             </a>
             <a className="bouton secondaire" href="/eleve">
               J'ai mon code élève
-            </a>
-            {/* Issue #327 : présentation des trois matières. */}
-            <a className="bouton secondaire" href="/enseignements">
-              Nos enseignements : maths, anglais, français
             </a>
           </div>
           <p className="doux petit">Sans compte : rien n'est envoyé ni enregistré. Élève d'une classe : utilise ton code.</p>

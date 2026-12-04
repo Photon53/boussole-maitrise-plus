@@ -59,7 +59,7 @@ describe("accès depuis l'accueil", () => {
   it.each(["boussole", "pkp"])("l'accueil %s mène à la page des enseignements", (code) => {
     fausseApi({});
     render(<Accueil marque={marqueDe(code)} />);
-    const hero = screen.getByRole("heading", { level: 1 }).closest("section");
-    expect(within(hero).getByRole("link", { name: /Nos enseignements/ })).toHaveAttribute("href", "/enseignements");
+    const parcours = screen.getByRole("heading", { level: 2, name: "Les parcours" }).closest("section");
+    expect(within(parcours).getByRole("link", { name: /Nos enseignements/ })).toHaveAttribute("href", "/enseignements");
   });
 });
