@@ -9,7 +9,7 @@ import Icone from "./ui/Icone.jsx";
 const ExempleQuestion = lazy(() => import("./ExempleQuestion.jsx"));
 
 /** Lit une route publique de l'accueil ; garde `initial` si l'API ne répond pas. */
-function useDonneePublique(chemin, initial, valide) {
+export function useDonneePublique(chemin, initial, valide) {
   const [valeur, setValeur] = useState(initial);
   useEffect(() => {
     let actif = true;
@@ -183,6 +183,9 @@ function Parcours({ marque }) {
   return (
     <section aria-labelledby="titre-parcours" className="accueil-parcours">
       <h2 id="titre-parcours">Les parcours</h2>
+      <p>
+        <a href="/enseignements">Comment s'enseignent les maths, l'anglais et le français</a>
+      </p>
 
       <h3 id="titre-prets">Prêts : ouverts aux élèves</h3>
       <ul className="matieres" aria-labelledby="titre-prets">
@@ -382,6 +385,10 @@ export default function Accueil({ marque = MARQUE }) {
             </a>
             <a className="bouton secondaire" href="/eleve">
               J'ai mon code élève
+            </a>
+            {/* Issue #327 : présentation des trois matières. */}
+            <a className="bouton secondaire" href="/enseignements">
+              Nos enseignements : maths, anglais, français
             </a>
           </div>
           <p className="doux petit">Sans compte : rien n'est envoyé ni enregistré. Élève d'une classe : utilise ton code.</p>
