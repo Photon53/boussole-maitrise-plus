@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, or_, select
 
-from app import archives, anglais_contenu, correction, inscriptions, journal, limitation, parents, permissions, ressources, statistiques, structures
+from app import archives, anglais_contenu, correction, export_structure, inscriptions, journal, limitation, parents, permissions, ressources, statistiques, structures
 from app.auth import ADMIN, AdminAssociation, AdminCourant, FiltreDomaine, FiltreStructure, GestionCourante, SessionDB
 from app.config import settings
 from app.db import models
@@ -178,6 +178,35 @@ def modifier_structure(code: str, corps: StructureModification, admin: AdminCour
                   apres={"nom": s.nom, "active": s.active, "code": s.code, "offre": _offre(s)})
     session.commit()
     return _vue_structure(session, s)
+
+
+def _structure(session: SessionDB, code: str) -> models.Structure:
+    s = session.get(models.Structure, code)
+    if s is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Association introuvable.")
+    return s
+
+
+@router.get("/structures/{code}/export")
+def exporter_structure(code: str, admin: AdminCourant, session: SessionDB) -> JSONResponse:
+    """Toutes les données de l'association (RGPD-4 : portabilité, fin de convention). Super administrateur seulement,
+    accès journalisé ; aucun code personnel ni empreinte de mot de passe."""
+    s = _structure(session, code)
+    donnees = export_structure.exporter(session, s)
+    journal.noter(session, admin, "exporter", "structure", None, apres={"code": s.code})
+    session.commit()
+    nom = f"boussole-association-{s.code}.json"
+    return JSONResponse(donnees, headers={"Content-Disposition": f'attachment; filename="{nom}"', "Cache-Control": "no-store"})
+
+
+@router.get("/structures/{code}/purge/simulation")
+def simuler_purge_structure(code: str, admin: AdminCourant, session: SessionDB) -> dict:
+    """Ce que supprimerait la purge de l'association, et ce qu'elle ne ferait que détacher. Ne supprime rien : la
+    purge réelle attend la décision du propriétaire sur ses règles (#288)."""
+    rapport = export_structure.simuler_purge(session, _structure(session, code))
+    journal.noter(session, admin, "simuler-purge", "structure", None, apres={"code": code})
+    session.commit()
+    return rapport
 
 
 @router.post("/structures/{code}/roles", response_model=EnseignantAdmin)

@@ -42,6 +42,8 @@ Légende : ✅ assuré par le logiciel (et testé) · ☐ à faire par l'établi
 | ✅ | Effacement | Bouton « Supprimer » : élève, séances et réponses ; son jeton cesse de fonctionner |
 | ⚠️ | Rectification | Pas d'édition du prénom : supprimer puis l'élève se reconnecte (l'historique est perdu) |
 | ☐ | Procédure de traitement des demandes (qui reçoit, délai d'un mois) | — |
+| ✅ | Portabilité **par association** (RGPD-4, #288) | « Associations et établissements » › « Exporter » : équipe, classes et élèves avec leur travail, groupes d'anglais, familles (une famille partagée n'y montre que ses enfants inscrits dans l'association) ; super administrateur seulement, accès journalisé ; aucun code personnel ni empreinte (`app/export_structure.py`) |
+| ☐ | Effacement **par association** (RGPD-4, #288) | Seule la **simulation** existe (« Simuler la purge » : ce qui serait supprimé, détaché ou à décider) ; la purge réelle attend la décision RGPD-5 |
 
 ## 4. Sécurité
 
