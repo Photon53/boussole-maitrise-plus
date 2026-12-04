@@ -7,8 +7,9 @@ révéler l'existence des autres). La banque de questions est commune.
 import secrets
 from datetime import UTC, datetime
 from functools import cache
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Request, Response, status
+from fastapi import APIRouter, HTTPException, Query, Request, Response, status
 from fastapi.responses import JSONResponse
 from pkp_engine import Niveau
 from sqlalchemy import func, select
@@ -29,6 +30,8 @@ from app.progression import (
 from app import enfants, inscriptions, parents, permissions, structures
 from app.referentiel import ABREVIATIONS_PARCOURS, domaine_de, matiere_du_domaine
 from app.schemas import (
+    AssociationProfesseur,
+    NiveauPropose,
     EleveRenommage,
     ChangementMotDePasse,
     ChapitreProgramme,
@@ -44,6 +47,7 @@ from app.schemas import (
     LienCreation,
     LiensEleve,
     PageHistorique,
+    PageQuestionsEnseignant,
     ParentCree,
     ParentCreation,
     ParentVue,
@@ -150,6 +154,20 @@ def _resume_classe(session: SessionDB, classe: models.Classe) -> ClasseResume:
     )
 
 
+@router.get("/associations", response_model=list[AssociationProfesseur])
+def mes_associations(enseignant: EnseignantAuthentifie) -> list[AssociationProfesseur]:
+    """Issue #303 : associations actives où il est professeur, pour choisir celle d'une nouvelle classe ou d'un
+    nouveau groupe (l'API revérifie à la création : `structures.association_de_creation`, `verifier_offre`)."""
+    siennes = sorted(
+        (m.structure for m in enseignant.appartenances if m.role == structures.PROFESSEUR and m.structure.active),
+        key=lambda s: s.nom.lower(),
+    )
+    return [
+        AssociationProfesseur(code=s.code, nom=s.nom, offre=[NiveauPropose(domaine=o.domaine_code, niveau=o.niveau) for o in s.offre])
+        for s in siennes
+    ]
+
+
 @router.get("/classes", response_model=list[ClasseResume])
 def mes_classes(enseignant: EnseignantCourant, session: SessionDB) -> list[ClasseResume]:
     classes = session.scalars(
@@ -183,9 +201,11 @@ def ouvrir_classe(session, enseignant: models.Enseignant, corps: ClasseCreation,
         code = f"{prefixe}-" + "".join(secrets.choice(ALPHABET_CODE) for _ in range(5))
         if not session.scalar(select(models.Classe).where(models.Classe.code == code)):
             break
+    structure = structures.association_de_creation(session, enseignant, corps.structure)
+    structures.verifier_offre(session, structure, domaine, corps.niveau)  # Issue #296
     classe = models.Classe(
         code=code, niveau=corps.niveau, parcours=corps.parcours, enseignant=enseignant,
-        domaine_code=domaine, structure_code=structures.association_de_creation(session, enseignant, corps.structure),
+        domaine_code=domaine, structure_code=structure,
     )
     session.add(classe)
     # Par défaut, tout le programme est ouvert ; l'enseignant ferme ce qu'il ne veut pas encore proposer.
@@ -495,12 +515,16 @@ def supprimer_eleve(eleve_id: int, enseignant: EnseignantCourant, session: Sessi
 
 
 @router.get("/competences", response_model=list[CompetenceInfo])
-def competences(_: EnseignantCourant, session: SessionDB) -> list[CompetenceInfo]:
-    lignes = session.scalars(
+def competences(
+    _: EnseignantCourant, session: SessionDB, matiere: Literal["maths", "francais"] | None = None
+) -> list[CompetenceInfo]:
+    requete = (
         select(models.Competence)
         .join(models.Chapitre)
         .order_by(models.Chapitre.niveau, models.Chapitre.parcours, models.Chapitre.ordre, models.Competence.ordre)
     )
+    if matiere is not None:
+        requete = requete.where(models.Chapitre.domaine_code.in_(permissions.domaines_de_la_matiere(matiere)))
     return [
         CompetenceInfo(
             id=c.id,
@@ -510,8 +534,53 @@ def competences(_: EnseignantCourant, session: SessionDB) -> list[CompetenceInfo
             niveau=c.chapitre.niveau,
             parcours=c.chapitre.parcours,
         )
-        for c in lignes
+        for c in session.scalars(requete)
     ]
+
+
+TAILLE_BANQUE = 50
+
+
+@router.get("/banque", response_model=PageQuestionsEnseignant)
+def banque(
+    _: EnseignantCourant,
+    session: SessionDB,
+    matiere: Literal["maths", "francais"] = "maths",
+    niveau: Niveau | None = None,
+    competence_id: int | None = None,
+    archivees: bool = False,
+    q: Annotated[str | None, Query(max_length=100)] = None,
+    page: Annotated[int, Query(ge=1)] = 1,
+    taille: Annotated[int, Query(ge=1, le=TAILLE_BANQUE)] = TAILLE_BANQUE,
+) -> PageQuestionsEnseignant:
+    """Banque de questions de l'espace professeur, page par page et limitée à une matière (#329).
+
+    Avant, `/enseignants/questions` renvoyait toute la banque (maths et français) d'un bloc : la page devenait
+    très lente. Ordre scolaire : niveau, chapitre, compétence, difficulté.
+    """
+    filtres = [models.Chapitre.domaine_code.in_(permissions.domaines_de_la_matiere(matiere))]
+    if not archivees:
+        filtres.append(models.Question.archivee.is_(False))
+    if niveau is not None:
+        filtres.append(models.Chapitre.niveau == niveau)
+    if competence_id is not None:
+        filtres.append(models.Question.competence_id == competence_id)
+    if q and q.strip():
+        motif = f"%{q.strip().lower()}%"
+        filtres.append(func.lower(models.Question.enonce).like(motif))
+    base = select(models.Question).join(models.Competence).join(models.Chapitre).where(*filtres)
+    total = session.scalar(select(func.count()).select_from(base.subquery())) or 0
+    elements = session.scalars(
+        base.order_by(
+            models.Chapitre.niveau, models.Chapitre.ordre, models.Competence.ordre, models.Question.difficulte,
+            models.Question.id,
+        )
+        .offset((page - 1) * taille)
+        .limit(taille)
+    ).all()
+    return PageQuestionsEnseignant(
+        total=total, page=page, taille=taille, elements=[QuestionEnseignant.model_validate(e) for e in elements]
+    )
 
 
 @router.get("/questions", response_model=list[QuestionEnseignant])

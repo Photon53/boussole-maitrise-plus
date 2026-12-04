@@ -4,10 +4,31 @@ import { useEffect, useRef, useState } from "react";
 import { useApi } from "../enseignant/useApi.js";
 import { naviguer } from "../navigation.js";
 
-/** Ajoute `domaine=` à un chemin d'API quand un domaine est choisi. */
+// Issue #288 : association choisie dans le bandeau, posée par l'espace d'administration et ajoutée à chaque liste.
+// Les routes qui ne la connaissent pas l'ignorent ; celles qui filtrent par association la vérifient côté serveur.
+let associationChoisie = "";
+
+/** Rôle restreint (#288) : administrateur d'association ou gestionnaire, sans les droits du super administrateur. */
+export const estRestreint = (permissions) => Boolean(permissions?.includes("association.eleves") && !permissions.includes("configuration"));
+
+/** Fixe l'association du bandeau (vide : toutes celles du compte). */
+export function fixerAssociation(code) {
+  associationChoisie = code || "";
+}
+
+/** Ajoute `structure=` à des paramètres d'URL quand une association est choisie. */
+export function ajouterAssociation(params) {
+  if (associationChoisie) params.set("structure", associationChoisie);
+  return params;
+}
+
+/** Ajoute `domaine=` (et `structure=`, #288) à un chemin d'API quand un domaine ou une association est choisi. */
 export function avecDomaine(chemin, domaine) {
-  if (!domaine) return chemin;
-  return `${chemin}${chemin.includes("?") ? "&" : "?"}domaine=${encodeURIComponent(domaine)}`;
+  const params = ajouterAssociation(new URLSearchParams());
+  if (domaine) params.set("domaine", domaine);
+  const suite = params.toString();
+  if (!suite) return chemin;
+  return `${chemin}${chemin.includes("?") ? "&" : "?"}${suite}`;
 }
 
 /** Paramètre de l'adresse de la page (`?q=`, `?onglet=`…), posé par un résultat de la recherche globale. */
@@ -18,7 +39,10 @@ export function libelleDomaine(domaines, code) {
   return domaines.find((d) => d.code === code)?.libelle ?? code;
 }
 
-export default function BandeauAdmin({ jeton, onExpire, domaines, domaine, onDomaine, onOuvrir }) {
+export default function BandeauAdmin({
+  jeton, onExpire, domaines, domaine, onDomaine, onOuvrir, associations = [], association = "", onAssociation,
+  recherche = true,
+}) {
   const { appeler } = useApi(jeton, onExpire);
   const [saisie, setSaisie] = useState("");
   const [resultats, setResultats] = useState(null);
@@ -27,13 +51,14 @@ export default function BandeauAdmin({ jeton, onExpire, domaines, domaine, onDom
 
   useEffect(() => {
     const q = saisie.trim();
-    if (q.length < 2) {
+    if (!recherche || q.length < 2) {
       setResultats(null);
       return undefined;
     }
     const minuterie = setTimeout(() => {
       const params = new URLSearchParams({ q });
       if (domaine) params.set("domaine", domaine);
+      ajouterAssociation(params); // Issue #288 : recherche limitée à l'association choisie
       appeler(`/admin/recherche?${params}`).then(
         (r) => {
           setResultats(r);
@@ -43,7 +68,7 @@ export default function BandeauAdmin({ jeton, onExpire, domaines, domaine, onDom
       );
     }, 250);
     return () => clearTimeout(minuterie);
-  }, [appeler, saisie, domaine]);
+  }, [appeler, saisie, domaine, recherche]);
 
   useEffect(() => {
     const fermer = (e) => zone.current && !zone.current.contains(e.target) && setOuvert(false);
@@ -72,7 +97,22 @@ export default function BandeauAdmin({ jeton, onExpire, domaines, domaine, onDom
           ))}
         </select>
       </div>
-      <div className="bandeau-recherche" ref={zone}>
+      {associations.length > 1 && (
+        <div className="bandeau-domaine">
+          <label htmlFor="admin-association">Association</label>
+          <select id="admin-association" value={association} onChange={(e) => onAssociation(e.target.value)}>
+            <option value="">Toutes</option>
+            {associations.map((a) => (
+              <option key={a.code} value={a.code}>
+                {a.nom}
+                {a.active ? "" : " (désactivée)"}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      {/* La recherche globale reste au super administrateur (#288, ARCH-10 quater). */}
+      {recherche && <div className="bandeau-recherche" ref={zone}>
         <label htmlFor="admin-recherche">Recherche globale</label>
         <input
           id="admin-recherche"
@@ -104,7 +144,7 @@ export default function BandeauAdmin({ jeton, onExpire, domaines, domaine, onDom
             )}
           </div>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

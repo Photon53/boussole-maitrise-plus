@@ -82,6 +82,20 @@ verif "conflit ordinaire : code 2" '[ "$code" -eq 2 ]'
 verif "conflit listé" 'grep -q partage.txt <<<"$sortie"'
 verif "fusion en cours" '[ -f .git/MERGE_HEAD ]'
 
+# 5 bis. Une décision ajoutée de chaque côté (#297) : conflit sur les tableaux générés du registre, résolu
+# par régénération depuis docs/decisions/ ; les deux décisions restent, aucun marqueur de conflit.
+nouveau_depot decisions; mkdir -p scripts docs/decisions; cp "$ICI/../decisions.py" scripts/
+printf '# Registre\n\n<!-- decisions prises : Id | Date | Décision -->\n<!-- /decisions -->\n' > docs/DECISIONS.md
+decision() { printf '# %s\n\n- Rubrique : prises\n- Date : %s\n- Décision : %s\n' "$1" "$2" "$3" > "docs/decisions/$(tr 'A-Z' 'a-z' <<<"$1").md"; python3 scripts/decisions.py index >/dev/null; }
+decision ARCH-1 2026-01-01 initiale; git add -A; git commit -qm decisions -q; git update-ref refs/remotes/origin/develop HEAD
+git checkout -q -b travail; decision ARCH-2 2026-02-02 travail; git add -A; git commit -qm travail
+avancer_develop 'decision ARCH-3 2026-03-03 develop'
+code=0; AGENT=Banc bash "$SYNCHRO" >/dev/null 2>&1 || code=$?
+verif "décisions : synchronisation sans arrêt" '[ "$code" -eq 0 ]'
+verif "décisions : les trois dans le registre" 'grep -c "^| ARCH-[123] " docs/DECISIONS.md | grep -qx 3'
+verif "décisions : registre à jour" 'python3 scripts/decisions.py verifier >/dev/null 2>&1'
+verif "décisions : aucun marqueur" '! grep -rq "^<<<<<<<" docs'
+
 # 6. resume-commande : code de retour conservé, journal complet gardé.
 export JOURNAUX="$T/journaux"
 code=0; sortie="$(bash "$RESUME" ok bash -c 'echo un; echo deux')" || code=$?

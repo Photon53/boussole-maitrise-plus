@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import EspaceEleve from "../eleve/EspaceEleve.jsx";
-import { fausseApi } from "./setup.js";
+import { entreeNav, fausseApi } from "./setup.js";
 
 const LECON = {
   competence_id: 10, code: "TLE-LN-DEF", libelle: "Définir la fonction logarithme népérien",
@@ -56,7 +56,9 @@ describe("lien entre exercices, cours et historique", () => {
     expect(await screen.findByRole("heading", { name: LECON.libelle })).toBeInTheDocument();
     await userEvent.click(screen.getAllByRole("button", { name: /Revenir à l'exercice/ })[0]);
 
-    expect(screen.getByRole("tab", { name: "S'entraîner" })).toHaveAttribute("aria-selected", "true");
+    // #306 : de retour à la question, la navigation se retire ; « Quitter la séance » la remplace.
+    expect(screen.queryByRole("navigation", { name: "Espace élève" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "← Quitter la séance" })).toBeVisible();
     expect(screen.getByText("Pas tout à fait.")).toBeVisible(); // le résultat et la correction sont toujours là
     expect(screen.getByText("Voir le détail de la correction")).toBeInTheDocument();
     expect(appels.filter((a) => a.cle === "GET /seances/3/question")).toHaveLength(1); // pas de nouvelle question
@@ -73,13 +75,13 @@ describe("lien entre exercices, cours et historique", () => {
       "GET /seances/7/question": { json: QUESTION },
     });
     render(<EspaceEleve />);
-    await userEvent.click(screen.getByRole("tab", { name: "Cours" }));
+    await userEvent.click(entreeNav("Cours"));
     await userEvent.click(await screen.findByRole("button", { name: LECON.libelle }));
     await userEvent.click(await screen.findByRole("button", { name: "S'entraîner sur cette compétence" }));
 
     expect(appels.find((a) => a.cle === "POST /seances").corps).toEqual({ competence_ids: [10] });
     expect(await screen.findByText(/Entraînement ciblé/)).toHaveTextContent(LECON.libelle);
-    expect(screen.getByRole("tab", { name: "S'entraîner" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.queryByRole("navigation", { name: "Espace élève" })).not.toBeInTheDocument(); // séance à l'écran
   });
 
   it("montre l'historique avec la réponse attendue, la correction et le filtre des erreurs", async () => {
@@ -89,9 +91,10 @@ describe("lien entre exercices, cours et historique", () => {
       "GET /eleves/moi/historique?page=1&erreurs=true": { json: { ...HISTORIQUE, total: 1, elements: [HISTORIQUE.elements[0]] } },
     });
     render(<EspaceEleve />);
-    await userEvent.click(screen.getByRole("tab", { name: "Mon historique" }));
+    await userEvent.click(entreeNav("Plus")); // #306 : « Mon historique » est rangé sous « Plus »
+    await userEvent.click(screen.getByRole("button", { name: /Mon historique/ }));
     expect(await screen.findByText("2 réponses · 1 erreur")).toBeInTheDocument();
-    const [faute] = screen.getAllByRole("listitem");
+    const [faute] = screen.getAllByRole("listitem").filter((li) => !li.closest("nav"));
     expect(within(faute).getByText("À revoir")).toBeInTheDocument();
     expect(within(faute).getByText(/Réponse attendue/)).toBeInTheDocument();
     expect(within(faute).getByText("Voir le détail de la correction")).toBeInTheDocument();
@@ -149,7 +152,7 @@ describe("Méthode Spirale", () => {
       "GET /seances/8/question": { json: QUESTION },
     });
     render(<EspaceEleve />);
-    await userEvent.click(screen.getByRole("tab", { name: "Cours" }));
+    await userEvent.click(entreeNav("Cours"));
     await userEvent.click(await screen.findByRole("button", { name: LECON.libelle }));
     const etapes = await screen.findByRole("navigation", { name: "Méthode Spirale pour cette compétence" });
     expect(await within(etapes).findByText("1 / 3 réussies (niveaux 1 à 3)")).toBeInTheDocument();

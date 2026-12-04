@@ -53,3 +53,28 @@ BASE_URL=http://127.0.0.1:<port du tunnel> VERSION=<SHA actif de boussole-dev-sy
   réel est une décision pédagogique humaine : à n'utiliser qu'avec l'accord du propriétaire.
 - Le code TOTP expire en 30 secondes : lancer la commande juste après l'avoir lu.
 - Joindre `rapport.md` et les captures à #217.
+
+## Poids et temps d'affichage de l'accueil (#306)
+
+`mesure-accueil.mjs` mesure l'accueil servi par le build de production en local (médiane de 5 passages, ordinateur
+et mobile) : octets transférés, requêtes, scripts, polices, FCP et LCP. Il refuse toute adresse non locale. Mode
+d'emploi en tête du script ; valeurs de référence dans `docs/refonte-306/ETAT-DES-LIEUX.md`.
+
+## Recette des associations (#288)
+
+Issue #288 — Recette des cinq rôles des associations dans un vrai navigateur (Claude), 03/12/2026.
+
+`recette-associations.mjs` rejoue le parcours des rôles de #288 sur la **pile locale jetable** seulement (toute
+adresse non locale est refusée : le script crée une association et des comptes fictifs) :
+
+```bash
+RECETTE=recette-associations bash scripts/recette/pile-locale.sh [dossier-du-rapport]
+```
+
+| Rôle | Ce qui est vérifié |
+|---|---|
+| Super administrateur | Nomme un gestionnaire depuis « Associations et établissements » (« Équipe et rôles ») ; le sélecteur « Association » filtre « Élèves et classes » |
+| Administrateur d'association | Menu réduit à « Mon association », « Tableau de bord » et « Journal », sans recherche globale ; crée un professeur dans son association ; isolation par l'API (404 sur l'association de départ, statistiques et journal limités à son association, 403 sur la recherche) |
+| Gestionnaire | Pas d'onglet Équipe ; ouvre une famille et inscrit l'enfant dans la classe ; donne un nouveau code |
+| Professeur | Retrouve sa classe et l'élève inscrit par le gestionnaire |
+| Élève | Se connecte avec sa carte (identifiant et nouveau code) |

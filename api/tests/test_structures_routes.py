@@ -7,14 +7,14 @@ from sqlalchemy import select
 
 from app.db import models
 from app.referentiel import STRUCTURE_PAR_DEFAUT
-from tests.conftest import connecter_admin, connecter_enseignant
+from tests.conftest import connecter_admin, connecter_enseignant, offre_complete
 
 DEMO, ANGLAIS = "demo@pkp.test", "anglais@pkp.test"
 MDP = "demo-pkp-2026"
 
 
 def _creer_association(client, admin, code="asso-b", nom="Association B"):
-    r = client.post("/admin/structures", headers=admin, json={"code": code, "nom": nom})
+    r = client.post("/admin/structures", headers=admin, json={"code": code, "nom": nom, "offre": offre_complete()})
     assert r.status_code == 201, r.text
     return r.json()
 
@@ -44,7 +44,7 @@ class TestAssociations:
 
     def test_creer_renommer_desactiver(self, client, admin):
         _creer_association(client, admin)
-        assert client.post("/admin/structures", headers=admin, json={"code": "asso-b", "nom": "Doublon"}).status_code == 409
+        assert client.post("/admin/structures", headers=admin, json={"code": "asso-b", "nom": "Doublon", "offre": offre_complete()}).status_code == 409
         r = client.patch("/admin/structures/asso-b", headers=admin, json={"nom": "Les Amis du Savoir", "active": False})
         assert r.status_code == 200 and r.json()["nom"] == "Les Amis du Savoir" and not r.json()["active"]
         assert client.patch("/admin/structures/inconnue", headers=admin, json={"active": False}).status_code == 404
@@ -53,12 +53,12 @@ class TestAssociations:
 
     @pytest.mark.parametrize("code", ["A", "avec espace", "Majuscules", "-tiret", "x" * 31])
     def test_code_invalide_refuse(self, client, admin, code):
-        assert client.post("/admin/structures", headers=admin, json={"code": code, "nom": "N"}).status_code == 422
+        assert client.post("/admin/structures", headers=admin, json={"code": code, "nom": "N", "offre": offre_complete()}).status_code == 422
 
     def test_reserve_au_super_administrateur(self, client):
         prof = connecter_enseignant(client)
         assert client.get("/admin/structures", headers=prof).status_code in (401, 403)
-        assert client.post("/admin/structures", headers=prof, json={"code": "x1", "nom": "X"}).status_code in (401, 403)
+        assert client.post("/admin/structures", headers=prof, json={"code": "x1", "nom": "X", "offre": offre_complete()}).status_code in (401, 403)
 
 
 class TestRattachementDesProfesseurs:
@@ -162,6 +162,15 @@ class TestFiltresDeL_administration:
         eleves = client.get("/admin/eleves", headers=admin, params={"structure": "asso-b"}).json()["elements"]
         assert {e["prenom"] for e in eleves} == {"Bastien", "Bérénice", "Basile"}
 
+    def test_repertoire_des_eleves(self, client, admin, classe_b):
+        """Issue #315 : « Tous les élèves » (enfants des familles) filtré par association, comme les autres listes."""
+        client.post("/admin/familles", headers=admin, json={"email": "famille-c@x.test", "enfants": [{"prenom": "Capucine", "niveau": "6e"}]})
+        prenoms = lambda params: {e["prenom"] for e in client.get("/admin/repertoire", headers=admin, params=params).json()["elements"]}  # noqa: E731
+        assert {"Basile", "Capucine"} <= prenoms({})
+        assert prenoms({"structure": "asso-b"}) == {"Basile"}  # Capucine n'est inscrite nulle part
+        assert not prenoms({"structure": STRUCTURE_PAR_DEFAUT}) & {"Basile", "Capucine"}
+        assert client.get("/admin/repertoire", headers=admin, params={"structure": "inconnue"}).status_code == 422
+
     def test_equipe(self, client, admin, classe_b):
         equipe = client.get("/admin/enseignants", headers=admin, params={"structure": "asso-b"}).json()
         assert [e["email"] for e in equipe] == [DEMO]
@@ -171,7 +180,7 @@ class TestFiltresDeL_administration:
         assert [f["email"] for f in familles] == ["famille-b@x.test"]
         enfants = client.get("/admin/enfants", headers=admin, params={"structure": "asso-b"}).json()
         assert [e["prenom"] for e in enfants] == ["Basile"]
-        # Une famille sans aucune inscription ne relève encore d'aucune association (ARCH-9 ter).
+        # Une famille sans aucune inscription ne relève encore d'aucune association (ARCH-10 ter).
         client.post("/admin/familles", headers=admin, json={"email": "seule@x.test", "enfants": [{"prenom": "Solal", "niveau": "4e"}]})
         emails = {f["email"] for f in client.get("/admin/parents", headers=admin, params={"structure": "asso-b"}).json()["elements"]}
         assert "seule@x.test" not in emails

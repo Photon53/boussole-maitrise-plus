@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, or_, select
 
-from app import archives, anglais_contenu, correction, inscriptions, journal, limitation, parents, permissions, ressources, statistiques, structures
+from app import archives, anglais_contenu, correction, export_structure, inscriptions, journal, limitation, parents, permissions, ressources, statistiques, structures
 from app.auth import ADMIN, AdminAssociation, AdminCourant, FiltreDomaine, FiltreStructure, GestionCourante, SessionDB
 from app.config import settings
 from app.db import models
@@ -55,6 +55,7 @@ from app.schemas_admin import (
     Statistiques,
     StructureCreation,
     StructureModification,
+    OffreVue,
     StructureVue,
     Transfert,
 )
@@ -124,13 +125,21 @@ def _vue_structure(session: SessionDB, s: models.Structure) -> StructureVue:
     def compter(requete):
         return session.scalar(select(func.count()).select_from(requete.subquery()))
 
+    occupees = structures.occupation(session, s.code)
+
     return StructureVue(
         code=s.code, nom=s.nom, active=s.active,
         nb_membres=compter(select(models.MembreStructure.enseignant_id).distinct().where(models.MembreStructure.structure_code == s.code)),
         nb_classes=compter(select(models.Classe.id).where(models.Classe.structure_code == s.code, models.Classe.archivee_le.is_(None))),
         nb_groupes_anglais=compter(select(models.GroupeAnglais.id).where(
             models.GroupeAnglais.structure_code == s.code, models.GroupeAnglais.archivee_le.is_(None))),
+        offre=[OffreVue(domaine=o.domaine_code, niveau=o.niveau, nb=occupees.get((o.domaine_code, o.niveau), 0)) for o in s.offre],
     )
+
+
+def _offre(s: models.Structure) -> list[str]:
+    """Issue #296 : offre lisible dans le journal (« maths-college 6e »)."""
+    return [f"{o.domaine_code} {o.niveau}" for o in s.offre]
 
 
 @router.get("/structures", response_model=list[StructureVue])
@@ -144,9 +153,10 @@ def creer_structure(corps: StructureCreation, admin: AdminCourant, session: Sess
     if session.get(models.Structure, corps.code) is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, f"Une association a déjà le code {corps.code}.")
     s = models.Structure(code=corps.code, nom=corps.nom.strip(), active=True)
+    structures.fixer_offre(session, s, [(o.domaine, o.niveau) for o in corps.offre])  # Issue #296
     session.add(s)
     session.flush()
-    journal.noter(session, admin, "creer", "structure", None, apres={"code": s.code, "nom": s.nom})
+    journal.noter(session, admin, "creer", "structure", None, apres={"code": s.code, "nom": s.nom, "offre": _offre(s)})
     session.commit()
     return _vue_structure(session, s)
 
@@ -157,15 +167,46 @@ def modifier_structure(code: str, corps: StructureModification, admin: AdminCour
     s = session.get(models.Structure, code)
     if s is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Association introuvable.")
-    avant = {"nom": s.nom, "active": s.active}
+    avant = {"nom": s.nom, "active": s.active, "offre": _offre(s)}
     if corps.nom is not None:
         s.nom = corps.nom.strip()
     if corps.active is not None:
         s.active = corps.active
+    if corps.offre is not None:  # Issue #296
+        structures.fixer_offre(session, s, [(o.domaine, o.niveau) for o in corps.offre])
     journal.noter(session, admin, "modifier", "structure", None, avant=avant | {"code": s.code},
-                  apres={"nom": s.nom, "active": s.active, "code": s.code})
+                  apres={"nom": s.nom, "active": s.active, "code": s.code, "offre": _offre(s)})
     session.commit()
     return _vue_structure(session, s)
+
+
+def _structure(session: SessionDB, code: str) -> models.Structure:
+    s = session.get(models.Structure, code)
+    if s is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Association introuvable.")
+    return s
+
+
+@router.get("/structures/{code}/export")
+def exporter_structure(code: str, admin: AdminCourant, session: SessionDB) -> JSONResponse:
+    """Toutes les données de l'association (RGPD-4 : portabilité, fin de convention). Super administrateur seulement,
+    accès journalisé ; aucun code personnel ni empreinte de mot de passe."""
+    s = _structure(session, code)
+    donnees = export_structure.exporter(session, s)
+    journal.noter(session, admin, "exporter", "structure", None, apres={"code": s.code})
+    session.commit()
+    nom = f"boussole-association-{s.code}.json"
+    return JSONResponse(donnees, headers={"Content-Disposition": f'attachment; filename="{nom}"', "Cache-Control": "no-store"})
+
+
+@router.get("/structures/{code}/purge/simulation")
+def simuler_purge_structure(code: str, admin: AdminCourant, session: SessionDB) -> dict:
+    """Ce que supprimerait la purge de l'association, et ce qu'elle ne ferait que détacher. Ne supprime rien : la
+    purge réelle attend la décision du propriétaire sur ses règles (#288)."""
+    rapport = export_structure.simuler_purge(session, _structure(session, code))
+    journal.noter(session, admin, "simuler-purge", "structure", None, apres={"code": code})
+    session.commit()
+    return rapport
 
 
 @router.post("/structures/{code}/roles", response_model=EnseignantAdmin)
@@ -619,7 +660,7 @@ def familles(
                 | (~models.Enfant.inscriptions.any() & ~models.Enfant.inscriptions_anglais.any())
             )
         )
-    # Issue #288 (ARCH-9 ter) : famille d'un enfant inscrit dans l'association ; sans inscription, elle ne relève
+    # Issue #288 (ARCH-10 ter) : famille d'un enfant inscrit dans l'association ; sans inscription, elle ne relève
     # encore d'aucune association et ne sort que pour le super administrateur, sans filtre.
     codes = structures.restreindre(structures.perimetre_gestion(admin), structure)
     if codes is not None:
@@ -1071,8 +1112,9 @@ def regler_domaine(code: str, corps: DomaineEdition, admin: AdminCourant, sessio
 
 @router.get("/journal", response_model=PageJournal)
 def lire_journal(
-    _: AdminCourant,
+    admin: AdminAssociation,
     session: SessionDB,
+    structure: FiltreStructure,
     objet: str | None = None,
     action: str | None = None,
     admin_id: int | None = None,
@@ -1085,6 +1127,10 @@ def lire_journal(
         filtres.append(models.JournalAdmin.action == action)
     if admin_id is not None:
         filtres.append(models.JournalAdmin.admin_id == admin_id)
+    # Issue #288 : l'administrateur d'association ne lit que les actions rattachées à ses associations.
+    codes = structures.restreindre(structures.perimetre_gestion(admin, [structures.ADMIN_ASSOCIATION]), structure)
+    if codes is not None:
+        filtres.append(models.JournalAdmin.structure_code.in_(codes))
     total = session.scalar(select(func.count(models.JournalAdmin.id)).where(*filtres))
     lignes = session.scalars(
         select(models.JournalAdmin)
@@ -1098,7 +1144,7 @@ def lire_journal(
         elements=[
             EntreeJournal(
                 id=j.id, le=j.le, admin=j.admin.nom if j.admin else None, action=j.action, objet=j.objet,
-                objet_id=j.objet_id, avant=j.avant, apres=j.apres,
+                objet_id=j.objet_id, avant=j.avant, apres=j.apres, structure_code=j.structure_code,
             )
             for j in lignes
         ],
@@ -1106,10 +1152,12 @@ def lire_journal(
 
 
 @router.get("/statistiques", response_model=Statistiques)
-def lire_statistiques(_: AdminCourant, session: SessionDB, periode: int = 30) -> Statistiques:
+def lire_statistiques(admin: AdminAssociation, session: SessionDB, structure: FiltreStructure, periode: int = 30) -> Statistiques:
+    """Tableau de bord ; l'administrateur d'association ne voit que ses associations (#288), le gestionnaire rien."""
     if periode not in statistiques.PERIODES:
         raise HTTPException(422, f"Période possible : {', '.join(map(str, statistiques.PERIODES))} jours.")
-    return statistiques.calculer(session, periode, maintenant=datetime.now(UTC))
+    codes = structures.restreindre(structures.perimetre_gestion(admin, [structures.ADMIN_ASSOCIATION]), structure)
+    return statistiques.calculer(session, periode, maintenant=datetime.now(UTC), structures=codes)
 
 
 # --- Recherche globale (CDC V2, EA.1) ------------------------------------------------------------------
@@ -1122,10 +1170,13 @@ def _vers(page: str, **params) -> str:
 
 
 @router.get("/recherche", response_model=list[ResultatRecherche])
-def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: str = "") -> list[ResultatRecherche]:
+def recherche(
+    _: AdminCourant, session: SessionDB, domaine: FiltreDomaine, structure: FiltreStructure, q: str = ""
+) -> list[ResultatRecherche]:
     """Comptes, familles, élèves, classes, groupes et contenus dont le nom, l'e-mail, le code ou le titre contient `q`.
 
     Les familles ne sortent qu'à partir de 3 caractères de leur e-mail, comme dans leur écran (EA.8).
+    `structure` (#288) : comptes, familles, élèves, classes et groupes de cette association ; contenus communs.
     """
     q = " ".join(q.split()).lower()
     if len(q) < 2:
@@ -1140,6 +1191,8 @@ def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: st
     )
     if domaine:
         requete = requete.where(models.Enseignant.habilitations.any(models.Habilitation.domaine_code == domaine))
+    if structure:
+        requete = requete.where(models.Enseignant.appartenances.any(models.MembreStructure.structure_code == structure))
     for e in session.scalars(requete.order_by(models.Enseignant.nom).limit(PAR_TYPE)):
         trouves.append(ResultatRecherche(type="Équipe", libelle=e.nom, detail=e.email, vers=_vers("professeurs", q=e.email)))
 
@@ -1149,12 +1202,16 @@ def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: st
             requete = requete.where(
                 models.Parent.enfants.any(models.Eleve.classe.has(models.Classe.domaine_code == domaine))
             )
+        if structure:
+            requete = requete.where(structures.parent_dans({structure}))
         for p in session.scalars(requete.order_by(models.Parent.email).limit(PAR_TYPE)):
             enfants = ", ".join(sorted(e.prenom for e in p.enfants)) or "aucun enfant rattaché"
             trouves.append(ResultatRecherche(type="Famille", libelle=p.email, detail=enfants, vers=_vers("familles", q=p.email)))
 
     if maths:
         filtre_classe = [models.Classe.domaine_code == domaine] if domaine else []
+        if structure:
+            filtre_classe.append(models.Classe.structure_code == structure)
         requete = (
             select(models.Eleve).join(models.Classe)
             .where(or_(func.lower(models.Eleve.prenom).like(motif), func.lower(models.Eleve.identifiant).like(motif)))
@@ -1194,6 +1251,8 @@ def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: st
         requete = select(models.GroupeAnglais).where(func.lower(models.GroupeAnglais.nom).like(motif))
         if domaine:
             requete = requete.where(models.GroupeAnglais.domaine_code == domaine)
+        if structure:
+            requete = requete.where(models.GroupeAnglais.structure_code == structure)
         for g in session.scalars(requete.order_by(models.GroupeAnglais.nom).limit(PAR_TYPE)):
             trouves.append(ResultatRecherche(
                 type="Groupe d'anglais", libelle=g.nom, detail=f"{g.niveau} · {g.enseignant.nom}", vers=_vers("anglais"),
@@ -1206,6 +1265,8 @@ def recherche(_: AdminCourant, session: SessionDB, domaine: FiltreDomaine, q: st
         )
         if domaine:
             requete = requete.where(models.GroupeAnglais.domaine_code == domaine)
+        if structure:
+            requete = requete.where(models.GroupeAnglais.structure_code == structure)
         for e in session.scalars(requete.order_by(models.EleveAnglais.prenom).limit(PAR_TYPE)):
             trouves.append(ResultatRecherche(
                 type="Élève d'anglais", libelle=e.prenom, detail=e.groupe.nom, vers=_vers("anglais"),

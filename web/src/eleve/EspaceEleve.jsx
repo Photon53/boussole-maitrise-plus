@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
-import { Erreur, Onglets } from "../composants.jsx";
+import { Erreur } from "../composants.jsx";
 import { libelleNiveauParcours } from "../parcours.js";
 import { ecrire, lire } from "../stockage.js";
 import { AutresEspaces, RepereEleve } from "../ui/Cadre.jsx";
@@ -21,10 +21,14 @@ import PkpMath from "../pkpmath/PkpMath.jsx";
 import Remarques from "../ui/Remarques.jsx";
 import { naviguer } from "../navigation.js";
 import { ORIGINES, viderSessionEleve } from "../simulation.js";
+import NavigationEleve, { MenuPlus } from "./NavigationEleve.jsx";
 
 const CLE_COMPTE = "pkp.eleve";
 // Issue #231 : pages rangées sous « Plus » dans l'espace Français (FR-UI-D5).
 const SOUS_PLUS = ["redaction", "mon-cours", "pkp", "historique", "remarques"];
+// Issue #306 (UX-D3) : même navigation en maths, les pages secondaires sous « Plus ».
+const SOUS_PLUS_MATHS = ["diagnostic", "pkp", "historique", "remarques"];
+const PAGES_FRANCAIS = ["redaction", "mon-cours"];
 
 export default function EspaceEleve() {
   // Carte scannée (ou saisie sur la mauvaise page) : c'est peut-être un autre élève sur le même appareil,
@@ -32,8 +36,10 @@ export default function EspaceEleve() {
   const [compte, setCompte] = useState(() => (lireCarte() ? null : lire(CLE_COMPTE)));
   // Enfant d'une famille : une seule carte, puis le choix de la matière (PKP Math, Anglais, Français).
   const [enfant, setEnfant] = useState(() => (lireCarte() ? null : lire(CLE_ENFANT)));
-  // Issue #231 : l'élève de français arrive sur l'accueil de la matière.
-  const [onglet, setOnglet] = useState(() => (lire(CLE_COMPTE)?.eleve?.matiere === "francais" ? "accueil" : "exercice"));
+  // Issue #231 : l'élève de français arrive sur l'accueil de la matière ; #306 : en maths aussi (reprise de séance).
+  const [onglet, setOnglet] = useState("accueil");
+  // Issue #306 (UX-D3) : pendant une question, la navigation se retire ; seul « Quitter la séance » reste.
+  const [enSeance, setEnSeance] = useState(false);
   const [rubriqueFr, setRubriqueFr] = useState("");
   const [dossierOuvert, setDossierOuvert] = useState(null);
   // Écran de cours en sept étapes (#231) : étape d'arrivée, rubrique et nombre d'exercices du cours ouvert.
@@ -71,7 +77,7 @@ export default function EspaceEleve() {
   const idEleve = compte?.eleve?.id;
   useEffect(() => {
     if (matiereEleve === "francais") setOnglet((o) => (o === "exercice" ? "accueil" : o));
-    else setOnglet((o) => (["accueil", "plus"].includes(o) ? "exercice" : o));
+    else setOnglet((o) => (PAGES_FRANCAIS.includes(o) ? "accueil" : o));
   }, [idEleve, matiereEleve]);
 
   async function changerParcours(eleveId) {
@@ -84,7 +90,7 @@ export default function EspaceEleve() {
       setCible(null);
       setLeconOuverte(null);
       setHistoriqueDe(null);
-      setOnglet("exercice");
+      setOnglet("accueil");
       setErreurParcours(null);
       connecter(nouveau);
     } catch (err) {
@@ -163,7 +169,7 @@ export default function EspaceEleve() {
       setCible(null);
       setLeconOuverte(null);
       setHistoriqueDe(null);
-      setOnglet("exercice");
+      setOnglet("accueil");
       setErreurParcours(null);
       connecter({ jeton: nouveau.jeton, eleve: nouveau.eleve, simulation: nouveau.simulation }, false);
     } catch (err) {
@@ -199,6 +205,9 @@ export default function EspaceEleve() {
   if (!compte) return <ConnexionEleve onConnexion={connexionCarte} />;
 
   const francais = compte.eleve.matiere === "francais";
+  // L'écran de séance sert « S'entraîner » ; en maths, il sert aussi « Accueil » (#306).
+  const ecranSeance = onglet === "exercice" || (!francais && onglet === "accueil");
+  const navigationMasquee = enSeance && ecranSeance;
 
   /** Ouvre un cours de français (#231) : un dossier, ou l'écran de cours en sept étapes à l'étape où en est
    * l'élève ; sans leçon, l'entraînement (ou la rédaction). `etape` force l'étape d'arrivée. */
@@ -260,39 +269,54 @@ export default function EspaceEleve() {
         )}
       </div>
       <Erreur message={erreurParcours} />
-      <Onglets
-        valeur={francais && SOUS_PLUS.includes(onglet) ? "plus" : onglet}
-        onChange={changerOnglet}
-        options={francais ? [
-          ["accueil", "Accueil"],
-          ["cours", "Mes cours"],
-          ["exercice", "S'entraîner"],
-          ["progression", "Ma progression"],
-          ["plus", "Plus"],
-        ] : [
-          ...(diagnosticVisible ? [["diagnostic", "Diagnostic"]] : []),
-          ["exercice", "S'entraîner"],
-          ["cours", "Cours"],
-          // Issue #180 : en français, les fiches et liens de la professeure au fil du cours.
-          ...(compte.eleve.matiere === "francais" ? [["mon-cours", "Mon cours"]] : []),
-          // Issue #179 : rédaction en ligne, classes de français.
-          ...(compte.eleve.matiere === "francais" ? [["redaction", "Rédaction"]] : []),
-          ["pkp", "Fiches et PDF"],
-          ["historique", "Mon historique"],
-          ["progression", "Ma progression"],
-          ["remarques", "Remarques"],
-        ]}
-      />
-      {/* Toujours monté, seulement masqué : aller au cours ne fait pas perdre la question ni sa correction. */}
-      <div hidden={onglet !== "exercice"}>
+      {/* Issue #306 (UX-D3) : cinq entrées en maths comme en français ; retirées pendant une question. */}
+      {!navigationMasquee && (
+        <NavigationEleve
+          valeur={(francais ? SOUS_PLUS : SOUS_PLUS_MATHS).includes(onglet) ? "plus" : onglet}
+          onChange={changerOnglet}
+          entrees={[
+            ["accueil", "Accueil", "accueil"],
+            ["cours", francais ? "Mes cours" : "Cours", "cours"],
+            ["exercice", "S'entraîner", "exercices"],
+            ["progression", "Ma progression", "tableau"],
+            ["plus", "Plus", "menu"],
+          ]}
+        />
+      )}
+      {/* Toujours monté, seulement masqué : aller au cours ne fait pas perdre la question ni sa correction.
+          En maths, « Accueil » (reprise, travail récent) et « S'entraîner » (choix des chapitres) sont deux vues de la
+          même séance (#306). */}
+      <div hidden={!ecranSeance}>
         {francais && (
           <p className="carte doux" role="note">
             Ici, les exercices des cours ouverts par ta professeure, corrigés tout de suite. Les textes, les dossiers et la
             rédaction sont dans « Mes cours ».
           </p>
         )}
-        <Exercice key={compte.eleve.id} jeton={compte.jeton} onExpire={deconnecter} onVoirCours={voirCours} cible={cible} francais={francais} />
+        <Exercice
+          key={compte.eleve.id}
+          jeton={compte.jeton}
+          onExpire={deconnecter}
+          onVoirCours={voirCours}
+          cible={cible}
+          francais={francais}
+          vue={francais ? "complet" : onglet === "accueil" ? "accueil" : "choix"}
+          onChoisirChapitres={() => changerOnglet("exercice")}
+          onQuitter={() => changerOnglet("accueil")}
+          onEnSeance={setEnSeance}
+        />
       </div>
+      {onglet === "plus" && !francais && (
+        <MenuPlus
+          onAller={changerOnglet}
+          entrees={[
+            ...(diagnosticVisible ? [["diagnostic", "Diagnostic", "Faire le point sur tes acquis, à la demande de ton professeur."]] : []),
+            ["pkp", "Fiches et PDF", "Résumés, cours et fiches des chapitres ouverts."],
+            ["historique", "Mon historique", "Tes réponses et leurs corrections."],
+            ["remarques", "Remarques", "Signaler une erreur ou faire une suggestion."],
+          ]}
+        />
+      )}
       {onglet === "accueil" && francais && (
         <AccueilFrancais
           key={`accueil-${compte.eleve.id}`}
@@ -385,6 +409,8 @@ export default function EspaceEleve() {
           jeton={compte.jeton}
           onExpire={deconnecter}
           niveauParDefaut={compte.eleve.niveau}
+          // Issue #329 : les fiches de la matière de sa classe seulement.
+          matiere={francais ? "francais" : "maths"}
           intro="Les chapitres ouverts par ton professeur : résumé de cours, cours complet, fiche d'exercices et corrigé, à lire ici ou à exporter en PDF."
         />
       )}

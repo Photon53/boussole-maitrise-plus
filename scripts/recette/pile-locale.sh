@@ -7,6 +7,7 @@
 # pour Playwright (Playwright est épinglé dans les devDependencies de web/, #223).
 #
 #   bash scripts/recette/pile-locale.sh [dossier-du-rapport]
+#   RECETTE=recette-associations : recette des cinq rôles des associations (#288) au lieu de celle du Français.
 #   ACCESSIBILITE=1 : enchaîne l'audit axe (accessibilite-francais.mjs) sur la même pile, rapport dans
 #                     <dossier-du-rapport>/accessibilite ; informatif, il ne change pas le code de sortie (#223).
 set -euo pipefail
@@ -47,7 +48,7 @@ echo "==> Recette (mode complet, base jetable)"
 statut=0
 VERSION="${VERSION:-$(git rev-parse HEAD) (pile locale)}" BASE_URL="http://127.0.0.1:$PORT_WEB" \
   ADMIN_EMAIL=admin@pkp.test ADMIN_MDP=demo-pkp-2026 MODE=complet SORTIE="$SORTIE" \
-  node scripts/recette/recette-francais.mjs || statut=$?
+  node "scripts/recette/${RECETTE:-recette-francais}.mjs" || statut=$?
 
 if [ "${ACCESSIBILITE:-0}" = "1" ]; then
   echo "==> Audit d'accessibilité (axe-core, même pile jetable)"

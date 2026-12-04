@@ -302,9 +302,10 @@ def ouvrir_groupe(session: Session, enseignant: models.Enseignant, corps: Groupe
             status.HTTP_403_FORBIDDEN,
             f"{enseignant.nom} n'est pas habilité pour {permissions.LIBELLES[domaine]} : accordez-le dans « Équipe ».",
         )
+    structure = structures.association_de_creation(session, enseignant, corps.structure)
+    structures.verifier_offre(session, structure, domaine, corps.niveau)  # Issue #296
     groupe = models.GroupeAnglais(
-        nom=corps.nom, niveau=corps.niveau, enseignant=enseignant, domaine_code=domaine,
-        structure_code=structures.association_de_creation(session, enseignant, corps.structure),
+        nom=corps.nom, niveau=corps.niveau, enseignant=enseignant, domaine_code=domaine, structure_code=structure,
     )
     session.add(groupe)
     session.flush()

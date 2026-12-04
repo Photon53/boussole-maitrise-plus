@@ -55,7 +55,15 @@
 }
 .exemple-choix .maths, .exemple-choix span { white-space: nowrap; }
 .exemple-choix label:has(input:checked) { border-color: var(--action); background: var(--action-doux); }
-.exemple-choix label.exemple-bonne { border-color: var(--ok); background: var(--ok-doux); }
+/* :has(input:checked) ci-dessus est plus spécifique : on le répète pour que le verdict l'emporte sur la sélection. */
+.exemple-choix label.exemple-bonne, .exemple-choix label.exemple-bonne:has(input:checked) { border-color: var(--ok); background: var(--ok-doux); }
+/* #306 : après validation, la réponse choisie et la bonne réponse portent un libellé, pas seulement une couleur. */
+.exemple-choix label { flex-wrap: wrap; }
+.exemple-choix label.exemple-fausse, .exemple-choix label.exemple-fausse:has(input:checked) { border-color: var(--ko); background: var(--ko-doux); }
+.exemple-choix .exemple-etiquette { margin-left: auto; font-size: var(--t-s); font-weight: 700; }
+.exemple-bonne .exemple-etiquette { color: var(--ok-texte); }
+.exemple-fausse .exemple-etiquette { color: var(--ko-texte); }
+.exemple-suite { margin: 16px 0 0; color: var(--texte-doux); }
 .exemple-retour { margin-top: 16px; padding: 12px 16px; border-radius: var(--rayon-petit); border-left: 4px solid var(--ok); background: var(--surface-2); }
 .exemple-retour.faux { border-left-color: var(--alerte); }
 .exemple-retour p { margin: 0 0 8px; }
@@ -92,3 +100,20 @@
 .atouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
 .atouts div { padding: 4px 0; }
 .atouts strong { display: block; margin-bottom: 4px; }
+.accueil-exemple > h2 { scroll-margin-top: 24px; } /* #306 : cible de l'action principale, pas collée au bord */
+/* #306 : explication propre à l'erreur commise, avant la correction pas à pas. */
+.exemple-retour .exemple-piege { background: var(--alerte-doux); color: var(--alerte-texte); border-radius: var(--rayon-petit); padding: 8px 12px; }
+
+/* Issue #327 — Page « Les enseignements » : une carte par matière, la couleur de la matière n'est qu'un repère. */
+.enseignement { border-left: 4px solid var(--couleur-matiere, var(--action)); }
+.enseignement h2 em { font-style: normal; color: var(--couleur-matiere, var(--action)); }
+.enseignement h3 { margin: 20px 0 6px; font-size: var(--t-l); }
+.etats-matiere { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.roles-matiere { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0; }
+.roles-matiere dt { font-weight: 600; color: var(--primaire); }
+.roles-matiere dd { margin: 2px 0 0; }
+.enseignements table th[scope="row"] { white-space: nowrap; }
+@media print {
+  .entete nav, .pied, .enseignements nav, .enseignements > .actions { display: none; }
+  .enseignement { break-inside: avoid; }
+}

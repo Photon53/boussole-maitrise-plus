@@ -1129,6 +1129,10 @@ class JournalAdmin(Base):
     avant: Mapped[dict | None] = mapped_column(JSON)
     apres: Mapped[dict | None] = mapped_column(JSON)
     le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, index=True)
+    # Issue #288 : association concernée, pour le journal d'un administrateur d'association ; vide si l'action
+    # n'en concerne aucune en particulier (contenus, domaines) ou date d'avant la migration 0052. Sans clé
+    # étrangère : le journal se conserve quoi qu'il arrive à l'association.
+    structure_code: Mapped[str | None] = mapped_column(String(30), index=True)
 
     admin: Mapped["Enseignant | None"] = relationship()
 
@@ -1215,6 +1219,29 @@ class Structure(Base):
     nom: Mapped[str] = mapped_column(String(120))
     active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, server_default=func.now())
+
+    # Issue #296 : matières et niveaux proposés (une ligne par domaine × niveau).
+    offre: Mapped[list["OffreStructure"]] = relationship(
+        back_populates="structure", cascade="all, delete-orphan", order_by="(OffreStructure.domaine_code, OffreStructure.niveau)"
+    )
+
+
+class OffreStructure(Base):
+    """Issue #296 : un niveau d'un domaine pédagogique proposé par une structure (Maths collège 6e, Anglais lycée 2nde…).
+
+    Une classe ou un groupe d'anglais ne se crée que dans un domaine et un niveau proposés par sa structure. L'offre
+    s'appuie sur `domaine_pedagogique` : une matière ajoutée plus tard se propose sans changement de code.
+    """
+
+    __tablename__ = "structure_offre"
+    __table_args__ = (UniqueConstraint("structure_code", "domaine_code", "niveau", name="uq_structure_offre"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    structure_code: Mapped[str] = mapped_column(ForeignKey("structure.code", ondelete="CASCADE"), index=True)
+    domaine_code: Mapped[str] = mapped_column(ForeignKey("domaine_pedagogique.code", ondelete="RESTRICT"))
+    niveau: Mapped[str] = mapped_column(String(4))
+
+    structure: Mapped[Structure] = relationship(back_populates="offre")
 
 
 class MembreStructure(Base):

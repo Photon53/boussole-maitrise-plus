@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { AccesReserve, CLE_COMPTE, ConnexionEnseignant, NouveauMotDePasse, PageSimple } from "../enseignant/EspaceEnseignant.jsx";
+import {
+  AccesReserve,
+  CLE_COMPTE,
+  ConnexionEnseignant,
+  NouveauMotDePasse,
+  PageSimple,
+  SelecteurMatiere,
+} from "../enseignant/EspaceEnseignant.jsx";
 import { ecrire, lire } from "../stockage.js";
 import { CadreApplication, EntetePage } from "../ui/Cadre.jsx";
 import Icone from "../ui/Icone.jsx";
@@ -66,6 +73,8 @@ export default function EspaceAnglais({ chemin = "/anglais" }) {
       espace="Boussole Anglais"
       marque={MARQUE}
       liens={pages}
+      // Issue #329 : un professeur d'anglais qui enseigne aussi les maths ou le français change de matière ici.
+      selecteur={<SelecteurMatiere matiere="anglais" compte={compte} />}
       cheminActif={chemin}
       pied={
         <>

@@ -110,3 +110,5 @@ label.case input { width: auto; flex: none; margin-top: 0.2em; }
 fieldset.choix-chapitres { border: 1px solid var(--bordure); border-radius: var(--rayon-petit); padding: 8px 12px; margin: 12px 0; }
 fieldset.choix-chapitres legend { font-weight: 600; padding: 0 4px; }
 fieldset.choix-chapitres label.case { margin: 6px 0; }
+/* #306 : le nombre de questions ne se coupe plus au milieu d'un mot sur mobile (« question s »). */
+fieldset.choix-chapitres label.case .doux { white-space: nowrap; }

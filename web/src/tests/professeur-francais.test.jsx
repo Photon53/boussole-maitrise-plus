@@ -52,7 +52,7 @@ describe("espace professeur de français (#231)", () => {
     let navigation = screen.getByRole("navigation", { name: "Navigation Espace professeur" });
     const selecteur = within(navigation).getByRole("group", { name: "Matière" });
     expect(within(selecteur).getByRole("button", { name: "Maths" })).toHaveAttribute("aria-pressed", "true");
-    expect(within(selecteur).getByRole("link", { name: "Anglais" })).toHaveAttribute("href", "/anglais");
+    expect(within(selecteur).getByRole("button", { name: "Anglais" })).toHaveAttribute("aria-pressed", "false");
     expect(within(navigation).getByRole("link", { name: "Classes et élèves" })).toHaveAttribute("aria-current", "page");
     expect(within(navigation).getByRole("link", { name: "Boussole Maths (fiches PDF)" })).toBeInTheDocument();
     expect(within(navigation).queryByRole("link", { name: "Rédactions" })).toBeNull(); // rien du français ici
@@ -95,8 +95,46 @@ describe("espace professeur de français (#231)", () => {
   it("matière d'une page : propre à une matière, sinon le dernier choix", () => {
     expect(matiereDeLaPage("/enseignant/redactions", "maths")).toBe("francais");
     expect(matiereDeLaPage("/enseignant/pkp-math", "francais")).toBe("maths");
-    expect(matiereDeLaPage("/enseignant/classes", "francais")).toBe("francais");
-    expect(matiereDeLaPage("/enseignant/classes", null)).toBe("maths");
+    expect(matiereDeLaPage("/enseignant/seance", "francais")).toBe("francais");
+    expect(matiereDeLaPage("/enseignant/seance", null)).toBe("maths");
+    // Issue #329 : « Mes classes » et les cours de français sont du français ; « /enseignant/cours », des maths.
+    expect(matiereDeLaPage("/enseignant/classes", null)).toBe("francais");
+    expect(matiereDeLaPage("/enseignant/francais/cours/12", "maths")).toBe("francais");
+    expect(matiereDeLaPage("/enseignant/cours/12", "francais")).toBe("maths");
+  });
+
+  it("cours d'un professeur des deux matières : ceux de la matière choisie, et la marque suit (#329)", async () => {
+    sessionStorage.setItem("pkp.enseignant", JSON.stringify({ ...FRANCAIS_SEUL, enseigne_maths: true }));
+    sessionStorage.removeItem("pkp.enseignant.matiere");
+    const appels = fausseApi({
+      "GET /enseignants/cours?matiere=francais": { json: [] },
+      "GET /enseignants/cours?matiere=maths": { json: [] },
+    });
+    let vue = render(<EspaceEnseignant chemin="/enseignant/francais/cours" />);
+    let navigation = screen.getByRole("navigation", { name: "Navigation Espace professeur" });
+    expect(navigation).toHaveTextContent("Boussole Français");
+    expect(within(navigation).getByRole("link", { name: "Cours" })).toHaveAttribute("href", "/enseignant/francais/cours");
+    expect(within(navigation).getByRole("link", { name: "Cours" })).toHaveAttribute("aria-current", "page");
+    expect(await screen.findByText("Aucun cours ne correspond.")).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toContain("GET /enseignants/cours?matiere=francais");
+    expect(appels.map((a) => a.cle)).not.toContain("GET /enseignants/cours?matiere=maths");
+    // Arrivé par un lien, sans passer par le sélecteur : la matière est mémorisée pour les pages communes.
+    expect(JSON.parse(sessionStorage.getItem("pkp.enseignant.matiere"))).toBe("francais");
+    vue.unmount();
+
+    vue = render(<EspaceEnseignant chemin="/enseignant/remarques" />);
+    navigation = screen.getByRole("navigation", { name: "Navigation Espace professeur" });
+    expect(navigation).toHaveTextContent("Boussole Français");
+    vue.unmount();
+
+    render(<EspaceEnseignant chemin="/enseignant/cours" />);
+    navigation = screen.getByRole("navigation", { name: "Navigation Espace professeur" });
+    expect(navigation).toHaveTextContent("Boussole Maths");
+    expect(within(navigation).getByRole("link", { name: "Cours" })).toHaveAttribute("href", "/enseignant/cours");
+    expect(await screen.findByText("Aucun cours ne correspond.")).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toContain("GET /enseignants/cours?matiere=maths");
+    expect(JSON.parse(sessionStorage.getItem("pkp.enseignant.matiere"))).toBe("maths");
+    sessionStorage.removeItem("pkp.enseignant.matiere");
   });
 
   it("montre l'état de chaque élève dans chaque cours, sans couleur seule", async () => {

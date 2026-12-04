@@ -10,6 +10,8 @@ const EspaceEleve = lazy(() => import("./eleve/EspaceEleve.jsx"));
 const Methode = lazy(() => import("./Methode.jsx"));
 // Issue #171 : « Enseigner ou collaborer avec nous », formulaire public sans compte.
 const Collaborer = lazy(() => import("./Collaborer.jsx"));
+// Issue #327 : présentation publique des enseignements (maths, anglais, français).
+const Enseignements = lazy(() => import("./Enseignements.jsx"));
 const EspaceEnseignant = lazy(() => import("./enseignant/EspaceEnseignant.jsx"));
 const EspaceAdmin = lazy(() => import("./admin/EspaceAdmin.jsx"));
 const EspaceParent = lazy(() => import("./parent/EspaceParent.jsx"));
@@ -65,11 +67,13 @@ export default function App() {
   const eleve = chemin === "/eleve" || chemin.startsWith("/eleve/");
   const methode = chemin === "/methode";
   const collaborer = chemin === "/collaborer";
+  const enseignements = chemin === "/enseignements";
   return (
     <div className="page">
       <header className="entete">
         <Logo nom={MARQUE.nom} marque={MARQUE.suffixe} monogramme={MARQUE.monogramme} />
         <nav aria-label="Espaces">
+          {!enseignements && !eleve && !eleveAnglais && <a href="/enseignements">Les enseignements</a>}
           {!methode && <a href="/methode">{MARQUE.spirale ? "La Méthode Spirale" : "La méthode"}</a>}
           {eleveAnglais ? (
             <a href="/anglais">Espace professeur</a>
@@ -96,6 +100,10 @@ export default function App() {
         ) : methode ? (
           <Suspense fallback={<p className="doux">Chargement…</p>}>
             <Methode />
+          </Suspense>
+        ) : enseignements ? (
+          <Suspense fallback={<p className="doux">Chargement…</p>}>
+            <Enseignements />
           </Suspense>
         ) : collaborer ? (
           <Suspense fallback={<p className="doux">Chargement…</p>}>

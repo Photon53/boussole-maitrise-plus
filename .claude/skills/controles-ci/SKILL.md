@@ -19,12 +19,19 @@ Versions, comme `ci.yml` : Python **3.12** (`.python-version`) et Node **24.15**
 
 ## Avant de pousser pour relecture : complet
 
+`bash scripts/controles-pr.sh` lance les commandes du tableau ci-dessous **concernées par les fichiers modifiés** (commits depuis `origin/develop`, arbre de travail, fichiers non suivis), chacune par `resume-commande.sh`, avec sa durée, et écrit dans `${JOURNAUX:-/tmp/journaux}/controles-pr.md` le bilan à coller tel quel dans « Tests lancés » (réussis, échecs avec journal, non exécutés avec raison et job CI). Options : `--tout` (tous les jobs), `--recette` (recette Français dans Chromium), `--base <réf>`. Code 1 au moindre échec. Lancer les commandes à la main seulement pour reproduire un échec.
+
 | Job CI | Commandes |
 |---|---|
 | Moteur, API et contenu | `(cd api && python -m app.contenu verifier)` · `(cd engine && pytest -q)` · `(cd api && pytest -q -n auto -W ignore::DeprecationWarning)` |
+| Invariants du diff (PR vers `develop`) | `bash scripts/tests/test-verifier-diff.sh` · `bash scripts/verifier-diff.sh` |
 | Front | `(cd web && npm audit --omit=dev --audit-level=high)` · `(cd web && npm test)` · `(cd web && npm run build)` |
-| Terraform DEV et bancs (si `infrastructure/`, `scripts/`, `deploy/` changent) | `(cd infrastructure/terraform/dev && terraform fmt -check -recursive && terraform init -input=false -backend=false && terraform validate)` · `for f in scripts/*.sh deploy/*.sh infrastructure/terraform/dev/*.sh; do bash -n "$f"; done` · `bash scripts/test-dev-publier-version.sh` · `bash deploy/vm/tests/test-boussole-dev-sync.sh` · `bash deploy/vm/tests/test-refus-deploiement-manuel.sh` · `bash scripts/tests/test-controle-acces-sauvegardes.sh` · `EXIGER_AGE=1 bash deploy/sauvegarde/tests/test-sauvegarde-prod.sh` (vrai `age` requis) |
+| Terraform DEV et bancs (si `infrastructure/`, `scripts/`, `deploy/` changent) | `(cd infrastructure/terraform/dev && terraform fmt -check -recursive && terraform init -input=false -backend=false && terraform validate)` · `for f in scripts/*.sh deploy/*.sh infrastructure/terraform/dev/*.sh; do bash -n "$f"; done` · `bash scripts/test-dev-publier-version.sh` · `bash deploy/vm/tests/test-boussole-dev-sync.sh` (blocs en parallèle, ≈ 1 min ; `BANC_PARALLELE=1` : séquentiel, ≈ 4 min) · `bash deploy/vm/tests/test-refus-deploiement-manuel.sh` · `bash scripts/tests/test-controle-acces-sauvegardes.sh` · `EXIGER_AGE=1 bash deploy/sauvegarde/tests/test-sauvegarde-prod.sh` (vrai `age` requis) |
 | Recette Français, `recette-francais.yml` (PR touchant `api/`, `engine/`, `web/src/`, `web/package*.json`, `contenu/francais/`, `scripts/recette/`) | job « Contrat » : `(cd api && pytest -q tests/test_francais.py)` (déjà inclus dans la suite API) · job « navigateur » : `ACCESSIBILITE=1 bash scripts/recette/pile-locale.sh rapports/recette-francais` (Chromium, base SQLite jetable ; rapport, captures et audit axe en artefact `recette-francais-navigateur`, 14 jours ; l'audit axe est informatif) |
+
+Invariants du diff (avant toute PR) : `bash scripts/verifier-diff.sh` contrôle, sur `origin/develop...HEAD`, les fichiers interdits (secrets, `sources/`, bases), `eval`/`exec`/`subprocess` et imports FastAPI/SQLAlchemy ajoutés dans `engine/` ou `api/`, `sa.text('0')` et tête Alembic unique, contenu supprimé, lignes `Agent:`/`Refs:` des commits, en-tête des fichiers créés. Code 1 = au moins un ÉCHEC ; les AVERTISSEMENTS sont à lire, pas à masquer. La case « Contrôles automatiques » du modèle de PR se coche sur son résultat, sans relire le diff à la main. Banc : `bash scripts/tests/test-verifier-diff.sh`.
+
+Session cloud : le hook `SessionStart` (`.claude/hooks/session-start.sh`) réinstalle `.venv` et `web/node_modules` si un manifeste a changé ; ne pas réinstaller à la main avant d'avoir constaté un échec (#297).
 
 Hors CI, à lancer si le sujet est touché : `bash scripts/tests/test-synchroniser-branche.sh` (script de synchronisation),
 et, si le parcours Français peut changer, `ACCESSIBILITE=1 bash scripts/recette/pile-locale.sh` (même commande que le job « navigateur », skill `recette-accessibilite`).

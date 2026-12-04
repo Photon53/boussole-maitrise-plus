@@ -106,18 +106,53 @@ describe("page d'accueil : attirer élèves, parents et professeurs", () => {
     render(<Accueil />);
     const verifier = await screen.findByRole("button", { name: "Vérifier ma réponse" }, { timeout: 15_000 }); // KaTeX chargé à la demande
     expect(verifier).toBeDisabled();
+    // Chaque proposition a un nom lisible, la formule KaTeX seule n'en donnant pas (#306, axe « label »).
+    expect(screen.getByRole("radio", { name: "x au carré plus 6x plus 9" })).toBeInTheDocument();
     const choix = screen.getAllByRole("radio");
     await userEvent.click(choix[0]); // x² + 9 : le piège
     await userEvent.click(verifier);
     expect(screen.getByText("Pas tout à fait.")).toBeInTheDocument();
     expect(screen.getByText(/oublie le double produit/)).toBeInTheDocument();
+    // Issue #306 : la réponse choisie et la bonne réponse restent repérables par un libellé, pas seulement par la couleur.
+    expect(screen.getAllByRole("radio")[0].closest("label")).toHaveTextContent("Ta réponse");
+    expect(screen.getAllByRole("radio")[1].closest("label")).toHaveTextContent("Bonne réponse");
+    expect(screen.getAllByRole("radio").every((r) => r.disabled)).toBe(true);
+    expect(screen.getByRole("radio", { name: "x au carré plus 9, ta réponse" })).toBeChecked();
+    const essai = screen.getAllByRole("radio")[0].closest("form");
+    expect(within(essai).getByRole("link", { name: "J'ai mon code élève" })).toHaveAttribute("href", "/eleve");
 
     await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
     await userEvent.click(screen.getAllByRole("radio")[1]);
     await userEvent.click(screen.getByRole("button", { name: "Vérifier ma réponse" }));
     expect(screen.getByText("Bravo, c'est juste !")).toBeInTheDocument();
+    expect(screen.getAllByRole("radio")[1].closest("label")).toHaveTextContent("Ta réponse, juste");
     // Rien n'est envoyé au serveur : seules les lectures publiques de l'accueil (#171 : état de la collecte).
     expect(new Set(appels.map((a) => a.cle))).toEqual(new Set(["GET /domaines/publics", "GET /domaines/chiffres", "GET /collaboration/etat"]));
+  });
+
+  // Issue #306 : l'explication de l'erreur suit la réponse choisie ; avant, le piège « x² + 9 » s'affichait toujours.
+  it("explique l'erreur réellement commise dans l'essai", async () => {
+    fausseApi({});
+    render(<Accueil />);
+    const repondre = async (i) => {
+      await userEvent.click((await screen.findAllByRole("radio", {}, { timeout: 15_000 }))[i]);
+      await userEvent.click(screen.getByRole("button", { name: "Vérifier ma réponse" }));
+    };
+    const piege = () => document.querySelector(".exemple-piege")?.textContent ?? "";
+
+    await repondre(2); // x² + 3x + 9
+    expect(piege()).toMatch(/il ne faut pas oublier le facteur 2/);
+    expect(screen.queryByText(/oublie le double produit/)).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+    await repondre(3); // 2x + 6
+    expect(piege()).toMatch(/le carré multiplie l'expression par elle-même/);
+    expect(screen.queryByText(/oublie le double produit/)).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+    await repondre(1); // juste : pas d'erreur à expliquer, seulement le piège à éviter
+    expect(piege()).toBe("");
+    expect(screen.getByText(/À éviter/)).toBeInTheDocument();
   });
 
   it("répond aux questions fréquentes des familles", async () => {

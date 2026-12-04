@@ -77,6 +77,27 @@ describe("Boussole Anglais", () => {
     expect(appels).toEqual([]);
   });
 
+  it("un professeur des trois matières passe de l'anglais aux maths ou au français (#329)", async () => {
+    connecte({ enseigne_maths: true, enseigne_francais: true, enseigne_anglais: true });
+    fausseApi({ "GET /anglais/seances": { json: [] } });
+    render(<EspaceAnglais chemin="/anglais" />);
+    const selecteur = within(screen.getByRole("navigation", { name: "Navigation Boussole Anglais" })).getByRole("group", { name: "Matière" });
+    expect(within(selecteur).getByRole("button", { name: "Anglais" })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(within(selecteur).getByRole("button", { name: "Français" }));
+    expect(window.location.pathname).toBe("/enseignant/francais");
+    expect(JSON.parse(sessionStorage.getItem("pkp.enseignant.matiere"))).toBe("francais");
+    await userEvent.click(within(selecteur).getByRole("button", { name: "Maths" }));
+    expect(window.location.pathname).toBe("/enseignant");
+    sessionStorage.removeItem("pkp.enseignant.matiere");
+  });
+
+  it("un professeur d'anglais seul n'a pas de sélecteur de matière", () => {
+    connecte({ enseigne_maths: false, enseigne_anglais: true });
+    fausseApi({ "GET /anglais/seances": { json: [] } });
+    render(<EspaceAnglais chemin="/anglais" />);
+    expect(screen.queryByRole("group", { name: "Matière" })).toBeNull();
+  });
+
   it("un professeur d'anglais voit ses séances", async () => {
     connecte({ enseigne_maths: false, enseigne_anglais: true });
     fausseApi({

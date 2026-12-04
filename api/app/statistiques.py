@@ -8,11 +8,11 @@ import threading
 import time
 from datetime import date, datetime, timedelta
 
-from sqlalchemy import case, distinct, func, select
+from sqlalchemy import and_, case, distinct, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.db import models
-from app.referentiel import StatutValidation, TypeRessource
+from app.referentiel import PorteeRessource, StatutValidation, TypeRessource
 from app.schemas_admin import (
     CouvertureNiveau,
     PointJour,
@@ -29,7 +29,8 @@ SEUIL_ELEVES = 5
 REPONSES_MIN_QUESTION_DIFFICILE = 30
 DUREE_CACHE_S = 600
 
-_cache: dict[int, tuple[float, Statistiques]] = {}
+# Clé : période et associations (`None` = toutes, #288).
+_cache: dict[tuple[int, frozenset[str] | None], tuple[float, Statistiques]] = {}
 _verrou = threading.Lock()
 
 
@@ -38,14 +39,18 @@ def vider_cache() -> None:
         _cache.clear()
 
 
-def calculer(session: Session, periode: int, maintenant: datetime) -> Statistiques:
+def calculer(session: Session, periode: int, maintenant: datetime, structures: set[str] | None = None) -> Statistiques:
+    """Tableau de bord ; `structures` (#288) le limite aux classes, élèves et professeurs de ces associations.
+
+    La couverture de la banque reste celle de la banque commune, partagée par toutes les associations."""
+    cle = (periode, frozenset(structures) if structures is not None else None)
     with _verrou:
-        en_cache = _cache.get(periode)
+        en_cache = _cache.get(cle)
         if en_cache and time.monotonic() - en_cache[0] < DUREE_CACHE_S:
             return en_cache[1]
-    resultat = _calculer(session, periode, maintenant)
+    resultat = _calculer(session, periode, maintenant, cle[1])
     with _verrou:
-        _cache[periode] = (time.monotonic(), resultat)
+        _cache[cle] = (time.monotonic(), resultat)
     return resultat
 
 
@@ -58,48 +63,63 @@ def _taux(correctes: int, total: int) -> float | None:
     return correctes / total if total else None
 
 
-def _eleves(session: Session, debut: datetime) -> tuple[int, int]:
+def _eleves(session: Session, debut: datetime, codes: frozenset[str] | None = None) -> tuple[int, int]:
     """Élèves comptés une fois chacun (V3, Lot 0) : un enfant de famille inscrit dans plusieurs parcours ou
     matières compte pour un ; une inscription sans enfant (ancien modèle) compte pour un élève.
 
     Actif = au moins une séance de maths, ou une progression d'anglais enregistrée, sur la période.
+    Avec `codes` (#288) : seulement les inscriptions dans les classes et groupes de ces associations.
     """
-    total = (session.scalar(select(func.count(models.Enfant.id))) or 0) + (
-        session.scalar(select(func.count(models.Eleve.id)).where(models.Eleve.enfant_id.is_(None))) or 0
-    ) + (session.scalar(select(func.count(models.EleveAnglais.id)).where(models.EleveAnglais.enfant_id.is_(None))) or 0)
+    dans_classe = [models.Eleve.classe.has(models.Classe.structure_code.in_(codes))] if codes is not None else []
+    dans_groupe = [models.EleveAnglais.groupe.has(models.GroupeAnglais.structure_code.in_(codes))] if codes is not None else []
+    enfants = select(func.count(models.Enfant.id))
+    if codes is not None:
+        from app.structures import enfant_dans
+
+        enfants = enfants.where(enfant_dans(set(codes)))
+    total = (session.scalar(enfants) or 0) + (
+        session.scalar(select(func.count(models.Eleve.id)).where(models.Eleve.enfant_id.is_(None), *dans_classe)) or 0
+    ) + (session.scalar(select(func.count(models.EleveAnglais.id)).where(models.EleveAnglais.enfant_id.is_(None), *dans_groupe)) or 0)
     actifs = {
         ("enfant", enfant) if enfant is not None else ("maths", eleve)
         for eleve, enfant in session.execute(
-            select(models.Eleve.id, models.Eleve.enfant_id).join(models.Seance).where(models.Seance.debut >= debut).distinct()
+            select(models.Eleve.id, models.Eleve.enfant_id).join(models.Seance).where(models.Seance.debut >= debut, *dans_classe).distinct()
         )
     } | {
         ("enfant", enfant) if enfant is not None else ("anglais", eleve)
         for eleve, enfant in session.execute(
             select(models.EleveAnglais.id, models.EleveAnglais.enfant_id)
-            .join(models.ProgressionAnglais).where(models.ProgressionAnglais.maj_le >= debut).distinct()
+            .join(models.ProgressionAnglais).where(models.ProgressionAnglais.maj_le >= debut, *dans_groupe).distinct()
         )
     }
     return total, len(actifs)
 
 
-def _calculer(session: Session, periode: int, maintenant: datetime) -> Statistiques:
+def _calculer(session: Session, periode: int, maintenant: datetime, codes: frozenset[str] | None = None) -> Statistiques:
     debut = maintenant - timedelta(days=periode)
     correcte = func.sum(case((models.Reponse.correcte, 1), else_=0))
-    sur_periode = models.Reponse.repondu_le >= debut
-
-    professeurs_total = session.scalar(select(func.count(models.Enseignant.id)).where(models.Enseignant.actif))
-    professeurs_actifs = session.scalar(
-        select(func.count(models.Enseignant.id)).where(models.Enseignant.actif, models.Enseignant.derniere_connexion >= debut)
+    # Issue #288 : avec `codes`, séances et réponses des élèves des classes de ces associations seulement.
+    seance_dans = (
+        [models.Seance.eleve.has(models.Eleve.classe.has(models.Classe.structure_code.in_(codes)))] if codes is not None else []
     )
-    eleves_total, eleves_actifs = _eleves(session, debut)
-    seances = session.scalar(select(func.count(models.Seance.id)).where(models.Seance.debut >= debut))
+    sur_periode = and_(models.Reponse.repondu_le >= debut, *(
+        [models.Reponse.seance.has(and_(*seance_dans))] if codes is not None else []
+    ))
+    equipe = [models.Enseignant.appartenances.any(models.MembreStructure.structure_code.in_(codes))] if codes is not None else []
+
+    professeurs_total = session.scalar(select(func.count(models.Enseignant.id)).where(models.Enseignant.actif, *equipe))
+    professeurs_actifs = session.scalar(
+        select(func.count(models.Enseignant.id)).where(models.Enseignant.actif, models.Enseignant.derniere_connexion >= debut, *equipe)
+    )
+    eleves_total, eleves_actifs = _eleves(session, debut, codes)
+    seances = session.scalar(select(func.count(models.Seance.id)).where(models.Seance.debut >= debut, *seance_dans))
     nb_reponses, nb_correctes = session.execute(select(func.count(models.Reponse.id), correcte).where(sur_periode)).one()
 
     jour_seance = func.date(models.Seance.debut)
     seances_par_jour = [
         PointJour(jour=_jour(j), valeur=n)
         for j, n in session.execute(
-            select(jour_seance, func.count()).where(models.Seance.debut >= debut).group_by(jour_seance).order_by(jour_seance)
+            select(jour_seance, func.count()).where(models.Seance.debut >= debut, *seance_dans).group_by(jour_seance).order_by(jour_seance)
         )
     ]
     jour_reponse = func.date(models.Reponse.repondu_le)
@@ -183,14 +203,25 @@ def _calculer(session: Session, periode: int, maintenant: datetime) -> Statistiq
         for niveau, parcours, nc, ne in session.execute(
             select(models.Classe.niveau, models.Classe.parcours, func.count(models.Classe.id), func.sum(nb_eleves_classe.c.n))
             .outerjoin(nb_eleves_classe, nb_eleves_classe.c.classe_id == models.Classe.id)
-            .where(models.Classe.archivee_le.is_(None))  # classes en cours (V3, Lot 3)
+            .where(models.Classe.archivee_le.is_(None), *(  # classes en cours (V3, Lot 3)
+                [models.Classe.structure_code.in_(codes)] if codes is not None else []
+            ))
             .group_by(models.Classe.niveau, models.Classe.parcours)
             .order_by(models.Classe.niveau, models.Classe.parcours)
         )
     ]
 
+    # Issue #288 : avec `codes`, ressources communes et celles des professeurs de ces associations.
+    ressource_dans = [or_(
+        models.Ressource.portee == PorteeRessource.COMMUNE,
+        models.Ressource.auteur_id.in_(
+            select(models.MembreStructure.enseignant_id).where(models.MembreStructure.structure_code.in_(codes))
+        ),
+    )] if codes is not None else []
     par_type = dict(
-        session.execute(select(models.Ressource.type, func.count(models.Ressource.id)).group_by(models.Ressource.type)).all()
+        session.execute(
+            select(models.Ressource.type, func.count(models.Ressource.id)).where(*ressource_dans).group_by(models.Ressource.type)
+        ).all()
     )
     total_consult = func.sum(models.RessourceConsultation.nombre)
     ressources_consultees = [
@@ -198,7 +229,7 @@ def _calculer(session: Session, periode: int, maintenant: datetime) -> Statistiq
         for r_id, titre, type_, n in session.execute(
             select(models.Ressource.id, models.Ressource.titre, models.Ressource.type, total_consult)
             .join(models.RessourceConsultation, models.RessourceConsultation.ressource_id == models.Ressource.id)
-            .where(models.RessourceConsultation.jour >= debut.date())
+            .where(models.RessourceConsultation.jour >= debut.date(), *ressource_dans)
             .group_by(models.Ressource.id, models.Ressource.titre, models.Ressource.type)
             .order_by(total_consult.desc())
             .limit(10)

@@ -12,7 +12,7 @@ from sqlalchemy import select
 from app.db import models
 from app.referentiel import STRUCTURE_PAR_DEFAUT
 from app.security import hacher_mot_de_passe
-from tests.conftest import connecter_admin, connecter_enseignant
+from tests.conftest import connecter_admin, connecter_enseignant, offre_complete
 
 MDP = "mot-de-passe-288"
 
@@ -44,7 +44,7 @@ def _famille_inscrite(client, admin, email, prenom, classe_id):
 def monde(client, session):
     """Les deux associations, leurs classes et familles, l'administrateur et le gestionnaire de B."""
     sup = connecter_admin(client)
-    assert client.post("/admin/structures", headers=sup, json={"code": "asso-b", "nom": "Association B"}).status_code == 201
+    assert client.post("/admin/structures", headers=sup, json={"code": "asso-b", "nom": "Association B", "offre": offre_complete()}).status_code == 201
     prof_b = _compte(client, sup, session, "prof-b@x.test", ["asso-b"])
     classe_b = client.post("/admin/classes", headers=sup, json={"niveau": "2nde", "enseignant_id": prof_b, "structure": "asso-b"})
     assert classe_b.status_code == 201, classe_b.text
@@ -146,7 +146,7 @@ class TestIsolation:
         assert any(f.startswith("Zoé") for f in client.get(f"/admin/parents/{monde['parent_b']}", headers=sup).json()["famille"])
 
     @pytest.mark.parametrize("methode,route", [
-        ("get", "/admin/statistiques"), ("get", "/admin/journal"), ("get", "/admin/domaines"), ("get", "/admin/recherche?q=lina"),
+        ("get", "/admin/domaines-interdits"), ("get", "/admin/domaines"), ("get", "/admin/recherche?q=lina"),
         ("post", "/admin/structures"), ("get", "/admin/eleves/1/export"), ("delete", "/admin/eleves/1"),
         ("get", "/admin/classes-pilotes"), ("post", "/admin/import/professeurs"),
     ])

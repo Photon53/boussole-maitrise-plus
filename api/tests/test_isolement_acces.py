@@ -43,6 +43,8 @@ ESPACES: list[tuple[str, set[str]]] = [
     (r"^/enfants/moi", {"enfant"}),
     (r"^/parents/", {"parent"}),
     (r"^/enseignants/mot-de-passe$", {"prof_maths", "prof_anglais"}),
+    # Issue #303 : ses associations, pour créer une classe (maths, français) ou un groupe d'anglais.
+    (r"^/enseignants/associations$", {"prof_maths", "prof_anglais"}),
     (r"^/enseignants/", {"prof_maths"}),
     (r"^/anglais/", {"prof_anglais"}),
     # Élève d'une classe de français (#212) : lecture des dossiers validés ouverts à sa classe ; l'élève de démo,

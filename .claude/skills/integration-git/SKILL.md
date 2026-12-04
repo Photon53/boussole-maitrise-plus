@@ -29,6 +29,7 @@ la skill `livraison-pkp`. Aucune branche `deploy` n'existe : ne pas en créer (g
 | `docs/*/README.md` avec tableau d'avancement | ne plus y ajouter de ligne d'avancement : l'avancement va dans l'issue et la PR |
 | `web/src/styles/*.css` | une feuille par écran ; `web/src/styles.css` ne contient que les `@import`, dans l'ordre de la cascade. Règles d'un écran existant : dans sa feuille ; nouvel écran : nouvelle feuille et un `@import` à sa place (après les feuilles qu'elle surcharge) |
 | `docs/CONTENU-INVENTAIRE.md`, `docs/audit/CORRIGES-INVENTAIRE.md`, `web/package-lock.json` | générés : jamais édités ni fusionnés à la main, régénérés |
+| `docs/DECISIONS.md` | tableaux générés depuis `docs/decisions/*.md` (une décision par fichier) : ajouter un fichier puis `python3 scripts/decisions.py index` ; la prose seule s'édite à la main, dans une PR à part (en conflit, `synchroniser-branche.sh` reprend celle de `develop`) |
 | `api/migrations/versions/` | une seule tête Alembic : après synchronisation, `(cd api && alembic heads)` ; si deux têtes, renuméroter la sienne et corriger `down_revision` vers la tête de `develop` |
 | `scripts/recette/recette-francais.mjs`, `web/src/eleve/EspaceEleve.jsx` | modifications courtes et localisées ; pas de réindentation ni de réordonnancement |
 
@@ -53,6 +54,14 @@ fichiers ; pas à chaque commit (chaque push relance la CI).
 - Intégration séquentielle : une PR fusionnée à la fois ; les autres se synchronisent ensuite.
 - Pousser par lots (fin d'étape testée), pas à chaque commit.
 - Un résultat d'exploration utile aux autres va dans un commentaire de l'issue, pas dans un nouveau fichier.
+
+## Corps de PR et commentaire de traitement
+
+`bash scripts/controles-pr.sh`, puis `bash scripts/preparer-pr.sh <issue> --objet "…" [--resume "…"] [--choix "…"] [--reste "…"] [--pr <n>] [--signature "…"]`
+écrit `pr-corps.md` (rubriques du modèle de PR, cases cochées seulement sur preuve : bilan au SHA courant,
+`verifier-diff.sh`, diff) et `issue-commentaire.md` dans `${JOURNAUX:-/tmp/journaux}`. Rien n'est publié : relire,
+cocher la rubrique RGPD après lecture du diff (aucun script n'en juge), puis publier par `gh api`. Code 1 si le
+bilan manque, est d'un autre commit ou contient un échec : PR en brouillon. `--resume` donne au commentaire d'issue un « Fait » d'une phrase quand l'objet de la PR est long ; `--signature` (ou `PREPARER_PR_SIGNATURE`) ajoute telle quelle, en fin de PR, l'attribution imposée par l'outil. Le modèle ci-dessous reste la référence.
 
 ## Commentaire de traitement (issue)
 

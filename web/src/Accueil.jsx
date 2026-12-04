@@ -3,13 +3,13 @@ import { api } from "./api.js";
 import { MARQUE } from "./marque.js";
 import { ETAPES } from "./methodeEtapes.js";
 import { DOMAINES_PAR_DEFAUT, ETATS, repartirParcours } from "./parcoursPublics.js";
-import Icone, { RoseDesVents } from "./ui/Icone.jsx";
+import Icone from "./ui/Icone.jsx";
 
 // KaTeX n'est chargé que pour la question d'essai, pas pour le reste de l'accueil.
 const ExempleQuestion = lazy(() => import("./ExempleQuestion.jsx"));
 
 /** Lit une route publique de l'accueil ; garde `initial` si l'API ne répond pas. */
-function useDonneePublique(chemin, initial, valide) {
+export function useDonneePublique(chemin, initial, valide) {
   const [valeur, setValeur] = useState(initial);
   useEffect(() => {
     let actif = true;
@@ -183,6 +183,12 @@ function Parcours({ marque }) {
   return (
     <section aria-labelledby="titre-parcours" className="accueil-parcours">
       <h2 id="titre-parcours">Les parcours</h2>
+      {/* Issue #327 : le bandeau garde ses deux actions (#306) ; la présentation des matières part d'ici et de l'en-tête. */}
+      <p>
+        <a className="bouton secondaire" href="/enseignements">
+          Nos enseignements : maths, anglais, français
+        </a>
+      </p>
 
       <h3 id="titre-prets">Prêts : ouverts aux élèves</h3>
       <ul className="matieres" aria-labelledby="titre-prets">
@@ -281,8 +287,8 @@ function QuestionsFrequentes({ marque }) {
 // --- Page ---------------------------------------------------------------------------------------
 
 /**
- * Page d'accueil publique, commune aux deux variantes (Boussole Maîtrise+, PKP Éducation) : une action principale,
- * la méthode en bref, une entrée par profil, le fonctionnement, un essai, les parcours réellement ouverts, la FAQ.
+ * Page d'accueil publique, commune aux deux variantes (Boussole Maîtrise+, PKP Éducation) : une action principale (#306 : l'essai),
+ * un aperçu de séance, l'essai sans compte, une entrée par profil, la méthode en bref, le fonctionnement, les parcours, la FAQ.
  * `marque` : textes et identité de la variante (voir marque.js) ; seule la présentation change.
  */
 /** Issue #171 : entrée « Enseigner ou collaborer avec nous », affichée seulement quand la collecte est ouverte. */
@@ -302,49 +308,105 @@ function Collaborer() {
   );
 }
 
+// --- Aperçu d'une séance (#306) ----------------------------------------------------------------
+
+/**
+ * Image d'une séance, construite en HTML pour rester nette et légère : données fictives, rien de cliquable.
+ * Masquée aux lecteurs d'écran, qui lisent la légende. La question diffère de l'essai, pour ne pas en donner la réponse.
+ */
+function ApercuSeance() {
+  return (
+    <figure className="apercu-seance">
+      <div className="apercu-fenetre" aria-hidden="true">
+        <div className="apercu-barre">
+          <div>
+            <span className="apercu-chapitre">Calcul littéral</span>
+            <strong>Développer une expression</strong>
+          </div>
+          <div className="apercu-avancement">
+            <span>Question 3 sur 6</span>
+            <span className="apercu-jauge">
+              <span style={{ width: "50%" }} />
+            </span>
+          </div>
+        </div>
+        <ol className="apercu-rail">
+          <li className="fait">Cours</li>
+          <li className="fait">Exercice</li>
+          <li className="actif">Retour</li>
+          <li>Suite</li>
+        </ol>
+        <div className="apercu-corps">
+          <p className="apercu-enonce">
+            Développe <span className="apercu-formule">2(x − 5)</span>
+          </p>
+          <div className="apercu-option">
+            <span className="apercu-lettre">A</span>
+            <span className="apercu-formule">2x − 5</span>
+          </div>
+          <div className="apercu-option juste">
+            <span className="apercu-lettre">B</span>
+            <span className="apercu-formule">2x − 10</span>
+            <span className="apercu-etiquette">✓ Bonne réponse</span>
+          </div>
+          <p className="apercu-verdict">Bien vu : le 2 multiplie chaque terme de la parenthèse.</p>
+          <div className="apercu-maitrise">
+            <span>Maîtrise de la notion</span>
+            <strong>62 %</strong>
+          </div>
+          <span className="apercu-jauge">
+            <span style={{ width: "62%" }} />
+          </span>
+        </div>
+      </div>
+      <figcaption>Aperçu d'une séance, avec des données fictives</figcaption>
+    </figure>
+  );
+}
+
 export default function Accueil({ marque = MARQUE }) {
   return (
     <div className="accueil">
       <section className="accueil-hero" aria-labelledby="titre-accueil">
-        {marque.monogramme && <RoseDesVents />}
-        <span className="badge accent">{marque.badge}</span>
-        <h1 id="titre-accueil">{marque.titre}</h1>
-        <p>
-          <strong>{marque.accroche}</strong>
-        </p>
-        <p>{marque.publics}</p>
-        {marque.spirale && (
-          <p className="spirale-definition">
-            Avec la Méthode Spirale, <strong>on revient sur les notions jusqu'à ce qu'elles tiennent</strong> : c'est ça, viser la
-            Maîtrise+.
+        <div className="accueil-hero-texte">
+          <span className="badge accent">{marque.badge}</span>
+          <h1 id="titre-accueil">{marque.titre}</h1>
+          <p>
+            <strong>{marque.accroche}</strong>
           </p>
-        )}
-        <div className="actions">
-          <a className="bouton bouton-principal" href="/eleve">
-            Commencer à travailler
-          </a>
-          <a className="bouton secondaire" href="#titre-methode">
-            Découvrir la méthode
-          </a>
-          <a className="bouton secondaire" href="#titre-exemple">
-            Essayer une question
-          </a>
+          <p>{marque.publics}</p>
+          {marque.spirale && (
+            <p className="spirale-definition">
+              Avec la Méthode Spirale, <strong>on revient sur les notions jusqu'à ce qu'elles tiennent</strong> : c'est ça, viser
+              la Maîtrise+.
+            </p>
+          )}
+          {/* Issue #306 : l'action principale ouvre l'essai sans compte ; « Découvrir un cours » attend l'arbitrage de #158. */}
+          <div className="actions">
+            <a className="bouton bouton-principal" href="#titre-exemple">
+              Essayer un exercice
+            </a>
+            <a className="bouton secondaire" href="/eleve">
+              J'ai mon code élève
+            </a>
+          </div>
+          <p className="doux petit">Sans compte : rien n'est envoyé ni enregistré. Élève d'une classe : utilise ton code.</p>
         </div>
-        <p className="doux petit">Élève : connecte-toi avec la carte ou le code remis par ton professeur.</p>
+        <ApercuSeance />
       </section>
 
-      <MethodeCourte marque={marque} />
-      <Profils />
-      <Chiffres />
-      <Etapes />
-
       <section aria-labelledby="titre-exemple" className="accueil-exemple">
-        <h2 id="titre-exemple">Essaie une question</h2>
-        <p className="doux">Sans compte et sans rien enregistrer : choisis ta réponse, puis découvre la correction détaillée.</p>
-        <Suspense fallback={<p className="doux">Chargement de la question…</p>}>
+        <h2 id="titre-exemple">Essaie un exercice</h2>
+        <p className="doux">Sans compte et sans rien enregistrer : choisis ta réponse, valide-la, puis lis la correction détaillée.</p>
+        <Suspense fallback={<p className="doux">Chargement de l'exercice…</p>}>
           <ExempleQuestion />
         </Suspense>
       </section>
+
+      <Profils />
+      <MethodeCourte marque={marque} />
+      <Chiffres />
+      <Etapes />
 
       <Parcours marque={marque} />
       <QuestionsFrequentes marque={marque} />

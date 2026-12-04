@@ -9,8 +9,8 @@ cas d'écart, et ce fichier se corrige). Les procédures détaillées se chargen
 L'agent avance par défaut et décide seul de tout choix technique réversible : architecture dans le périmètre,
 ergonomie, design, bugs, refactorisation, conflits Git, tests, découpage des PR, performances, modèles et
 sous-agents, organisation des skills et de la documentation, contradiction entre documents sans effet ci-dessous.
-Il consigne un choix structurant dans `docs/DECISIONS.md` (« arbitrage d'agent, révisable », date, issue) et
-l'annonce en une ligne dans la PR. Présenter des options et attendre sur ces points est une erreur de méthode.
+Il consigne un choix structurant dans un fichier `docs/decisions/<identifiant>.md` (« arbitrage d'agent, révisable »,
+date, issue ; registre `docs/DECISIONS.md` régénéré, `docs/decisions/README.md`) et l'annonce en une ligne dans la PR. Présenter des options et attendre sur ces points est une erreur de méthode.
 
 Il ne s'arrête **que** pour :
 
@@ -46,7 +46,7 @@ le travail qui n'en dépend pas.
   Tout nouveau script de ce type s'ajoute à cette liste dans sa PR.
 
 **Autorisé** : `scripts/tests.sh`, `scripts/preparer-environnement.sh`, `scripts/synchroniser-branche.sh`,
-`scripts/resume-commande.sh`, les bancs simulés (faux `gcloud`, GCS, `docker`) et la pile locale de recette listés
+`scripts/resume-commande.sh`, `scripts/verifier-diff.sh`, `scripts/controles-pr.sh`, `scripts/preparer-pr.sh`, `scripts/decisions.py`, les bancs simulés (faux `gcloud`, GCS, `docker`) et la pile locale de recette listés
 dans la skill `controles-ci`, `bash -n` sur tout script, `terraform fmt|validate` et `init -backend=false`,
 `scripts/charge_classe.py` et `scripts/mesure_import.py` contre une base locale de démonstration, `gh` en lecture,
 création d'issues et de PR. `scripts/installer-dev.sh` **supprime `api/pkp.db`** : seulement si cette base est
@@ -79,6 +79,8 @@ absente ou jetable. Un autre script : lire ses effets avant de le lancer ; le no
   contenu, fichiers modifiés ; migration Alembic : référence dans la docstring.
 - PR : `.github/pull_request_template.md`, section « Agent IA » remplie ; `Refs #N` par défaut (`Closes` ne ferme
   rien vers `develop`). Puis un commentaire de traitement dans l'issue (modèle : skill `integration-git`).
+- Avant toute PR : `bash scripts/controles-pr.sh`, puis `bash scripts/preparer-pr.sh <issue> --objet "…"`, qui
+  produit le corps de PR et le commentaire de traitement ; ne pas les rédiger à la main (skill `integration-git`).
 - Avancement : dans l'issue et la PR, **pas** dans un tableau partagé d'un fichier versionné.
 
 **Terminé** quand : contrôles du job concerné passés en local ou sur le SHA exact en CI (jamais coché sans
@@ -99,7 +101,7 @@ Ne pas tout lire avant d'agir : seulement les fichiers, sections et décisions u
 | Contenus pédagogiques, ajout d'une matière | `contenus-matieres` |
 | Sécurité, RGPD, habilitations | `securite-rgpd` |
 | Release, livraison Boussole, synchronisation PKP | `livraison-pkp` |
-| Architecture, décisions | `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (identifiants préfixés : `ARCH-`, `SEC-D`, `V2-D`, `DEV-D`, `RGPD-`) |
+| Architecture, décisions | `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (registre), `docs/decisions/<id>.md` (une décision ; identifiants préfixés : `ARCH-`, `SEC-D`, `V2-D`, `DEV-D`, `RGPD-`) |
 | Vocabulaire métier, périmètre | `docs/CONSIGNES-DEVELOPPEUR.md`, `docs/CAHIER-DES-CHARGES-V2.md` |
 
 Une skill détaille une procédure ; elle n'assouplit jamais les § 1 à 4, qui s'appliquent même si elle n'est pas chargée.

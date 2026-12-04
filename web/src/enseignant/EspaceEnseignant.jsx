@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import { Erreur } from "../composants.jsx";
 import { naviguer } from "../navigation.js";
@@ -6,7 +6,7 @@ import { ecrire, lire } from "../stockage.js";
 import { CadreApplication, EntetePage } from "../ui/Cadre.jsx";
 import Icone, { Logo } from "../ui/Icone.jsx";
 import Classes from "./Classes.jsx";
-import CoursEnseignant from "./CoursEnseignant.jsx";
+import CoursEnseignant, { ADRESSE_COURS } from "./CoursEnseignant.jsx";
 import EnDirect from "./EnDirect.jsx";
 import PkpMath from "../pkpmath/PkpMath.jsx";
 import Questions from "./Questions.jsx";
@@ -46,7 +46,8 @@ function pagesFrancais({ accueil, validateur }) {
   return [
     fr({ vers: accueil, libelle: "Tableau de bord", icone: "tableau" }),
     fr({ ...parVers["/enseignant"], vers: "/enseignant/classes", libelle: "Mes classes" }),
-    fr(parVers["/enseignant/cours"]),
+    // Issue #329 : cours de français à leur propre adresse, filtrés sur la matière.
+    fr({ ...parVers["/enseignant/cours"], vers: ADRESSE_COURS.francais }),
     // L'espace des dossiers (#212, #217) garde sa page ; il s'ouvre avec la même session.
     fr({ vers: "/francais", libelle: "Dossiers et PDF", icone: "pdf" }),
     fr(REDACTIONS),
@@ -60,8 +61,10 @@ function pagesFrancais({ accueil, validateur }) {
 
 // Issue #231 : un professeur de plusieurs matières choisit la matière ; le menu ne montre que ses pages.
 export const CLE_MATIERE = "pkp.enseignant.matiere";
-const PAGES_FRANCAIS = ["/enseignant/francais", "/enseignant/redactions"];
-const PAGES_MATHS = ["/enseignant/pkp-math", "/enseignant/banque"];
+// « Mes classes » n'existe que dans le menu de français (celui des maths a « Classes et élèves », #329).
+const PAGES_FRANCAIS = ["/enseignant/francais", "/enseignant/redactions", "/enseignant/classes"];
+// « /enseignant/cours » : cours de maths ; ceux de français sont sous « /enseignant/francais/cours » (#329).
+const PAGES_MATHS = ["/enseignant/pkp-math", "/enseignant/banque", "/enseignant/cours"];
 
 /** Matière affichée : celle de la page ouverte si elle est propre à une matière, sinon le dernier choix. */
 export function matiereDeLaPage(chemin, preferee) {
@@ -70,24 +73,52 @@ export function matiereDeLaPage(chemin, preferee) {
   return preferee === "francais" ? "francais" : "maths";
 }
 
-function SelecteurMatiere({ matiere, anglais }) {
-  const choisir = (m, vers) => {
-    ecrire(CLE_MATIERE, m);
-    naviguer(vers);
+/** Matières que le compte enseigne, dans l'ordre du sélecteur (#329). Une session ouverte avant l'ajout des
+ * disciplines n'a pas `enseigne_maths` : c'est un compte de maths. */
+export function matieresDuCompte(compte) {
+  return [
+    ...(compte.enseigne_maths !== false ? ["maths"] : []),
+    ...(compte.enseigne_francais ? ["francais"] : []),
+    ...(compte.enseigne_anglais || compte.referent_anglais ? ["anglais"] : []),
+  ];
+}
+
+const LIBELLES_MATIERES = { maths: "Maths", francais: "Français", anglais: "Anglais" };
+
+/** Sélecteur de matière d'un professeur de plusieurs matières (#231), le même dans l'espace professeur (maths,
+ * français) et dans l'espace Boussole Anglais (#329) : il mène à l'accueil de chaque matière. */
+export function SelecteurMatiere({ matiere, compte }) {
+  const matieres = matieresDuCompte(compte);
+  if (matieres.length < 2) return null;
+  const accueil = {
+    maths: "/enseignant",
+    francais: matieres.includes("maths") ? "/enseignant/francais" : "/enseignant",
+    anglais: "/anglais",
+  };
+  const choisir = (m) => {
+    if (m !== "anglais") ecrire(CLE_MATIERE, m);
+    naviguer(accueil[m]);
   };
   return (
     <div className="selecteur-matiere" role="group" aria-label="Matière">
-      <button type="button" aria-pressed={matiere === "maths"} onClick={() => choisir("maths", "/enseignant")}>Maths</button>
-      <button type="button" aria-pressed={matiere === "francais"} onClick={() => choisir("francais", "/enseignant/francais")}>
-        Français
-      </button>
-      {anglais && <a href="/anglais">Anglais</a>}
+      {matieres.map((m) => (
+        <button key={m} type="button" aria-pressed={matiere === m} onClick={() => choisir(m)}>
+          {LIBELLES_MATIERES[m]}
+        </button>
+      ))}
     </div>
   );
 }
 
 export default function EspaceEnseignant({ chemin = "/enseignant" }) {
   const [compte, setCompte] = useState(() => lire(CLE_COMPTE));
+  // Matière de la page propre à une matière : mémorisée, pour que les pages communes (séance, ressources,
+  // remarques…) restent dans cette matière au lieu de revenir aux maths (#329).
+  const matierePropre = matiereDeLaPage(chemin, null);
+  const pagePropre = matierePropre === "francais" || PAGES_MATHS.some((v) => chemin === v || chemin.startsWith(`${v}/`));
+  useEffect(() => {
+    if (pagePropre) ecrire(CLE_MATIERE, matierePropre);
+  }, [pagePropre, matierePropre]);
 
   function connecter(nouveau) {
     ecrire(CLE_COMPTE, nouveau);
@@ -157,7 +188,7 @@ export default function EspaceEnseignant({ chemin = "/enseignant" }) {
       espace="Espace professeur"
       marque={matiere === "francais" ? "Français" : "Maths"}
       liens={pages}
-      selecteur={plusieurs ? <SelecteurMatiere matiere={matiere} anglais={Boolean(compte.enseigne_anglais)} /> : null}
+      selecteur={enseigne ? <SelecteurMatiere matiere={matiere} compte={compte} /> : null}
       cheminActif={chemin}
       pied={
         <>
@@ -184,14 +215,15 @@ export default function EspaceEnseignant({ chemin = "/enseignant" }) {
         <Classes {...props} maths={compte.enseigne_maths !== false} francais={Boolean(compte.enseigne_francais)} />
       )}
       {page.vers === "/enseignant/seance" && <EnDirect {...props} />}
-      {page.vers === "/enseignant/cours" && <CoursEnseignant {...props} chemin={chemin} />}
+      {page.vers === ADRESSE_COURS.maths && <CoursEnseignant {...props} chemin={chemin} matiere="maths" />}
+      {page.vers === ADRESSE_COURS.francais && <CoursEnseignant {...props} chemin={chemin} matiere="francais" />}
       {page.vers === "/enseignant/ressources" && <RessourcesEnseignant {...props} />}
-      {page.vers === "/enseignant/banque" && <Questions {...props} />}
+      {page.vers === "/enseignant/banque" && <Questions {...props} matiere="maths" />}
       {page.vers === "/enseignant/remarques" && <Remarques {...props} />}
       {page.vers === "/enseignant/redactions" && <Redactions {...props} />}
       {page.vers === "/enseignant/vue-eleve" && <VueEleve {...props} role="enseignant" />}
-      {page.vers === "/enseignant/validation" && <Validation {...props} chemin={chemin} />}
-      {page.vers === "/enseignant/pkp-math" && <section className="carte"><PkpMath {...props} adulte /></section>}
+      {page.vers === "/enseignant/validation" && <Validation {...props} chemin={chemin} matiere={plusieurs ? matiere : null} />}
+      {page.vers === "/enseignant/pkp-math" && <section className="carte"><PkpMath {...props} adulte matiere="maths" /></section>}
     </CadreApplication>
   );
 }

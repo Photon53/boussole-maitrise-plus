@@ -493,6 +493,7 @@ class EntreeJournal(BaseModel):
     objet_id: int | None
     avant: dict | None
     apres: dict | None
+    structure_code: str | None = None  # Issue #288
 
 
 class PageJournal(BaseModel):
@@ -677,6 +678,14 @@ from app.schemas import ArchiveResume
 FicheEleve.model_rebuild()
 
 
+class OffreVue(BaseModel):
+    """Issue #296 : un niveau d'un domaine proposé par une structure, avec ses classes et groupes actifs."""
+
+    domaine: Annotated[str, Field(max_length=30)]
+    niveau: Annotated[str, Field(max_length=4)]
+    nb: int = 0
+
+
 class StructureVue(BaseModel):
     """Issue #288 : une association, avec ses effectifs (membres de l'équipe, classes et groupes actifs)."""
 
@@ -686,11 +695,13 @@ class StructureVue(BaseModel):
     nb_membres: int = 0
     nb_classes: int = 0
     nb_groupes_anglais: int = 0
+    offre: list[OffreVue] = []  # Issue #296 : matières et niveaux proposés
 
 
 class StructureCreation(BaseModel):
     code: Annotated[str, Field(min_length=2, max_length=30, pattern=r"^[a-z0-9][a-z0-9-]*$")]
     nom: Annotated[str, Field(min_length=1, max_length=120)]
+    offre: Annotated[list[OffreVue], Field(min_length=1, max_length=200)]  # Issue #296 ; `nb` ignoré
 
 
 class RoleAssociation(BaseModel):
@@ -703,3 +714,4 @@ class RoleAssociation(BaseModel):
 class StructureModification(BaseModel):
     nom: Annotated[str | None, Field(min_length=1, max_length=120)] = None
     active: bool | None = None
+    offre: Annotated[list[OffreVue] | None, Field(min_length=1, max_length=200)] = None  # Issue #296

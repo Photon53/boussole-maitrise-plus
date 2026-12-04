@@ -1,9 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import EspaceEleve, { lireCarte } from "../eleve/EspaceEleve.jsx";
 import Exercice, { decouperQcm } from "../eleve/Exercice.jsx";
-import { fausseApi } from "./setup.js";
+import { entreeNav, fausseApi } from "./setup.js";
 
 const QUESTION = { id: 7, enonce: "Développer (x + 3)².", type: "expression", difficulte: 2 };
 
@@ -61,7 +61,7 @@ describe("connexion élève", () => {
     await userEvent.click(screen.getByRole("button", { name: "Commencer" }));
     expect(appels[0].corps).toEqual({ prenom: "lina", code_classe: "2NDE-A-DEMO", code_personnel: "PKP222" });
     expect(await screen.findByText("Lina")).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "S'entraîner" })).toHaveAttribute("aria-selected", "true");
+    expect(entreeNav("Accueil")).toHaveAttribute("aria-current", "page"); // #306 : l'accueil de séance d'abord
   });
 });
 
@@ -153,7 +153,8 @@ describe("enfant d'une famille : une carte, puis la matière", () => {
     await userEvent.click(boutons[1]);
     expect(await screen.findByRole("button", { name: "← Mes matières" })).toBeInTheDocument();
     expect(appels.some((a) => a.cle === "POST /enfants/moi/maths/12")).toBe(true);
-    expect(screen.getByRole("tab", { name: "Fiches et PDF" })).toBeInTheDocument();
+    await userEvent.click(entreeNav("Plus")); // #306 : pages secondaires sous « Plus »
+    expect(screen.getByRole("button", { name: /Fiches et PDF/ })).toBeInTheDocument();
   });
 });
 
@@ -182,7 +183,7 @@ describe("séance d'exercices", () => {
     expect(screen.queryByText("Pas tout à fait.")).not.toBeInTheDocument();
   });
 
-  it("après une erreur, propose le même exercice avec d'autres nombres", async () => {
+  it("question variable : propose une question similaire (mêmes calculs, autres nombres), en second choix", async () => {
     const variable = { id: 9, enonce: "Résoudre $3x + 1 = 7$.", type: "numerique", difficulte: 2, variable: true };
     const appels = fausseApi({
       "POST /seances": { status: 201, json: { id: 3 } },
@@ -193,8 +194,10 @@ describe("séance d'exercices", () => {
     render(<Exercice jeton="j" onExpire={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "Commencer à travailler" }));
     await userEvent.type(await screen.findByLabelText("Ta réponse"), "3{Enter}");
-    await userEvent.click(await screen.findByRole("button", { name: "Refaire avec d'autres nombres" }));
-    expect(appels.at(-1).corps).toEqual({ question_id: 9 });
+    // #306 (UX-D2) : « Question suivante » reste l'action principale et prend le focus.
+    expect(await screen.findByRole("button", { name: "Question suivante" })).toHaveFocus();
+    await userEvent.click(screen.getByRole("button", { name: "Essayer une question similaire" }));
+    expect(appels.filter((a) => a.cle === "POST /seances/3/variante").at(-1).corps).toEqual({ question_id: 9 });
     expect(await screen.findByLabelText("Ta réponse")).toHaveValue("");
     expect(screen.queryByText("Pas tout à fait.")).not.toBeInTheDocument();
   });
@@ -226,17 +229,57 @@ describe("séance d'exercices", () => {
     expect(screen.queryByRole("button", { name: /autres nombres/ })).toBeNull();
   });
 
-  it("répond à un QCM d'un clic", async () => {
+  // Issue #306 (UX-D2) : choisir, puis valider. Une sélection seule n'envoie rien ; l'élève peut changer d'avis.
+  it("QCM : choisir puis valider, la réponse et la bonne réponse marquées ensuite", async () => {
     const appels = fausseApi({
       "POST /seances": { status: 201, json: { id: 3 } },
-      "GET /seances/3/question": { json: { id: 5, enonce: "Signe ? A) positif  B) négatif", type: "qcm", difficulte: 2 } },
-      "POST /seances/3/reponses": { json: { correcte: true, solution: "B", maitrise: 0.5, maitrisee: false } },
+      "GET /seances/3/question": { json: { id: 5, competence_id: 4, enonce: "Signe ? A) positif  B) négatif", type: "qcm", difficulte: 2 } },
+      "POST /seances/3/reponses": { json: { correcte: false, solution: "B", maitrise: 0.5, maitrisee: false } },
+      "GET /eleves/moi/progression": { json: [{ competence_id: 4, code: "C4", libelle: "Étudier le signe", chapitre: "Fonctions affines", nb_reponses: 2, maitrise: 0.4, maitrisee: false }] },
     });
     render(<Exercice jeton="j" onExpire={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "Commencer à travailler" }));
-    await userEvent.click(await screen.findByRole("button", { name: /négatif/ }));
-    expect(appels.at(-1).corps).toEqual({ question_id: 5, reponse_donnee: "B" });
+    const valider = await screen.findByRole("button", { name: "Valider ma réponse" });
+    expect(valider).toBeDisabled();
+    expect(await screen.findByText("Étudier le signe")).toBeInTheDocument(); // la notion situe la question
+
+    await userEvent.click(screen.getByRole("button", { name: /négatif/ }));
+    await userEvent.click(screen.getByRole("button", { name: /positif/ }));
+    expect(screen.getByRole("button", { name: /positif/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /négatif/ })).toHaveAttribute("aria-pressed", "false");
+    expect(appels.some((a) => a.cle === "POST /seances/3/reponses")).toBe(false);
+
+    // Double activation avant le rendu suivant : la garde n'envoie qu'une réponse.
+    fireEvent.click(valider);
+    fireEvent.click(valider);
+    expect(await screen.findByText("Pas tout à fait.")).toBeInTheDocument();
+    const envois = appels.filter((a) => a.cle === "POST /seances/3/reponses");
+    expect(envois).toHaveLength(1);
+    expect(envois[0].corps).toEqual({ question_id: 5, reponse_donnee: "A" });
+    expect(screen.getByRole("button", { name: /positif/ })).toHaveTextContent("Ta réponse");
+    expect(screen.getByRole("button", { name: /négatif/ })).toHaveTextContent("Bonne réponse");
+    expect(screen.getByRole("button", { name: "Question suivante" })).toHaveFocus();
+  });
+
+  it("QCM au clavier : Entrée ou Espace sur une proposition la choisit sans l'envoyer", async () => {
+    const appels = fausseApi({
+      "POST /seances": { status: 201, json: { id: 3 } },
+      "GET /seances/3/question": { json: { id: 5, competence_id: 4, enonce: "Signe ? A) positif  B) négatif", type: "qcm", difficulte: 2 } },
+      "POST /seances/3/reponses": { json: { correcte: true, solution: "B", maitrise: 0.5, maitrisee: false } },
+      "GET /eleves/moi/progression": { json: [] },
+    });
+    render(<Exercice jeton="j" onExpire={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Commencer à travailler" }));
+    (await screen.findByRole("button", { name: /négatif/ })).focus();
+    await userEvent.keyboard("{Enter}");
+    await userEvent.keyboard(" ");
+    expect(screen.getByRole("button", { name: /négatif/ })).toHaveAttribute("aria-pressed", "true");
+    expect(appels.some((a) => a.cle === "POST /seances/3/reponses")).toBe(false);
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Valider ma réponse" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
     expect(await screen.findByText("Bonne réponse !")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /négatif/ })).toHaveTextContent("Ta réponse, juste");
   });
 
   it("reprend la séance et son compteur après un rechargement", async () => {

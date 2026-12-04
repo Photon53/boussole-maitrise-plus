@@ -4,7 +4,7 @@ import { useApi } from "../enseignant/useApi.js";
 import { Modale, Pagination, Vide, formaterDate } from "../ui/Cadre.jsx";
 import Icone from "../ui/Icone.jsx";
 import { BarreSelection, CaseLigne, CaseTout, ConfirmationSuppression, useSelection } from "../ui/Selection.jsx";
-import { avecDomaine, parametre } from "./BandeauAdmin.jsx";
+import { ajouterAssociation, avecDomaine, parametre } from "./BandeauAdmin.jsx";
 import { EnfantsDeLaFamille, FamilleCreee, NouvelleFamille } from "./EnfantsFamille.jsx";
 import { nomResponsable } from "./Repertoire.jsx";
 import ImportFamilles from "./ImportFamilles.jsx";
@@ -34,6 +34,7 @@ export default function Familles({ jeton, onExpire, domaine = "" }) {
     if (recherche.trim()) params.set("q", recherche.trim());
     if (classeId !== "") params.set("classe_id", classeId);
     if (domaine) params.set("domaine", domaine);
+    ajouterAssociation(params);
     return appeler(`/admin/parents?${params}`).then(setResultats, () => {});
   }, [appeler, page, recherche, classeId, domaine]);
 

@@ -40,6 +40,23 @@ jobs:
         working-directory: api
         run: pytest -q -n auto -W ignore::DeprecationWarning
 
+  # Invariants AGENTS.md § 2 à § 4 sur les commits de la PR (scripts/verifier-diff.sh, #297). PR vers develop
+  # seulement : une livraison develop → main reprend des commits déjà contrôlés, et antérieurs à ce job.
+  diff:
+    name: Invariants du diff
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'develop'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # historique complet : base de comparaison et commits de la PR
+      - name: Banc du contrôle
+        run: bash scripts/tests/test-verifier-diff.sh
+      - name: Contrôle du diff de la PR
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: bash scripts/verifier-diff.sh --base "origin/$BASE_REF"
+
   web:
     name: Front
     runs-on: ubuntu-latest

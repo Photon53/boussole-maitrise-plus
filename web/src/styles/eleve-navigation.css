@@ -1,0 +1,45 @@
+/* Issue #306 — Navigation commune de l'espace élève : onglets sur ordinateur, barre basse sur mobile (Claude) */
+
+/* Ordinateur et tablette : une rangée d'onglets, comme les onglets « instrument » (#149). */
+.nav-eleve { margin: 16px 0; }
+.nav-eleve ul {
+  display: flex; flex-wrap: wrap; gap: 2px; list-style: none; margin: 0; padding: 4px;
+  background: var(--surface-2); border-radius: 12px; width: fit-content; max-width: 100%;
+}
+button.nav-eleve-entree {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 9px;
+  background: none; border: 0; color: var(--texte-doux); font-weight: 500;
+}
+button.nav-eleve-entree:hover:not(:disabled) { background: rgb(255 255 255 / 60%); color: var(--texte); }
+button.nav-eleve-entree.actif, button.nav-eleve-entree.actif:hover:not(:disabled) {
+  background: var(--surface); color: var(--primaire); font-weight: 600; box-shadow: 0 1px 3px rgb(15 23 42 / 12%);
+}
+
+/* Mobile : barre fixée en bas, cinq entrées de même largeur, icône au-dessus du libellé (UX-D3). Le contenu et le
+   pied de page gardent une marge pour ne pas passer dessous. */
+@media (max-width: 640px) {
+  .nav-eleve {
+    position: fixed; inset: auto 0 0 0; z-index: 20; margin: 0;
+    background: var(--nuit); border-top: 1px solid var(--bordure-nuit);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  }
+  .nav-eleve ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; padding: 0; background: none; border-radius: 0; }
+  button.nav-eleve-entree {
+    flex-direction: column; justify-content: center; gap: 2px; width: 100%; min-height: 52px; padding: 4px 2px;
+    font-size: var(--t-xs); font-weight: 600; color: var(--sur-nuit-doux); white-space: normal; text-align: center;
+  }
+  button.nav-eleve-entree:hover:not(:disabled) { background: rgb(255 255 255 / 6%); color: #ffffff; }
+  button.nav-eleve-entree.actif, button.nav-eleve-entree.actif:hover:not(:disabled) {
+    background: var(--nuit-claire); color: var(--nord); box-shadow: none;
+  }
+  .nav-eleve :focus-visible { outline-color: var(--nord); outline-offset: -2px; }
+  .page:has(.nav-eleve) .pied { padding-bottom: 96px; }
+}
+
+/* Pendant une question : la navigation se retire, « Quitter la séance » la remplace (#306). */
+.barre-quitter { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 8px; }
+.barre-quitter .lien { padding-left: 0; }
+
+@media print {
+  .nav-eleve, .barre-quitter { display: none; }
+}

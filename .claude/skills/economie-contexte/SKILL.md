@@ -12,7 +12,7 @@ L'indicateur suivi : tokens consommés par ticket terminé, testé et stable, re
 
 - Partir de l'issue et du diff concerné ; ouvrir une section (`grep -n` puis lecture par plage), pas un document entier.
 - Ne pas relire un fichier déjà lu dans la session, ni la documentation générale à chaque mission.
-- Décisions : `grep -n "<identifiant>" docs/DECISIONS.md` plutôt que la lecture complète.
+- Décisions : lire `docs/decisions/<identifiant>.md`, ou `grep -n "<identifiant>" docs/DECISIONS.md`, plutôt que le registre entier.
 
 ## Sous-agents
 
@@ -29,7 +29,7 @@ L'indicateur suivi : tokens consommés par ticket terminé, testé et stable, re
 | Développement courant, tests, correction, relecture, intégration | Sonnet (défaut) |
 | Architecture complexe, incident difficile, refactorisation majeure, risque élevé | Opus |
 
-Le modèle de la session principale est réglé par la personne (`/model`) ; l'agent choisit celui des sous-agents.
+Défaut du dépôt : `"model": "sonnet"` dans `.claude/settings.json` (toute session ouverte sur ce dépôt). Pour une mission d'architecture, d'incident ou à risque élevé, la personne passe à Opus par `/model opus` ; un réglage personnel dans `.claude/settings.local.json` l'emporte aussi. L'agent choisit le modèle des sous-agents.
 Effort de raisonnement proportionné : bas pour une modification mécanique, élevé seulement pour un vrai risque.
 
 ## Cache et reprise

@@ -1,9 +1,10 @@
-<!-- Modèle de pull request — voir AGENTS.md § 4. Base : develop, jamais main. -->
+<!-- Modèle de pull request — voir AGENTS.md § 4. Base : develop, jamais main.
+     Agents : `bash scripts/controles-pr.sh` puis `bash scripts/preparer-pr.sh <issue> --objet "…"` remplissent ce modèle
+     (skill integration-git) ; ne cocher à la main que ce qu'aucun script ne prouve (RGPD, migration relue). -->
 
 ## Issue liée
 
-<!-- AGENTS.md § 4 : `Refs #N` par défaut. `Closes #N` seulement si la PR traite entièrement l'issue ; il ne ferme
-     rien à la fusion dans `develop` (la fermeture automatique ne vaut que vers `main`) : une personne ferme l'issue. -->
+<!-- `Refs #N` par défaut. `Closes #N` ne ferme rien à la fusion dans `develop` : une personne ferme l'issue. -->
 
 Refs #
 
@@ -13,54 +14,36 @@ Refs #
 
 ## Tests lancés
 
-<!-- Depuis la racine du dépôt (skill `controles-ci`). Ne jamais cocher un test non lancé : écrire « non exécuté »,
-     la raison et le job de CI qui le vérifie, et laisser la PR en brouillon jusqu'à la CI verte. -->
+<!-- Bilan de `bash scripts/controles-pr.sh` (commandes des jobs CI concernés, résultats), ou commandes de la skill
+     `controles-ci` avec leur résultat. Jamais coché sans résultat : sinon « non exécuté », raison, job CI, PR en brouillon. -->
 
-- [ ] `pip install -e "./engine[dev]" -e "./api[dev]"` (environnement virtuel du projet)
-- [ ] `(cd web && npm ci --no-audit --no-fund)`
-- [ ] `(cd api && python -m app.contenu verifier)` — et `(cd api && python -m app.contenu inventaire)` si `contenu/` change
-- [ ] `(cd engine && pytest -q)`
-- [ ] `(cd api && pytest -q -W ignore::DeprecationWarning)`
-- [ ] `(cd web && npm audit --omit=dev --audit-level=high)`
-- [ ] `(cd web && npm test)`
-- [ ] `(cd web && npm run build)`
-- [ ] Job « Terraform DEV » et bancs simulés (skill `controles-ci`), si la PR touche `infrastructure/`, `scripts/` ou `deploy/`
+## Contrôles automatiques
 
-Résultat utile (nombre de tests passés) :
+<!-- `bash scripts/verifier-diff.sh`, rejoué par le job CI « Invariants du diff » : aucun fichier de `sources/` ni secret,
+     aucun `eval`/`exec`/`subprocess` dans `api/` ou `engine/`, moteur pur, `sa.false()` et tête Alembic unique, aucun
+     contenu supprimé, commits avec `Agent:` et `Refs:`, en-tête des fichiers créés. Contenu : `python -m app.contenu verifier`. -->
 
-Non exécuté (commande, raison, job de CI qui le vérifie) :
+- [ ] `verifier-diff.sh` sans échec
 
 ## Migration de base de données
 
 - [ ] Aucune migration
 - [ ] Migration fournie et relue à la main — nom : `…`
-- [ ] `sa.false()` utilisé pour un booléen (jamais `sa.text('0')`, que PostgreSQL refuse)
 
 ## Données personnelles (RGPD)
 
-- [ ] Aucune donnée personnelle nouvelle
-- [ ] Données nouvelles décrites et justifiées dans `docs/RGPD.md`
-- [ ] Aucun nom de famille ni e-mail d'enfant ou d'élève introduit (décision RGPD-1, AGENTS.md § 3)
-- [ ] Si un champ nominatif est ajouté : décision tracée dans `docs/DECISIONS.md` et `docs/RGPD.md` mis à jour
+<!-- Jugé à la lecture du diff : aucun script ne le prouve. -->
 
-## Droits d'auteur
-
-- [ ] Aucun fichier issu de `sources/` (photos, extraits de manuels) dans le diff
-- [ ] Chaque contenu ajouté renseigne son registre : `source`, `source_url`, `licence_source`, `adaptation`
-
-## Sécurité
-
-- [ ] Aucun secret dans le diff (`.env`, clé, jeton, identifiant GCP)
-- [ ] Aucun `eval` / `exec` / `subprocess` ajouté dans `api/` ou `engine/`
+- [ ] Aucune donnée personnelle nouvelle ; aucun nom de famille ni e-mail d'enfant ou d'élève (RGPD-1, AGENTS.md § 3)
+- [ ] Sinon : données décrites dans `docs/RGPD.md` et décision tracée dans `docs/DECISIONS.md`
 
 ## Agent IA
 
-- [ ] PR produite ou assistée par un agent — nom réel de l'agent (jamais celui d'un autre) : 
-- [ ] Commits avec `Agent: <nom>` et `Refs: #N` (AGENTS.md § 4)
-- [ ] Commentaire de suivi posté sur l'issue (modèle : skill `integration-git`)
+- [ ] PR produite ou assistée par un agent — nom réel de l'agent (jamais celui d'un autre) :
+- [ ] Commentaire de traitement posté sur l'issue (modèle : skill `integration-git`)
 
 ## Relecture
 
 - [ ] Base `develop` (jamais `main`)
-- [ ] CI verte (jobs « Moteur, API et contenu », « Front », « Terraform DEV »)
+- [ ] CI verte
 - [ ] Une personne relit et fusionne — l'agent ne fusionne jamais

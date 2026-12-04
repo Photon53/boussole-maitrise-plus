@@ -6,7 +6,7 @@ l'historique des opérations d'administration qui le concernent.
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
-from app import archives, enfants
+from app import archives, enfants, structures
 from app.db import models
 from app.referentiel import PARCOURS_PRINCIPAUX
 from app.schemas import ArchiveResume
@@ -82,6 +82,7 @@ def chercher(
     q: str = "",
     niveau: str | None = None,
     domaine: str | None = None,
+    structure: str | None = None,
     classe_id: int | None = None,
     groupe_id: int | None = None,
     statut: str | None = None,
@@ -104,6 +105,8 @@ def chercher(
         ))
     if niveau:
         filtres.append(E.niveau == niveau)
+    if structure:  # Issue #315 : élèves inscrits dans une classe ou un groupe de cette association
+        filtres.append(structures.enfant_dans({structure}))
     if domaine:
         filtres.append(
             E.inscriptions.any(models.Eleve.classe.has(models.Classe.domaine_code == domaine))

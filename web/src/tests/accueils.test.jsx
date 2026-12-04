@@ -10,7 +10,7 @@ import { fausseApi } from "./setup.js";
 
 const QUESTION = { id: 7, competence_id: 4, enonce: "Développer (x + 3)².", type: "expression", difficulte: 2 };
 // Routes et ancres réellement servies par l'application (App.jsx) : aucun lien de l'accueil ne sort de cette liste.
-const ROUTES = ["/eleve", "/anglais/eleve", "/parent", "/enseignant", "/enseignant/francais", "/anglais", "/francais", "/methode", "#titre-methode", "#titre-exemple"];
+const ROUTES = ["/eleve", "/anglais/eleve", "/parent", "/enseignant", "/enseignant/francais", "/anglais", "/francais", "/methode", "/enseignements", "#titre-methode", "#titre-exemple"];
 
 describe("choix de la variante", () => {
   it("prend Boussole par défaut, y compris pour une valeur inconnue", () => {
@@ -27,15 +27,31 @@ describe.each([
 ])("accueil public %s", (code, titre, parcours, absent) => {
   const marque = marqueDe(code);
 
-  it("met en avant une seule action principale vers l'espace élève", () => {
+  // Issue #306 : l'action principale ouvre l'essai sans compte ; l'élève d'une classe garde un raccourci vers son code.
+  it("met en avant une seule action principale, l'essai d'un exercice", () => {
     fausseApi({});
     render(<Accueil marque={marque} />);
     expect(screen.getByRole("heading", { level: 1, name: titre })).toBeInTheDocument();
     const hero = screen.getByRole("heading", { level: 1 }).closest("section");
-    const principales = within(hero).getAllByRole("link").filter((l) => !l.classList.contains("secondaire"));
+    const liens = within(hero).getAllByRole("link");
+    const principales = liens.filter((l) => !l.classList.contains("secondaire"));
     expect(principales).toHaveLength(1);
-    expect(principales[0]).toHaveTextContent("Commencer à travailler");
-    expect(principales[0]).toHaveAttribute("href", "/eleve");
+    expect(principales[0]).toHaveTextContent("Essayer un exercice");
+    expect(principales[0]).toHaveAttribute("href", "#titre-exemple");
+    expect(within(hero).getByRole("link", { name: "J'ai mon code élève" })).toHaveAttribute("href", "/eleve");
+    expect(liens).toHaveLength(2);
+    expect(document.getElementById("titre-exemple")).toHaveTextContent("Essaie un exercice");
+  });
+
+  it("montre un aperçu fictif d'une séance, décrit par sa légende et sans élément actif", () => {
+    fausseApi({});
+    render(<Accueil marque={marque} />);
+    const apercu = screen.getByText("Aperçu d'une séance, avec des données fictives").closest("figure");
+    const fenetre = apercu.querySelector(".apercu-fenetre");
+    expect(fenetre).toHaveAttribute("aria-hidden", "true");
+    expect(fenetre.querySelectorAll("a, button, input, select, textarea")).toHaveLength(0);
+    // La question de l'aperçu n'est pas celle de l'essai : il n'en donne pas la réponse.
+    expect(fenetre.textContent).not.toMatch(/x \+ 3|6x \+ 9/);
   });
 
   it("présente la méthode en cinq étapes courtes", () => {
@@ -90,11 +106,15 @@ describe("accueil élève connecté", () => {
     expect(screen.getByRole("heading", { name: "Ta séance t'attend" })).toBeInTheDocument();
     expect(screen.getByText(/déjà répondu à 2 questions/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Choisir un autre chapitre" })).toBeInTheDocument();
-    expect(appels).toHaveLength(0); // rien n'est demandé avant le choix de l'élève
+    // Avant le choix de l'élève : aucune séance ni question, seulement les lectures du résumé (#306).
+    expect(appels.map((a) => a.cle).sort()).toEqual(["GET /eleves/moi/historique", "GET /eleves/moi/progression"]);
 
     await userEvent.click(screen.getByRole("button", { name: "Reprendre ma séance" }));
     expect(await screen.findByText("Développer (x + 3)².")).toBeInTheDocument();
-    expect(appels.map((a) => a.cle)).toEqual(["GET /seances/3/question"]);
+    // Seule lecture ajoutée (#306) : la progression, pour afficher la notion de la question.
+    // Lectures ajoutées (#306) : historique et progression, pour le résumé et la notion de la question.
+    const lectures = new Set(["GET /eleves/moi/historique", "GET /eleves/moi/progression"]);
+    expect(appels.map((a) => a.cle).filter((c) => !lectures.has(c))).toEqual(["GET /seances/3/question"]);
     expect(sessionStorage.getItem("pkp.seance")).toBe("3");
   });
 

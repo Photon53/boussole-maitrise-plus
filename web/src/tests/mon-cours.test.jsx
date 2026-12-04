@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import EspaceEleve from "../eleve/EspaceEleve.jsx";
 import MonCours from "../eleve/MonCours.jsx";
-import { fausseApi } from "./setup.js";
+import { chercherEntreeNav, entreeNav, fausseApi, trouverEntreeNav } from "./setup.js";
 
 const LIEN = {
   id: 9, type: "lien", titre: "Tableau de conjugaison", description: "", url: "https://fr.wikipedia.org/wiki/Conjugaison",
@@ -62,10 +62,10 @@ describe("onglet « Mon cours » selon la matière (#180)", () => {
       "GET /cours/mon-cours": { json: [{ id: 1, titre: "Le présent", ressources: [LIEN] }] },
     });
     render(<EspaceEleve />);
-    await userEvent.click(await screen.findByRole("tab", { name: "Plus" }));
+    await userEvent.click(await trouverEntreeNav("Plus"));
     await userEvent.click(screen.getByRole("button", { name: /Ressources de ta professeure/ }));
     expect(await screen.findByRole("heading", { name: "Mon cours" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Plus" })).toHaveAttribute("aria-selected", "true");
+    expect(entreeNav("Plus")).toHaveAttribute("aria-current", "page");
     sessionStorage.clear();
   });
 
@@ -77,7 +77,7 @@ describe("onglet « Mon cours » selon la matière (#180)", () => {
       "GET /francais/eleve/dossiers": { json: [{ code: "FR3-DNB27-01", titre: "Comprendre un texte", niveau: "3e", version: 1 }] },
     });
     render(<EspaceEleve />);
-    await userEvent.click(await screen.findByRole("tab", { name: "Mes cours" }));
+    await userEvent.click(await trouverEntreeNav("Mes cours"));
     expect(await screen.findByRole("heading", { name: "Comprendre un texte" })).toBeInTheDocument();
     expect(screen.getByText("Lire et comprendre")).toBeInTheDocument();
     sessionStorage.clear();
@@ -87,8 +87,8 @@ describe("onglet « Mon cours » selon la matière (#180)", () => {
     session("maths");
     fausseApi({});
     render(<EspaceEleve />);
-    expect(await screen.findByRole("tab", { name: "S'entraîner" })).toBeInTheDocument();
-    expect(screen.queryByRole("tab", { name: "Mon cours" })).not.toBeInTheDocument();
+    expect(await trouverEntreeNav("S'entraîner")).toBeInTheDocument();
+    expect(chercherEntreeNav("Mon cours")).not.toBeInTheDocument();
     sessionStorage.clear();
   });
 });

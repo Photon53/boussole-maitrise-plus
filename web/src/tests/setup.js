@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
 // jsdom n'implémente pas le défilement de la fenêtre.
@@ -36,3 +36,10 @@ export function fausseApi(routesDuTest) {
   vi.stubGlobal("fetch", fetch);
   return appels;
 }
+
+// Issue #306 : navigation de l'espace élève (<nav> « Espace élève », entrée courante en aria-current="page").
+const navEleve = () => within(screen.getByRole("navigation", { name: "Espace élève" }));
+export const entreeNav = (nom) => navEleve().getByRole("button", { name: nom });
+export const chercherEntreeNav = (nom) => navEleve().queryByRole("button", { name: nom });
+export const trouverEntreeNav = async (nom) => within(await screen.findByRole("navigation", { name: "Espace élève" })).findByRole("button", { name: nom });
+export const entreesNav = () => navEleve().getAllByRole("button").map((b) => b.textContent);

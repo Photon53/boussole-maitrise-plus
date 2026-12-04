@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import EspaceEnseignant from "../enseignant/EspaceEnseignant.jsx";
 import EspaceParent from "../parent/EspaceParent.jsx";
 import PkpMath from "../pkpmath/PkpMath.jsx";
 import { fausseApi } from "./setup.js";
@@ -203,5 +204,64 @@ describe("espace parent : enfants de la famille", () => {
     await userEvent.click(screen.getByRole("button", { name: "Générer un nouveau code" }));
     expect(await screen.findByText("NEW234")).toBeInTheDocument();
     expect(appels.find((a) => a.cle === "POST /parents/famille/7/acces").corps).toEqual({});
+  });
+});
+
+describe("Boussole Maths de l'espace professeur (#329)", () => {
+  it("ne demande que les chapitres de maths", async () => {
+    const appels = fausseApi({ "GET /pkp-math/catalogue?matiere=maths": { json: CATALOGUE } });
+    render(<PkpMath jeton="j" onExpire={vi.fn()} adulte matiere="maths" />);
+    expect(await screen.findByText(CATALOGUE[0].titre)).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toEqual(["GET /pkp-math/catalogue?matiere=maths"]);
+  });
+
+  it("l'espace professeur ouvre la page sur les seules maths", async () => {
+    sessionStorage.setItem(
+      "pkp.enseignant",
+      JSON.stringify({ jeton: "j", nom: "M. Prof", role: "enseignant", mdp_provisoire: false, enseigne_maths: true, enseigne_francais: true }),
+    );
+    const appels = fausseApi({ "GET /pkp-math/catalogue?matiere=maths": { json: CATALOGUE } });
+    render(<EspaceEnseignant chemin="/enseignant/pkp-math" />);
+    expect(await screen.findByText(CATALOGUE[0].titre)).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toContain("GET /pkp-math/catalogue?matiere=maths");
+    sessionStorage.removeItem("pkp.enseignant");
+    sessionStorage.removeItem("pkp.enseignant.matiere");
+  });
+});
+
+describe("fiches PDF des familles, une matière à la fois (#329)", () => {
+  const FRANCAIS = [
+    { id: 7, code: "FR6-NAT", titre: "La nature des mots", matiere: "francais", rubrique: "grammaire", niveau: "6e", parcours: "tronc-commun",
+      libelle_parcours: "Tronc commun", ordre: 1, nb_competences: 1, nb_questions: 9, valide: true },
+  ];
+  const MELANGE = [...CATALOGUE.map((c) => ({ ...c, matiere: "maths" })), ...FRANCAIS];
+
+  it("sans matière imposée (parent), les maths d'abord, puis le français au choix", async () => {
+    fausseApi({ "GET /pkp-math/catalogue": { json: MELANGE } });
+    render(<PkpMath jeton="j" onExpire={vi.fn()} adulte />);
+    expect(await screen.findByText("Fractions")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Boussole Maths" })).toBeInTheDocument();
+    expect(screen.queryByText("La nature des mots")).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Rubrique" })).toBeNull();
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Matière" }), "francais");
+    expect(screen.getByText("La nature des mots")).toBeInTheDocument();
+    expect(screen.queryByText("Fractions")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Boussole Français" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Rubrique" })).toBeInTheDocument();
+  });
+
+  it("une seule matière disponible : pas de choix de matière", async () => {
+    fausseApi({ "GET /pkp-math/catalogue": { json: CATALOGUE } });
+    render(<PkpMath jeton="j" onExpire={vi.fn()} />);
+    expect(await screen.findByText("Fractions")).toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Matière" })).toBeNull();
+  });
+
+  it("élève d'une classe de français : ses fiches de français, à la marque Boussole Français", async () => {
+    const appels = fausseApi({ "GET /pkp-math/catalogue?matiere=francais": { json: FRANCAIS } });
+    render(<PkpMath jeton="j" onExpire={vi.fn()} niveauParDefaut="6e" matiere="francais" />);
+    expect(await screen.findByText("La nature des mots")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Boussole Français" })).toBeInTheDocument();
+    expect(appels.map((a) => a.cle)).toEqual(["GET /pkp-math/catalogue?matiere=francais"]);
   });
 });

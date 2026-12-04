@@ -11,6 +11,7 @@ Toujours contre la **pile locale jetable** ; vers une instance partagée, ces sc
 | Besoin | Commande | Référence |
 |---|---|---|
 | Recette Français multi-rôles (Chromium, base SQLite temporaire) | `bash scripts/recette/pile-locale.sh` | `docs/RECETTE_AUTOMATIQUE_FRANCAIS.md`, `docs/francais/RECETTE-DEV.md` |
+| Recette des associations, cinq rôles (super administrateur, administrateur d'association, gestionnaire, professeur, élève) et isolation | `RECETTE=recette-associations bash scripts/recette/pile-locale.sh` | #288, `scripts/recette/recette-associations.mjs` (refuse toute adresse non locale) |
 | Audit d'accessibilité (axe-core, recomposition 320 px, clavier) | `ACCESSIBILITE=1 bash scripts/recette/pile-locale.sh`, ou `scripts/recette/accessibilite-francais.mjs` sur une pile locale déjà lancée | `docs/francais/refonte-231/ACCESSIBILITE.md` |
 
 - Playwright est épinglé dans les `devDependencies` de `web/` (`npm ci` l'installe) ; Chromium est préinstallé dans les

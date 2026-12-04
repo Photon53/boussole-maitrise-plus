@@ -25,7 +25,6 @@ import json
 import os
 import signal
 import sys
-import tarfile
 
 ETAT = os.environ["FAUX_DOCKER_ETAT"]
 
@@ -182,7 +181,10 @@ def main():
         sauver(e)
         if e.get("sortie_avant_arret"):
             print(e["sortie_avant_arret"], file=sys.stderr, flush=True)
-        os.killpg(os.getpgid(0), signal.SIGKILL)
+        # « signal_tuer » : TERM (arrêt propre demandé, par exemple systemctl stop) ; par défaut KILL (#312).
+        sig = signal.SIGTERM if e.pop("signal_tuer", None) == "TERM" else signal.SIGKILL
+        sauver(e)
+        os.killpg(os.getpgid(0), sig)
     sauver(e)
     cmd = args[0]
 
@@ -247,7 +249,14 @@ def main():
         sauver(e)
         return
     if cmd == "login":
-        sys.stdin.read()
+        # Comme docker : identifiants « utilisateur:mot de passe » en base64 dans $DOCKER_CONFIG/config.json (#312).
+        import base64
+        mdp = sys.stdin.read()
+        dossier = os.environ.get("DOCKER_CONFIG") or os.path.expanduser("~/.docker")
+        os.makedirs(dossier, exist_ok=True)
+        auth = base64.b64encode(f"{args[args.index('-u') + 1]}:{mdp}".encode()).decode()
+        with open(os.path.join(dossier, "config.json"), "w") as f:
+            json.dump({"auths": {args[-1].removeprefix("https://"): {"auth": auth}}}, f)
         print("Login Succeeded")
         return
     if cmd == "pull":
@@ -354,6 +363,7 @@ def main():
             print(";  Archive created")
             return
     if cmd == "run" and "tar" in args:
+        import tarfile   # importé ici seulement : coûteux, et inutile aux autres commandes (banc plus rapide)
         tampon = io.BytesIO()
         with tarfile.open(fileobj=tampon, mode="w:gz") as t:
             donnees = b"pdf de test"

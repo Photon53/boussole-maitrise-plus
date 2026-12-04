@@ -18,7 +18,8 @@ if [ -n "${SYNCHRO_PY:-}" ]; then PY="$SYNCHRO_PY"
 elif [ -x .venv/bin/python ]; then PY="$RACINE/.venv/bin/python"
 else PY=python3; fi
 
-GENERES=(docs/CONTENU-INVENTAIRE.md docs/audit/CORRIGES-INVENTAIRE.md web/package-lock.json)
+# docs/DECISIONS.md : en conflit, la prose de la base est reprise et les tableaux régénérés depuis docs/decisions/ (#297).
+GENERES=(docs/CONTENU-INVENTAIRE.md docs/audit/CORRIGES-INVENTAIRE.md web/package-lock.json docs/DECISIONS.md)
 
 erreur() { echo "synchroniser-branche : $*" >&2; exit 1; }
 
@@ -27,6 +28,7 @@ regenerer() {   # regenerer <fichier généré>
     docs/CONTENU-INVENTAIRE.md) (cd api && "$PY" -m app.contenu inventaire >/dev/null) ;;
     docs/audit/CORRIGES-INVENTAIRE.md) (cd api && "$PY" -m app.contenu corrections >/dev/null) ;;
     web/package-lock.json) (cd web && npm install --package-lock-only --no-audit --no-fund >/dev/null) ;;
+    docs/DECISIONS.md) "$PY" scripts/decisions.py index >/dev/null ;;
   esac
 }
 
@@ -74,6 +76,18 @@ if ! git diff --quiet "$avant" HEAD -- contenu api/app/contenu.py; then
     if [ -n "$ISSUE" ]; then titre="$titre (#$ISSUE)"; pied="$pied"$'\n'"Refs: #$ISSUE"; fi
     git commit -q -m "$titre" -m "$pied"
     echo "Inventaires régénérés."
+  fi
+fi
+# Décisions ajoutées des deux côtés sans conflit : les tableaux du registre fusionné peuvent être périmés (#297).
+if [ -f scripts/decisions.py ] && ! git diff --quiet "$avant" HEAD -- docs/decisions; then
+  regenerer docs/DECISIONS.md || erreur "régénération impossible : docs/DECISIONS.md"
+  if ! git diff --quiet -- docs/DECISIONS.md; then
+    git add -- docs/DECISIONS.md
+    titre="chore(decisions): régénère le registre après synchronisation avec $BASE"
+    pied="Agent: $AGENT"
+    if [ -n "$ISSUE" ]; then titre="$titre (#$ISSUE)"; pied="$pied"$'\n'"Refs: #$ISSUE"; fi
+    git commit -q -m "$titre" -m "$pied"
+    echo "Registre des décisions régénéré."
   fi
 fi
 echo "Synchronisé avec $cible : $(git rev-list --count "$avant"..HEAD) commit(s) ajouté(s), rien n'est poussé."

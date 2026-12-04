@@ -4,13 +4,15 @@ Le professeur lit toute la banque, y compris les chapitres qu'il n'a pas encore 
 il prépare un chapitre avant de le proposer à ses élèves. Il ne modifie pas les cours.
 """
 
+from typing import Literal
+
 from fastapi import APIRouter, HTTPException, Request, Response, status
 from fastapi.concurrency import run_in_threadpool
 from pkp_engine import Niveau
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
-from app import ressources
+from app import permissions, ressources
 from app.auth import EnseignantCourant, SessionDB
 from app.config import settings
 from app.db import models
@@ -48,8 +50,13 @@ def sommaire(
     niveau: Niveau | None = None,
     parcours: Parcours | None = None,
     q: str | None = None,
+    matiere: Literal["maths", "francais"] | None = None,
 ) -> list[ChapitreCoursEnseignant]:
-    """Sommaire de la banque ; `q` cherche dans les titres, libellés et textes de cours (EA4.8)."""
+    """Sommaire de la banque ; `q` cherche dans les titres, libellés et textes de cours (EA4.8).
+
+    `matiere` (#329) : seulement les chapitres de cette matière ; l'espace professeur l'envoie toujours, pour que
+    les cours de maths ne montrent pas ceux de français (et inversement).
+    """
     requete = (
         select(models.Chapitre)
         # Les chapitres de diagnostic (#162) n'ont pas de cours : ils se relisent dans la validation des questions.
@@ -61,6 +68,8 @@ def sommaire(
         requete = requete.where(models.Chapitre.niveau == niveau)
     if parcours is not None:
         requete = requete.where(models.Chapitre.parcours == parcours)
+    if matiere is not None:
+        requete = requete.where(models.Chapitre.domaine_code.in_(permissions.domaines_de_la_matiere(matiere)))
     terme = q.strip().lower() if q else ""
 
     nb_questions = dict(

@@ -197,7 +197,7 @@ def rechercher_enfants(
     """Enfants des familles, inscrits ou non (les 100 premiers par prénom) ; filtres facultatifs.
 
     Rôle restreint (#288) : seulement les enfants inscrits dans ses associations ; `sans_classe` n'a alors rien à
-    montrer (un enfant inscrit nulle part ne relève d'aucune association, ARCH-9 ter)."""
+    montrer (un enfant inscrit nulle part ne relève d'aucune association, ARCH-10 ter)."""
     codes = structures.restreindre(structures.perimetre_gestion(admin), structure)
     return [enfants.decrire(e) for e in enfants.rechercher(
         session, niveau, q, limite=100, sans_classe=sans_classe, structures=codes)]

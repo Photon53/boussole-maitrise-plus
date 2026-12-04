@@ -1,5 +1,5 @@
 // Issue #231 — File de validation du français (Claude)
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import FileValidation, { grouperParChapitre } from "../enseignant/FileValidation.jsx";
@@ -110,5 +110,45 @@ describe("page Validation", () => {
     expect(await screen.findByRole("heading", { name: "File de validation" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "File de validation (français)" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "Banque d'exercices" })).toBeInTheDocument();
+  });
+
+  it("dans l'espace Maths d'un professeur des deux matières, rien du français (#329)", async () => {
+    window.history.replaceState(null, "", "/enseignant/validation");
+    const appels = fausseApi({
+      "GET /enseignants/validation/perimetre": {
+        json: [
+          { domaine: "maths-lycee", libelle: "Maths lycée", niveau: null },
+          { domaine: "francais-college", libelle: "Français collège", niveau: null },
+        ],
+      },
+      "GET /enseignants/validation/questions?page=1&taille=20&archivees=false&matiere=maths": { json: { total: 0, elements: [] } },
+    });
+    render(<Validation jeton="j" onExpire={vi.fn()} chemin="/enseignant/validation" matiere="maths" />);
+    expect(await screen.findByText(/Vous validez : Maths lycée \(tous niveaux\)\./)).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "File de validation (français)" })).toBeNull();
+    expect(screen.getByRole("tab", { name: "Exercices" })).toHaveAttribute("aria-selected", "true");
+    await waitFor(() =>
+      expect(appels.map((a) => a.cle)).toContain("GET /enseignants/validation/questions?page=1&taille=20&archivees=false&matiere=maths"),
+    );
+  });
+
+  it("dans l'espace Français, la banque d'exercices ne demande que le français (#329)", async () => {
+    window.history.replaceState(null, "", "/enseignant/validation/exercices");
+    const appels = fausseApi({
+      "GET /enseignants/validation/perimetre": {
+        json: [
+          { domaine: "maths-lycee", libelle: "Maths lycée", niveau: null },
+          { domaine: "francais-college", libelle: "Français collège", niveau: null },
+        ],
+      },
+      "GET /enseignants/validation/questions?page=1&taille=20&archivees=false&matiere=francais": { json: { total: 0, elements: [] } },
+    });
+    render(<Validation jeton="j" onExpire={vi.fn()} chemin="/enseignant/validation/exercices" matiere="francais" />);
+    expect(await screen.findByText(/Vous validez : Français collège \(tous niveaux\)\./)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Banque d'exercices" })).toHaveAttribute("aria-selected", "true");
+    await waitFor(() =>
+      expect(appels.map((a) => a.cle)).toContain("GET /enseignants/validation/questions?page=1&taille=20&archivees=false&matiere=francais"),
+    );
+    expect(appels.some((a) => a.cle.includes("matiere=maths"))).toBe(false);
   });
 });
