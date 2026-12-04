@@ -92,3 +92,17 @@
 .atouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
 .atouts div { padding: 4px 0; }
 .atouts strong { display: block; margin-bottom: 4px; }
+
+/* Issue #327 — Page « Les enseignements » : une carte par matière, la couleur de la matière n'est qu'un repère. */
+.enseignement { border-left: 4px solid var(--couleur-matiere, var(--action)); }
+.enseignement h2 em { font-style: normal; color: var(--couleur-matiere, var(--action)); }
+.enseignement h3 { margin: 20px 0 6px; font-size: var(--t-l); }
+.etats-matiere { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.roles-matiere { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0; }
+.roles-matiere dt { font-weight: 600; color: var(--primaire); }
+.roles-matiere dd { margin: 2px 0 0; }
+.enseignements table th[scope="row"] { white-space: nowrap; }
+@media print {
+  .entete nav, .pied, .enseignements nav, .enseignements > .actions { display: none; }
+  .enseignement { break-inside: avoid; }
+}

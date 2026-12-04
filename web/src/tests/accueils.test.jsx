@@ -10,7 +10,7 @@ import { fausseApi } from "./setup.js";
 
 const QUESTION = { id: 7, competence_id: 4, enonce: "Développer (x + 3)².", type: "expression", difficulte: 2 };
 // Routes et ancres réellement servies par l'application (App.jsx) : aucun lien de l'accueil ne sort de cette liste.
-const ROUTES = ["/eleve", "/anglais/eleve", "/parent", "/enseignant", "/enseignant/francais", "/anglais", "/francais", "/methode", "#titre-methode", "#titre-exemple"];
+const ROUTES = ["/eleve", "/anglais/eleve", "/parent", "/enseignant", "/enseignant/francais", "/anglais", "/francais", "/methode", "/enseignements", "#titre-methode", "#titre-exemple"];
 
 describe("choix de la variante", () => {
   it("prend Boussole par défaut, y compris pour une valeur inconnue", () => {

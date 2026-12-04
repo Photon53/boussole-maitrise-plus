@@ -9,7 +9,7 @@ import Icone, { RoseDesVents } from "./ui/Icone.jsx";
 const ExempleQuestion = lazy(() => import("./ExempleQuestion.jsx"));
 
 /** Lit une route publique de l'accueil ; garde `initial` si l'API ne répond pas. */
-function useDonneePublique(chemin, initial, valide) {
+export function useDonneePublique(chemin, initial, valide) {
   const [valeur, setValeur] = useState(initial);
   useEffect(() => {
     let actif = true;
@@ -183,6 +183,9 @@ function Parcours({ marque }) {
   return (
     <section aria-labelledby="titre-parcours" className="accueil-parcours">
       <h2 id="titre-parcours">Les parcours</h2>
+      <p>
+        <a href="/enseignements">Comment s'enseignent les maths, l'anglais et le français</a>
+      </p>
 
       <h3 id="titre-prets">Prêts : ouverts aux élèves</h3>
       <ul className="matieres" aria-labelledby="titre-prets">
@@ -322,6 +325,9 @@ export default function Accueil({ marque = MARQUE }) {
         <div className="actions">
           <a className="bouton bouton-principal" href="/eleve">
             Commencer à travailler
+          </a>
+          <a className="bouton secondaire" href="/enseignements">
+            Nos enseignements : maths, anglais, français
           </a>
           <a className="bouton secondaire" href="#titre-methode">
             Découvrir la méthode
