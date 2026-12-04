@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import Cours from "../eleve/Cours.jsx";
 import EspaceEleve from "../eleve/EspaceEleve.jsx";
 import { versHtml } from "../maths.jsx";
-import { fausseApi } from "./setup.js";
+import { entreeNav, fausseApi } from "./setup.js";
 
 const SOMMAIRE = [
   {
@@ -100,7 +100,7 @@ describe("cours", () => {
     expect(enonce.querySelector(".katex")).not.toBeNull();
     await userEvent.type(screen.getByLabelText("Ta réponse"), "1{Enter}");
     await userEvent.click(await screen.findByRole("button", { name: "Revoir le cours" }));
-    expect(screen.getByRole("tab", { name: "Cours" })).toHaveAttribute("aria-selected", "true");
+    expect(entreeNav("Cours")).toHaveAttribute("aria-current", "page");
     expect(await screen.findByRole("heading", { name: "Définir la fonction logarithme népérien" })).toBeInTheDocument();
   });
 });

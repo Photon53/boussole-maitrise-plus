@@ -13,7 +13,7 @@ import ChoixAssociation, { associationsDuProfesseur, domaineDe } from "../ui/Cho
 const pluriel = (n) => `${n} élève${n > 1 ? "s" : ""}`;
 
 /** PKP Anglais côté administrateur : groupes (collège et lycée) de tous les professeurs d'anglais, édition et validation des séances. */
-export default function AnglaisAdmin({ jeton, onExpire, domaine = "", structure = "" }) {
+export default function AnglaisAdmin({ jeton, onExpire, domaine = "" }) {
   const [onglet, setOnglet] = useState(() => (parametre("onglet") === "seances" ? "seances" : "groupes"));
   return (
     <>
@@ -26,7 +26,7 @@ export default function AnglaisAdmin({ jeton, onExpire, domaine = "", structure 
         ]}
       />
       {onglet === "groupes" ? (
-        <Groupes jeton={jeton} onExpire={onExpire} domaine={domaine} structure={structure} />
+        <Groupes jeton={jeton} onExpire={onExpire} domaine={domaine} />
       ) : (
         <SeancesAnglaisAdmin jeton={jeton} onExpire={onExpire} domaine={domaine} />
       )}
@@ -34,7 +34,7 @@ export default function AnglaisAdmin({ jeton, onExpire, domaine = "", structure 
   );
 }
 
-function Groupes({ jeton, onExpire, domaine, structure }) {
+function Groupes({ jeton, onExpire, domaine }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [groupes, setGroupes] = useState(null);
   const [profs, setProfs] = useState([]);
@@ -46,8 +46,8 @@ function Groupes({ jeton, onExpire, domaine, structure }) {
   const selection = useSelection();
 
   const charger = useCallback(
-    () => appeler(avecDomaine("/admin/anglais/groupes", domaine, structure)).then(setGroupes, () => {}),
-    [appeler, domaine, structure],
+    () => appeler(avecDomaine("/admin/anglais/groupes", domaine)).then(setGroupes, () => {}),
+    [appeler, domaine],
   );
 
   useEffect(() => {

@@ -4,7 +4,7 @@ import { useApi } from "../enseignant/useApi.js";
 import { Modale, Pagination, Vide, formaterDate } from "../ui/Cadre.jsx";
 import Icone from "../ui/Icone.jsx";
 import { BarreSelection, CaseLigne, CaseTout, ConfirmationSuppression, useSelection } from "../ui/Selection.jsx";
-import { avecDomaine, parametre } from "./BandeauAdmin.jsx";
+import { ajouterAssociation, avecDomaine, parametre } from "./BandeauAdmin.jsx";
 import { EnfantsDeLaFamille, FamilleCreee, NouvelleFamille } from "./EnfantsFamille.jsx";
 import { nomResponsable } from "./Repertoire.jsx";
 import ImportFamilles from "./ImportFamilles.jsx";
@@ -14,7 +14,7 @@ const nomEnfant = (e) => `${e.prenom} (${e.classe})`;
 /** Familles (CDC V2, EA.8 à EA.12) : liste filtrable, création une par une ou en masse (fichier Excel),
  * rattachement et détachement des enfants, historique, mot de passe oublié, blocage et suppression (aussi
  * par cases à cocher). */
-export default function Familles({ jeton, onExpire, domaine = "", structure = "" }) {
+export default function Familles({ jeton, onExpire, domaine = "" }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [recherche, setRecherche] = useState(() => parametre("q"));
   const [classeId, setClasseId] = useState("");
@@ -26,17 +26,17 @@ export default function Familles({ jeton, onExpire, domaine = "", structure = ""
   const selection = useSelection();
 
   useEffect(() => {
-    appeler(avecDomaine("/admin/classes", domaine, structure)).then(setClasses, () => {});
-  }, [appeler, domaine, structure]);
+    appeler(avecDomaine("/admin/classes", domaine)).then(setClasses, () => {});
+  }, [appeler, domaine]);
 
   const charger = useCallback(() => {
     const params = new URLSearchParams({ page: String(page) });
     if (recherche.trim()) params.set("q", recherche.trim());
     if (classeId !== "") params.set("classe_id", classeId);
     if (domaine) params.set("domaine", domaine);
-    if (structure) params.set("structure", structure); // Issue #315
+    ajouterAssociation(params);
     return appeler(`/admin/parents?${params}`).then(setResultats, () => {});
-  }, [appeler, page, recherche, classeId, domaine, structure]);
+  }, [appeler, page, recherche, classeId, domaine]);
 
   useEffect(() => {
     const minuterie = setTimeout(charger, 250);

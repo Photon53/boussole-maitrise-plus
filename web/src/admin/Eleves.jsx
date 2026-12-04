@@ -4,7 +4,7 @@ import { useApi } from "../enseignant/useApi.js";
 import { Modale, Pagination, Vide, exporterCsv, formaterDate } from "../ui/Cadre.jsx";
 import Icone from "../ui/Icone.jsx";
 import { BarreSelection, CaseLigne, CaseTout, ConfirmationSuppression, useSelection } from "../ui/Selection.jsx";
-import { avecDomaine, parametre } from "./BandeauAdmin.jsx";
+import { ajouterAssociation, avecDomaine, parametre } from "./BandeauAdmin.jsx";
 import { LIBELLES_PARCOURS, NIVEAUX, PARCOURS_PAR_NIVEAU, domaineMaths } from "../parcours.js";
 import ChoixAssociation, { associationsDuProfesseur } from "../ui/ChoixAssociation.jsx";
 import { GererClasse, parcoursCourt } from "./GestionClasses.jsx";
@@ -15,7 +15,7 @@ import Repertoire from "./Repertoire.jsx";
 
 /** Vue transverse des élèves et des classes (EA3.7 à EA3.10). Les élèves sont créés avec leur famille
  * (écran Familles) ; ici, l'administrateur crée des classes pour les professeurs. */
-export default function Eleves({ jeton, onExpire, domaine = "", structure = "" }) {
+export default function Eleves({ jeton, onExpire, domaine = "" }) {
   // Un résultat de la recherche globale (`?q=prénom`) vise une inscription en classe.
   const [onglet, setOnglet] = useState(() =>
     ["classes", "inscriptions"].includes(parametre("onglet")) ? parametre("onglet") : parametre("q") ? "inscriptions" : "enfants",
@@ -32,14 +32,14 @@ export default function Eleves({ jeton, onExpire, domaine = "", structure = "" }
           ["classes", "Classes et groupes"],
         ]}
       />
-      {onglet === "enfants" && <Repertoire appeler={appeler} erreur={erreur} domaine={domaine} structure={structure} jeton={jeton} onExpire={onExpire} />}
-      {onglet === "inscriptions" && <ListeEleves jeton={jeton} onExpire={onExpire} domaine={domaine} structure={structure} />}
-      {onglet === "classes" && <ListeClasses jeton={jeton} onExpire={onExpire} domaine={domaine} structure={structure} />}
+      {onglet === "enfants" && <Repertoire appeler={appeler} erreur={erreur} domaine={domaine} jeton={jeton} onExpire={onExpire} />}
+      {onglet === "inscriptions" && <ListeEleves jeton={jeton} onExpire={onExpire} domaine={domaine} />}
+      {onglet === "classes" && <ListeClasses jeton={jeton} onExpire={onExpire} domaine={domaine} />}
     </>
   );
 }
 
-function ListeEleves({ jeton, onExpire, domaine, structure }) {
+function ListeEleves({ jeton, onExpire, domaine }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [recherche, setRecherche] = useState(() => parametre("q"));
   const [page, setPage] = useState(1);
@@ -53,9 +53,9 @@ function ListeEleves({ jeton, onExpire, domaine, structure }) {
     const params = new URLSearchParams({ page: String(page) });
     if (recherche.trim()) params.set("q", recherche.trim());
     if (domaine) params.set("domaine", domaine);
-    if (structure) params.set("structure", structure);
+    ajouterAssociation(params);
     return appeler(`/admin/eleves?${params}`).then(setDonnees, () => {});
-  }, [appeler, page, recherche, domaine, structure]);
+  }, [appeler, page, recherche, domaine]);
 
   useEffect(() => {
     const minuterie = setTimeout(charger, 250);
@@ -63,8 +63,8 @@ function ListeEleves({ jeton, onExpire, domaine, structure }) {
   }, [charger]);
 
   useEffect(() => {
-    appeler(avecDomaine("/admin/classes", domaine, structure)).then(setClasses, () => {});
-  }, [appeler, domaine, structure]);
+    appeler(avecDomaine("/admin/classes", domaine)).then(setClasses, () => {});
+  }, [appeler, domaine]);
 
   async function regenerer(e) {
     if (!window.confirm(`Nouveau code pour ${e.prenom} (${e.classe}) ? L'ancien cesse de fonctionner.`)) return;
@@ -254,7 +254,7 @@ const ORDRE_NIVEAU = Object.fromEntries(NIVEAUX.map(([v], i) => [v, i]));
 
 /** Classes de maths et groupes d'anglais réunis, quel que soit le domaine (V3, Lot 3) : création, gestion,
  * archivage de fin d'année et rétablissement. Le travail des élèves d'une classe archivée est conservé. */
-function ListeClasses({ jeton, onExpire, domaine, structure }) {
+function ListeClasses({ jeton, onExpire, domaine }) {
   const { appeler, erreur } = useApi(jeton, onExpire);
   const [etat, setEtat] = useState("actives");
   const [lignes, setLignes] = useState(null);
@@ -267,8 +267,8 @@ function ListeClasses({ jeton, onExpire, domaine, structure }) {
   const charger = useCallback(
     () =>
       Promise.all([
-        appeler(avecDomaine(`/admin/classes?etat=${etat}`, domaine, structure)),
-        appeler(avecDomaine(`/admin/anglais/groupes?etat=${etat}`, domaine, structure)),
+        appeler(avecDomaine(`/admin/classes?etat=${etat}`, domaine)),
+        appeler(avecDomaine(`/admin/anglais/groupes?etat=${etat}`, domaine)),
       ]).then(([classes, groupes]) => {
         const toutes = [
           ...classes.map((c) => ({ ...c, cle: `c-${c.id}`, genre: "classe", nom: c.code, nb: c.nb_eleves })),
@@ -277,7 +277,7 @@ function ListeClasses({ jeton, onExpire, domaine, structure }) {
         toutes.sort((a, b) => (ORDRE_NIVEAU[a.niveau] ?? 9) - (ORDRE_NIVEAU[b.niveau] ?? 9) || a.nom.localeCompare(b.nom));
         setLignes(toutes);
       }, () => {}),
-    [appeler, domaine, structure, etat],
+    [appeler, domaine, etat],
   );
   useEffect(() => {
     charger();

@@ -1129,6 +1129,10 @@ class JournalAdmin(Base):
     avant: Mapped[dict | None] = mapped_column(JSON)
     apres: Mapped[dict | None] = mapped_column(JSON)
     le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, index=True)
+    # Issue #288 : association concernée, pour le journal d'un administrateur d'association ; vide si l'action
+    # n'en concerne aucune en particulier (contenus, domaines) ou date d'avant la migration 0052. Sans clé
+    # étrangère : le journal se conserve quoi qu'il arrive à l'association.
+    structure_code: Mapped[str | None] = mapped_column(String(30), index=True)
 
     admin: Mapped["Enseignant | None"] = relationship()
 

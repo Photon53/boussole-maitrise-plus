@@ -79,6 +79,8 @@ absente ou jetable. Un autre script : lire ses effets avant de le lancer ; le no
   contenu, fichiers modifiés ; migration Alembic : référence dans la docstring.
 - PR : `.github/pull_request_template.md`, section « Agent IA » remplie ; `Refs #N` par défaut (`Closes` ne ferme
   rien vers `develop`). Puis un commentaire de traitement dans l'issue (modèle : skill `integration-git`).
+- Avant toute PR : `bash scripts/controles-pr.sh`, puis `bash scripts/preparer-pr.sh <issue> --objet "…"`, qui
+  produit le corps de PR et le commentaire de traitement ; ne pas les rédiger à la main (skill `integration-git`).
 - Avancement : dans l'issue et la PR, **pas** dans un tableau partagé d'un fichier versionné.
 
 **Terminé** quand : contrôles du job concerné passés en local ou sur le SHA exact en CI (jamais coché sans
