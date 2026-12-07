@@ -6,7 +6,7 @@ propriétaire (niveau primaire, tarifs, statut juridique, CGV) restent à « non
 
 Les durées de conservation des demandes ne sont **pas** réglées ici : les demandes vont dans les files d'« Accueil et
 demandes », dont la durée est `PKP_ACCUEIL_CONSERVATION_JOURS` (mécanisme commun : aucune collecte sans durée).
-Durées proposées au propriétaire, à valider avant toute collecte réelle : `api/app/soutien/PERIMETRE.md`.
+Durées validées par le propriétaire (730 jours pour les deux files), posées à la mise en service : `PERIMETRE.md`.
 
 Issue #341 : formules payantes et liens de paiement, paramétrables. Le fournisseur est interchangeable (lien Stripe
 Payment Links ou tout autre lien https). Le mode réel est **refusé au démarrage** tant que le propriétaire n'a pas
