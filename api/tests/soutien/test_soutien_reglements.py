@@ -89,7 +89,7 @@ class TestConfiguration:
 
     def test_codes_uniques(self):
         with pytest.raises(ValidationError, match="double"):
-            ReglagesSoutien(_env_file=None, formules=[Formule(code="x", offre="cours-boussole")] * 2)
+            ReglagesSoutien(_env_file=None, formules=[Formule(code="en-double", offre="cours-boussole")] * 2)
 
 
 class TestDroits:
