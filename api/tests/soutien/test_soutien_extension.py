@@ -20,14 +20,17 @@ def test_declare_le_module_se_branche_ferme_par_defaut():
     application = FastAPI()
     assert extensions.charger(application, ["app.soutien", "app.soutien"]) == ["app.soutien"]
     assert reglages.actif is False
-    assert TestClient(application).get("/soutien/etat").json() == {"ouvert": False}
+    etat = TestClient(application).get("/soutien/etat").json()
+    assert etat["ouvert"] is False
+    assert etat["formulaires"] == {"famille": False, "professeur": False}
+    assert etat["offres_ouvertes"] == []
 
 
 def test_ouverture_par_reglage(monkeypatch):
     application = FastAPI()
     extensions.charger(application, ["app.soutien"])
     monkeypatch.setattr(reglages, "actif", True)
-    assert TestClient(application).get("/soutien/etat").json() == {"ouvert": True}
+    assert TestClient(application).get("/soutien/etat").json()["ouvert"] is True
 
 
 @pytest.mark.parametrize("nom", ["os", "fastapi", "app", "app.Soutien", "app.soutien.sous_module", "app.soutien;x", ""])

@@ -1047,7 +1047,7 @@ class DemandeAccueil(Base):
     __tablename__ = "demande_accueil"
     __table_args__ = (
         CheckConstraint("categorie IN ('famille', 'information', 'candidature', 'partenariat')", name="categorie"),
-        CheckConstraint("origine IN ('formulaire-collaboration', 'saisie-admin')", name="origine"),
+        CheckConstraint("origine IN ('formulaire-collaboration', 'saisie-admin', 'extension')", name="origine"),
         CheckConstraint("statut IN ('nouveau', 'a-traiter', 'traite')", name="statut"),
         CheckConstraint(
             "issue IS NULL OR issue IN ('suite-demandee', 'inscription-effective', 'refus', 'cloture')", name="issue"
@@ -1061,7 +1061,9 @@ class DemandeAccueil(Base):
     reference: Mapped[str] = mapped_column(String(20), unique=True)
     contact_id: Mapped[int] = mapped_column(ForeignKey("contact_adulte.id", ondelete="CASCADE"), index=True)
     categorie: Mapped[str] = mapped_column(String(12), index=True)
-    origine: Mapped[str] = mapped_column(String(30))  # d'où vient la demande, dans Boussole
+    # D'où vient la demande : formulaire, saisie de l'équipe, ou module facultatif (« extension », #340 ; le module
+    # est nommé dans `details["module"]`).
+    origine: Mapped[str] = mapped_column(String(30))
     # Coordonnées telles que saisies avec cette demande (le contact garde les siennes).
     prenom: Mapped[str] = mapped_column(String(60))
     nom: Mapped[str] = mapped_column(String(80))

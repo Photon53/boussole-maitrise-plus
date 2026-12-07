@@ -25,7 +25,11 @@ const ISSUES_PAR_FILE = {
   candidature: ["suite-demandee", "refus", "cloture"],
   partenariat: ["suite-demandee", "refus", "cloture"],
 };
-const ORIGINES = { "formulaire-collaboration": "Formulaire « Enseigner ou collaborer »", "saisie-admin": "Saisie par l'équipe" };
+const ORIGINES = {
+  "formulaire-collaboration": "Formulaire « Enseigner ou collaborer »",
+  "saisie-admin": "Saisie par l'équipe",
+  extension: "Formulaire d'un module complémentaire", // issue #340
+};
 const LIBELLES_MATIERES = Object.fromEntries(MATIERES);
 const LIBELLES_STRUCTURES = Object.fromEntries(TYPES_STRUCTURE);
 
