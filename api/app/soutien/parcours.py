@@ -177,10 +177,10 @@ async def _lire(request: Request, schema: type[BaseModel], limite: int, trop_lon
     try:
         return schema.model_validate(json.loads(b"".join(morceaux) or b"null"))
     except json.JSONDecodeError:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Formulaire illisible.") from None
+        raise HTTPException(422, "Formulaire illisible.") from None
     except ValidationError as erreur:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY, erreur.errors(include_url=False, include_context=False, include_input=False)
+            422, erreur.errors(include_url=False, include_context=False, include_input=False)
         ) from None
 
 
