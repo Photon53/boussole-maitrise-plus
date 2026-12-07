@@ -44,6 +44,20 @@ l'effacement de la demande, CV compris. Aucune table propre pour l'instant.
 | `BOUSSOLE_SOUTIEN_OFFRES_OUVERTES` | `[]` | offres ouvertes une à une ; une offre fermée reste demandable comme simple intérêt |
 | `BOUSSOLE_SOUTIEN_NIVEAU_PRIMAIRE` | faux | décision ouverte du propriétaire |
 | `PKP_ACCUEIL_CONSERVATION_JOURS` | `{}` | durée par file, commune ; **sans durée, la file ne collecte rien** |
+| `BOUSSOLE_SOUTIEN_FORMULES` | `[]` | formules payantes (#341), JSON ; seul `code` est obligatoire, le reste « à définir » |
+| `BOUSSOLE_SOUTIEN_PAIEMENTS_REELS_AUTORISES` | faux | autorisation explicite du propriétaire d'encaisser |
+| `BOUSSOLE_SOUTIEN_PREREQUIS_COMMERCIAUX_VALIDES` | faux | tarifs, statut juridique, CGV et mentions légales réglés |
+
+Formule : `{"code", "offre" (abonnement-professeur | cours-boussole | abonnement-famille), "libelle", "prix",
+"periodicite", "duree_acces_jours", "fournisseur" (stripe-payment-link | lien), "mode" (test | reel), "lien"}`.
+Exemple de test, sans valeur commerciale :
+`BOUSSOLE_SOUTIEN_FORMULES='[{"code": "cours-test", "offre": "cours-boussole", "lien": "https://buy.stripe.com/test_…"}]'`.
+Une formule en mode réel empêche le démarrage sans les deux réglages ci-dessus ; son lien n'est transmis que si
+l'offre est ouverte et le prix fixé. Changer de fournisseur : `"fournisseur": "lien"` et l'adresse https du nouveau.
+
+Règlements : suivi manuel dans `details["reglements"]` de la demande (lien envoyé → payé avec la référence du
+fournisseur → remboursé, ou annulé), journalisé. Ils suivent la durée de la file ; les pièces comptables restent chez
+le fournisseur de paiement et dans la comptabilité (durées légales propres).
 
 ## Durées de conservation proposées (à valider par le propriétaire avant toute collecte réelle)
 
