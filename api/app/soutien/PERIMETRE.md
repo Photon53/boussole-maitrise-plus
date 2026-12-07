@@ -91,6 +91,9 @@ propriétaire, sur le serveur, dans `deploy/` :
    BOUSSOLE_SOUTIEN_RESPONSABLE_TRAITEMENT=<nom du responsable du traitement>
    BOUSSOLE_SOUTIEN_CONTACT_DONNEES=<e-mail de contact pour les données>
    ```
+   Ces deux valeurs sont fixées et validées par l'administrateur (décision du propriétaire du 08/12/2026) : le nom
+   ou la dénomination de Boussole et une adresse e-mail réellement relevée, affichés tels quels sur « Vos données » et
+   avant chaque envoi. Tant qu'elles manquent, les formulaires restent fermés.
 3. Mettre à jour le code (`develop` contenant #345) puis `sudo docker compose up -d --build`.
 4. Contrôle : `curl -s https://<domaine>/api/soutien/etat` répond `"formulaires": {"famille": true, "professeur": true}`
    et `"information"` avec le responsable et le contact ; page publique : `https://<domaine>/soutien`.
@@ -98,5 +101,6 @@ propriétaire, sur le serveur, dans `deploy/` :
 Retour arrière : `BOUSSOLE_SOUTIEN_ACTIF=false` puis `sudo docker compose up -d` (formulaires fermés, données
 conservées et purgées à échéance) ; ou retirer la ligne `COMPOSE_FILE` (module débranché ; le volume `candidatures`
 reste, à effacer à la main si plus aucune demande n'existe). Offres, formules et paiements réels restent fermés tant
-que leurs réglages ne sont pas posés. Les CV ne sont pas dans la sauvegarde nocturne (décision SEC-D4 à prendre).
+que leurs réglages ne sont pas posés. Les CV ne sont **pas** dans la sauvegarde nocturne : décision du propriétaire du 08/12/2026 (un CV perdu
+après une restauration se redemande ; aucune suppression n'est à rejouer).
 Le déploiement DEV (`boussole-dev-sync`, `docker-compose.dev.yml`) n'est pas couvert.
