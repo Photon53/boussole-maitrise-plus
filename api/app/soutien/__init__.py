@@ -14,7 +14,7 @@ Le paquet réutilise « Accueil et demandes » (#172) : chaque demande déposée
 
 from fastapi import APIRouter
 
-from app.soutien import administration, parcours
+from app.soutien import administration, parcours, reglements
 from app.soutien.configuration import reglages
 
 __all__ = ["reglages", "router"]
@@ -22,3 +22,4 @@ __all__ = ["reglages", "router"]
 router = APIRouter(prefix="/soutien", tags=["soutien"])
 router.include_router(parcours.router)
 router.include_router(administration.router)
+router.include_router(reglements.router)  # issue #341
