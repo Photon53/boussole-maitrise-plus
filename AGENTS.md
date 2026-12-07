@@ -66,6 +66,7 @@ absente ou jetable. Un autre script : lire ses effets avant de le lancer ; le no
 | Validation pédagogique | un agent signale, il ne valide jamais un contenu à la place d'un professeur |
 | Sources | tout `contenu/**/*.yaml` remplit `source`, `source_url`, `licence_source`, `adaptation` (`docs/CONTENU.md`) |
 | PKP Éducation | nom et spécificités associatives conservés ; aucun prix, paiement, abonnement ni secret commercial (`docs/PKP-LIVRAISON-ASSOCIATIVE.md`) |
+| Code commercial isolé | chemins de `api/app/soutien/PERIMETRE.md` jamais importés ni nommés par le tronc commun, branchés par `PKP_EXTENSIONS`, fermés par défaut, exclus de tout transfert PKP (ARCH-11) |
 | Langue, style | français (code métier, docs, commits, interface, ARCH-6) ; UTF-8, LF, `.editorconfig` |
 
 ## 4. Git, traçabilité et réussite

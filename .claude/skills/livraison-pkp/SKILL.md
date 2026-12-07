@@ -13,6 +13,7 @@ Sources qui font foi : `docs/VERSIONNING.md` (tags `boussole-v*` et `pkp-v*`, ci
   crée ni tag ni release de production et ne déploie pas : GO humain explicite (`AGENTS.md` § 1).
 - Vers PKP : inventaire explicite des commits et fichiers ; exclure prix, paiement, abonnement, facturation,
   secrets et fonctionnalités commerciales ; conserver le nom « PKP Éducation » et ses configurations propres.
+  Les chemins commerciaux à exclure sont listés dans `api/app/soutien/PERIMETRE.md` (ARCH-11).
 - `import-pkp-main.yml` importe dans l'autre sens (PKP `main` → branche `migration-pkp-vers-boussole`).
 - Un contrôle annoncé par la politique mais pas encore imposé par la CI se signale comme manquant ; ne jamais le
   présenter comme automatisé.

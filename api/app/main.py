@@ -3,6 +3,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app import extensions
 from app.config import settings
 from app.routes import accueil, admin, admin_contenu, admin_francais, archivage, cartes, classes_pilotes, collaboration, cours, redactions, diagnostic, domaines, eleves, enseignants, enseignants_contenu, health, parents, parents_francais, ressources, anglais, anglais_eleves, enfants, familles, francais, francais_accueil, francais_eleves, francais_tableau, masse, pkp_math, prevalidation_ia, repertoire, remarques, simulation, suivi, validation_maths
 
@@ -67,3 +68,5 @@ app.include_router(collaboration.router)  # issue #171 : /collaboration/*
 app.include_router(accueil.router)  # issue #172 : /admin/accueil/* (« Accueil et demandes »)
 app.include_router(prevalidation_ia.router_admin)
 app.include_router(prevalidation_ia.router_service)
+# Issue #338 : modules facultatifs déclarés dans PKP_EXTENSIONS, branchés après les routes communes.
+extensions.charger(app, settings.extensions)
