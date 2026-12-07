@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     # Issue #171 : formulaire public « Enseigner ou collaborer avec nous ». Fermé par défaut ; ne s'ouvre qu'avec les
     # durées des files candidature et partenariat (démarrage refusé en production sinon).
     collaboration_active: bool = False
+    # Issue #338 : modules facultatifs de l'API (`app.extensions`), vides par défaut. Seuls des modules du paquet
+    # `app` sont acceptés ; une instance qui n'en déclare aucun démarre à l'identique.
+    extensions: list[str] = []
     # CV : PDF seulement, contrôlé comme les ressources (#4), dans un dossier privé distinct de `dossier_fichiers`.
     dossier_candidatures: str = "./candidatures"
     cv_taille_max_mo: int = 5
