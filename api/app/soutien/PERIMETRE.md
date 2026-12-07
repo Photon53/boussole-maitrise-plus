@@ -13,6 +13,7 @@ api/app/soutien/
 api/tests/soutien/
 api/migrations/soutien/
 web/src/soutien/
+deploy/docker-compose.soutien.yml
 <!-- chemins-commerciaux:fin -->
 
 ## Règles
@@ -72,3 +73,25 @@ toute la file, demandes générales comprises.
 Réglage de l'instance, posé lors de la mise en service (décision de production du propriétaire) :
 `PKP_ACCUEIL_CONSERVATION_JOURS='{"famille": 730, "candidature": 730}'`. Tant qu'il n'est pas posé, aucune file ne
 collecte. Un professeur recruté ou une famille cliente relèvent ensuite des durées de leur compte, pas de ces files.
+
+## Activation sur l'instance de production (#345)
+
+`deploy/docker-compose.soutien.yml` complète `deploy/docker-compose.yml` (inchangé) : réglages du module, durées de
+conservation obligatoires, volume persistant `candidatures` des CV partagé par l'API et la purge. À faire par le
+propriétaire, sur le serveur, dans `deploy/` :
+
+1. Sauvegarde habituelle (`sudo boussole-sauvegarde --sauvegarder --motif manuelle`).
+2. Ajouter au `.env` :
+   ```
+   COMPOSE_FILE=docker-compose.yml:docker-compose.soutien.yml
+   PKP_ACCUEIL_CONSERVATION_JOURS='{"famille": 730, "candidature": 730}'
+   BOUSSOLE_SOUTIEN_ACTIF=true
+   ```
+3. Mettre à jour le code (`develop` contenant #345) puis `sudo docker compose up -d --build`.
+4. Contrôle : `curl -s https://<domaine>/api/soutien/etat` répond `"formulaires": {"famille": true, "professeur": true}`.
+
+Retour arrière : `BOUSSOLE_SOUTIEN_ACTIF=false` puis `sudo docker compose up -d` (formulaires fermés, données
+conservées et purgées à échéance) ; ou retirer la ligne `COMPOSE_FILE` (module débranché ; le volume `candidatures`
+reste, à effacer à la main si plus aucune demande n'existe). Offres, formules et paiements réels restent fermés tant
+que leurs réglages ne sont pas posés. Les CV ne sont pas dans la sauvegarde nocturne (décision SEC-D4 à prendre).
+Le déploiement DEV (`boussole-dev-sync`, `docker-compose.dev.yml`) n'est pas couvert.
