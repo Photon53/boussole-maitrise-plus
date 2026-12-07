@@ -134,6 +134,12 @@ def lister_formules(admin: AdminCourant) -> list[FormuleAdmin]:
     return [FormuleAdmin(formule=f, utilisable=not (o := obstacles(f)), obstacles=o) for f in reglages.formules]
 
 
+@router.get("/demandes/{reference}/reglements", response_model=list[Reglement])
+def lister_reglements(reference: str, admin: AdminCourant, session: SessionDB) -> list[Reglement]:
+    """Règlements d'une demande, du plus ancien au plus récent (#347, écran d'administration)."""
+    return [Reglement(**r) for r in _demande(session, reference).details.get("reglements") or []]
+
+
 @router.post("/demandes/{reference}/reglements", response_model=ReponseReglement, status_code=status.HTTP_201_CREATED)
 def envoyer_lien(reference: str, corps: NouveauReglement, admin: AdminCourant, session: SessionDB) -> ReponseReglement:
     d = _demande(session, reference)

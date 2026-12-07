@@ -28,6 +28,8 @@ def client_soutien(client):
 def ouvert(monkeypatch):
     """Module ouvert, durées de conservation fixées (valeurs de test, pas une décision), limites larges."""
     monkeypatch.setattr(reglages, "actif", True)
+    monkeypatch.setattr(reglages, "responsable_traitement", "Boussole (responsable fictif)")
+    monkeypatch.setattr(reglages, "contact_donnees", "donnees@exemple.test")
     monkeypatch.setattr(settings, "accueil_conservation_jours", {"famille": 30, "candidature": 30})
     monkeypatch.setattr(limitation.collaboration_par_ip, "max_evenements", 1000)
     monkeypatch.setattr(limitation.collaboration_globale, "max_evenements", 1000)

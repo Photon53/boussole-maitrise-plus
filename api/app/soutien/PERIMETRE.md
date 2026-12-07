@@ -44,6 +44,8 @@ l'effacement de la demande, CV compris. Aucune table propre pour l'instant.
 | `BOUSSOLE_SOUTIEN_ACTIF` | faux | ouvre les formulaires publics |
 | `BOUSSOLE_SOUTIEN_OFFRES_OUVERTES` | `[]` | offres ouvertes une à une ; une offre fermée reste demandable comme simple intérêt |
 | `BOUSSOLE_SOUTIEN_NIVEAU_PRIMAIRE` | faux | décision ouverte du propriétaire |
+| `BOUSSOLE_SOUTIEN_RESPONSABLE_TRAITEMENT` | vide | responsable du traitement affiché avant collecte (#347) ; **vide : formulaires fermés** |
+| `BOUSSOLE_SOUTIEN_CONTACT_DONNEES` | vide | e-mail pour les demandes sur les données ; **vide : formulaires fermés** |
 | `PKP_ACCUEIL_CONSERVATION_JOURS` | `{}` | durée par file, commune ; **sans durée, la file ne collecte rien** |
 | `BOUSSOLE_SOUTIEN_FORMULES` | `[]` | formules payantes (#341), JSON ; seul `code` est obligatoire, le reste « à définir » |
 | `BOUSSOLE_SOUTIEN_PAIEMENTS_REELS_AUTORISES` | faux | autorisation explicite du propriétaire d'encaisser |
@@ -86,9 +88,12 @@ propriétaire, sur le serveur, dans `deploy/` :
    COMPOSE_FILE=docker-compose.yml:docker-compose.soutien.yml
    PKP_ACCUEIL_CONSERVATION_JOURS='{"famille": 730, "candidature": 730}'
    BOUSSOLE_SOUTIEN_ACTIF=true
+   BOUSSOLE_SOUTIEN_RESPONSABLE_TRAITEMENT=<nom du responsable du traitement>
+   BOUSSOLE_SOUTIEN_CONTACT_DONNEES=<e-mail de contact pour les données>
    ```
 3. Mettre à jour le code (`develop` contenant #345) puis `sudo docker compose up -d --build`.
-4. Contrôle : `curl -s https://<domaine>/api/soutien/etat` répond `"formulaires": {"famille": true, "professeur": true}`.
+4. Contrôle : `curl -s https://<domaine>/api/soutien/etat` répond `"formulaires": {"famille": true, "professeur": true}`
+   et `"information"` avec le responsable et le contact ; page publique : `https://<domaine>/soutien`.
 
 Retour arrière : `BOUSSOLE_SOUTIEN_ACTIF=false` puis `sudo docker compose up -d` (formulaires fermés, données
 conservées et purgées à échéance) ; ou retirer la ligne `COMPOSE_FILE` (module débranché ; le volume `candidatures`

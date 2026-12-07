@@ -3,8 +3,8 @@
 
 Chaque envoi devient une demande d'« Accueil et demandes » (file « famille » ou « candidature »), d'origine
 « extension » ; rien d'autre n'est créé : ni compte, ni accès, ni abonnement, ni envoi de message. Un formulaire est
-fermé tant que le module n'est pas ouvert (`BOUSSOLE_SOUTIEN_ACTIF`) ou que la durée de conservation de sa file n'est
-pas fixée (`PKP_ACCUEIL_CONSERVATION_JOURS`).
+fermé tant que le module n'est pas ouvert (`BOUSSOLE_SOUTIEN_ACTIF`), que la durée de conservation de sa file n'est
+pas fixée (`PKP_ACCUEIL_CONSERVATION_JOURS`) ou que le responsable du traitement et son contact ne sont pas réglés.
 
 Base légale : la demande elle-même (le traitement sert à y répondre) ; l'information est affichée et sa lecture
 confirmée. L'accord pour recevoir l'offre Boussole (prospection) est **facultatif, distinct, jamais pré-coché**, et
@@ -126,8 +126,14 @@ class AccuseReception(BaseModel):
     offre_ouverte: bool | None = None
 
 
+class Information(BaseModel):
+    responsable: str
+    contact: str
+
+
 class EtatSoutien(BaseModel):
     ouvert: bool
+    information: Information | None  # responsable du traitement et contact ; sans eux, aucune collecte
     formulaires: dict[Parcours, bool]
     offres_ouvertes: list[Offre]
     classes: list[str]
@@ -136,8 +142,15 @@ class EtatSoutien(BaseModel):
     cv_taille_max_mo: int
 
 
+def _information() -> Information | None:
+    if reglages.responsable_traitement and reglages.contact_donnees:
+        return Information(responsable=reglages.responsable_traitement, contact=reglages.contact_donnees)
+    return None
+
+
 def _formulaire_ouvert(parcours: str) -> bool:
-    return reglages.actif and bool(accueil.conservation(FILES[parcours]))
+    """Ouvert si le module l'est, si la durée de la file est fixée et si le responsable est identifié (#347)."""
+    return reglages.actif and bool(accueil.conservation(FILES[parcours])) and _information() is not None
 
 
 @router.get("/etat", response_model=EtatSoutien)
@@ -145,6 +158,7 @@ def etat() -> EtatSoutien:
     """Ce que le site public peut afficher : formulaires ouverts, offres ouvertes, niveaux proposés."""
     return EtatSoutien(
         ouvert=reglages.actif,
+        information=_information(),
         formulaires={p: _formulaire_ouvert(p) for p in FILES},
         offres_ouvertes=sorted(reglages.offres_ouvertes) if reglages.actif else [],
         classes=list(donnees.classes_ouvertes()),
