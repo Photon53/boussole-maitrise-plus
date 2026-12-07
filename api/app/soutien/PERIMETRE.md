@@ -45,15 +45,16 @@ l'effacement de la demande, CV compris. Aucune table propre pour l'instant.
 | `BOUSSOLE_SOUTIEN_NIVEAU_PRIMAIRE` | faux | décision ouverte du propriétaire |
 | `PKP_ACCUEIL_CONSERVATION_JOURS` | `{}` | durée par file, commune ; **sans durée, la file ne collecte rien** |
 
-## Durées de conservation proposées (à valider par le propriétaire avant toute collecte réelle)
+## Durées de conservation (validées par le propriétaire le 07/12/2026)
 
 Comptées depuis le dernier traitement de la demande (`maj_le`), purge automatique existante. Une durée vaut pour
 toute la file, demandes générales comprises.
 
-| File | Proposition | Repère |
+| File | Durée validée | Repère |
 |---|---|---|
 | `candidature` (profils, fiches, CV) | 730 jours (2 ans) | CNIL, candidat non retenu : 2 ans après le dernier contact |
-| `famille` (demandes, propositions, accord de prospection) | 1095 jours (3 ans) | CNIL, prospect : 3 ans après le dernier contact |
+| `famille` (demandes, propositions, accord de prospection, règlements) | 730 jours (2 ans) | en deçà du repère CNIL prospect (3 ans) |
 
-Exemple, une fois validé : `PKP_ACCUEIL_CONSERVATION_JOURS='{"famille": 1095, "candidature": 730}'`. Un professeur
-recruté ou une famille cliente relèvent ensuite des durées de leur compte, pas de ces files.
+Réglage de l'instance, posé lors de la mise en service (décision de production du propriétaire) :
+`PKP_ACCUEIL_CONSERVATION_JOURS='{"famille": 730, "candidature": 730}'`. Tant qu'il n'est pas posé, aucune file ne
+collecte. Un professeur recruté ou une famille cliente relèvent ensuite des durées de leur compte, pas de ces files.
