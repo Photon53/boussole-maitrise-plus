@@ -27,3 +27,33 @@ web/src/soutien/
   autorisation explicite du propriétaire.
 - Un fichier commun qui doit évoluer pour ce module (origine d'une demande, champ de profil) reste générique : il
   ne contient rien de commercial.
+
+## Données (#340, ARCH-12)
+
+Les demandes du module sont des demandes d'« Accueil et demandes » d'origine `extension`, avec
+`details["module"] == "soutien"` : file « famille » (demande d'une famille) et file « candidature » (profil guidé
+d'un professeur, fiche commune). Leurs données propres sont dans `details` : elles suivent la purge, l'export et
+l'effacement de la demande, CV compris. Aucune table propre pour l'instant.
+
+## Réglages
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `PKP_EXTENSIONS` | `[]` | `["app.soutien"]` branche le module |
+| `BOUSSOLE_SOUTIEN_ACTIF` | faux | ouvre les formulaires publics |
+| `BOUSSOLE_SOUTIEN_OFFRES_OUVERTES` | `[]` | offres ouvertes une à une ; une offre fermée reste demandable comme simple intérêt |
+| `BOUSSOLE_SOUTIEN_NIVEAU_PRIMAIRE` | faux | décision ouverte du propriétaire |
+| `PKP_ACCUEIL_CONSERVATION_JOURS` | `{}` | durée par file, commune ; **sans durée, la file ne collecte rien** |
+
+## Durées de conservation proposées (à valider par le propriétaire avant toute collecte réelle)
+
+Comptées depuis le dernier traitement de la demande (`maj_le`), purge automatique existante. Une durée vaut pour
+toute la file, demandes générales comprises.
+
+| File | Proposition | Repère |
+|---|---|---|
+| `candidature` (profils, fiches, CV) | 730 jours (2 ans) | CNIL, candidat non retenu : 2 ans après le dernier contact |
+| `famille` (demandes, propositions, accord de prospection) | 1095 jours (3 ans) | CNIL, prospect : 3 ans après le dernier contact |
+
+Exemple, une fois validé : `PKP_ACCUEIL_CONSERVATION_JOURS='{"famille": 1095, "candidature": 730}'`. Un professeur
+recruté ou une famille cliente relèvent ensuite des durées de leur compte, pas de ces files.
