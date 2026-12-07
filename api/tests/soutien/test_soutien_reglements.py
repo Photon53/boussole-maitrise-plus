@@ -96,6 +96,7 @@ class TestDroits:
     @pytest.mark.parametrize("methode, chemin", [
         ("get", "/soutien/admin/formules"),
         ("post", "/soutien/admin/demandes/F-AAAAAAAA/reglements"),
+        ("get", "/soutien/admin/demandes/F-AAAAAAAA/reglements"),
         ("post", "/soutien/admin/demandes/F-AAAAAAAA/reglements/abcd"),
     ])
     def test_reserve_aux_administrateurs(self, client_soutien, methode, chemin):
@@ -121,6 +122,8 @@ class TestModeTest:
         assert r.status_code == 200 and r.json()["reglement"]["reference_externe"] == "cs_test_fictif_001"
         actions = session.scalars(select(models.JournalAdmin.action).where(models.JournalAdmin.action.like("%reglement%") | models.JournalAdmin.action.like("%paiement%"))).all()
         assert sorted(actions) == ["envoyer-lien-paiement", "reglement-paye"]
+        liste = client_soutien.get(f"/soutien/admin/demandes/{reference}/reglements", headers=admin).json()
+        assert [(r["id"], r["statut"]) for r in liste] == [(reglement["id"], "paye")]
 
     def test_transitions(self, client_soutien, admin, ouvert, catalogue):
         reference = deposer(client_soutien, "/soutien/familles/demandes", famille())

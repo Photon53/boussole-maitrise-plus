@@ -34,9 +34,18 @@ class TestFermeture:
         assert client_soutien.post(PROFESSEUR, json=professeur()).status_code == 403
         assert nombre(session, models.DemandeAccueil) == 0
 
-    def test_ouvert_sans_duree_de_conservation(self, client_soutien, session, monkeypatch):
+    def test_ferme_sans_responsable_du_traitement(self, client_soutien, session, ouvert, monkeypatch):
+        """Information obligatoire avant collecte (#347) : sans responsable ni contact, rien n'est collecté."""
+        for champ in ("responsable_traitement", "contact_donnees"):
+            with monkeypatch.context() as m:
+                m.setattr(reglages, champ, None)
+                etat = client_soutien.get("/soutien/etat").json()
+                assert etat["information"] is None and etat["formulaires"] == {"famille": False, "professeur": False}
+                assert client_soutien.post(FAMILLE, json=famille()).status_code == 403
+        assert nombre(session, models.DemandeAccueil) == 0
+
+    def test_ouvert_sans_duree_de_conservation(self, client_soutien, session, ouvert, monkeypatch):
         """Décision du propriétaire : aucune collecte réelle tant que les durées ne sont pas validées."""
-        monkeypatch.setattr(reglages, "actif", True)
         monkeypatch.setattr(settings, "accueil_conservation_jours", {"famille": 30})
         etat = client_soutien.get("/soutien/etat").json()
         assert etat["formulaires"] == {"famille": True, "professeur": False}
@@ -52,6 +61,7 @@ class TestFermeture:
     def test_etat_ouvert(self, client_soutien, ouvert):
         etat = client_soutien.get("/soutien/etat").json()
         assert etat["ouvert"] and etat["formulaires"] == {"famille": True, "professeur": True}
+        assert etat["information"] == {"responsable": "Boussole (responsable fictif)", "contact": "donnees@exemple.test"}
         assert etat["conservation_jours"] == {"famille": 30, "professeur": 30}
         assert "CP" not in etat["classes"] and "3e" in etat["classes"]
 
@@ -195,3 +205,13 @@ class TestAccueilCommun:
         assert demande(session, reference) is None
         assert not (Path(settings.dossier_candidatures) / fichier).exists()
         assert client_soutien.get(f"/soutien/admin/fiches/{reference}", headers=admin).status_code == 404
+
+
+def test_responsable_vide_vaut_non_regle():
+    """Compose transmet une variable vide quand rien n'est réglé : le module démarre, formulaires fermés (#347)."""
+    from app.soutien.configuration import ReglagesSoutien
+
+    r = ReglagesSoutien(_env_file=None, responsable_traitement="", contact_donnees="   ")
+    assert (r.responsable_traitement, r.contact_donnees) == (None, None)
+    with pytest.raises(ValueError):
+        ReglagesSoutien(_env_file=None, contact_donnees="pas-une-adresse")

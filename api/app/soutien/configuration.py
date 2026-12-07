@@ -16,7 +16,7 @@ autorisé les paiements réels et déclaré réglés les prérequis commerciaux 
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, PositiveInt, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Offre = Literal["mise-en-relation", "abonnement-professeur", "cours-boussole", "abonnement-famille"]
@@ -64,6 +64,17 @@ class ReglagesSoutien(BaseSettings):
     offres_ouvertes: set[Offre] = set()
     # Niveau primaire : décision ouverte du propriétaire, proposé seulement s'il l'ouvre.
     niveau_primaire: bool = False
+    # Issue #347 : responsable du traitement et contact pour les données, affichés avant toute collecte (RGPD,
+    # art. 13). Décision du propriétaire ; sans eux, les formulaires restent fermés.
+    responsable_traitement: Annotated[str, Field(min_length=2, max_length=150)] | None = None
+    contact_donnees: Annotated[str, Field(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")] | None = None
+
+    @field_validator("responsable_traitement", "contact_donnees", mode="before")
+    @classmethod
+    def _vide_si_absent(cls, v):
+        """Variable vide (Compose sans valeur) : non réglé, formulaires fermés, plutôt qu'un refus de démarrer."""
+        return (" ".join(v.split()) or None) if isinstance(v, str) else v
+
     # Issue #341 : formules payantes (JSON), vides par défaut.
     formules: list[Formule] = []
     # Autorisation explicite du propriétaire d'encaisser réellement (jamais par défaut).
