@@ -13,6 +13,11 @@
 #   BOUSSOLE_API_IMAGE=europe-west9-docker.pkg.dev/…/api@sha256:…
 #   BOUSSOLE_WEB_IMAGE=europe-west9-docker.pkg.dev/…/web@sha256:…
 # Projet Compose : « boussole » (option -p), comme le déploiement manuel.
+#
+# Issue #350 — réglages FACULTATIFS des modules et des formulaires (Claude) : /etc/boussole-dev-sync/extensions.env,
+# lu par l'API et la purge s'il existe (absent : comportement inchangé). Il porte par exemple PKP_EXTENSIONS,
+# PKP_ACCUEIL_CONSERVATION_JOURS et les réglages propres à un module ; jamais de secret (ceux-ci restent dans .env).
+# Les CV d'« Accueil et demandes » vont dans le volume externe existant « fichiers » (/data/fichiers/candidatures).
 
 x-api-env: &api-env
   PKP_ENVIRONNEMENT: production
@@ -22,6 +27,8 @@ x-api-env: &api-env
   PKP_RETENTION_JOURS: ${PKP_RETENTION_JOURS:-365}
   PKP_SERVIR_QUESTIONS_NON_VALIDEES: ${PKP_SERVIR_QUESTIONS_NON_VALIDEES:-}
   PKP_DOSSIER_FICHIERS: /data/fichiers
+  # Issue #350 : CV dans le volume persistant, effacés par la purge à échéance.
+  PKP_DOSSIER_CANDIDATURES: /data/fichiers/candidatures
 
 x-journaux: &journaux
   driver: json-file
@@ -49,6 +56,9 @@ services:
     image: "${BOUSSOLE_API_IMAGE:?image API absente : fichier d'images de boussole-dev-sync}"
     pull_policy: never
     environment: *api-env
+    env_file: &extensions
+      - path: /etc/boussole-dev-sync/extensions.env
+        required: false
     # Uvicorn seul : pas de migration ni d'import au démarrage (étapes contrôlées par boussole-dev-sync).
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers", "--forwarded-allow-ips=*"]
     depends_on:
@@ -63,10 +73,14 @@ services:
     image: "${BOUSSOLE_API_IMAGE:?image API absente : fichier d'images de boussole-dev-sync}"
     pull_policy: never
     environment: *api-env
+    env_file: *extensions
     command: ["sh", "-c", "n=0; while true; do python -m app.purge; [ $$((n % 7)) -eq 0 ] && python -m app.ressources verifier-liens; n=$$((n + 1)); sleep 86400; done"]
     depends_on:
       api:
         condition: service_started
+    # Issue #350 : la purge efface aussi les CV arrivés à échéance (volume partagé avec l'API).
+    volumes:
+      - fichiers:/data/fichiers
     restart: unless-stopped
     logging: *journaux
 

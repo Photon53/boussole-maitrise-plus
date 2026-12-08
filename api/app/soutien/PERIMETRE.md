@@ -104,3 +104,26 @@ reste, à effacer à la main si plus aucune demande n'existe). Offres, formules 
 que leurs réglages ne sont pas posés. Les CV ne sont **pas** dans la sauvegarde nocturne : décision du propriétaire du 08/12/2026 (un CV perdu
 après une restauration se redemande ; aucune suppression n'est à rejouer).
 Le déploiement DEV (`boussole-dev-sync`, `docker-compose.dev.yml`) n'est pas couvert.
+
+## Activation sur l'instance DEV (#350)
+
+DEV (`boussole-dev`) est déployée par `boussole-dev-sync` avec `/etc/boussole-dev-sync/docker-compose.dev.yml` ; la
+procédure de production ci-dessus ne s'y applique pas. Le Compose DEV lit, s'il existe, le fichier facultatif
+`/etc/boussole-dev-sync/extensions.env` (API et purge) ; les CV vont dans le volume existant `fichiers`. La synchro
+ne redéploie qu'une **nouvelle** version publiée : poser la configuration avant la fusion de #350, qui en publie une.
+
+1. `docker compose version` : 2.24 ou plus (fichier facultatif `required: false`).
+2. Installer le Compose DEV de #350 :
+   `cd ~/boussole-maitrise-plus && git fetch origin exploit/issue-350-dev-extensions && git show FETCH_HEAD:deploy/docker-compose.dev.yml | sudo tee /etc/boussole-dev-sync/docker-compose.dev.yml >/dev/null`
+3. Créer `/etc/boussole-dev-sync/extensions.env` (`sudo nano`, puis `sudo chmod 600`), sans guillemets :
+   ```
+   PKP_EXTENSIONS=["app.soutien"]
+   PKP_ACCUEIL_CONSERVATION_JOURS={"famille": 730, "candidature": 730}
+   BOUSSOLE_SOUTIEN_ACTIF=true
+   BOUSSOLE_SOUTIEN_RESPONSABLE_TRAITEMENT=<nom du responsable du traitement>
+   BOUSSOLE_SOUTIEN_CONTACT_DONNEES=<e-mail de contact pour les données>
+   ```
+4. Fusionner #350 ; la version publiée est appliquée par le timer (5 min) ou par `sudo boussole-dev-sync --appliquer`.
+5. Contrôle : `curl -s http://127.0.0.1:8080/api/soutien/etat` ; page `/soutien` par le tunnel IAP.
+
+Retour arrière : `BOUSSOLE_SOUTIEN_ACTIF=false` (ou supprimer `extensions.env`), effectif au déploiement suivant.
