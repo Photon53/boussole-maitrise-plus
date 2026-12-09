@@ -1,5 +1,6 @@
 import { Suspense, lazy } from "react";
 import Accueil from "./Accueil.jsx";
+import { extensionPour } from "./extensions.js";
 import { MARQUE } from "./marque.js";
 import { useChemin } from "./navigation.js";
 import { Logo } from "./ui/Icone.jsx";
@@ -68,6 +69,8 @@ export default function App() {
   const methode = chemin === "/methode";
   const collaborer = chemin === "/collaborer";
   const enseignements = chemin === "/enseignements";
+  // Issue #347 : espace facultatif (manifeste `src/<dossier>/extension.js`), dans la mise en page publique.
+  const extension = extensionPour(chemin);
   return (
     <div className="page">
       <header className="entete">
@@ -89,7 +92,11 @@ export default function App() {
         </nav>
       </header>
       <main>
-        {eleveAnglais ? (
+        {extension ? (
+          <Suspense fallback={<p className="doux">Chargement…</p>}>
+            <extension.Espace chemin={chemin} />
+          </Suspense>
+        ) : eleveAnglais ? (
           <Suspense fallback={<p className="doux">Chargement…</p>}>
             <EspaceEleveAnglais />
           </Suspense>

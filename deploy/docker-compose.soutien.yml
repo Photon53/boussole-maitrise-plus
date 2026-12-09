@@ -1,0 +1,48 @@
+# Issue #345 — Boussole Soutien Scolaire : activation sur l'instance de production (Claude)
+#
+# Complète deploy/docker-compose.yml sans le modifier (fichier partagé avec PKP Éducation ; ce fichier-ci est dans
+# le périmètre commercial, api/app/soutien/PERIMETRE.md, et n'est jamais transféré).
+#
+# Activation : ajouter au .env de l'instance (voir api/app/soutien/PERIMETRE.md, « Activation sur l'instance ») :
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.soutien.yml
+#   PKP_ACCUEIL_CONSERVATION_JOURS={"famille": 730, "candidature": 730}
+#   BOUSSOLE_SOUTIEN_ACTIF=true
+#   BOUSSOLE_SOUTIEN_RESPONSABLE_TRAITEMENT=…   (nom du responsable du traitement, décision du propriétaire)
+#   BOUSSOLE_SOUTIEN_CONTACT_DONNEES=…          (e-mail pour les demandes sur les données)
+# puis reconstruire et relancer (docker compose up -d --build). Retour arrière : BOUSSOLE_SOUTIEN_ACTIF=false (les
+# formulaires se ferment, les données restent), ou retirer la ligne COMPOSE_FILE (module débranché).
+#
+# Les durées de conservation sont obligatoires : sans elles, Compose refuse de démarrer.
+# Aucune valeur commerciale ici : offres, formules et paiements réels restent fermés par défaut.
+
+x-soutien-env: &soutien-env
+  PKP_EXTENSIONS: '["app.soutien"]'
+  PKP_ACCUEIL_CONSERVATION_JOURS: ${PKP_ACCUEIL_CONSERVATION_JOURS:?durées de conservation décidées par le propriétaire à définir dans .env}
+  # CV des professeurs : hors de la racine web, sur un volume partagé par l'API (écriture, téléchargement par
+  # l'administration) et la purge (effacement à échéance).
+  PKP_DOSSIER_CANDIDATURES: /data/candidatures
+  BOUSSOLE_SOUTIEN_ACTIF: ${BOUSSOLE_SOUTIEN_ACTIF:-false}
+  # Responsable du traitement et contact pour les données (#347) : sans eux, les formulaires restent fermés.
+  BOUSSOLE_SOUTIEN_RESPONSABLE_TRAITEMENT: ${BOUSSOLE_SOUTIEN_RESPONSABLE_TRAITEMENT:-}
+  BOUSSOLE_SOUTIEN_CONTACT_DONNEES: ${BOUSSOLE_SOUTIEN_CONTACT_DONNEES:-}
+  BOUSSOLE_SOUTIEN_OFFRES_OUVERTES: ${BOUSSOLE_SOUTIEN_OFFRES_OUVERTES:-[]}
+  BOUSSOLE_SOUTIEN_NIVEAU_PRIMAIRE: ${BOUSSOLE_SOUTIEN_NIVEAU_PRIMAIRE:-false}
+  BOUSSOLE_SOUTIEN_FORMULES: ${BOUSSOLE_SOUTIEN_FORMULES:-[]}
+  BOUSSOLE_SOUTIEN_PAIEMENTS_REELS_AUTORISES: ${BOUSSOLE_SOUTIEN_PAIEMENTS_REELS_AUTORISES:-false}
+  BOUSSOLE_SOUTIEN_PREREQUIS_COMMERCIAUX_VALIDES: ${BOUSSOLE_SOUTIEN_PREREQUIS_COMMERCIAUX_VALIDES:-false}
+
+services:
+  # La préparation vérifie la configuration de production avec les mêmes réglages que l'API.
+  preparation:
+    environment: *soutien-env
+  api:
+    environment: *soutien-env
+    volumes:
+      - candidatures:/data/candidatures
+  purge:
+    environment: *soutien-env
+    volumes:
+      - candidatures:/data/candidatures
+
+volumes:
+  candidatures:

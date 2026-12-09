@@ -47,7 +47,8 @@ WORKDIR /app/api
 RUN python -m app.contenu verifier --dossier ../contenu
 
 # Dossier des PDF : créé ici au nom de pkp, pour que le volume nommé hérite de ce propriétaire.
-RUN mkdir -p /data/fichiers && chown pkp:pkp /data/fichiers
+# Issue #345 : /data/candidatures (CV, #171) existe dans l'image avec ses droits : un volume neuf monté dessus en hérite.
+RUN mkdir -p /data/fichiers /data/candidatures && chown pkp:pkp /data/fichiers /data/candidatures
 
 USER pkp
 EXPOSE 8000
