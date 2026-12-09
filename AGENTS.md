@@ -96,6 +96,7 @@ Ne pas tout lire avant d'agir : seulement les fichiers, sections et décisions u
 | Sujet | Skill (`.claude/skills/<nom>/SKILL.md`) ou document |
 |---|---|
 | Branches, PR, synchronisation, conflits, plusieurs agents en parallèle | `integration-git` |
+| Projets Développement et Soutien scolaire, zones partagées, demande au tronc commun | `docs/COORDINATION.md` |
 | Commandes CI, bancs simulés, tests ciblés, journaux | `controles-ci` |
 | Économie de tokens, choix du modèle, sous-agents | `economie-contexte` |
 | Recette navigateur, accessibilité | `recette-accessibilite` |
