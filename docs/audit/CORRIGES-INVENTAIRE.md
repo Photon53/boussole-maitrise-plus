@@ -13,7 +13,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | 6e | tronc-commun | 0 | 125 | 20 | 145 | 14 % |
 | 5e | tronc-commun | 0 | 121 | 30 | 151 | 20 % |
 | 4e | tronc-commun | 0 | 108 | 28 | 136 | 21 % |
-| 3e | tronc-commun | 0 | 86 | 26 | 112 | 23 % |
+| 3e | tronc-commun | 0 | 105 | 30 | 135 | 22 % |
 | 2nde | tronc-commun | 73 | 200 | 22 | 295 | 7 % |
 | 2nde | professionnel | 4 | 15 | 0 | 19 | 0 % |
 | 2nde | excellence | 21 | 39 | 0 | 60 | 0 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1285 | 163 | 2003 | 8 % |
+| **Total** | | 555 | 1304 | 167 | 2026 | 8 % |
 
 ## Par chapitre
 
@@ -177,7 +177,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 3e · tronc-commun · Calcul littéral, identités et équations
 
-3E-LITTERAL : 0 résultat seul, 10 à compléter, 1 complet(s).
+3E-LITTERAL : 0 résultat seul, 29 à compléter, 5 complet(s).
 
 ### 3e · tronc-commun · Fonctions, fonctions linéaires et affines
 

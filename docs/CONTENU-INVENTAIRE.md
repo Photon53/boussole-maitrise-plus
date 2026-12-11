@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2003**
-- Validation pédagogique : 0 validée(s), 2003 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2026**
+- Validation pédagogique : 0 validée(s), 2026 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -118,8 +118,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 1. Arithmétique et calcul numérique | `3E-ARITHMETIQUE` Décomposer, simplifier et résoudre des problèmes de divisibilité | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 1. Arithmétique et calcul numérique | `3E-CALCUL-NUMERIQUE` Résoudre des problèmes avec fractions, racines et puissances | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 2. Calcul littéral, identités et équations | `3E-DEVELOPPER` Développer, factoriser et utiliser l’identité $a^2 - b^2$ | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
-| 2. Calcul littéral, identités et équations | `3E-EQUATIONS` Résoudre des équations du premier degré, produits et $x^2 = a$ | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 2. Calcul littéral, identités et équations | `3E-DEVELOPPER` Développer, factoriser et utiliser l’identité $a^2 - b^2$ | ✓ | 3 | 4 | 5 | 3 | 3 | 18 | 18 |
+| 2. Calcul littéral, identités et équations | `3E-EQUATIONS` Résoudre des équations du premier degré, produits et $x^2 = a$ | ✓ | 2 | 4 | 5 | 3 | 2 | 16 | 16 |
 | 3. Fonctions, fonctions linéaires et affines | `3E-NOTION-FONCTION` Utiliser le vocabulaire des fonctions, déterminer images et antécédents | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 3. Fonctions, fonctions linéaires et affines | `3E-FONCTIONS-AFFINES` Représenter et interpréter fonctions linéaires et affines | ✓ | 1 | 1 | 1 | 2 | 1 | 6 | 6 |
 | 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-THALES-SEMBLABLES` Utiliser Thalès (configuration papillon) et les triangles semblables | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
@@ -558,6 +558,6 @@ Aucun.
 |---|---|---|:-:|
 | PKP Math | — | originale | 1960 |
 | math.ma | non clarifiée | inspiree | 33 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 5 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 28 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |

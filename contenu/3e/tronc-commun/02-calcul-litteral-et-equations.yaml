@@ -144,6 +144,245 @@ competences:
           erreurs_frequentes:
           - Écrire $100^2 - 1 = 9\,999$ sans justifier l'identité, ou oublier le carré sur $1$.
           resultat: '9999'
+      - code: 3E-DEVELOPPER-07
+        difficulte: 1
+        type: expression
+        forme: developpee
+        enonce: Développer $5(2x - 3)$.
+        solution: 10x-15
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Simple distributivité : $k(a - b) = ka - kb$.'
+          etapes:
+          - $5 \times 2x - 5 \times 3 = 10x - 15$.
+          - 'Vérification : pour $x = 1$, $5 \times (-1) = -5$ et $10 - 15 = -5$.'
+          resultat: 10x-15
+      - code: 3E-DEVELOPPER-08
+        difficulte: 2
+        type: expression
+        forme: reduite
+        enonce: Développer et réduire $-3(4 - x) + 2x$.
+        solution: 5x-12
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Distribuer $-3$ sur chaque terme, puis regrouper les termes en $x$.
+          etapes:
+          - '$-3 \times 4 - 3 \times (-x) = -12 + 3x$.'
+          - '$-12 + 3x + 2x = 5x - 12$.'
+          - 'Vérification : pour $x = 2$, $-3 \times 2 + 4 = -2$ et $10 - 12 = -2$.'
+          erreurs_frequentes:
+          - 'Écrire $-3(4 - x) = -12 - 3x$ : $-3 \times (-x) = +3x$.'
+          resultat: 5x-12
+      - code: 3E-DEVELOPPER-09
+        difficulte: 2
+        type: expression
+        forme: developpee
+        enonce: Développer $(x - 6)(x + 6)$.
+        solution: x^2-36
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Identité $(a + b)(a - b) = a^2 - b^2$, avec $a = x$ et $b = 6$.'
+          etapes:
+          - '$(x - 6)(x + 6) = x^2 - 6^2 = x^2 - 36$.'
+          - 'Vérification : pour $x = 1$, $(-5) \times 7 = -35$ et $1 - 36 = -35$.'
+          resultat: x^2-36
+      - code: 3E-DEVELOPPER-10
+        difficulte: 3
+        type: expression
+        forme: developpee
+        enonce: Développer et réduire $(x + 4)^2$.
+        solution: x^2+8x+16
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire le carré comme un produit : $(x + 4)^2 = (x + 4)(x + 4)$, puis double distributivité.'
+          etapes:
+          - '$(x + 4)(x + 4) = x^2 + 4x + 4x + 16$.'
+          - 'On réduit : $x^2 + 8x + 16$.'
+          - 'Vérification : pour $x = 1$, $5^2 = 25$ et $1 + 8 + 16 = 25$.'
+          erreurs_frequentes:
+          - 'Écrire $(x + 4)^2 = x^2 + 16$ : il manque le double produit $8x$.'
+          resultat: x^2+8x+16
+      - code: 3E-DEVELOPPER-11
+        difficulte: 3
+        type: expression
+        forme: factorisee
+        enonce: Factoriser $6x^2 + 9x$.
+        solution: 3x(2x+3)
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Chercher le plus grand facteur commun aux deux termes.
+          etapes:
+          - '$6x^2 = 3x \times 2x$ et $9x = 3x \times 3$ : le facteur commun est $3x$.'
+          - '$6x^2 + 9x = 3x(2x + 3)$.'
+          - 'Vérification : $3x(2x + 3) = 6x^2 + 9x$.'
+          erreurs_frequentes:
+          - 'Mettre seulement $3$ ou seulement $x$ en facteur : l''expression n''est pas factorisée au maximum.'
+          resultat: 3x(2x+3)
+      - code: 3E-DEVELOPPER-12
+        difficulte: 4
+        type: expression
+        forme: factorisee
+        enonce: Factoriser $(x + 1)(2x - 3) - (x + 1)(x + 4)$.
+        solution: (x+1)(x-7)
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Repérer le facteur commun $(x + 1)$, puis réduire le second facteur en faisant attention au signe moins.'
+          etapes:
+          - '$(x + 1)\big[(2x - 3) - (x + 4)\big]$.'
+          - 'On enlève les parenthèses précédées de $-$ : $2x - 3 - x - 4 = x - 7$.'
+          - 'Donc $(x + 1)(x - 7)$.'
+          - 'Vérification : pour $x = 0$, $1 \times (-3) - 1 \times 4 = -7$ et $1 \times (-7) = -7$.'
+          erreurs_frequentes:
+          - 'Écrire $(2x - 3) - (x + 4) = x + 1$ en oubliant de changer le signe de $4$.'
+          resultat: (x+1)(x-7)
+      - code: 3E-DEVELOPPER-13
+        difficulte: 4
+        type: qcm
+        enonce: 'Programme de calcul : choisir un nombre $x$, lui ajouter $3$, élever le résultat au carré, puis soustraire le carré du nombre de départ. Quelle expression donne le résultat ? A) $6x + 9$  B) $9$  C) $2x + 3$  D) $x^2 + 9$'
+        solution: A
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Traduire chaque étape du programme, puis développer.
+          etapes:
+          - 'Le programme donne $(x + 3)^2 - x^2$.'
+          - '$(x + 3)^2 = x^2 + 6x + 9$, donc $(x + 3)^2 - x^2 = 6x + 9$.'
+          - 'Vérification avec $x = 1$ : $4^2 - 1 = 15$ et $6 + 9 = 15$.'
+          erreurs_frequentes:
+          - 'Choisir $9$ en croyant que $(x + 3)^2 = x^2 + 9$.'
+          resultat: A
+      - code: 3E-DEVELOPPER-14
+        difficulte: 5
+        type: numerique
+        enonce: 'Programme de calcul : choisir un nombre, le multiplier par ce nombre augmenté de $2$, puis ajouter $1$. Quel nombre de départ donne $0$ ?'
+        solution: '-1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Écrire le résultat en fonction de $x$, reconnaître une identité, puis résoudre.
+          etapes:
+          - 'Le résultat est $x(x + 2) + 1 = x^2 + 2x + 1$.'
+          - 'On reconnaît $x^2 + 2x + 1 = (x + 1)^2$.'
+          - '$(x + 1)^2 = 0$ seulement si $x + 1 = 0$, soit $x = -1$.'
+          - 'Vérification : $-1 \times (-1 + 2) + 1 = -1 + 1 = 0$.'
+          erreurs_frequentes:
+          - 'Écrire $x \times x + 2$ au lieu de $x(x + 2)$ : les parenthèses sont indispensables.'
+          resultat: '-1'
+      - code: 3E-DEVELOPPER-15
+        difficulte: 5
+        type: qcm
+        enonce: 'Quelle est une factorisation de $(2x + 1)^2 - 9$ ? A) $(2x - 2)(2x + 4)$  B) $(2x - 8)^2$  C) $4x^2 - 8$  D) $(2x + 10)(2x - 8)$'
+        solution: A
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Reconnaître $a^2 - b^2 = (a - b)(a + b)$ avec $a = 2x + 1$ et $b = 3$.'
+          etapes:
+          - '$(2x + 1)^2 - 3^2 = (2x + 1 - 3)(2x + 1 + 3)$.'
+          - 'On réduit chaque facteur : $(2x - 2)(2x + 4)$.'
+          - 'Vérification avec $x = 0$ : $1 - 9 = -8$ et $(-2) \times 4 = -8$.'
+          erreurs_frequentes:
+          - 'Répondre $4x^2 - 8$, qui oublie le double produit et n''est pas une factorisation.'
+          resultat: A
+      - code: 3E-DEVELOPPER-V1
+        difficulte: 1
+        type: expression
+        forme: developpee
+        gabarit:
+          parametres: {a: {entre: [2, 9]}, b: {entre: [-9, 9], sauf: [0]}}
+        enonce: 'Développer $[[a]](x [[b:+]])$.'
+        solution: '[[a]]x [[a*b:+]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Simple distributivité : on multiplie chaque terme de la parenthèse par $[[a]]$.'
+          etapes:
+          - '$[[a]] \times x [[b:+]] \times [[a]] = [[a]]x [[a*b:+]]$.'
+          - 'Vérification : pour $x = 1$, $[[a]] \times ([[1 + b]]) = [[a + a*b]]$.'
+          resultat: '[[a]]x [[a*b:+]]'
+      - code: 3E-DEVELOPPER-V2
+        difficulte: 2
+        type: expression
+        forme: developpee
+        gabarit:
+          parametres: {a: {entre: [-9, 9], sauf: [0]}, b: {entre: [-9, 9], sauf: [0]}}
+          conditions: ["a + b != 0"]
+        enonce: 'Développer et réduire $(x [[a:+]])(x [[b:+]])$.'
+        solution: 'x^2 [[a + b:+]]x [[a*b:+]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Double distributivité : chaque terme du premier facteur multiplie chaque terme du second.'
+          etapes:
+          - '$x \times x [[b:+]]x [[a:+]]x [[a*b:+]]$.'
+          - 'On réduit les termes en $x$ : $x^2 [[a + b:+]]x [[a*b:+]]$.'
+          - 'Vérification : pour $x = 0$, $([[a]]) \times ([[b]]) = [[a*b]]$, qui est bien le terme constant.'
+          erreurs_frequentes:
+          - Oublier un des quatre produits ou se tromper de signe sur le produit des constantes.
+          resultat: 'x^2 [[a + b:+]]x [[a*b:+]]'
+      - code: 3E-DEVELOPPER-V3
+        difficulte: 3
+        type: expression
+        forme: factorisee
+        gabarit:
+          parametres: {k: {entre: [2, 7]}, m: {entre: [1, 9]}}
+          calculs: {k2: "k*k", m2: "m*m"}
+          conditions: ["pgcd(k, m) == 1"]
+        enonce: 'Factoriser $[[k2]]x^2 - [[m2]]$.'
+        solution: '([[k]]x + [[m]])([[k]]x - [[m]])'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Reconnaître $a^2 - b^2 = (a + b)(a - b)$.'
+          etapes:
+          - '$[[k2]]x^2 = ([[k]]x)^2$ et $[[m2]] = [[m]]^2$.'
+          - 'Donc $[[k2]]x^2 - [[m2]] = ([[k]]x + [[m]])([[k]]x - [[m]])$.'
+          - 'Vérification : en développant, $[[k2]]x^2 - [[k*m]]x + [[k*m]]x - [[m2]] = [[k2]]x^2 - [[m2]]$.'
+          erreurs_frequentes:
+          - 'Prendre $[[k2]]x$ au lieu de $[[k]]x$ : c''est $([[k]]x)^2$ qui vaut $[[k2]]x^2$.'
+          resultat: '([[k]]x + [[m]])([[k]]x - [[m]])'
   - code: 3E-EQUATIONS
     libelle: Résoudre des équations du premier degré, produits et $x^2 = a$
     attendus: [3E-2020-LIT-04, 3E-2020-LIT-05]
@@ -256,3 +495,212 @@ competences:
           - $(c + 3)^2 - c^2 = 39$, soit $c^2 + 6c + 9 - c^2 = 39$.
           - $6c = 30$, donc $c = 5$ cm.
           resultat: '5'
+      - code: 3E-EQUATIONS-06
+        difficulte: 1
+        type: numerique
+        enonce: Résoudre $5x + 8 = 23$.
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Isoler $x$.
+          etapes:
+          - '$5x = 23 - 8 = 15$, donc $x = 3$.'
+          - 'Vérification : $5 \times 3 + 8 = 23$.'
+          resultat: '3'
+      - code: 3E-EQUATIONS-07
+        difficulte: 2
+        type: numerique
+        enonce: Résoudre $3(x - 2) = x + 10$.
+        solution: '8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Développer, puis regrouper les termes en $x$ d'un côté.
+          etapes:
+          - '$3x - 6 = x + 10$.'
+          - '$2x = 16$, donc $x = 8$.'
+          - 'Vérification : $3 \times 6 = 18$ et $8 + 10 = 18$.'
+          resultat: '8'
+      - code: 3E-EQUATIONS-08
+        difficulte: 2
+        type: qcm
+        enonce: 'Quelles sont les solutions de $x^2 = 7$ ? A) $\sqrt{7}$ et $-\sqrt{7}$  B) $3{,}5$ et $-3{,}5$  C) $49$  D) aucune'
+        solution: A
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pour $a > 0$, $x^2 = a$ a deux solutions : $\sqrt{a}$ et $-\sqrt{a}$.'
+          etapes:
+          - '$7 > 0$, donc deux solutions : $\sqrt{7}$ et $-\sqrt{7}$.'
+          - 'Vérification : $(\sqrt{7})^2 = 7$ et $(-\sqrt{7})^2 = 7$.'
+          erreurs_frequentes:
+          - 'Diviser $7$ par $2$ : $3{,}5^2 = 12{,}25$, pas $7$.'
+          resultat: A
+      - code: 3E-EQUATIONS-09
+        difficulte: 3
+        type: qcm
+        enonce: 'Combien de solutions l''équation $x^2 + 9 = 0$ a-t-elle ? A) deux, $3$ et $-3$  B) une seule, $-3$  C) aucune  D) une seule, $9$'
+        solution: C
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Se ramener à $x^2 = a$ et regarder le signe de $a$.'
+          etapes:
+          - '$x^2 + 9 = 0$ équivaut à $x^2 = -9$.'
+          - 'Un carré est toujours positif ou nul : il ne peut pas valoir $-9$. Aucune solution.'
+          - 'Vérification : $3^2 + 9 = 18$ et $(-3)^2 + 9 = 18$, jamais $0$.'
+          erreurs_frequentes:
+          - 'Répondre $3$ et $-3$, solutions de $x^2 - 9 = 0$ et non de $x^2 + 9 = 0$.'
+          resultat: C
+      - code: 3E-EQUATIONS-10
+        difficulte: 3
+        type: numerique
+        enonce: 'Résoudre $(x - 4)(3x + 6) = 0$ et donner la solution négative.'
+        solution: '-2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Produit nul : un produit est nul si et seulement si l''un de ses facteurs est nul.'
+          etapes:
+          - '$x - 4 = 0$ ou $3x + 6 = 0$.'
+          - '$x = 4$ ou $x = -2$ ; la solution négative est $-2$.'
+          - 'Vérification : $(-2 - 4)(-6 + 6) = (-6) \times 0 = 0$.'
+          erreurs_frequentes:
+          - 'Résoudre $3x + 6 = 0$ en $x = 2$ : on a $3x = -6$.'
+          resultat: '-2'
+      - code: 3E-EQUATIONS-11
+        difficulte: 4
+        type: numerique
+        enonce: 'Résoudre $x^2 = 6x$ et donner la solution non nulle.'
+        solution: '6'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Tout passer d'un côté, factoriser, puis utiliser le produit nul.
+          etapes:
+          - '$x^2 - 6x = 0$, soit $x(x - 6) = 0$.'
+          - '$x = 0$ ou $x = 6$ ; la solution non nulle est $6$.'
+          - 'Vérification : $6^2 = 36$ et $6 \times 6 = 36$.'
+          erreurs_frequentes:
+          - 'Diviser les deux membres par $x$ : on perd la solution $x = 0$.'
+          resultat: '6'
+      - code: 3E-EQUATIONS-12
+        difficulte: 4
+        type: numerique
+        enonce: 'Programme A : multiplier un nombre par $4$, puis soustraire $5$. Programme B : ajouter $7$ au nombre, puis multiplier par $2$. Quel nombre de départ donne le même résultat avec les deux programmes ?'
+        solution: '9,5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Écrire chaque programme en fonction de $x$, puis résoudre l'égalité.
+          etapes:
+          - 'Programme A : $4x - 5$. Programme B : $2(x + 7) = 2x + 14$.'
+          - '$4x - 5 = 2x + 14$, donc $2x = 19$ et $x = 9{,}5$.'
+          - 'Vérification : $4 \times 9{,}5 - 5 = 33$ et $2 \times 16{,}5 = 33$.'
+          erreurs_frequentes:
+          - 'Écrire $2x + 7$ pour le programme B : on ajoute $7$ avant de multiplier.'
+          resultat: '9,5'
+      - code: 3E-EQUATIONS-13
+        difficulte: 5
+        type: numerique
+        enonce: 'Résoudre $(x + 3)^2 = (x - 1)^2 + 40$.'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Développer les deux carrés ; les termes en $x^2$ s'éliminent et il reste une équation du premier degré.
+          etapes:
+          - '$x^2 + 6x + 9 = x^2 - 2x + 1 + 40$.'
+          - 'On soustrait $x^2$ : $6x + 9 = -2x + 41$.'
+          - '$8x = 32$, donc $x = 4$.'
+          - 'Vérification : $7^2 = 49$ et $3^2 + 40 = 49$.'
+          erreurs_frequentes:
+          - 'Écrire $(x - 1)^2 = x^2 + 1$ et oublier le double produit $-2x$.'
+          resultat: '4'
+      - code: 3E-EQUATIONS-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 9]}, x: {entre: [-8, 8], sauf: [0]}, b: {entre: [-9, 9], sauf: [0]}}
+          calculs: {c: "a*x + b"}
+        enonce: 'Résoudre $[[a]]x [[b:+]] = [[c]]$.'
+        solution: '[[x]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Isoler $x$ en deux étapes.
+          etapes:
+          - 'On ajoute $[[-b]]$ aux deux membres : $[[a]]x = [[c - b]]$.'
+          - 'On divise par $[[a]]$ : $x = [[x]]$.'
+          - 'Vérification : $[[a]] \times ([[x]]) [[b:+]] = [[c]]$.'
+          resultat: '[[x]]'
+      - code: 3E-EQUATIONS-V2
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {p: {entre: [1, 9]}, q: {entre: [1, 9]}}
+        enonce: 'Résoudre $(x [[-p:+]])(x [[q:+]]) = 0$ et donner la solution positive.'
+        solution: '[[p]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Produit nul : un produit est nul si et seulement si l''un de ses facteurs est nul.'
+          etapes:
+          - '$x [[-p:+]] = 0$ ou $x [[q:+]] = 0$.'
+          - '$x = [[p]]$ ou $x = [[-q]]$ ; la solution positive est $[[p]]$.'
+          - 'Vérification : $([[p]] [[-p:+]])([[p]] [[q:+]]) = 0 \times [[p + q]] = 0$.'
+          erreurs_frequentes:
+          - 'Garder le signe lu dans la parenthèse : $x [[-p:+]] = 0$ donne $x = [[p]]$, pas $[[-p]]$.'
+          resultat: '[[p]]'
+      - code: 3E-EQUATIONS-V3
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {n: {entre: [2, 12]}}
+          calculs: {n2: "n*n"}
+        enonce: 'Résoudre $x^2 = [[n2]]$ et donner la solution négative.'
+        solution: '[[-n]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pour $a > 0$, $x^2 = a$ a deux solutions : $\sqrt{a}$ et $-\sqrt{a}$.'
+          etapes:
+          - '$\sqrt{[[n2]]} = [[n]]$, donc les solutions sont $[[n]]$ et $[[-n]]$.'
+          - 'La solution négative est $[[-n]]$. Vérification : $([[-n]])^2 = [[n2]]$.'
+          erreurs_frequentes:
+          - 'Oublier la solution négative : $([[-n]])^2 = [[n2]]$ aussi.'
+          resultat: '[[-n]]'
