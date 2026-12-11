@@ -201,7 +201,7 @@ competences:
       - code: 3E-DEVELOPPER-10
         difficulte: 3
         type: expression
-        forme: developpee
+        forme: reduite
         enonce: Développer et réduire $(x + 4)^2$.
         solution: x^2+8x+16
         auteur: Brouillon IA (Claude)
@@ -234,9 +234,9 @@ competences:
           etapes:
           - '$6x^2 = 3x \times 2x$ et $9x = 3x \times 3$ : le facteur commun est $3x$.'
           - '$6x^2 + 9x = 3x(2x + 3)$.'
-          - 'Vérification : $3x(2x + 3) = 6x^2 + 9x$.'
+          - 'Vérification : pour $x = 1$, $6 + 9 = 15$ et $3 \times 1 \times 5 = 15$.'
           erreurs_frequentes:
-          - 'Mettre seulement $3$ ou seulement $x$ en facteur : l''expression n''est pas factorisée au maximum.'
+          - 'Mettre seulement $3$ ou seulement $x$ en facteur : $3(2x^2 + 3x)$ est juste, mais le facteur commun complet est $3x$.'
           resultat: 3x(2x+3)
       - code: 3E-DEVELOPPER-12
         difficulte: 4
@@ -273,7 +273,8 @@ competences:
           methode: Traduire chaque étape du programme, puis développer.
           etapes:
           - 'Le programme donne $(x + 3)^2 - x^2$.'
-          - '$(x + 3)^2 = x^2 + 6x + 9$, donc $(x + 3)^2 - x^2 = 6x + 9$.'
+          - 'Double distributivité : $(x + 3)^2 = (x + 3)(x + 3) = x^2 + 3x + 3x + 9 = x^2 + 6x + 9$.'
+          - 'Donc $(x + 3)^2 - x^2 = 6x + 9$.'
           - 'Vérification avec $x = 1$ : $4^2 - 1 = 15$ et $6 + 9 = 15$.'
           erreurs_frequentes:
           - 'Choisir $9$ en croyant que $(x + 3)^2 = x^2 + 9$.'
@@ -281,23 +282,24 @@ competences:
       - code: 3E-DEVELOPPER-14
         difficulte: 5
         type: numerique
-        enonce: 'Programme de calcul : choisir un nombre, le multiplier par ce nombre augmenté de $2$, puis ajouter $1$. Quel nombre de départ donne $0$ ?'
-        solution: '-1'
+        competences_secondaires: [3E-EQUATIONS]
+        enonce: 'Programme de calcul : choisir un nombre, lui ajouter $2$, multiplier le résultat par le nombre de départ, puis soustraire le carré du nombre de départ. Quel nombre de départ donne $10$ ?'
+        solution: '5'
         auteur: Brouillon IA (Claude)
         source: MathALÉA
         source_url: https://coopmaths.fr/alea/
         licence_source: CC BY-SA 4.0
         adaptation: inspiree
         correction:
-          methode: Écrire le résultat en fonction de $x$, reconnaître une identité, puis résoudre.
+          methode: Écrire le résultat en fonction de $x$, le développer et le réduire, puis résoudre l'équation obtenue.
           etapes:
-          - 'Le résultat est $x(x + 2) + 1 = x^2 + 2x + 1$.'
-          - 'On reconnaît $x^2 + 2x + 1 = (x + 1)^2$.'
-          - '$(x + 1)^2 = 0$ seulement si $x + 1 = 0$, soit $x = -1$.'
-          - 'Vérification : $-1 \times (-1 + 2) + 1 = -1 + 1 = 0$.'
+          - 'Le résultat est $(x + 2) \times x - x^2$.'
+          - 'On développe : $x^2 + 2x - x^2 = 2x$.'
+          - '$2x = 10$, donc $x = 5$.'
+          - 'Vérification : $(5 + 2) \times 5 - 25 = 35 - 25 = 10$.'
           erreurs_frequentes:
-          - 'Écrire $x \times x + 2$ au lieu de $x(x + 2)$ : les parenthèses sont indispensables.'
-          resultat: '-1'
+          - 'Écrire $x + 2 \times x$ au lieu de $(x + 2) \times x$ : les parenthèses sont indispensables.'
+          resultat: '5'
       - code: 3E-DEVELOPPER-15
         difficulte: 5
         type: qcm
@@ -334,15 +336,15 @@ competences:
           methode: 'Simple distributivité : on multiplie chaque terme de la parenthèse par $[[a]]$.'
           etapes:
           - '$[[a]] \times x [[b:+]] \times [[a]] = [[a]]x [[a*b:+]]$.'
-          - 'Vérification : pour $x = 1$, $[[a]] \times ([[1 + b]]) = [[a + a*b]]$.'
+          - 'Vérification : pour $x = 1$, $[[a]] \times ([[1 + b]]) = [[a + a*b]]$ et $[[a]] [[a*b:+]] = [[a + a*b]]$.'
           resultat: '[[a]]x [[a*b:+]]'
       - code: 3E-DEVELOPPER-V2
         difficulte: 2
         type: expression
-        forme: developpee
+        forme: reduite
         gabarit:
-          parametres: {a: {entre: [-9, 9], sauf: [0]}, b: {entre: [-9, 9], sauf: [0]}}
-          conditions: ["a + b != 0"]
+          parametres: {a: {entre: [-9, 9], sauf: [-1, 0, 1]}, b: {entre: [-9, 9], sauf: [-1, 0, 1]}}
+          conditions: ["a + b != 0", "abs(a + b) != 1"]
         enonce: 'Développer et réduire $(x [[a:+]])(x [[b:+]])$.'
         solution: 'x^2 [[a + b:+]]x [[a*b:+]]'
         auteur: Brouillon IA (Claude)
@@ -355,7 +357,7 @@ competences:
           etapes:
           - '$x \times x [[b:+]]x [[a:+]]x [[a*b:+]]$.'
           - 'On réduit les termes en $x$ : $x^2 [[a + b:+]]x [[a*b:+]]$.'
-          - 'Vérification : pour $x = 0$, $([[a]]) \times ([[b]]) = [[a*b]]$, qui est bien le terme constant.'
+          - 'Vérification : pour $x = 1$, $([[1 + a]]) \times ([[1 + b]]) = [[(1 + a)*(1 + b)]]$ et $1 [[a + b:+]] [[a*b:+]] = [[(1 + a)*(1 + b)]]$.'
           erreurs_frequentes:
           - Oublier un des quatre produits ou se tromper de signe sur le produit des constantes.
           resultat: 'x^2 [[a + b:+]]x [[a*b:+]]'
@@ -549,7 +551,7 @@ competences:
       - code: 3E-EQUATIONS-09
         difficulte: 3
         type: qcm
-        enonce: 'Combien de solutions l''équation $x^2 + 9 = 0$ a-t-elle ? A) deux, $3$ et $-3$  B) une seule, $-3$  C) aucune  D) une seule, $9$'
+        enonce: 'Combien de solutions l''équation $x^2 + 9 = 0$ a-t-elle ? A) deux, $3$ et $-3$  B) une seule, $-3$  C) aucune  D) une seule, $0$'
         solution: C
         auteur: Brouillon IA (Claude)
         source: MathALÉA
@@ -561,7 +563,7 @@ competences:
           etapes:
           - '$x^2 + 9 = 0$ équivaut à $x^2 = -9$.'
           - 'Un carré est toujours positif ou nul : il ne peut pas valoir $-9$. Aucune solution.'
-          - 'Vérification : $3^2 + 9 = 18$ et $(-3)^2 + 9 = 18$, jamais $0$.'
+          - 'Pour tout nombre $x$, $x^2 + 9 \geqslant 9$ : l''expression ne peut jamais valoir $0$.'
           erreurs_frequentes:
           - 'Répondre $3$ et $-3$, solutions de $x^2 - 9 = 0$ et non de $x^2 + 9 = 0$.'
           resultat: C
@@ -633,7 +635,7 @@ competences:
         licence_source: CC BY-SA 4.0
         adaptation: inspiree
         correction:
-          methode: Développer les deux carrés ; les termes en $x^2$ s'éliminent et il reste une équation du premier degré.
+          methode: Développer les deux carrés par double distributivité ; les termes en $x^2$ s'éliminent et il reste une équation du premier degré.
           etapes:
           - '$x^2 + 6x + 9 = x^2 - 2x + 1 + 40$.'
           - 'On soustrait $x^2$ : $6x + 9 = -2x + 41$.'
@@ -643,7 +645,7 @@ competences:
           - 'Écrire $(x - 1)^2 = x^2 + 1$ et oublier le double produit $-2x$.'
           resultat: '4'
       - code: 3E-EQUATIONS-V1
-        difficulte: 2
+        difficulte: 1
         type: numerique
         gabarit:
           parametres: {a: {entre: [2, 9]}, x: {entre: [-8, 8], sauf: [0]}, b: {entre: [-9, 9], sauf: [0]}}
@@ -663,7 +665,7 @@ competences:
           - 'Vérification : $[[a]] \times ([[x]]) [[b:+]] = [[c]]$.'
           resultat: '[[x]]'
       - code: 3E-EQUATIONS-V2
-        difficulte: 3
+        difficulte: 2
         type: numerique
         gabarit:
           parametres: {p: {entre: [1, 9]}, q: {entre: [1, 9]}}
@@ -684,7 +686,7 @@ competences:
           - 'Garder le signe lu dans la parenthèse : $x [[-p:+]] = 0$ donne $x = [[p]]$, pas $[[-p]]$.'
           resultat: '[[p]]'
       - code: 3E-EQUATIONS-V3
-        difficulte: 3
+        difficulte: 2
         type: numerique
         gabarit:
           parametres: {n: {entre: [2, 12]}}
