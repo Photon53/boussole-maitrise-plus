@@ -145,6 +145,232 @@ competences:
           - 'En divisant par $2$ : $-2 < x < 1$.'
           resultat: A
 
+      - code: 2NDE-INT-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Quelle inégalité traduit $x \in \,]3 ; +\infty[$ ? A) $x > 3$  B) $x \ge 3$  C) $x < 3$  D) $x \le 3$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un crochet tourné vers l''extérieur exclut la borne.'
+          etapes:
+          - 'Le crochet $]$ devant $3$ exclut $3$ : $x > 3$.'
+          - 'Vérification : $3{,}1$ est dans l''intervalle et vérifie $x > 3$ ; $3$ n''y est pas.'
+          erreurs_frequentes:
+          - 'Choisir $x \ge 3$ : le crochet ouvert signifie que $3$ est exclu.'
+          resultat: 'A'
+      - code: 2NDE-INT-07
+        difficulte: 1
+        type: qcm
+        enonce: 'Le nombre $-2$ appartient-il à l''intervalle $]-2 ; 5]$ ? A) oui, car $-2 \le 5$  B) non, car la borne $-2$ est exclue  C) oui, car $-2$ est une borne'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Lire le sens du crochet à chaque borne.'
+          etapes:
+          - 'Le crochet $]$ devant $-2$ est ouvert : $-2$ est exclu.'
+          - 'Vérification : $]-2 ; 5]$ est l''ensemble des $x$ tels que $-2 < x \le 5$, et $-2 < -2$ est faux.'
+          resultat: 'B'
+      - code: 2NDE-INT-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Combien de nombres entiers appartiennent à l''intervalle $]-1 ; 8[$ ?'
+        solution: '8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Lister les entiers en tenant compte des bornes incluses ou exclues.'
+          etapes:
+          - '$-1$ et $8$ sont tous deux exclus : les entiers sont $0, 1, \dots, 7$.'
+          - 'De $0$ à $7$ : $7 - 0 + 1 = 8$ entiers.'
+          erreurs_frequentes:
+          - 'Compter $-1$ ou $8$ : les deux crochets sont tournés vers l''extérieur, les deux bornes sont exclues.'
+          resultat: '8'
+      - code: 2NDE-INT-09
+        difficulte: 2
+        type: qcm
+        enonce: 'Que vaut $[-3 ; 2] \cup [0 ; 7]$ ? A) $[-3 ; 7]$  B) $[0 ; 2]$  C) $[-3 ; 0]$  D) $[2 ; 7]$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La réunion contient les nombres d''au moins un des deux intervalles.'
+          etapes:
+          - 'Les deux intervalles se chevauchent sur $[0 ; 2]$, donc leur réunion va de $-3$ à $7$ sans trou.'
+          - 'Vérification : $-3$ est dans le premier, $7$ dans le second, et tout nombre entre les deux est dans l''un ou l''autre.'
+          erreurs_frequentes:
+          - 'Confondre réunion et intersection : $[0 ; 2]$ est l''intersection.'
+          resultat: 'A'
+      - code: 2NDE-INT-10
+        difficulte: 2
+        type: qcm
+        enonce: 'Que vaut $]-\infty ; 4[ \,\cap\, [1 ; +\infty[$ ? A) $[1 ; 4[$  B) $]1 ; 4]$  C) $\mathbb{R}$  D) l''ensemble vide'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'L''intersection contient les nombres qui sont dans les deux intervalles à la fois.'
+          etapes:
+          - 'Être dans le premier : $x < 4$. Être dans le second : $x \ge 1$.'
+          - 'Les deux à la fois : $1 \le x < 4$, soit $[1 ; 4[$.'
+          - 'Vérification : $1$ convient ($1 < 4$ et $1 \ge 1$), $4$ ne convient pas ($4 < 4$ est faux).'
+          erreurs_frequentes:
+          - 'Inverser les crochets : chaque borne garde le crochet de l''intervalle dont elle vient.'
+          resultat: 'A'
+      - code: 2NDE-INT-11
+        difficulte: 3
+        type: numerique
+        enonce: 'Résoudre $|x + 2| = 5$ et donner la solution négative.'
+        solution: '-7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$|A| = 5$ équivaut à $A = 5$ ou $A = -5$ (distance de $x$ à $-2$ égale à $5$).'
+          etapes:
+          - '$x + 2 = 5$ donne $x = 3$ ; $x + 2 = -5$ donne $x = -7$.'
+          - 'La solution négative est $-7$.'
+          - 'Vérification : $|-7 + 2| = |-5| = 5$.'
+          erreurs_frequentes:
+          - 'Ne garder que $x + 2 = 5$ et oublier le cas $x + 2 = -5$.'
+          resultat: '-7'
+      - code: 2NDE-INT-12
+        difficulte: 4
+        type: qcm
+        enonce: 'Quel est l''ensemble des réels $x$ tels que $|x + 1| > 3$ ? A) $]-4 ; 2[$  B) $]-\infty ; -4[ \,\cup\, ]2 ; +\infty[$  C) $]-\infty ; -2[ \,\cup\, ]4 ; +\infty[$  D) $]2 ; +\infty[$'
+        solution: B
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$|x + 1| = |x - (-1)|$ est la distance de $x$ à $-1$ : on cherche les nombres à une distance de $-1$ strictement supérieure à $3$.'
+          etapes:
+          - 'Les nombres à distance exactement $3$ de $-1$ sont $-1 - 3 = -4$ et $-1 + 3 = 2$.'
+          - 'Plus loin que $3$ : $x < -4$ ou $x > 2$, soit $]-\infty ; -4[ \,\cup\, ]2 ; +\infty[$.'
+          - 'Vérification : $|-5 + 1| = 4 > 3$ et $|3 + 1| = 4 > 3$, mais $|0 + 1| = 1$.'
+          erreurs_frequentes:
+          - 'Répondre $]-4 ; 2[$, qui est l''ensemble de $|x + 1| < 3$, ou oublier la partie à gauche de $-4$.'
+          resultat: B
+      - code: 2NDE-INT-13
+        difficulte: 3
+        type: qcm
+        enonce: 'Que vaut $[-2 ; 5] \cap \,]5 ; 9]$ ? A) le singleton $\{5\}$  B) l''ensemble vide  C) $[-2 ; 9]$  D) $[5 ; 9]$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Vérifier si un nombre peut être dans les deux intervalles.'
+          etapes:
+          - 'Premier intervalle : $x \le 5$. Second : $x > 5$.'
+          - 'Aucun nombre ne vérifie à la fois $x \le 5$ et $x > 5$ : l''intersection est vide.'
+          - 'Vérification : $5$ est dans le premier mais pas dans le second, car le crochet $]$ l''exclut.'
+          erreurs_frequentes:
+          - 'Répondre $\{5\}$ en oubliant que $5$ est exclu du second intervalle.'
+          resultat: 'B'
+      - code: 2NDE-INT-14
+        difficulte: 5
+        type: numerique
+        enonce: 'On sait que $x \in [2 ; 5]$ et $y \in [-3 ; 1]$. L''ensemble des valeurs possibles de $x - y$ est un intervalle $[a ; b]$. Donner $b$.'
+        solution: '8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Encadrer $-y$, puis additionner les encadrements.'
+          etapes:
+          - '$-3 \le y \le 1$ donne $-1 \le -y \le 3$ (multiplier par $-1$ change le sens).'
+          - 'On additionne avec $2 \le x \le 5$ : $1 \le x - y \le 8$.'
+          - 'Donc $b = 8$, atteint pour $x = 5$ et $y = -3$.'
+          - 'Vérification : $5 - (-3) = 8$.'
+          erreurs_frequentes:
+          - 'Soustraire les encadrements borne à borne : $5 - 1 = 4$ n''est pas le maximum de $x - y$.'
+          resultat: '8'
+      - code: 2NDE-INT-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [-9, -1]}, b: {entre: [1, 9]}}
+        enonce: 'Combien de nombres entiers appartiennent à l''intervalle $[ [[a]] ; [[b]] [$ ?'
+        solution: '[[b - a]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Lister les entiers en tenant compte des bornes : la borne de gauche est incluse, celle de droite exclue.'
+          etapes:
+          - 'Les entiers vont de $[[a]]$ à $[[b - 1]]$.'
+          - 'Il y en a $[[b - 1]] [[-a:+]] + 1 = [[b - a]]$.'
+          erreurs_frequentes:
+          - 'Compter $[[b]]$, qui est exclu.'
+          resultat: '[[b - a]]'
+      - code: 2NDE-INT-V2
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {c: {entre: [-6, 6], sauf: [0]}, r: {entre: [1, 8]}}
+        enonce: 'L''ensemble des réels $x$ tels que $|x [[-c:+]]| \le [[r]]$ est un intervalle $[a ; b]$. Donner $a$.'
+        solution: '[[c - r]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$|x - c| \le r$ équivaut à $c - r \le x \le c + r$.'
+          etapes:
+          - 'Ici $c = [[c]]$ et $r = [[r]]$ : $[[c]] - [[r]] \le x \le [[c]] + [[r]]$.'
+          - 'Donc $a = [[c - r]]$ (et $b = [[c + r]]$).'
+          - 'Vérification : $|[[c - r]] [[-c:+]]| = |[[-r]]| = [[r]]$.'
+          erreurs_frequentes:
+          - 'Lire $|x [[-c:+]]|$ comme la distance de $x$ à $[[-c]]$ : c''est la distance à $[[c]]$.'
+          resultat: '[[c - r]]'
+      - code: 2NDE-INT-V3
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [-15, 15]}, b: {entre: [-15, 15]}}
+          conditions: ["a != b"]
+        enonce: 'Calculer la distance entre $[[a]]$ et $[[b]]$ sur la droite graduée, c''est-à-dire $|[[a]] [[-b:+]]|$.'
+        solution: '[[abs(a - b)]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La distance entre deux nombres est la valeur absolue de leur différence.'
+          etapes:
+          - '$[[a]] [[-b:+]] = [[a - b]]$.'
+          - '$|[[a - b]]| = [[abs(a - b)]]$.'
+          resultat: '[[abs(a - b)]]'
   - code: 2NDE-INEQ1
     libelle: Résoudre une inéquation du premier degré
     attendus: [2NDE-2026-ALG-03, 2NDE-2026-ALG-05, 2NDE-2026-ALG-13]
@@ -278,3 +504,232 @@ competences:
           - 'Tarif A : $20 + 0{,}5d$ ; tarif B : $0{,}9d$.'
           - 'A moins cher : $20 + 0{,}5d < 0{,}9d$, soit $20 < 0{,}4d$, donc $d > 50$.'
           resultat: 50
+      - code: 2NDE-INEQ1-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Les solutions de $x - 5 \le 2$ sont les réels $x \le a$. Donner $a$.'
+        solution: '7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Ajouter le même nombre aux deux membres ne change pas le sens.'
+          etapes:
+          - '$x \le 2 + 5$, soit $x \le 7$.'
+          - 'Vérification : $7 - 5 = 2 \le 2$.'
+          resultat: '7'
+      - code: 2NDE-INEQ1-07
+        difficulte: 1
+        type: qcm
+        enonce: 'Le nombre $3$ est-il solution de $2x - 1 > 5$ ? A) oui  B) non'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par $3$ et tester l''inégalité.'
+          etapes:
+          - '$2 \times 3 - 1 = 5$.'
+          - '$5 > 5$ est faux (l''inégalité est stricte) : $3$ n''est pas solution.'
+          erreurs_frequentes:
+          - 'Confondre $>$ et $\ge$ : avec $\ge$, $3$ serait solution.'
+          resultat: 'B'
+      - code: 2NDE-INEQ1-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Les solutions de $4x + 3 < 15$ sont les réels $x < a$. Donner $a$.'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Isoler $x$ ; diviser par un nombre positif garde le sens.'
+          etapes:
+          - '$4x < 12$.'
+          - '$x < 3$.'
+          - 'Vérification : pour $x = 3$, $4 \times 3 + 3 = 15$, valeur frontière exclue.'
+          resultat: '3'
+      - code: 2NDE-INEQ1-09
+        difficulte: 2
+        type: qcm
+        enonce: 'Résoudre $-5x > 20$. A) $x > -4$  B) $x < -4$  C) $x < 4$  D) $x > 4$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Diviser par un nombre négatif change le sens de l''inégalité.'
+          etapes:
+          - 'On divise par $-5$ : $x < \dfrac{20}{-5}$, soit $x < -4$.'
+          - 'Vérification : $x = -5$ donne $-5 \times (-5) = 25 > 20$.'
+          erreurs_frequentes:
+          - 'Oublier de changer le sens : $x > -4$.'
+          resultat: 'B'
+      - code: 2NDE-INEQ1-10
+        difficulte: 3
+        type: qcm
+        enonce: 'Quel est l''ensemble des solutions de $2(x - 3) \ge 5x + 3$ ? A) $]-\infty ; -3]$  B) $[-3 ; +\infty[$  C) $]-\infty ; 3]$  D) $[3 ; +\infty[$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Développer, regrouper les $x$, puis diviser en surveillant le signe.'
+          etapes:
+          - '$2x - 6 \ge 5x + 3$.'
+          - '$-3x \ge 9$, puis on divise par $-3$ (sens changé) : $x \le -3$.'
+          - 'Vérification : $x = -3$ donne $2 \times (-6) = -12$ et $5 \times (-3) + 3 = -12$, égalité, donc $-3$ est inclus.'
+          erreurs_frequentes:
+          - 'Ne pas changer le sens en divisant par $-3$ et répondre $[-3 ; +\infty[$.'
+          resultat: 'A'
+      - code: 2NDE-INEQ1-11
+        difficulte: 3
+        type: numerique
+        enonce: 'Quel est le plus petit nombre entier $x$ tel que $7 - 2x < 3x - 9$ ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre l''inéquation, puis chercher le plus petit entier qui convient.'
+          etapes:
+          - '$16 < 5x$, soit $x > 3{,}2$.'
+          - 'Le plus petit entier strictement supérieur à $3{,}2$ est $4$.'
+          - 'Vérification : pour $x = 4$, $7 - 8 = -1 < 12 - 9 = 3$ ; pour $x = 3$, $1 < 0$ est faux.'
+          erreurs_frequentes:
+          - 'Répondre $3$ en arrondissant $3{,}2$ au lieu de prendre l''entier suivant.'
+          resultat: '4'
+      - code: 2NDE-INEQ1-12
+        difficulte: 4
+        type: numerique
+        enonce: 'Un abonnement coûte $12$ € par mois, plus $1{,}50$ € par séance. Sans abonnement, une séance coûte $4$ €. À partir de combien de séances par mois l''abonnement est-il strictement plus avantageux ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Modéliser les deux coûts en fonction du nombre de séances $n$, puis résoudre l''inéquation.'
+          etapes:
+          - 'Avec abonnement : $12 + 1{,}5n$. Sans : $4n$.'
+          - '$12 + 1{,}5n < 4n$ donne $12 < 2{,}5n$, soit $n > 4{,}8$.'
+          - '$n$ est entier : il faut au moins $5$ séances.'
+          - 'Vérification : pour $5$ séances, $19{,}50$ € contre $20$ € ; pour $4$, $18$ € contre $16$ €.'
+          erreurs_frequentes:
+          - 'Répondre $4{,}8$ : un nombre de séances est entier.'
+          resultat: '5'
+      - code: 2NDE-INEQ1-13
+        difficulte: 4
+        type: numerique
+        enonce: 'Combien de nombres entiers vérifient à la fois $2x + 1 > -5$ et $x - 4 \le 0$ ?'
+        solution: '7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre chaque inéquation, puis prendre l''intersection.'
+          etapes:
+          - '$2x + 1 > -5$ donne $x > -3$ ; $x - 4 \le 0$ donne $x \le 4$.'
+          - 'Il faut $-3 < x \le 4$ : les entiers $-2, -1, 0, 1, 2, 3, 4$.'
+          - 'Il y en a $7$. Vérification : $-3$ ne convient pas car $2 \times (-3) + 1 = -5$ n''est pas $> -5$.'
+          erreurs_frequentes:
+          - 'Compter $-3$, exclu par l''inégalité stricte.'
+          resultat: '7'
+      - code: 2NDE-INEQ1-14
+        difficulte: 5
+        type: numerique
+        competences_secondaires: [2NDE-DEV]
+        enonce: 'Un rectangle a pour largeur $x$ et pour longueur $x + 6$ (en cm). Son aire est strictement plus grande que celle d''un carré de côté $x + 2$. Les solutions sont les réels $x > a$. Donner $a$.'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire les deux aires, développer, puis résoudre l''inéquation du premier degré obtenue.'
+          etapes:
+          - '$x(x + 6) > (x + 2)^2$.'
+          - '$x^2 + 6x > x^2 + 4x + 4$ : les $x^2$ s''éliminent.'
+          - '$2x > 4$, donc $x > 2$.'
+          - 'Vérification : pour $x = 3$, $3 \times 9 = 27 > 5^2 = 25$ ; pour $x = 2$, $16 = 16$, pas strictement plus grand.'
+          erreurs_frequentes:
+          - 'Écrire $(x + 2)^2 = x^2 + 4$ en oubliant le double produit $4x$.'
+          resultat: '2'
+      - code: 2NDE-INEQ1-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {b: {entre: [-9, 9], sauf: [0]}, c: {entre: [-9, 9]}}
+        enonce: 'Les solutions de $[[b]] - x > [[c]]$ sont les réels $x < s$. Donner $s$.'
+        solution: '[[b - c]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Isoler $-x$, puis multiplier par $-1$, ce qui change le sens de l''inégalité.'
+          etapes:
+          - 'On ajoute $[[-b]]$ aux deux membres : $-x > [[c - b]]$.'
+          - 'On multiplie par $-1$ et on change le sens : $x < [[b - c]]$.'
+          - 'Vérification : pour $x = [[b - c]]$, $[[b]] [[c - b:+]] = [[c]]$, valeur frontière exclue.'
+          erreurs_frequentes:
+          - 'Garder le sens $>$ en multipliant par $-1$.'
+          resultat: '[[b - c]]'
+      - code: 2NDE-INEQ1-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 9]}, k: {entre: [-9, 9]}, b: {entre: [-9, 9], sauf: [0]}}
+          calculs: {c: "a*k + b"}
+        enonce: 'Les solutions de $[[a]]x [[b:+]] \le [[c]]$ sont les réels $x \le k$. Donner $k$.'
+        solution: '[[k]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Isoler $x$ ; diviser par un nombre positif garde le sens.'
+          etapes:
+          - '$[[a]]x \le [[c - b]]$.'
+          - '$x \le \dfrac{[[c - b]]}{[[a]]} = [[k]]$.'
+          - 'Vérification : $[[a]] \times ([[k]]) [[b:+]] = [[c]]$, la valeur frontière est incluse.'
+          resultat: '[[k]]'
+      - code: 2NDE-INEQ1-V3
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 9]}, k: {entre: [-9, 9], sauf: [0]}}
+        enonce: 'Les solutions de $[[-a]]x \le [[a*k]]$ sont les réels $x \ge s$. Donner $s$.'
+        solution: '[[-k]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: Diviser par un nombre négatif change le sens de l'inégalité.
+          etapes:
+          - 'On divise les deux membres par $[[-a]]$, qui est négatif : le sens change.'
+          - '$x \ge \dfrac{[[a*k]]}{[[-a]]}$, soit $x \ge [[-k]]$.'
+          - 'Vérification : pour $x = [[-k]]$, $[[-a]] \times ([[-k]]) = [[a*k]]$, valeur frontière incluse.'
+          erreurs_frequentes:
+          - 'Oublier de changer le sens et écrire $x \le [[-k]]$.'
+          resultat: '[[-k]]'

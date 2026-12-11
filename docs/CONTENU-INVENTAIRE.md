@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2026**
-- Validation pédagogique : 0 validée(s), 2026 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2050**
+- Validation pédagogique : 0 validée(s), 2050 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -153,8 +153,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 2. Calcul littéral | `2NDE-DEV` Développer une expression | ✓ | 1 | 3 | 1 | 1 | 1 | 7 | 7 |
 | 2. Calcul littéral | `2NDE-EQ1` Résoudre une équation du premier degré | ✓ | 1 | 2 | 2 | 1 | 1 | 7 | 7 |
 | 2. Calcul littéral | `2NDE-EQQUOT` Résoudre une équation quotient | ✓ | 1 | 1 | 1 | 2 | 1 | 6 | 6 |
-| 3. Intervalles, inégalités et inéquations | `2NDE-INT` Utiliser les intervalles et la valeur absolue | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 3. Intervalles, inégalités et inéquations | `2NDE-INEQ1` Résoudre une inéquation du premier degré | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 3. Intervalles, inégalités et inéquations | `2NDE-INT` Utiliser les intervalles et la valeur absolue | ✓ | 4 | 5 | 4 | 2 | 2 | 17 | 17 |
+| 3. Intervalles, inégalités et inéquations | `2NDE-INEQ1` Résoudre une inéquation du premier degré | ✓ | 3 | 5 | 4 | 3 | 2 | 17 | 17 |
 | 4. Multiples, diviseurs et nombres premiers | `2NDE-MULT` Utiliser multiples, diviseurs et parité | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 4. Multiples, diviseurs et nombres premiers | `2NDE-PREM` Utiliser les nombres premiers et la décomposition | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 5. Proportions et évolutions | `2NDE-PROP` Calculer et utiliser une proportion | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 1960 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 52 |
 | math.ma | non clarifiée | inspiree | 33 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 28 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
