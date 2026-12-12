@@ -60,6 +60,9 @@ chaque prestataire].
 | Compte parent | supprimé dès qu'il ne suit plus aucun enfant |
 | Acceptation de la charte | tant que le compte existe |
 | Remarques | même durée que les données des élèves, depuis le dernier traitement |
+| Demandes reçues avant inscription (familles, questions) | 12 mois après le dernier échange |
+| Candidatures de professeurs, CV compris | 2 ans au plus ; supprimées dès un refus |
+| Partenariats | 3 ans après le dernier échange |
 | Factures (si paiement) | 10 ans (obligation comptable) |
 | Journaux serveur | rotation par taille (quelques jours à quelques semaines) |
 | Sauvegardes chiffrées | **60 jours**, puis effacées ; une suppression est réappliquée après toute restauration |

@@ -1,8 +1,8 @@
 # RGPD-5
 
-- Rubrique : attente
-- Rang : 125
-- Décision à prendre : **Règles de la purge d'une association** (#288, RGPD-4) : quand une association quitte la plateforme ou demande l'effacement, que devient (1) un **enfant inscrit aussi dans une autre association** (seulement désinscrit, ou supprimé) ; (2) une **famille** présente dans plusieurs associations ; (3) un **professeur, administrateur ou gestionnaire** qui n'appartient qu'à elle (compte supprimé, ou désactivé et conservé) ; (4) le **délai** entre la demande et l'effacement, et l'export préalable obligatoire ou non ; (5) qui déclenche la purge (super administrateur seul, sur demande écrite de l'association). La simulation (« Simuler la purge ») montre déjà ces cas, sans rien supprimer
-- Recommandation documentée : (1) et (2) seulement détachés : ils restent à l'autre association ; (3) comptes supprimés, sauf un compte de l'administration ; (4) export remis à l'association, puis effacement 30 jours après la demande, sauvegardes purgées à leur échéance (60 jours) ; (5) super administrateur seul, après confirmation du code de l'association, action journalisée ; journal et contenus communs conservés. À faire relire (avis spécialisé, #18)
-- Qui : Propriétaire, avis spécialisé (#18)
-- Bloque : Purge réelle d'une association (#288)
+- Rubrique : prises-securite-rgpd
+- Rang : 47
+- Date : 2026-12-12
+- Décision : **Purge d'une association** (#288, RGPD-4), décision du propriétaire du 12/12/2026 : (1) un **enfant** ou (2) une **famille** présents dans une autre association sont seulement **détachés** ; (3) les comptes de professeurs, administrateurs ou gestionnaires qui n'appartiennent qu'à elle sont supprimés, sauf un compte de l'administration ; (4) **export remis à l'association**, puis **quarantaine** : données désactivées et inaccessibles à tous les utilisateurs, mais encore restaurables, pendant 30 jours après la demande ; (5) **aucune suppression définitive sans validation explicite d'un super administrateur** à la fin de la quarantaine, après confirmation du code de l'association, action journalisée ; sauvegardes purgées à leur échéance (60 jours) ; journal et contenus communs conservés
+- Conséquence : la purge réelle (#288) se fait en deux temps, mise en quarantaine puis validation ; la simulation existante (« Simuler la purge ») sert d'aperçu des deux étapes ; à faire relire (avis spécialisé, #18)
+- Source : #288, #18 (décision du propriétaire du 12/12/2026)

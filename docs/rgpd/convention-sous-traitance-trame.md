@@ -18,6 +18,6 @@ individuel, SIRET [n°] (sous-traitant).
 | Sous-traitants ultérieurs | hébergeurs listés ; information préalable de tout changement, droit d'objection | registre |
 | Aide aux droits des personnes | export et suppression par élève et par association | RGPD-4, `export_structure.py` |
 | Aide en cas de violation | alerte sous 24 h | `procedure-droits-violations.md` |
-| Fin de contrat | export remis à l'association puis effacement à J+30, sauvegardes à échéance (60 j) | **RGPD-5 en attente** |
+| Fin de contrat | export remis à l'association, puis quarantaine de 30 jours (données inaccessibles mais restaurables), puis suppression définitive validée par un super administrateur ; sauvegardes à échéance (60 j) | RGPD-5 |
 | Audits | documentation fournie sur demande ; audit sur place à des conditions raisonnables | — |
 | Charte globale | l'association accepte que ses membres soient soumis à la charte de Boussole | RGPD-4 |

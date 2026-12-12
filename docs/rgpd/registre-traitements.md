@@ -14,7 +14,7 @@
 | T4 | Acceptation de la charte (à développer) | preuve de l'information et de l'acceptation | adultes | compte, version, date | intérêt légitime | admin | durée du compte | à créer |
 | T5 | Sécurité | journal d'administration, limitation des essais, journaux serveur | tous | identifiant de compte, action, IP | intérêt légitime | admin, hébergeur | journal : [à fixer] ; serveur : 3 × 10 Mo | `app/journal.py`, `app/limitation.py` |
 | T6 | Remarques | amélioration du service | utilisateurs | texte, identité si non anonyme | intérêt légitime | admin | durée élève depuis le dernier traitement | § 7 de `docs/RGPD.md` |
-| T7 | Accueil et demandes (fermé) | répondre aux demandes, candidatures, partenariats | adultes non inscrits | coordonnées, message, CV | mesures précontractuelles / intérêt légitime | admin | **RGPD-3 en attente** | `app/accueil.py` |
+| T7 | Accueil et demandes (fermé) | répondre aux demandes, candidatures, partenariats | adultes non inscrits | coordonnées, message, CV | mesures précontractuelles / intérêt légitime | admin | familles et questions 12 mois, candidatures 2 ans (supprimées si refus), partenariats 3 ans (RGPD-3) | `app/accueil.py` |
 | T8 | Inscription libre et paiement (projet Soutien scolaire, à venir) | inscription, facturation | parents | identité, e-mail, facturation ; carte chez le prestataire | contrat, obligation légale | admin, prestataire de paiement | factures 10 ans | hors tronc commun |
 | T9 | Sauvegardes | restauration | tous | copie chiffrée de la base | intérêt légitime | hébergeur (stockage) | 60 j | `docs/exploitation/technique.md` T-04 |
 

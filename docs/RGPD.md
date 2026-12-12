@@ -44,7 +44,7 @@ Légende : ✅ assuré par le logiciel (et testé) · ☐ à faire par le respon
 | ⚠️ | Rectification | Pas d'édition du prénom : supprimer puis l'élève se reconnecte (l'historique est perdu) |
 | ☐ | Procédure de traitement des demandes (qui reçoit, délai d'un mois) | — |
 | ✅ | Portabilité **par association** (RGPD-4, #288) | « Associations et établissements » › « Exporter » : équipe, classes et élèves avec leur travail, groupes d'anglais, familles (une famille partagée n'y montre que ses enfants inscrits dans l'association) ; super administrateur seulement, accès journalisé ; aucun code personnel ni empreinte (`app/export_structure.py`) |
-| ☐ | Effacement **par association** (RGPD-4, #288) | Seule la **simulation** existe (« Simuler la purge » : ce qui serait supprimé, détaché ou à décider) ; la purge réelle attend la décision RGPD-5 |
+| ☐ | Effacement **par association** (RGPD-4, #288) | Seule la **simulation** existe (« Simuler la purge » : ce qui serait supprimé, détaché ou à décider) ; la purge réelle reste à développer selon RGPD-5 : export, quarantaine de 30 jours, suppression définitive validée par un super administrateur |
 
 ## 4. Sécurité
 
@@ -163,6 +163,6 @@ familles relève de #170.
 | ✅ | **Droits** : export JSON du contact et de toutes ses demandes (accès) ; suppression d'une demande, ou du contact avec toutes ses demandes **et ses CV** (effacement) ; un contact sans demande est supprimé | `/admin/accueil/contacts/{id}/export`, `DELETE` |
 | ✅ | **Anti-abus** du formulaire public : 5 envois par heure et par adresse (refusés compris), 60 par heure au total, piège à robots, corps borné | `limitation.collaboration_*` |
 | ✅ | **Durées par finalité** : `PKP_ACCUEIL_CONSERVATION_JOURS` donne une durée par file, comptée depuis le dernier traitement ; la purge quotidienne supprime les demandes échues, leurs CV et les contacts restés sans demande. **Sans durée, une file ne collecte rien** (formulaire fermé, saisie refusée, démarrage refusé en production si le formulaire est activé) et n'est jamais purgée | `accueil.purger`, `app/purge.py` |
-| ☐ | **Durées de conservation** de chaque file, responsable de traitement et base légale : décision **RGPD-3**, en attente | propriétaire, avis spécialisé (#18) |
+| ☐ | **Durées de conservation** décidées (RGPD-3) : familles et questions 12 mois, candidatures 2 ans (supprimées si refus), partenariats 3 ans ; à régler dans `PKP_ACCUEIL_CONSERVATION_JOURS` à l'ouverture et à faire relire | propriétaire, avis spécialisé (#18) |
 | ☐ | **Exploitation** : volume persistant et sauvegarde du dossier des CV, réapplication des suppressions après une restauration (`docs/DEPLOIEMENT.md`) | PR d'exploitation |
 | ☐ | **Procédure** des demandes d'accès et d'effacement (qui reçoit, délai d'un mois) ; recette en DEV avec des données fictives | — |
