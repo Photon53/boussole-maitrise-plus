@@ -190,3 +190,173 @@ competences:
           resultat: B
           erreurs_frequentes:
             - Prendre « où » pour un mot interrogatif ou pour une conjonction.
+      - code: FR4-PHRASE-COMPLEXE-10
+        difficulte: 1
+        type: qcm
+        enonce: "Combien de propositions compte la phrase « Elle chante, il danse » ? A) une  B) deux  C) trois"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Compter les verbes conjugués."
+          etapes:
+            - "Deux verbes conjugués : « chante » et « danse »."
+            - "Il y a donc deux propositions."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Compter une seule phrase, donc une seule proposition."
+      - code: FR4-PHRASE-COMPLEXE-11
+        difficulte: 1
+        type: qcm
+        enonce: "Comment sont reliées les propositions de la phrase « Tu viens ou tu restes ? » ? A) par juxtaposition  B) par coordination  C) par subordination"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher le mot qui relie les propositions."
+          etapes:
+            - "« Ou » est une conjonction de coordination."
+            - "Les propositions sont donc coordonnées."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Oublier que « ou » fait partie des conjonctions de coordination."
+      - code: FR4-PHRASE-COMPLEXE-12
+        difficulte: 2
+        type: texte
+        enonce: "Recopie le mot subordonnant de la phrase « Je partirai quand le film sera fini »."
+        solution: "quand"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher le mot qui introduit la proposition qui dépend de la principale."
+          etapes:
+            - "Principale : « Je partirai »."
+            - "La subordonnée « quand le film sera fini » est introduite par la conjonction « quand »."
+          resultat: "quand"
+          erreurs_frequentes:
+            - "Recopier toute la subordonnée au lieu du seul mot subordonnant."
+      - code: FR4-PHRASE-COMPLEXE-13
+        difficulte: 2
+        type: qcm
+        enonce: "Dans « Le chien qui aboie appartient au voisin », quelle est la nature de la proposition « qui aboie » ? A) subordonnée relative  B) subordonnée conjonctive  C) proposition indépendante"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Identifier le mot subordonnant et ce que complète la proposition."
+          etapes:
+            - "« Qui » est un pronom relatif ; il reprend « le chien »."
+            - "La proposition complète le nom « chien » : c’est une subordonnée relative."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Penser que « qui » est toujours interrogatif."
+      - code: FR4-PHRASE-COMPLEXE-14
+        difficulte: 2
+        type: texte
+        enonce: "Recopie l’antécédent du pronom relatif « dont » dans la phrase « Voici le roman dont je t’ai parlé »."
+        solution: "le roman|roman"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher le nom que reprend le pronom relatif, placé juste avant lui."
+          etapes:
+            - "« Dont » reprend le mot qui le précède : « le roman »."
+            - "Je t’ai parlé du roman : le sens est confirmé."
+          resultat: "le roman"
+          erreurs_frequentes:
+            - "Recopier « je », le sujet de la relative."
+      - code: FR4-PHRASE-COMPLEXE-15
+        difficulte: 3
+        type: qcm
+        enonce: "Dans « Il est rentré parce qu’il était fatigué », que précise la subordonnée « parce qu’il était fatigué » ? A) la cause  B) le but  C) la conséquence"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Se demander ce que la subordonnée apporte à la principale."
+          etapes:
+            - "La fatigue explique le retour."
+            - "« Parce que » introduit une subordonnée de cause."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Confondre la cause et la conséquence."
+      - code: FR4-PHRASE-COMPLEXE-16
+        difficulte: 3
+        type: texte
+        enonce: "Combien de propositions compte la phrase « Les enfants jouaient dans le jardin pendant que leurs parents préparaient le repas » ? Réponds par un nombre."
+        solution: "2|deux|2 propositions|deux propositions"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Compter les verbes conjugués."
+          etapes:
+            - "Verbes conjugués : « jouaient » et « préparaient »."
+            - "Deux verbes conjugués, donc deux propositions : une principale et une subordonnée introduite par « pendant que »."
+          resultat: "2"
+          erreurs_frequentes:
+            - "Compter « pendant que » comme une proposition."
+      - code: FR4-PHRASE-COMPLEXE-17
+        difficulte: 3
+        type: qcm
+        enonce: "Dans quelle phrase les propositions sont-elles juxtaposées ? A) Il pleut, nous restons à la maison.  B) Il pleut, mais nous sortons quand même.  C) Comme il pleut, nous restons à la maison."
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Juxtaposer, c’est relier par la seule ponctuation, sans mot de liaison."
+          etapes:
+            - "Phrase A : une virgule seulement, juxtaposition."
+            - "Phrase B : « mais », conjonction de coordination, relie les propositions. Phrase C : « comme » introduit une subordonnée."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Croire qu’une virgule suffit à rendre une phrase juxtaposée, même avec « mais »."
+      - code: FR4-PHRASE-COMPLEXE-18
+        difficulte: 4
+        type: qcm
+        enonce: "Dans quelle phrase « où » introduit-il une subordonnée relative ? A) Où vas-tu ?  B) La ville où je suis né est petite.  C) Je ne sais pas où il habite."
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Une relative a un antécédent : chercher le nom que « où » reprend."
+          etapes:
+            - "Phrase B : « où » reprend « la ville », c’est un pronom relatif."
+            - "Phrase A : « où » interroge. Phrase C : « où » ne reprend aucun nom ; il introduit une interrogation indirecte."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Prendre tout « où » pour un pronom relatif."
+      - code: FR4-PHRASE-COMPLEXE-19
+        difficulte: 3
+        type: texte
+        enonce: "Recopie la proposition principale de la phrase « Lorsque le train arriva, les voyageurs descendirent »."
+        solution: "les voyageurs descendirent"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Retirer la subordonnée et garder la proposition qui a du sens seule."
+          etapes:
+            - "« Lorsque le train arriva » est introduite par la conjonction « lorsque » : c’est la subordonnée."
+            - "La principale est « les voyageurs descendirent »."
+          resultat: "les voyageurs descendirent"
+          erreurs_frequentes:
+            - "Recopier la proposition placée en premier."
+      - code: FR4-PHRASE-COMPLEXE-20
+        difficulte: 5
+        type: texte
+        enonce: "Combien de propositions compte la phrase « Je crois que l’homme qui est venu hier reviendra quand il pourra » ? Réponds par un nombre."
+        solution: "4|quatre|4 propositions|quatre propositions"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Compter les verbes conjugués, sans oublier les formes composées."
+          etapes:
+            - "Verbes conjugués : « crois », « est venu », « reviendra », « pourra »."
+            - "« Est venu » est une seule forme (passé composé)."
+            - "Il y a donc quatre propositions."
+          resultat: "4"
+          erreurs_frequentes:
+            - "Compter « est » et « venu » comme deux verbes."
+            - "Oublier le verbe de la relative « qui est venu hier »."
+      - code: FR4-PHRASE-COMPLEXE-21
+        difficulte: 4
+        type: qcm
+        enonce: "Dans « L’élève dont je connais les parents est absent », que complète la relative « dont je connais les parents » ? A) le verbe « est »  B) le nom « élève »  C) le nom « parents »"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Une relative complète son antécédent, le nom que reprend le pronom relatif."
+          etapes:
+            - "« Dont » reprend « l’élève » : je connais les parents de l’élève."
+            - "La relative complète donc le nom « élève »."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Choisir « parents », le nom placé dans la relative."

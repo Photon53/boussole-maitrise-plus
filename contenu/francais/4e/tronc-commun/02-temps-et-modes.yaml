@@ -188,3 +188,171 @@ competences:
           resultat: A
           erreurs_frequentes:
             - Répondre « hypothèse » parce que le conditionnel exprime souvent une condition.
+      - code: FR4-MODES-EMPLOI-10
+        difficulte: 1
+        type: qcm
+        enonce: "À quel temps est le verbe de la phrase « Nous chanterions volontiers » ? A) futur  B) conditionnel présent  C) subjonctif présent"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Repérer le radical du futur et les terminaisons de l’imparfait."
+          etapes:
+            - "Radical du futur « chanter- » et terminaison « -ions » de l’imparfait."
+            - "C’est le conditionnel présent."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Confondre avec le futur « nous chanterons »."
+      - code: FR4-MODES-EMPLOI-11
+        difficulte: 2
+        type: texte
+        enonce: "Conjugue le verbe à l’impératif présent, 2e personne du singulier, et écris seulement la forme verbale. « (finir) ton assiette ! »"
+        solution: "finis"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "L’impératif se forme sur le présent, sans sujet."
+          etapes:
+            - "Au présent : tu finis."
+            - "À l’impératif : « Finis ton assiette ! »"
+          resultat: "finis"
+          erreurs_frequentes:
+            - "Écrire « finit » avec un t."
+      - code: FR4-MODES-EMPLOI-12
+        difficulte: 2
+        type: qcm
+        enonce: "Quelle forme complète la phrase « Bien qu’il … malade, il est venu » ? A) est  B) soit  C) serait"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Bien que » est toujours suivi du subjonctif."
+          etapes:
+            - "« Bien que » impose le subjonctif."
+            - "Subjonctif présent de « être » : qu’il soit."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Employer l’indicatif « est » après « bien que »."
+      - code: FR4-MODES-EMPLOI-13
+        difficulte: 2
+        type: texte
+        enonce: "Conjugue le verbe au subjonctif présent et écris seulement la forme verbale. « Il faut que vous (prendre) le bus. »"
+        solution: "preniez|vous preniez"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Pour je, tu, il, ils, partir du radical de « ils » au présent ; pour nous et vous, du radical de « nous » au présent de l’indicatif."
+          etapes:
+            - "« Il faut que » impose le subjonctif."
+            - "Nous prenons → que vous preniez."
+          resultat: "preniez"
+          erreurs_frequentes:
+            - "Écrire « prenez », forme du présent de l’indicatif."
+      - code: FR4-MODES-EMPLOI-14
+        difficulte: 3
+        type: texte
+        enonce: "Conjugue le verbe au conditionnel présent et écris seulement la forme verbale. « Si nous avions de l’argent, nous (voyager) davantage. »"
+        solution: "voyagerions|nous voyagerions"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Après « si » suivi de l’imparfait, la principale est au conditionnel présent."
+          etapes:
+            - "Radical du futur : « voyager- »."
+            - "Terminaison de l’imparfait pour « nous » : « -ions »."
+          resultat: "voyagerions"
+          erreurs_frequentes:
+            - "Écrire « voyagerons » (futur)."
+      - code: FR4-MODES-EMPLOI-15
+        difficulte: 3
+        type: qcm
+        enonce: "Dans « Pourriez-vous m’aider ? », quelle valeur a le conditionnel ? A) un futur vu du passé  B) la politesse  C) une hypothèse"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Se demander ce que le conditionnel ajoute à la demande."
+          etapes:
+            - "« Pouvez-vous m’aider ? » serait plus direct."
+            - "Le conditionnel atténue la demande : il exprime la politesse."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Répondre « hypothèse » alors qu’aucune condition n’est exprimée dans la phrase."
+      - code: FR4-MODES-EMPLOI-16
+        difficulte: 3
+        type: texte
+        enonce: "Conjugue le verbe au subjonctif présent et écris seulement la forme verbale. « Je souhaite que tu (avoir) de bonnes notes. »"
+        solution: "aies|tu aies"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Je souhaite que » impose le subjonctif ; « avoir » est irrégulier."
+          etapes:
+            - "Subjonctif présent de « avoir » : que j’aie, que tu aies."
+            - "Au subjonctif présent, la 2e personne du singulier se termine par -s : que tu aies."
+          resultat: "aies"
+          erreurs_frequentes:
+            - "Écrire « ais » ou « aie »."
+      - code: FR4-MODES-EMPLOI-17
+        difficulte: 3
+        type: texte
+        enonce: "Conjugue le verbe à l’impératif présent, 2e personne du singulier, et écris seulement la forme verbale. « (aller) à la boulangerie, s’il te plaît. »"
+        solution: "va"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "À l’impératif présent, les verbes du 1er groupe et « aller » n’ont pas de s à la 2e personne du singulier."
+          etapes:
+            - "Au présent : tu vas."
+            - "À l’impératif, pas de s : « Va à la boulangerie »."
+          resultat: "va"
+          erreurs_frequentes:
+            - "Écrire « vas », la forme du présent de l’indicatif."
+      - code: FR4-MODES-EMPLOI-18
+        difficulte: 4
+        type: qcm
+        enonce: "Quelle forme complète la phrase « Quand je serai grand, je … pilote » ? A) serai  B) serais  C) sois"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Distinguer un fait à venir, présenté comme sûr, d’une hypothèse."
+          etapes:
+            - "« Quand je serai grand » situe l’action dans l’avenir, sans condition."
+            - "On emploie le futur : « je serai pilote ». Avec « nous » : « nous serons »."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Écrire « je serais » parce que l’avenir semble incertain."
+      - code: FR4-MODES-EMPLOI-19
+        difficulte: 4
+        type: texte
+        enonce: "Conjugue le verbe au subjonctif présent et écris seulement la forme verbale. « Il faut qu’elle (savoir) sa leçon. »"
+        solution: "sache|elle sache"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Savoir » a un subjonctif irrégulier."
+          etapes:
+            - "« Il faut que » impose le subjonctif."
+            - "Subjonctif présent de « savoir » : que je sache, qu’elle sache."
+          resultat: "sache"
+          erreurs_frequentes:
+            - "Écrire « sait », forme du présent de l’indicatif."
+      - code: FR4-MODES-EMPLOI-20
+        difficulte: 4
+        type: texte
+        enonce: "Conjugue le verbe à l’imparfait de l’indicatif et écris seulement la forme verbale. « Si tu (pouvoir), tu viendrais avec nous. »"
+        solution: "pouvais|tu pouvais"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Après « si » exprimant une condition, on n’emploie jamais le conditionnel : imparfait dans la subordonnée, conditionnel dans la principale."
+          etapes:
+            - "La principale « tu viendrais » est au conditionnel présent."
+            - "Dans la subordonnée introduite par « si », on emploie l’imparfait : « si tu pouvais »."
+          resultat: "pouvais"
+          erreurs_frequentes:
+            - "Écrire « si tu pourrais » : le conditionnel ne suit pas « si »."
+      - code: FR4-MODES-EMPLOI-21
+        difficulte: 5
+        type: qcm
+        enonce: "Quelle forme complète la phrase « J’aimerais qu’il … plus tôt » ? A) vient  B) viendrait  C) vienne"
+        solution: "C"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Un verbe de souhait suivi de « que » impose le subjonctif, même s’il est lui-même au conditionnel."
+          etapes:
+            - "« J’aimerais que » exprime un souhait."
+            - "Le verbe de la subordonnée se met au subjonctif présent : qu’il vienne."
+          resultat: "C"
+          erreurs_frequentes:
+            - "Reprendre le conditionnel de la principale : « qu’il viendrait »."
