@@ -36,9 +36,11 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Flowable, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
+
+from pkp_engine import Niveau, TypeQuestion
 
 from app import contenu, journal, permissions
 from app.db import models
@@ -90,9 +92,12 @@ class RelectureInvalide(ValueError):
 # --- Lot : sélection et instantané ---------------------------------------------------------------------------------
 
 class Filtres(BaseModel):
+    """Mêmes filtres que la banque d'exercices de l'administration (`lister_questions`)."""
+
     domaine: str | None = None
-    niveau: str | None = None
+    niveau: Niveau | None = None
     chapitre_id: int | None = None
+    type: TypeQuestion | None = None
     statut: StatutValidation | None = None
     q: str | None = None
 
@@ -111,6 +116,8 @@ def selection(session: Session, admin: models.Enseignant, f: Filtres) -> tuple[l
         conditions.append(models.Chapitre.niveau == f.niveau)
     if f.chapitre_id is not None:
         conditions.append(models.Chapitre.id == f.chapitre_id)
+    if f.type is not None:
+        conditions.append(models.Question.type == f.type)
     if f.statut is not None:
         conditions.append(models.Question.statut_validation == f.statut)
     if f.q and f.q.strip():
@@ -166,7 +173,9 @@ def creer_lot(session: Session, admin: models.Enseignant, f: Filtres) -> Lot:
     if len(questions) > QUESTIONS_MAX:
         raise RelectureInvalide(f"{len(questions)} questions : au plus {QUESTIONS_MAX} par lot, affinez la sélection.")
     instantane = [
-        {"id": q.id, "code": q.code, "version": _empreinte(q), "statut": q.statut_validation.value} for q in questions
+        {"id": q.id, "code": q.code, "version": _empreinte(q), "statut": q.statut_validation.value,
+         "valide_par": q.valide_par, "valide_le": q.valide_le.isoformat() if q.valide_le else None}
+        for q in questions
     ]
     entree = models.JournalAdmin(admin_id=admin.id, action=ACTION_LOT, objet="lot_relecture", apres={})
     session.add(entree)
@@ -248,16 +257,16 @@ def _p(texte: str, style=CORPS) -> Paragraph:
     return Paragraph(escape(texte).replace("\n", "<br/>"), style)
 
 
-class _Repere(Flowable):
-    """Note la page où commence une question (référence de page du classeur)."""
+class _Document(SimpleDocTemplate):
+    """Note la page où s'imprime l'en-tête (code · version) de chaque question : référence « Page PDF »."""
 
-    def __init__(self, code: str, pages: dict[str, int]):
-        super().__init__()
-        self.code, self.pages = code, pages
-        self.width = self.height = 0
+    def __init__(self, *args, pages: dict[str, int], **kwargs):
+        super().__init__(*args, **kwargs)
+        self.pages = pages
 
-    def draw(self):
-        self.pages[self.code] = self.canv.getPageNumber()
+    def afterFlowable(self, flowable):
+        if code := getattr(flowable, "code_relecture", None):
+            self.pages[code] = self.page
 
 
 def _pdf(code_lot: str, questions: list[models.Question], versions: dict[str, str]) -> tuple[bytes, dict[str, int]]:
@@ -270,9 +279,11 @@ def _pdf(code_lot: str, questions: list[models.Question], versions: dict[str, st
     ]
     for q in questions:
         ctx = _contexte(q)
+        entete = _p(f"{q.code} · version {versions[q.code]}", REF)
+        entete.code_relecture = q.code
+        entete.keepWithNext = True
         flux += [
-            _Repere(q.code, pages),
-            _p(f"{q.code} · version {versions[q.code]}", REF),
+            entete,
             _p(f"{ctx['matiere']} · {ctx['niveau']} · {ctx['chapitre']} · {ctx['competence']} · difficulté "
                f"{q.difficulte} · {q.type.value}", DOUX),
             _p(q.enonce),
@@ -297,7 +308,7 @@ def _pdf(code_lot: str, questions: list[models.Question], versions: dict[str, st
         canv.restoreState()
 
     tampon = BytesIO()
-    doc = SimpleDocTemplate(tampon, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.6 * cm,
+    doc = _Document(tampon, pages=pages, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.6 * cm,
                             bottomMargin=1.8 * cm, title=f"Relecture {code_lot}", author="Boussole Maîtrise+")
     doc.build(flux, onFirstPage=pied, onLaterPages=pied)
     return tampon.getvalue(), pages
@@ -405,35 +416,51 @@ def _txt(v) -> str:
     return str(v).strip()
 
 
+DECOMPRESSE_MAX_MO = 60  # un lot complet décompressé pèse quelques Mo : au-delà, archive suspecte
+
+
 def lire_classeur(contenu_xlsx: bytes) -> list[_Avis]:
     if len(contenu_xlsx) > TAILLE_MAX_MO * 1024 * 1024:
         raise RelectureInvalide(f"Fichier trop lourd (au plus {TAILLE_MAX_MO} Mo).")
     try:
+        with zipfile.ZipFile(BytesIO(contenu_xlsx)) as z:
+            if sum(i.file_size for i in z.infolist()) > DECOMPRESSE_MAX_MO * 1024 * 1024:
+                raise RelectureInvalide("Classeur anormalement volumineux une fois décompressé.")
         wb = load_workbook(BytesIO(contenu_xlsx), read_only=True, data_only=False)
+    except RelectureInvalide:
+        raise
     except Exception as e:
         raise RelectureInvalide("Ce fichier n'est pas un classeur Excel (.xlsx) exporté par Boussole.") from e
     try:
-        if FEUILLE not in wb.sheetnames:
-            raise RelectureInvalide(f"Feuille « {FEUILLE} » absente : partez du classeur exporté.")
-        lignes = wb[FEUILLE].iter_rows(values_only=True)
-        entetes = [_txt(t) for t in (next(lignes, None) or ())]
-        index = {}
-        for cle, titre in TITRES.items():
-            if titre not in entetes:
-                raise RelectureInvalide(f"Colonne « {titre} » absente : ne pas renommer les colonnes du classeur.")
-            index[cle] = entetes.index(titre)
-        avis = []
-        for numero, valeurs in enumerate(lignes, start=2):
-            if numero > QUESTIONS_MAX + 1:
-                raise RelectureInvalide(f"Plus de {QUESTIONS_MAX} lignes : ce n'est pas un classeur de lot.")
-            v = {cle: _txt(valeurs[i]) if i < len(valeurs) else "" for cle, i in index.items()}
-            if not any(v.values()):
-                continue
-            avis.append(_Avis(numero, v["code"], v["version"], v["lot"], v["decision"], v["remarque"],
-                              v["correction_proposee"], v["validateur"], v["date_revue"]))
-        return avis
+        return _lire_feuille(wb)
+    except RelectureInvalide:
+        raise
+    except Exception as e:  # XML de feuille abîmé, lu au fil de l'itération
+        raise RelectureInvalide("Classeur illisible : repartez du classeur exporté.") from e
     finally:
         wb.close()
+
+
+def _lire_feuille(wb) -> list[_Avis]:
+    if FEUILLE not in wb.sheetnames:
+        raise RelectureInvalide(f"Feuille « {FEUILLE} » absente : partez du classeur exporté.")
+    lignes = wb[FEUILLE].iter_rows(values_only=True)
+    entetes = [_txt(t) for t in (next(lignes, None) or ())]
+    index = {}
+    for cle, titre in TITRES.items():
+        if titre not in entetes:
+            raise RelectureInvalide(f"Colonne « {titre} » absente : ne pas renommer les colonnes du classeur.")
+        index[cle] = entetes.index(titre)
+    avis = []
+    for numero, valeurs in enumerate(lignes, start=2):
+        if numero > QUESTIONS_MAX + 1:
+            raise RelectureInvalide(f"Plus de {QUESTIONS_MAX} lignes : ce n'est pas un classeur de lot.")
+        v = {cle: _txt(valeurs[i]) if i < len(valeurs) else "" for cle, i in index.items()}
+        if not v["code"] and not v["lot"]:  # ligne hors du tableau (note, ligne vide) : ignorée
+            continue
+        avis.append(_Avis(numero, v["code"], v["version"], v["lot"], v["decision"], v["remarque"],
+                          v["correction_proposee"], v["validateur"], v["date_revue"]))
+    return avis
 
 
 def _juger(session: Session, admin: models.Enseignant, a: _Avis, attendu: dict | None, doublons: set[str]):
@@ -456,6 +483,8 @@ def _juger(session: Session, admin: models.Enseignant, a: _Avis, attendu: dict |
         return "conflit", "question modifiée depuis l'export : l'avis porte sur une ancienne version", None
     if cible is not StatutValidation.A_VALIDER and not a.validateur:
         return "refusee", "référence du validateur manquante", None
+    if len(a.validateur) > 100:
+        return "refusee", "référence du validateur trop longue (100 caractères au plus)", None
     if cible is StatutValidation.A_CORRIGER and not a.remarque:
         return "refusee", "remarque obligatoire pour « Non validée »", None
     if a.date_revue:
@@ -469,11 +498,16 @@ def _juger(session: Session, admin: models.Enseignant, a: _Avis, attendu: dict |
     if q.statut_validation.value != attendu["statut"]:
         return "conflit", (f"statut changé depuis l'export ({LIBELLE_STATUT[StatutValidation(attendu['statut'])]} → "
                            f"{LIBELLE_STATUT[q.statut_validation]}) : décision concurrente à trancher"), None
+    if (q.valide_par, q.valide_le.isoformat() if q.valide_le else None) != (attendu["valide_par"], attendu["valide_le"]):
+        return "conflit", "question revue par quelqu'un d'autre depuis l'export : décision concurrente à trancher", None
     ch = q.competence.chapitre
     if refus := permissions.refus_validation(admin, ch.domaine_code, ch.niveau.value):
         return "refusee", refus, None
-    if cible is StatutValidation.VALIDEE and q.auteur and q.auteur.strip().lower() == a.validateur.strip().lower():
-        return "refusee", "le validateur est l'auteur de la question (règle E0.2)", None
+    if cible is StatutValidation.VALIDEE:  # règles E0.2, comme `contenu._verifier_correction`
+        if not q.correction:
+            return "refusee", "pas de validation sans corrigé détaillé (règle E0.2) : signaler le manque en remarque", None
+        if q.auteur and q.auteur.strip().lower() == a.validateur.strip().lower():
+            return "refusee", "le validateur est l'auteur de la question (règle E0.2)", None
     return "applicable", None, cible
 
 

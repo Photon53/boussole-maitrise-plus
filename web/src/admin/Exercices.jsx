@@ -279,7 +279,8 @@ export default function Exercices({ jeton, onExpire, domaine = "", base = "/admi
           jeton={jeton}
           onExpire={onExpire}
           filtres={{
-            domaine: domaine || null, niveau: filtres.niveau || null, statut: filtres.statut || null, q: filtres.q || null,
+            domaine: domaine || null, niveau: filtres.niveau || null, type: filtres.type || null,
+            statut: filtres.statut || null, q: filtres.q || null,
           }}
           onFermer={() => setRelecture(false)}
           onApplique={charger}

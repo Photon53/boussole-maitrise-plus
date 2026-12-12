@@ -95,6 +95,12 @@ class TestAuditEtExport:
     def test_reserve_aux_administrateurs(self, client):
         assert client.post("/admin/relecture/lots", headers=connecter_enseignant(client), json=FILTRE).status_code in (401, 403)
 
+    def test_filtre_par_type_et_niveau_invalide(self, client, admin):
+        # Les questions 1RE-SUI-TERME sont toutes numériques : le filtre de type les écarte toutes.
+        assert client.post("/admin/relecture/lots", headers=admin, json={**FILTRE, "type": "qcm"}).status_code == 422
+        assert client.post("/admin/relecture/lots", headers=admin, json={**FILTRE, "type": "numerique"}).status_code == 200
+        assert client.post("/admin/relecture/lots", headers=admin, json={"niveau": "seconde"}).status_code == 422
+
     def test_selection_vide_refusee(self, client, admin):
         assert client.post("/admin/relecture/lots", headers=admin, json={"q": "AUCUNE-QUESTION-XYZ"}).status_code == 422
 
@@ -172,6 +178,32 @@ class TestReimport:
         altere = remplir(xlsx, {i: {T["lot"]: "REL-1-DEADBEEF"} for i in range(len(lignes(xlsx)))})
         assert "inconnu" in importer(client, admin, altere).json()["detail"]
         assert importer(client, admin, b"pas un classeur").status_code == 422
+
+    def test_validation_sans_corrige_refusee(self, client, admin, session):
+        _, xlsx, _ = exporter(client, admin)
+        code = lignes(xlsx)[0][T["code"]]
+        q = question(session, code)
+        q.correction = None
+        session.commit()
+        lot, xlsx, pdf = exporter(client, admin)  # nouvelle version, sans corrigé
+        assert "Corrigé absent" in "".join(p.extract_text() for p in PdfReader(BytesIO(pdf)).pages)
+        r = importer(client, admin, remplir(xlsx, {0: VALIDEE})).json()
+        assert r["refusees"] == 1 and "sans corrigé" in r["lignes"][0]["motif"]
+
+    def test_meme_statut_mais_autre_relecteur_en_conflit(self, client, admin, session):
+        _, xlsx, _ = exporter(client, admin)
+        code = lignes(xlsx)[0][T["code"]]
+        q = question(session, code)
+        q.statut_validation, q.valide_par = StatutValidation.A_VALIDER, "Autre relecteur"
+        session.commit()
+        r = importer(client, admin, remplir(xlsx, {0: VALIDEE})).json()
+        assert r["conflits"] == 1 and "quelqu'un d'autre" in r["lignes"][0]["motif"]
+
+    def test_note_hors_tableau_ignoree(self, client, admin):
+        _, xlsx, _ = exporter(client, admin)
+        n = len(lignes(xlsx))
+        rempli = remplir(xlsx, {0: VALIDEE, n + 3: {T["remarque"]: "Remarque générale du relecteur"}})
+        assert importer(client, admin, rempli).json()["applicables"] == 1
 
     def test_decision_vide_n_est_pas_une_validation(self, client, admin, session):
         _, xlsx, _ = exporter(client, admin)
