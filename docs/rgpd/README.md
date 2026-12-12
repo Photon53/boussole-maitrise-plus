@@ -16,7 +16,7 @@ Inventaire technique de ce que fait le logiciel : [`docs/RGPD.md`](../RGPD.md).
 | [Notice de confidentialité](../../web/src/charte/confidentialite.md) | familles, professeurs, associations | #183, #18 | brouillon, publié sur `/charte` |
 | [Registre des traitements](registre-traitements.md) | interne, associations | #18 | brouillon |
 | [Demandes des personnes et violations de données](procedure-droits-violations.md) | interne | #18 | brouillon |
-| [Perte d'accès et récupération de compte](perte-acces.md) | support, administrateurs | #156 | brouillon |
+| [Perte d'accès et récupération de compte](perte-acces.md) | support, administrateurs | #156 | recette faite sur le code (12/12), à rejouer sur l'instance du pilote |
 | [Analyse d'impact (AIPD) courte](aipd.md) | interne, associations | #18, RGPD-6 | brouillon |
 | [Trame de convention de sous-traitance](convention-sous-traitance-trame.md) | associations | #18, RGPD-4 | trame, relecture juridique obligatoire |
 

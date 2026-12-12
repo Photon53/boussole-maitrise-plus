@@ -40,7 +40,8 @@ export default function EspaceParent() {
         <ConnexionEnseignant titre="Espace parents" chemin="/parents/connexion" onConnexion={connecter}>
           <p className="doux">
             Votre compte est créé par l'établissement (ou par le professeur de votre enfant), avec un mot de passe
-            provisoire que vous changez à la première connexion. Mot de passe oublié : demandez-en un nouveau.
+            provisoire que vous changez à la première connexion. Mot de passe oublié : demandez-en un nouveau au professeur de votre enfant ou
+            à l'administrateur.
           </p>
         </ConnexionEnseignant>
       </PageSimple>
