@@ -108,6 +108,7 @@ if touche '^(infrastructure|scripts|deploy)/'; then
   etape banc-vm-dev-sync . bash deploy/vm/tests/test-boussole-dev-sync.sh
   etape banc-refus-deploiement . bash deploy/vm/tests/test-refus-deploiement-manuel.sh
   etape banc-acces-sauvegardes . bash scripts/tests/test-controle-acces-sauvegardes.sh
+  etape banc-exploitation . bash deploy/exploitation/tests/test-exploitation.sh
   if command -v age >/dev/null; then
     etape banc-sauvegardes . env EXIGER_AGE=1 bash deploy/sauvegarde/tests/test-sauvegarde-prod.sh
   else
