@@ -117,6 +117,224 @@ competences:
           - $20\pi + \dfrac{16\pi}{3} = \dfrac{76\pi}{3} \approx 79{,}6$ m³.
           resultat: '79,6'
 
+      - code: 3E-SPHERE-BOULE-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Calculer le volume d''un pavé droit de dimensions $4$ cm, $5$ cm et $6$ cm, en cm³.'
+        solution: '120'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume d''un pavé droit : longueur $\times$ largeur $\times$ hauteur.'
+          etapes:
+          - '$4 \times 5 \times 6 = 120$ cm³.'
+          resultat: '120'
+      - code: 3E-SPHERE-BOULE-07
+        difficulte: 1
+        type: qcm
+        enonce: 'Un plan coupe une sphère en plus d''un point. Quelle est la nature de la section ? A) un cercle  B) un carré  C) un segment  D) un triangle'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Toute section d''une sphère par un plan (qui la coupe en plus d''un point) est un cercle.'
+          etapes:
+          - 'La section est un cercle, dont le centre est le pied de la perpendiculaire au plan passant par le centre de la sphère.'
+          - 'Ce cercle est le plus grand quand le plan passe par le centre de la sphère.'
+          resultat: 'A'
+      - code: 3E-SPHERE-BOULE-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Le volume d''une boule de rayon $6$ cm s''écrit $k\pi$ cm³. Donner $k$.'
+        solution: '288'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume d''une boule de rayon $r$ : $V = \dfrac{4}{3}\pi r^3$.'
+          etapes:
+          - '$V = \dfrac{4}{3} \times \pi \times 6^3 = \dfrac{4}{3} \times 216\pi = 288\pi$ cm³.'
+          - 'Donc $k = 288$.'
+          erreurs_frequentes:
+          - 'Utiliser $r^2$ au lieu de $r^3$.'
+          resultat: '288'
+      - code: 3E-SPHERE-BOULE-09
+        difficulte: 2
+        type: numerique
+        enonce: 'Le volume d''un cylindre de rayon $2$ cm et de hauteur $7$ cm s''écrit $k\pi$ cm³. Donner $k$.'
+        solution: '28'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume d''un cylindre : aire de la base $\times$ hauteur, soit $\pi r^2 h$.'
+          etapes:
+          - '$V = \pi \times 2^2 \times 7 = 28\pi$ cm³.'
+          - 'Donc $k = 28$.'
+          erreurs_frequentes:
+          - 'Oublier le carré du rayon : $2 \times 7 = 14$.'
+          resultat: '28'
+      - code: 3E-SPHERE-BOULE-10
+        difficulte: 2
+        type: qcm
+        enonce: 'Un point du globe a pour coordonnées $49°$ N et $2°$ E. Où est-il situé ? A) au nord de l''équateur et à l''est du méridien de Greenwich  B) au sud de l''équateur et à l''est du méridien de Greenwich  C) au nord de l''équateur et à l''ouest du méridien de Greenwich  D) au sud de l''équateur et à l''ouest du méridien de Greenwich'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La latitude (N ou S) se repère par rapport à l''équateur, la longitude (E ou O) par rapport au méridien de Greenwich.'
+          etapes:
+          - '$49°$ N : hémisphère nord.'
+          - '$2°$ E : à l''est du méridien de Greenwich.'
+          erreurs_frequentes:
+          - 'Confondre latitude et longitude.'
+          resultat: 'A'
+      - code: 3E-SPHERE-BOULE-11
+        difficulte: 3
+        type: numerique
+        enonce: 'Le volume d''un cône de révolution de rayon $3$ cm et de hauteur $10$ cm s''écrit $k\pi$ cm³. Donner $k$.'
+        solution: '30'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume d''un cône : $\dfrac{1}{3} \times$ aire de la base $\times$ hauteur, soit $\dfrac{1}{3}\pi r^2 h$.'
+          etapes:
+          - 'Aire de la base : $\pi \times 3^2 = 9\pi$ cm².'
+          - '$V = \dfrac{1}{3} \times 9\pi \times 10 = 30\pi$ cm³, donc $k = 30$.'
+          - 'Vérification : c''est le tiers du cylindre de même base et même hauteur ($90\pi$).'
+          erreurs_frequentes:
+          - 'Oublier le facteur $\dfrac{1}{3}$ et trouver $90$.'
+          resultat: '30'
+      - code: 3E-SPHERE-BOULE-12
+        difficulte: 3
+        type: numerique
+        enonce: 'Une pyramide a pour base un carré de côté $6$ cm et pour hauteur $5$ cm. Calculer son volume, en cm³.'
+        solution: '60'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume d''une pyramide : $\dfrac{1}{3} \times$ aire de la base $\times$ hauteur.'
+          etapes:
+          - 'Aire de la base : $6 \times 6 = 36$ cm².'
+          - '$V = \dfrac{1}{3} \times 36 \times 5 = 60$ cm³.'
+          - 'Vérification : le pavé de même base et même hauteur a un volume de $180$ cm³, trois fois plus.'
+          erreurs_frequentes:
+          - 'Oublier le facteur $\dfrac{1}{3}$ et trouver $180$.'
+          resultat: '60'
+      - code: 3E-SPHERE-BOULE-13
+        difficulte: 4
+        type: numerique
+        enonce: 'Une boule de rayon $6$ cm est placée dans une boîte cubique d''arête $12$ cm. Quel volume reste libre dans la boîte ? Arrondir au cm³.'
+        solution: '823'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume libre = volume du cube $-$ volume de la boule.'
+          etapes:
+          - 'Cube : $12^3 = 1\,728$ cm³.'
+          - 'Boule : $\dfrac{4}{3}\pi \times 6^3 = 288\pi \approx 904{,}78$ cm³.'
+          - 'Volume libre : $1\,728 - 288\pi \approx 823{,}22$, soit $823$ cm³.'
+          - 'Vérification : la boule occupe un peu plus de la moitié du cube ($904 / 1\,728 \approx 0{,}52$).'
+          erreurs_frequentes:
+          - 'Arrondir $288\pi$ trop tôt (par exemple à $900$), ce qui fausse le résultat.'
+          resultat: '823'
+      - code: 3E-SPHERE-BOULE-14
+        difficulte: 5
+        type: numerique
+        enonce: 'On coupe un cône par un plan parallèle à sa base, à mi-hauteur. Le petit cône obtenu est une réduction du grand. Quelle fraction du volume du grand cône représente le volume du petit cône ?'
+        solution: '1/8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Dans une réduction de rapport $k$, les volumes sont multipliés par $k^3$.'
+          etapes:
+          - 'Le petit cône a une hauteur deux fois plus petite : rapport de réduction $k = \dfrac{1}{2}$.'
+          - 'Rapport des volumes : $k^3 = \left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$.'
+          - 'Vérification : avec $V = \dfrac{1}{3}\pi r^2 h$, diviser $r$ et $h$ par $2$ divise le volume par $2 \times 2 \times 2 = 8$.'
+          erreurs_frequentes:
+          - 'Répondre $\dfrac{1}{2}$ : le volume ne se réduit pas comme les longueurs.'
+          resultat: '1/8'
+      - code: 3E-SPHERE-BOULE-V1
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 12]}, b: {entre: [2, 9]}, c: {entre: [2, 9]}}
+        enonce: 'Calculer le volume d''un pavé droit de dimensions $[[a]]$ cm, $[[b]]$ cm et $[[c]]$ cm, en cm³.'
+        solution: '[[a*b*c]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume d''un pavé droit : longueur $\times$ largeur $\times$ hauteur.'
+          etapes:
+          - '$[[a]] \times [[b]] \times [[c]] = [[a*b*c]]$ cm³.'
+          resultat: '[[a*b*c]]'
+      - code: 3E-SPHERE-BOULE-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {r: {entre: [2, 9]}, h: {entre: [2, 15]}}
+        enonce: 'Le volume d''un cylindre de rayon $[[r]]$ cm et de hauteur $[[h]]$ cm s''écrit $k\pi$ cm³. Donner $k$.'
+        solution: '[[r*r*h]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume d''un cylindre : $\pi r^2 h$.'
+          etapes:
+          - '$V = \pi \times [[r]]^2 \times [[h]] = \pi \times [[r*r]] \times [[h]] = [[r*r*h]]\pi$ cm³.'
+          erreurs_frequentes:
+          - 'Oublier de mettre le rayon au carré.'
+          resultat: '[[r*r*h]]'
+      - code: 3E-SPHERE-BOULE-V3
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {r: {entre: [3, 15], pas: 3, sauf: [6]}}
+        enonce: 'Le volume d''une boule de rayon $[[r]]$ cm s''écrit $k\pi$ cm³. Donner $k$.'
+        solution: '[[4*r*r*r/3]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume d''une boule : $\dfrac{4}{3}\pi r^3$.'
+          etapes:
+          - '$[[r]]^3 = [[r*r*r]]$.'
+          - '$V = \dfrac{4}{3} \times [[r*r*r]]\pi = [[4*r*r*r/3]]\pi$ cm³.'
+          erreurs_frequentes:
+          - 'Utiliser $r^2$ au lieu de $r^3$.'
+          resultat: '[[4*r*r*r/3]]'
   - code: 3E-GRANDEURS
     libelle: Calculer avec des grandeurs composées et vérifier la cohérence des unités
     attendus: [3E-2020-GRAND-03, 3E-2020-GRAND-04, 3E-2020-GRAND-05]
@@ -218,3 +436,224 @@ competences:
           - $1$ min $12$ s $= 72$ s $= \dfrac{72}{3\,600}$ h $= 0{,}02$ h.
           - $300 \times 0{,}02 = 6$ km.
           resultat: '6'
+      - code: 3E-GRANDEURS-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Convertir $72$ km/h en m/s.'
+        solution: '20'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$1$ km/h $= \dfrac{1\,000 \text{ m}}{3\,600 \text{ s}}$ : on divise par $3{,}6$.'
+          etapes:
+          - '$72$ km/h $= \dfrac{72\,000 \text{ m}}{3\,600 \text{ s}} = 20$ m/s.'
+          - 'Vérification : $20 \times 3{,}6 = 72$.'
+          resultat: '20'
+      - code: 3E-GRANDEURS-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Une voiture roule à $90$ km/h pendant $2$ h $30$ min. Quelle distance parcourt-elle, en km ?'
+        solution: '225'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Distance = vitesse $\times$ durée, avec la durée en heures.'
+          etapes:
+          - '$2$ h $30$ min $= 2{,}5$ h.'
+          - '$90 \times 2{,}5 = 225$ km.'
+          erreurs_frequentes:
+          - 'Écrire $2$ h $30$ min $= 2{,}30$ h.'
+          resultat: '225'
+      - code: 3E-GRANDEURS-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Une durée de $2{,}4$ h s''écrit $2$ h et $m$ min. Donner $m$.'
+        solution: '24'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La partie décimale d''une durée en heures se convertit en minutes en multipliant par $60$.'
+          etapes:
+          - '$0{,}4$ h $= 0{,}4 \times 60 = 24$ min.'
+          - 'Donc $2{,}4$ h $= 2$ h $24$ min.'
+          erreurs_frequentes:
+          - 'Lire $2{,}4$ h comme $2$ h $40$ min.'
+          resultat: '24'
+      - code: 3E-GRANDEURS-09
+        difficulte: 2
+        type: numerique
+        enonce: 'Un robinet a un débit de $12$ L/min. Quel volume d''eau s''écoule en $45$ min, en L ?'
+        solution: '540'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Volume = débit $\times$ durée.'
+          etapes:
+          - '$12 \times 45 = 540$ L.'
+          - 'Vérification d''unité : (L/min) $\times$ min = L.'
+          resultat: '540'
+      - code: 3E-GRANDEURS-10
+        difficulte: 3
+        type: numerique
+        enonce: 'Un litre d''eau a une masse de $1$ kg. Quelle est la masse de $2{,}5$ m³ d''eau, en kg ?'
+        solution: '2500'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Convertir le volume en litres, puis utiliser la masse volumique de $1$ kg/L.'
+          etapes:
+          - '$1$ m³ $= 1\,000$ L, donc $2{,}5$ m³ $= 2\,500$ L.'
+          - 'Masse : $2\,500 \times 1 = 2\,500$ kg.'
+          - 'Vérification : $1$ m³ d''eau pèse une tonne.'
+          erreurs_frequentes:
+          - 'Oublier la conversion et répondre $2{,}5$ kg.'
+          resultat: '2500'
+      - code: 3E-GRANDEURS-11
+        difficulte: 3
+        type: numerique
+        enonce: 'Un cycliste parcourt $42$ km en $1$ h $45$ min. Quelle est sa vitesse moyenne, en km/h ?'
+        solution: '24'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Vitesse = distance $\div$ durée, avec la durée en heures.'
+          etapes:
+          - '$1$ h $45$ min $= 1 + \dfrac{45}{60} = 1{,}75$ h.'
+          - '$v = \dfrac{42}{1{,}75} = 24$ km/h.'
+          - 'Vérification : $24 \times 1{,}75 = 42$.'
+          erreurs_frequentes:
+          - 'Diviser par $1{,}45$ au lieu de $1{,}75$.'
+          resultat: '24'
+      - code: 3E-GRANDEURS-12
+        difficulte: 3
+        type: numerique
+        enonce: 'Un département compte $2{,}1$ millions d''habitants pour une superficie de $105$ km². Quelle est sa densité de population, en habitants par km² ?'
+        solution: '20000'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Densité = nombre d''habitants $\div$ superficie.'
+          etapes:
+          - '$2{,}1$ millions $= 2\,100\,000$.'
+          - '$\dfrac{2\,100\,000}{105} = 20\,000$ hab/km².'
+          - 'Vérification : $20\,000 \times 105 = 2\,100\,000$.'
+          resultat: '20000'
+      - code: 3E-GRANDEURS-13
+        difficulte: 4
+        type: numerique
+        enonce: 'Un appareil de puissance $1\,500$ W fonctionne pendant $40$ min. Quelle énergie consomme-t-il, en kWh ?'
+        solution: '1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Énergie (kWh) = puissance (kW) $\times$ durée (h).'
+          etapes:
+          - '$1\,500$ W $= 1{,}5$ kW et $40$ min $= \dfrac{40}{60} = \dfrac{2}{3}$ h.'
+          - '$E = 1{,}5 \times \dfrac{2}{3} = 1$ kWh.'
+          - 'Vérification : en $1$ h l''appareil consommerait $1{,}5$ kWh ; en $40$ min, les deux tiers.'
+          erreurs_frequentes:
+          - 'Multiplier $1\,500 \times 40$ sans convertir les unités.'
+          resultat: '1'
+      - code: 3E-GRANDEURS-14
+        difficulte: 5
+        type: numerique
+        enonce: 'Un automobiliste fait l''aller à $60$ km/h et le retour à $40$ km/h, sur une route de $120$ km. Quelle est sa vitesse moyenne sur l''aller-retour, en km/h ?'
+        solution: '48'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Vitesse moyenne = distance totale $\div$ durée totale (et non la moyenne des vitesses).'
+          etapes:
+          - 'Aller : $\dfrac{120}{60} = 2$ h. Retour : $\dfrac{120}{40} = 3$ h.'
+          - 'Distance totale : $240$ km ; durée totale : $5$ h.'
+          - '$v = \dfrac{240}{5} = 48$ km/h.'
+          - 'Vérification : le retour, plus lent, dure plus longtemps, donc la moyenne est plus proche de $40$ que de $60$.'
+          erreurs_frequentes:
+          - 'Répondre $\dfrac{60 + 40}{2} = 50$ km/h.'
+          resultat: '48'
+      - code: 3E-GRANDEURS-V1
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {v: {entre: [50, 300], pas: 10}, t: {entre: [2, 6]}}
+        enonce: 'Un train roule à $[[v]]$ km/h pendant $[[t]]$ h. Quelle distance parcourt-il, en km ?'
+        solution: '[[v*t]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Distance = vitesse $\times$ durée.'
+          etapes:
+          - '$[[v]] \times [[t]] = [[v*t]]$ km.'
+          resultat: '[[v*t]]'
+      - code: 3E-GRANDEURS-V2
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {n: {entre: [5, 40], pas: 5}}
+        enonce: 'Convertir $[[36*n/10]]$ km/h en m/s.'
+        solution: '[[n]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pour passer des km/h aux m/s, on divise par $3{,}6$.'
+          etapes:
+          - '$[[36*n/10]] \div 3{,}6 = [[n]]$ m/s.'
+          - 'Vérification : $[[n]] \times 3{,}6 = [[36*n/10]]$.'
+          erreurs_frequentes:
+          - 'Multiplier par $3{,}6$ au lieu de diviser.'
+          resultat: '[[n]]'
+      - code: 3E-GRANDEURS-V3
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {v: {parmi: [30, 40, 80, 90]}, d: {entre: [5, 60]}}
+          conditions: ["(60*d) % v == 0"]
+        enonce: 'Un bus roule à la vitesse moyenne de $[[v]]$ km/h. Combien de minutes met-il pour parcourir $[[d]]$ km ?'
+        solution: '[[60*d/v]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Durée = distance $\div$ vitesse, en heures, puis conversion en minutes.'
+          etapes:
+          - '$t = \dfrac{[[d]]}{[[v]]}$ h.'
+          - 'En minutes : $\dfrac{[[d]]}{[[v]]} \times 60 = [[60*d/v]]$ min.'
+          - 'Vérification : en $[[60*d/v]]$ min, à $[[v]]$ km/h, on parcourt $[[v]] \times \dfrac{[[60*d/v]]}{60} = [[d]]$ km.'
+          erreurs_frequentes:
+          - 'Calculer $[[v]] \div [[d]]$ : c''est l''inverse de la durée.'
+          resultat: '[[60*d/v]]'
