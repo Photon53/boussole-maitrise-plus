@@ -22,6 +22,8 @@ Règles de l'import (idempotent : le relancer ne change rien) :
 """
 
 import argparse
+import hashlib
+import json
 import random
 import re
 import sys
@@ -75,17 +77,52 @@ class _Strict(BaseModel):
 
 
 class ValidationYaml(_Strict):
-    """Validation pédagogique : qui a relu la question, et quand."""
+    """Validation pédagogique : qui a relu la question, et quand.
+
+    `empreinte` (#29) : empreinte du contenu relu (voir `empreinte`). Une validation ne vaut que pour cette version :
+    si l'énoncé, la solution, la forme, le gabarit ou le corrigé changent, la vérification refuse le fichier.
+    """
 
     statut: StatutValidation = StatutValidation.A_VALIDER
     par: Annotated[str, Field(min_length=1, max_length=100)] | None = None
     le: date | None = None
+    empreinte: Annotated[str, Field(pattern=r"^[0-9a-f]{16}$")] | None = None
 
     @model_validator(mode="after")
     def _signee(self):
         if self.statut is StatutValidation.VALIDEE and (self.par is None or self.le is None):
             raise ValueError("une question « validee » indique qui l'a validée (`par`) et quand (`le`)")
         return self
+
+
+def _sans_vides(valeur):
+    """Retire récursivement les valeurs None, listes et dictionnaires vides : une base importée avec une version
+    antérieure du format (#27) et le YAML actuel donnent ainsi la même empreinte pour le même contenu."""
+    if isinstance(valeur, dict):
+        propre = {k: _sans_vides(v) for k, v in valeur.items()}
+        return {k: v for k, v in propre.items() if v not in (None, [], {})}
+    if isinstance(valeur, list):
+        return [_sans_vides(v) for v in valeur]
+    return valeur
+
+
+def empreinte(type_, enonce: str, solution: str, forme, correction: dict | None, gabarit: dict | None) -> str:
+    """Empreinte (version 1) du contenu pédagogique d'une question, issue #29.
+
+    Couvre ce qui est relu : type, énoncé, solution, forme exigée, gabarit et corrigé. Pas la difficulté, le
+    registre des sources ni l'auteur, qui ne changent pas ce que voit l'élève. Calculée de la même façon depuis un
+    fichier YAML, une ligne de la base ou un export CSV : SHA-256 d'un JSON canonique, 16 premiers caractères.
+    """
+    contenu = {
+        "type": getattr(type_, "value", type_),
+        "enonce": (enonce or "").strip(),
+        "solution": str(solution),
+        "forme": getattr(forme, "value", forme) or None,
+        "correction": correction or None,
+        "gabarit": gabarit or None,
+    }
+    canonique = json.dumps(_sans_vides(contenu), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(canonique.encode("utf-8")).hexdigest()[:16]
 
 
 Texte = Annotated[str, Field(min_length=1, max_length=2000)]
@@ -187,6 +224,25 @@ class QuestionYaml(_Strict):
     @classmethod
     def _sans_espaces_finaux(cls, v: str) -> str:
         return v.strip()
+
+    def empreinte(self) -> str:
+        """Empreinte du contenu tel qu'il sera importé en base (mêmes conversions que `_importer_question`)."""
+        return empreinte(
+            self.type, self.enonce, self.solution, self.forme,
+            self.correction.model_dump(exclude_none=True) if self.correction else None,
+            self.gabarit.model_dump() if self.gabarit else None,
+        )
+
+    @model_validator(mode="after")
+    def _validation_de_cette_version(self):
+        """#29 : une validation signée d'une empreinte ne passe pas à une version modifiée de la question."""
+        attendue = self.validation.empreinte
+        if attendue is not None and attendue != (actuelle := self.empreinte()):
+            raise ValueError(
+                f"contenu modifié depuis la relecture (empreinte {attendue}, contenu actuel {actuelle}) : "
+                "remettre `validation: {statut: a-valider}` et faire relire la question"
+            )
+        return self
 
 
 class ExempleResoluYaml(_Strict):
@@ -571,19 +627,27 @@ class Rapport:
     questions_archivees: list[str] = field(default_factory=list)
     # Modifiées dans l'IHM d'administration : laissées telles quelles (décision DA2), sauf --forcer.
     protegees: list[str] = field(default_factory=list)
+    # #29 : questions modifiées dans l'IHM dont le dépôt porte désormais le même contenu et la même validation
+    # (rapatriement) : la protection est levée, les futures mises à jour du dépôt s'appliquent de nouveau.
+    liberees: list[str] = field(default_factory=list)
 
     @property
     def vide(self) -> bool:
         return not any(self.crees.values()) and not any(self.modifies.values()) and not self.questions_archivees
 
     def __str__(self) -> str:
+        suivi = []
+        if self.liberees:
+            suivi.append(f"Protection levée (contenu et validation rapatriés, #29) : {len(self.liberees)} question(s)")
+        if self.protegees:
+            suivi.append(f"Protégées (modifiées dans l'administration, non écrasées) : {len(self.protegees)}")
         if self.vide:
-            return "Aucun changement : la base est à jour."
+            return "\n".join(["Aucun changement : la base est à jour.", *suivi])
         lignes = [f"Créés   : {', '.join(f'{n} {k}' for k, n in self.crees.items() if n) or '—'}"]
         lignes.append(f"Modifiés : {', '.join(f'{n} {k}' for k, n in self.modifies.items() if n) or '—'}")
         if self.questions_archivees:
             lignes.append(f"Archivées (absentes des fichiers) : {', '.join(self.questions_archivees)}")
-        return "\n".join(lignes)
+        return "\n".join([*lignes, *suivi])
 
 
 def _appliquer(objet, valeurs: dict) -> bool:
@@ -733,9 +797,6 @@ def _importer_question(
                 models.Question.enonce == q.enonce,
             )
         )
-    if question is not None and question.modifiee_admin_le is not None and not forcer:
-        rapport.protegees.append(q.code)
-        return
     valeurs = {
         "code": q.code,
         "competence": competence,
@@ -757,11 +818,26 @@ def _importer_question(
         "competences_secondaires": list(q.competences_secondaires),
         "gabarit": q.gabarit.model_dump() if q.gabarit else None,
     }
+    if question is not None and question.modifiee_admin_le is not None and not forcer:
+        if not _rapatriee(question, valeurs):
+            rapport.protegees.append(q.code)
+            return
+        question.modifiee_admin_le = None
+        rapport.liberees.append(q.code)
     if question is None:
         session.add(models.Question(**valeurs))
         rapport.crees["questions"] += 1
     elif _appliquer(question, valeurs):
         rapport.modifies["questions"] += 1
+
+
+def _rapatriee(question: models.Question, valeurs: dict) -> bool:
+    """#29 : la question modifiée dans l'IHM est-elle identique au dépôt, validation comprise ?
+
+    Seul le nom du validateur peut différer (pseudonyme dans le dépôt public) ; tout autre écart, même de difficulté
+    ou de source, laisse la question protégée.
+    """
+    return all(getattr(question, cle) == valeur for cle, valeur in valeurs.items() if cle != "valide_par")
 
 
 # --- Inventaire et matrice de couverture ---------------------------------------
