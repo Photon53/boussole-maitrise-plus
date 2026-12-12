@@ -29,6 +29,11 @@ x-api-env: &api-env
   PKP_DOSSIER_FICHIERS: /data/fichiers
   # Issue #350 : CV dans le volume persistant, effacés par la purge à échéance.
   PKP_DOSSIER_CANDIDATURES: /data/fichiers/candidatures
+  # Issue #183 : charte d'utilisation ; vide = acceptation non demandée. Valeurs publiques, renseignées dans .env.
+  PKP_CHARTE_VERSION: ${PKP_CHARTE_VERSION:-}
+  PKP_CHARTE_RESPONSABLE: ${PKP_CHARTE_RESPONSABLE:-}
+  PKP_CHARTE_CONTACT: ${PKP_CHARTE_CONTACT:-}
+  PKP_CHARTE_HEBERGEMENT: ${PKP_CHARTE_HEBERGEMENT:-}
 
 x-journaux: &journaux
   driver: json-file

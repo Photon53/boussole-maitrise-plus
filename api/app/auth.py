@@ -7,6 +7,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app import charte
 from app.db import models
 from app.db.session import get_session
 from app.referentiel import Role
@@ -133,6 +134,7 @@ def _enseignant_pret(identifiants: Identifiants, session: Session) -> models.Ens
     enseignant = _compte(identifiants, session, ENSEIGNANT)
     if enseignant.mdp_provisoire:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.exiger(enseignant)  # issue #183 : charte acceptée avant tout autre usage
     return enseignant
 
 
@@ -210,6 +212,7 @@ def parent_courant(identifiants: Identifiants, session: SessionDB) -> models.Par
     parent = _parent(identifiants, session)
     if parent.mdp_provisoire:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.exiger(parent)  # issue #183 : charte acceptée, pour lui et ses enfants, avant tout autre usage
     return parent
 
 

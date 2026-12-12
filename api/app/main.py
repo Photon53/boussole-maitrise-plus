@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import extensions
 from app.config import settings
-from app.routes import accueil, admin, admin_contenu, admin_francais, admin_relecture, archivage, cartes, classes_pilotes, collaboration, cours, redactions, diagnostic, domaines, eleves, enseignants, enseignants_contenu, health, parents, parents_francais, ressources, anglais, anglais_eleves, enfants, familles, francais, francais_accueil, francais_eleves, francais_tableau, masse, pkp_math, prevalidation_ia, repertoire, remarques, simulation, suivi, validation_maths
+from app.routes import accueil, admin, admin_contenu, admin_francais, admin_relecture, archivage, cartes, charte, classes_pilotes, collaboration, cours, redactions, diagnostic, domaines, eleves, enseignants, enseignants_contenu, health, parents, parents_francais, ressources, anglais, anglais_eleves, enfants, familles, francais, francais_accueil, francais_eleves, francais_tableau, masse, pkp_math, prevalidation_ia, repertoire, remarques, simulation, suivi, validation_maths
 
 # En production, la documentation interactive n'est pas exposée publiquement.
 app = FastAPI(
@@ -66,6 +66,7 @@ app.include_router(familles.router)
 app.include_router(pkp_math.router)
 app.include_router(remarques.router)
 app.include_router(collaboration.router)  # issue #171 : /collaboration/*
+app.include_router(charte.router)  # issue #183 : /charte (public)
 app.include_router(accueil.router)  # issue #172 : /admin/accueil/* (« Accueil et demandes »)
 app.include_router(prevalidation_ia.router_admin)
 app.include_router(prevalidation_ia.router_service)

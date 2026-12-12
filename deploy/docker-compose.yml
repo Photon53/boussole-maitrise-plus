@@ -11,6 +11,11 @@ x-api-env: &api-env
   PKP_SERVIR_QUESTIONS_NON_VALIDEES: ${PKP_SERVIR_QUESTIONS_NON_VALIDEES:-}
   # PDF des ressources : hors de la racine web, servis par l'API après contrôle des droits.
   PKP_DOSSIER_FICHIERS: /data/fichiers
+  # Issue #183 : charte d'utilisation ; vide = acceptation non demandée. Valeurs publiques, renseignées dans .env.
+  PKP_CHARTE_VERSION: ${PKP_CHARTE_VERSION:-}
+  PKP_CHARTE_RESPONSABLE: ${PKP_CHARTE_RESPONSABLE:-}
+  PKP_CHARTE_CONTACT: ${PKP_CHARTE_CONTACT:-}
+  PKP_CHARTE_HEBERGEMENT: ${PKP_CHARTE_HEBERGEMENT:-}
 
 # Les journaux contiennent des adresses IP (donnée personnelle) : taille bornée.
 x-journaux: &journaux

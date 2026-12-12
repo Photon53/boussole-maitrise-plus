@@ -421,6 +421,8 @@ class JetonEnseignant(BaseModel):
     referent_anglais: bool = False
     # Validateur en maths (collège ou lycée) : ouvre la page « Validation » de l'espace professeur (ticket #29).
     validateur_maths: bool = False
+    # Issue #183 : vrai, l'interface demande d'accepter la charte (après le mot de passe provisoire).
+    charte_a_accepter: bool = False
 
 
 class ChangementMotDePasse(BaseModel):
@@ -610,6 +612,23 @@ class JetonParent(BaseModel):
     email: str
     # Vrai : l'interface demande un nouveau mot de passe avant tout le reste.
     mdp_provisoire: bool
+    # Issue #183 : vrai, l'interface demande d'accepter la charte (après le mot de passe provisoire).
+    charte_a_accepter: bool = False
+
+
+class AcceptationCharte(BaseModel):
+    """Issue #183 : version affichée à l'adulte ; refusée si elle n'est plus celle en vigueur."""
+
+    version: Annotated[str, Field(min_length=1, max_length=40)]
+
+
+class CharteEnVigueur(BaseModel):
+    """Issue #183 : valeurs publiques de la page « Charte et confidentialité »."""
+
+    version: str | None
+    responsable: str
+    contact: str
+    hebergement: str
 
 
 class EnfantResume(BaseModel):

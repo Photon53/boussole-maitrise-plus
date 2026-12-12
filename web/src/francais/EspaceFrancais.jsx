@@ -11,6 +11,7 @@ import EditionDossier from "./EditionDossier.jsx";
 import PartieEleve from "./PartieEleve.jsx";
 import SuiviFrancais from "./SuiviFrancais.jsx";
 import { ecrire, lire } from "../stockage.js";
+import AcceptationCharte from "../ui/AcceptationCharte.jsx";
 import { CadreApplication, EntetePage, Vide } from "../ui/Cadre.jsx";
 import Icone from "../ui/Icone.jsx";
 
@@ -105,6 +106,13 @@ export default function EspaceFrancais() {
     return (
       <PageSimple marque={MARQUE}>
         <NouveauMotDePasse compte={compte} onChange={connecter} onAnnuler={deconnecter} retour="/francais" />
+      </PageSimple>
+    );
+  }
+  if (compte.charte_a_accepter) {
+    return (
+      <PageSimple marque={MARQUE}>
+        <AcceptationCharte compte={compte} chemin="/enseignants/charte" onChange={connecter} onAnnuler={deconnecter} />
       </PageSimple>
     );
   }

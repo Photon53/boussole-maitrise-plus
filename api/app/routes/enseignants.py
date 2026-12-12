@@ -15,7 +15,7 @@ from pkp_engine import Niveau
 from sqlalchemy import func, select
 from sqlalchemy.orm import object_session
 
-from app import archives, limitation
+from app import archives, charte, limitation
 from app.auth import ENSEIGNANT, EnseignantAuthentifie, EnseignantCourant, SessionDB
 from app.config import settings
 from app.db import models
@@ -30,6 +30,7 @@ from app.progression import (
 from app import enfants, inscriptions, parents, permissions, structures
 from app.referentiel import ABREVIATIONS_PARCOURS, domaine_de, matiere_du_domaine
 from app.schemas import (
+    AcceptationCharte,
     AssociationProfesseur,
     NiveauPropose,
     EleveRenommage,
@@ -121,12 +122,23 @@ def _jeton(enseignant: models.Enseignant) -> JetonEnseignant:
         enseigne_francais=permissions.enseigne_francais(enseignant),
         referent_anglais=enseignant.referent_anglais,
         validateur_maths=permissions.valide_des_questions(enseignant),
+        charte_a_accepter=charte.a_accepter(enseignant),
     )
 
 
 @router.post("/connexion", response_model=JetonEnseignant)
 def connexion(corps: ConnexionEnseignant, request: Request, session: SessionDB) -> JetonEnseignant:
     return _jeton(verifier_identifiants(corps, request, session))
+
+
+@router.post("/charte", response_model=JetonEnseignant)
+def accepter_charte(corps: AcceptationCharte, enseignant: EnseignantAuthentifie, session: SessionDB) -> JetonEnseignant:
+    """Issue #183 : le professeur ou l'administrateur accepte la version en vigueur (version et date gardées)."""
+    if enseignant.mdp_provisoire:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.accepter(enseignant, corps.version)
+    session.commit()
+    return _jeton(enseignant)
 
 
 @router.post("/mot-de-passe", response_model=JetonEnseignant)

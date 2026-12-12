@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, or_, select
 
-from app import archives, anglais_contenu, correction, export_structure, inscriptions, journal, limitation, parents, permissions, ressources, statistiques, structures
+from app import archives, anglais_contenu, charte, correction, export_structure, inscriptions, journal, limitation, parents, permissions, ressources, statistiques, structures
 from app.auth import ADMIN, AdminAssociation, AdminCourant, FiltreDomaine, FiltreStructure, GestionCourante, SessionDB
 from app.config import settings
 from app.db import models
@@ -90,6 +90,8 @@ def connexion(corps: ConnexionAdmin, request: Request, session: SessionDB) -> Je
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Ce compte n'a pas accès à l'administration.")
     if admin.mdp_provisoire:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe dans l'espace enseignant.")
+    if charte.a_accepter(admin):  # issue #183 : acceptée une fois, depuis l'espace enseignant
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Acceptez d'abord la charte d'utilisation dans l'espace enseignant.")
     if admin.totp_secret is None and settings.totp_requis:
         raise HTTPException(
             status.HTTP_403_FORBIDDEN,

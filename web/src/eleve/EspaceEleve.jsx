@@ -598,7 +598,9 @@ export function ConnexionEleve({ onConnexion }) {
           </button>
         )}
       </p>
-      <p className="aide">Seuls ton prénom et ta classe sont enregistrés.</p>
+      <p className="aide">
+        Seuls ton prénom et ta classe sont enregistrés. <a href="/charte">Les règles de Boussole</a>
+      </p>
       <AutresEspaces />
     </form>
   );

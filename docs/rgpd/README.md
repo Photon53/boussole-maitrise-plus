@@ -12,8 +12,8 @@ Inventaire technique de ce que fait le logiciel : [`docs/RGPD.md`](../RGPD.md).
 
 | Document | Public | Ticket | État |
 |---|---|---|---|
-| [Charte d'utilisation](charte-utilisation.md) | élèves, parents, professeurs | #183 | brouillon |
-| [Notice de confidentialité](notice-confidentialite.md) | familles, professeurs, associations | #183, #18 | brouillon |
+| [Charte d'utilisation](../../web/src/charte/charte.md) | élèves, parents, professeurs | #183 | brouillon, publié sur `/charte` |
+| [Notice de confidentialité](../../web/src/charte/confidentialite.md) | familles, professeurs, associations | #183, #18 | brouillon, publié sur `/charte` |
 | [Registre des traitements](registre-traitements.md) | interne, associations | #18 | brouillon |
 | [Demandes des personnes et violations de données](procedure-droits-violations.md) | interne | #18 | brouillon |
 | [Perte d'accès et récupération de compte](perte-acces.md) | support, administrateurs | #156 | brouillon |
@@ -25,7 +25,8 @@ Inventaire technique de ce que fait le logiciel : [`docs/RGPD.md`](../RGPD.md).
 2. Relecture : un professeur (volet professeurs), un parent (volet parents et résumé élève), un ou deux élèves
    (résumé élève), un conseil compétent pour la notice et la convention.
 3. Version, date d'effet et approbation consignées en tête de chaque document.
-4. Ensuite seulement : page « Charte et confidentialité » et acceptation horodatée dans l'application (PR distinctes).
+4. Ensuite seulement : renseigner `PKP_CHARTE_*` et activer l'acceptation (`docs/DEPLOIEMENT.md`). La page
+   « Charte et confidentialité » et l'acceptation existent déjà (RGPD-6 bis) ; elles restent inactives sans version.
 
 ## Hors de ce dossier
 

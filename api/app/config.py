@@ -90,6 +90,16 @@ class Settings(BaseSettings):
     # RGPD : un élève sans activité depuis ce délai est supprimé par la purge.
     retention_jours: int = 365
 
+    # Issue #183 (RGPD-6, RGPD-6 bis) : charte d'utilisation et notice de confidentialité (`web/src/charte/`).
+    # Version en vigueur, par exemple « 2027-01 » : vide = acceptation non demandée (charte pas encore approuvée).
+    # Une nouvelle version redemande l'acceptation à chaque adulte (professeur, administrateur, parent).
+    charte_version: str = Field("", max_length=40)
+    # Valeurs publiées dans la charte et la notice, renseignées hors du dépôt (il est public) : responsable du
+    # traitement (nom commercial, statut, adresse, SIRET), contact pour les droits et l'assistance, hébergement.
+    charte_responsable: str = Field("", max_length=300)
+    charte_contact: str = Field("", max_length=200)
+    charte_hebergement: str = Field("", max_length=200)
+
     @property
     def production(self) -> bool:
         return self.environnement == "production"
@@ -129,6 +139,11 @@ class Settings(BaseSettings):
             problemes.append(
                 "PKP_COLLABORATION_ACTIVE exige les durées « candidature » et « partenariat » dans "
                 "PKP_ACCUEIL_CONSERVATION_JOURS (décision du propriétaire, RGPD-3) : rien n'est collecté sans durée."
+            )
+        if self.charte_version and not (self.charte_responsable.strip() and self.charte_contact.strip()):
+            problemes.append(
+                "PKP_CHARTE_VERSION exige PKP_CHARTE_RESPONSABLE et PKP_CHARTE_CONTACT : la charte publiée doit nommer "
+                "le responsable du traitement et le contact pour les droits (RGPD-6)."
             )
         if "servir_questions_non_validees" not in self.model_fields_set:
             problemes.append(

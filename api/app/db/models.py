@@ -142,6 +142,9 @@ class Enseignant(Base):
     totp_secret: Mapped[str | None] = mapped_column(String(64))
     # Coché par un administrateur : valide les séances PKP Anglais (jamais les siennes).
     referent_anglais: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    # Issue #183 (RGPD-6 bis) : dernière version de la charte acceptée et date ; rien d'autre n'est conservé.
+    charte_version: Mapped[str | None] = mapped_column(String(40))
+    charte_acceptee_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     classes: Mapped[list["Classe"]] = relationship(back_populates="enseignant")
     groupes_anglais: Mapped[list["GroupeAnglais"]] = relationship(back_populates="enseignant")
@@ -325,6 +328,9 @@ class Parent(Base):
     derniere_connexion: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Compte suspendu temporairement par l'administrateur (rien n'est effacé).
     bloque_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Issue #183 (RGPD-6 bis) : charte acceptée par le parent, pour lui et pour ses enfants ; version et date seules.
+    charte_version: Mapped[str | None] = mapped_column(String(40))
+    charte_acceptee_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     enfants: Mapped[list[Eleve]] = relationship(secondary=enfants_de_parent, back_populates="parents")
     famille: Mapped[list["Enfant"]] = relationship(secondary=enfants_de_famille, back_populates="parents")
