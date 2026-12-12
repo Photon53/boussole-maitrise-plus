@@ -18,5 +18,5 @@ sources/
 recette-francais-*/
 
 # Issue #29 : exports de validations (noms des validateurs), jamais versionnés
-validations-*.csv
+validations*.csv
 noms-validateurs*.yaml

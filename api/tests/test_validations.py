@@ -155,6 +155,9 @@ class TestRapatriement:
         q = instance.scalar(select(models.Question).where(models.Question.code == "TEST-C-01"))
         assert rapport.liberees == ["TEST-C-01"] and rapport.protegees == []
         assert q.modifiee_admin_le is None and q.statut_validation is StatutValidation.VALIDEE
+        assert q.valide_par == "Mme Martin"  # l'instance d'origine garde le vrai nom, déploiement après déploiement
+        importer(instance, charger(tmp_path / "contenu"))
+        assert q.valide_par == "Mme Martin" and str(importer(instance, charger(tmp_path / "contenu"))).startswith("Aucun")
 
     def test_une_autre_modification_de_l_ihm_garde_la_protection(self, instance, tmp_path):
         q = valider_dans_l_instance(instance, "TEST-C-01")
@@ -199,6 +202,43 @@ class TestRapatriement:
         assert rapatrier(tmp_path, export).reportees == ["TEST-C-02"]
         valider_dans_l_instance(instance, "TEST-C-02", le=date(2026, 12, 5))
         assert rapatrier(tmp_path, exporter_csv(instance, tmp_path)).conflits_validation == ["TEST-C-02"]
+
+    def test_regle_e02_controlee_avant_ecriture(self, instance, tmp_path):
+        """TEST-C-02 n'a ni auteur ni correction dans le dépôt : refusée seule, sans annuler TEST-C-01."""
+        valider_dans_l_instance(instance, "TEST-C-01")
+        valider_dans_l_instance(instance, "TEST-C-02")
+        bilan = rapatrier(tmp_path, exporter_csv(instance, tmp_path))
+        assert bilan.reportees == ["TEST-C-01"] and list(bilan.refusees) == ["TEST-C-02"]
+        charger(tmp_path / "contenu")
+
+    def test_libelle_identique_a_l_auteur_refuse(self, instance, tmp_path):
+        valider_dans_l_instance(instance, "TEST-C-01")
+        bilan = rapatrier(tmp_path, exporter_csv(instance, tmp_path), correspondance="Mme Martin: Brouillon IA (Claude)\n")
+        assert "l'auteur" in bilan.refusees["TEST-C-01"]
+
+    def test_correspondance_en_double_refusee(self, tmp_path):
+        table = tmp_path / "noms.yaml"
+        table.write_text("Martin: Prof-01\nmartin: Prof-02\n", encoding="utf-8")
+        with pytest.raises(validations.ExportInvalide, match="deux fois"):
+            validations.lire_correspondance(table)
+
+    def test_derniere_question_d_un_fichier_sans_fin_de_ligne(self, session, tmp_path):
+        texte = dedent(BLOC).replace("solution: B\n", "solution: B\n    auteur: M. Durand\n    correction: {etapes: [B]}")
+        assert not texte.endswith("\n")
+        (tmp_path / "contenu" / FICHIER).parent.mkdir(parents=True)
+        (tmp_path / "contenu" / FICHIER).write_text(texte, encoding="utf-8")
+        importer(session, charger(tmp_path / "contenu"))
+        valider_dans_l_instance(session, "TEST-C-02")
+        assert rapatrier(tmp_path, exporter_csv(session, tmp_path)).reportees == ["TEST-C-02"]
+        [(_, f)] = charger(tmp_path / "contenu")
+        assert f.competences[0].questions[1].validation.par == "Prof-maths-01"
+
+    def test_correction_modifiee_dans_l_ihm_avec_cles_nulles_liberee(self, instance, tmp_path):
+        q = valider_dans_l_instance(instance, "TEST-C-01")
+        q.correction = {**q.correction, "rappel": None, "erreurs_frequentes": []}  # forme enregistrée par l'IHM
+        instance.commit()
+        rapatrier(tmp_path, exporter_csv(instance, tmp_path))
+        assert importer(instance, charger(tmp_path / "contenu")).liberees == ["TEST-C-01"]
 
     def test_inconnue_et_incomplete(self, instance, tmp_path):
         valider_dans_l_instance(instance, "TEST-C-01", par=None)

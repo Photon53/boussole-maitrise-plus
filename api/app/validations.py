@@ -5,12 +5,12 @@ atteignent la production, elles passent par le dépôt : la production les reço
 chaque déploiement, après relecture d'une PR. Aucune base n'écrit dans une autre.
 
 Usage, depuis `api/` :
-    python -m app.validations exporter --sortie validations.csv          # lecture seule de la base configurée
-    python -m app.validations rapatrier validations.csv --correspondance noms.yaml            # simulation
-    python -m app.validations rapatrier validations.csv --correspondance noms.yaml --ecrire   # écrit les YAML
+    python -m app.validations exporter --sortie ../validations-pilote.csv   # lecture seule de la base configurée
+    python -m app.validations rapatrier ../validations-pilote.csv --correspondance ../noms-validateurs.yaml  # simulation
+    python -m app.validations rapatrier ../validations-pilote.csv --correspondance ../noms-validateurs.yaml --ecrire
 
 L'export ne lit que des questions (aucun compte, aucun résultat d'élève) mais contient les noms des validateurs :
-ce fichier ne se versionne pas. Le dépôt étant public, `rapatrier` remplace chaque nom par le libellé choisi dans
+ce fichier ne se versionne pas (`validations*.csv` et `noms-validateurs*.yaml` sont ignorés par Git). Le dépôt étant public, `rapatrier` remplace chaque nom par le libellé choisi dans
 la table de correspondance (`Nom dans l'application: Libellé publié`) ; un nom absent de la table bloque ses
 questions. Une validation n'est reportée que si le contenu relu sur l'instance est identique au dépôt (même
 empreinte, voir `app.contenu.empreinte`) ; sinon la question est signalée en conflit et rien n'est écrit pour elle.
@@ -127,7 +127,13 @@ def lire_correspondance(chemin: Path) -> dict[str, str]:
     if not isinstance(donnees, dict) or not all(isinstance(k, str) and isinstance(v, str) and v.strip()
                                                 for k, v in donnees.items()):
         raise ExportInvalide("correspondance : attendu « Nom dans l'application: Libellé publié », un par ligne")
-    return {k.strip().lower(): v.strip() for k, v in donnees.items()}
+    table: dict[str, str] = {}
+    for nom, libelle in donnees.items():
+        cle = nom.strip().lower()
+        if cle in table:
+            raise ExportInvalide(f"correspondance : « {nom} » figure deux fois (majuscules ignorées)")
+        table[cle] = libelle.strip()
+    return table
 
 
 @dataclass
@@ -138,6 +144,7 @@ class Bilan:
     conflits_validation: list[str] = field(default_factory=list)  # le dépôt porte déjà une autre validation
     inconnues: list[str] = field(default_factory=list)  # code absent du dépôt
     incompletes: list[str] = field(default_factory=list)  # validée sans validateur ou sans date
+    refusees: dict[str, str] = field(default_factory=dict)  # code → règle E0.2 non respectée dans le dépôt
     noms_sans_correspondance: dict[str, list[str]] = field(default_factory=dict)  # nom → codes bloqués
 
     def __str__(self) -> str:
@@ -151,8 +158,11 @@ class Bilan:
         ):
             if codes:
                 lignes.append(f"{titre} : {len(codes)} — {', '.join(codes)}")
+        for code, motif in self.refusees.items():
+            lignes.append(f"Refusée (règle E0.2) : {code} — {motif}")
         for nom, codes in self.noms_sans_correspondance.items():
-            lignes.append(f"Validateur absent de la table de correspondance : {len(codes)} question(s) — {', '.join(codes)}")
+            # Sortie locale (console du propriétaire) : le nom aide à compléter la table, il n'est écrit nulle part.
+            lignes.append(f"Validateur « {nom} » absent de la table de correspondance : {len(codes)} question(s) — {', '.join(codes)}")
         return "\n".join(lignes)
 
 
@@ -170,7 +180,21 @@ def _indentation(ligne: str) -> int:
     return len(ligne) - len(ligne.lstrip(" "))
 
 
-def remplacer_validation(lignes: list[str], code: str, bloc: list[str]) -> list[str]:
+def _regle_e02(q: contenu.QuestionYaml, v: contenu.ValidationYaml) -> str | None:
+    """Règles E0.2 qu'une validation « validee » doit respecter dans le dépôt (comme `contenu._verifier_correction`,
+    appliquées ici aussi aux questions à gabarit) : corrigé, auteur, relecteur différent de l'auteur."""
+    if v.statut is not StatutValidation.VALIDEE:
+        return None
+    if q.correction is None:
+        return "pas de correction détaillée dans le dépôt"
+    if q.auteur is None:
+        return "pas d'`auteur` dans le dépôt"
+    if v.par.strip().lower() == q.auteur.strip().lower():
+        return "le libellé du relecteur est celui de l'auteur"
+    return None
+
+
+def remplacer_validation(lignes: list[str], code: str, statut, par: str, le: date, empreinte: str) -> list[str]:
     """Insère (ou remplace) le bloc `validation:` de la question `code`, sans toucher au reste du fichier.
 
     Format attendu (celui du dépôt) : question en style bloc, `- code: CODE` sur sa propre ligne.
@@ -181,6 +205,7 @@ def remplacer_validation(lignes: list[str], code: str, bloc: list[str]) -> list[
         raise ExportInvalide(f"{code} : question introuvable sous la forme « - code: {code} » (style bloc)")
     debut = debuts[0]
     tiret = _indentation(lignes[debut])
+    bloc = _bloc_validation(statut, par, le, empreinte, " " * (tiret + 2))
     fin = debut + 1
     while fin < len(lignes) and (not lignes[fin].strip() or _indentation(lignes[fin]) > tiret):
         fin += 1
@@ -196,6 +221,8 @@ def remplacer_validation(lignes: list[str], code: str, bloc: list[str]) -> list[
         while b < fin and (not lignes[b].strip() or _indentation(lignes[b]) > cle):
             b += 1
         return lignes[:a] + bloc + lignes[b:]
+    if not lignes[fin - 1].endswith("\n"):  # dernière ligne du fichier sans fin de ligne
+        lignes = [*lignes[:fin - 1], lignes[fin - 1] + "\n", *lignes[fin:]]
     return lignes[:fin] + bloc + lignes[fin:]
 
 
@@ -233,6 +260,9 @@ def rapatrier(export: list[LigneExport], correspondance: dict[str, str], dossier
         if q.validation.statut is not StatutValidation.A_VALIDER:
             bilan.conflits_validation.append(ligne.code)
             continue
+        if motif := _regle_e02(q, voulue):
+            bilan.refusees[ligne.code] = motif
+            continue
         a_ecrire.setdefault(chemin, []).append((ligne.code, voulue))
         bilan.reportees.append(ligne.code)
 
@@ -243,9 +273,7 @@ def rapatrier(export: list[LigneExport], correspondance: dict[str, str], dossier
         for chemin, modifs in a_ecrire.items():
             lignes = originaux[chemin].splitlines(keepends=True)
             for code, v in modifs:
-                debut = next(i for i, l in enumerate(lignes) if re.match(rf"^ *- code: ['\"]?{re.escape(code)}\b", l))
-                indentation = " " * (_indentation(lignes[debut]) + 2)
-                lignes = remplacer_validation(lignes, code, _bloc_validation(v.statut, v.par, v.le, v.empreinte, indentation))
+                lignes = remplacer_validation(lignes, code, v.statut, v.par, v.le, v.empreinte)
             chemin.write_text("".join(lignes), encoding="utf-8")
         relus = {q.code: q for _, f in contenu.charger(dossier) for c in f.competences for q in c.questions}
         for modifs in a_ecrire.values():

@@ -33,7 +33,7 @@ docker compose exec -T db psql -U pkp -d pkp -c "COPY (
 ) TO STDOUT WITH CSV HEADER" > validations-pilote.csv
 ```
 
-Ce fichier contient les **noms des validateurs** : il ne se versionne pas (`validations-*.csv` est ignoré par Git)
+Ce fichier contient les **noms des validateurs** : il ne se versionne pas (`validations*.csv` et `noms-validateurs*.yaml` sont ignorés par Git)
 et se supprime après usage.
 
 ## 2. Table de correspondance des validateurs (propriétaire)
@@ -62,6 +62,7 @@ Le bilan classe chaque question :
 | Déjà à jour | rien (commande idempotente) |
 | Conflit de contenu | la question a été modifiée sur l'instance : reporter d'abord la modification dans le YAML (PR de contenu) ou la faire relire de nouveau ; rien n'est écrit |
 | Conflit de validation | le dépôt porte déjà une autre validation : à trancher à la main |
+| Refusée (règle E0.2) | validée sans corrigé ni `auteur` dans le dépôt, ou libellé du relecteur égal à l'auteur ; rien n'est écrit pour elle |
 | Code absent, validation incomplète, validateur sans correspondance | rien n'est écrit ; voir le bilan |
 
 Les validations « à corriger » sont reportées comme les validations « validée » : la question reste hors des
@@ -74,7 +75,8 @@ Le journal d'import indique aussi :
 
 - **Protection levée** : sur l'instance d'origine, une question validée dans l'IHM était figée
   (`modifiee_admin_le`) ; base et dépôt étant désormais identiques (nom du validateur excepté), les prochaines
-  mises à jour du dépôt s'y appliquent de nouveau ;
+  mises à jour du dépôt s'y appliquent de nouveau. Cette instance garde le vrai nom du validateur tant que le
+  statut et la date sont ceux du dépôt ;
 - **Protégées** : questions modifiées dans l'administration de cet environnement et différentes du dépôt, laissées
   telles quelles.
 

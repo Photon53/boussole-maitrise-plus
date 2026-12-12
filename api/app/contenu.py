@@ -633,7 +633,8 @@ class Rapport:
 
     @property
     def vide(self) -> bool:
-        return not any(self.crees.values()) and not any(self.modifies.values()) and not self.questions_archivees
+        return not any(self.crees.values()) and not any(self.modifies.values()) and not self.questions_archivees \
+            and not self.liberees
 
     def __str__(self) -> str:
         suivi = []
@@ -824,6 +825,13 @@ def _importer_question(
             return
         question.modifiee_admin_le = None
         rapport.liberees.append(q.code)
+    if (
+        question is not None and question.valide_par
+        and (question.statut_validation, question.valide_le) == (valeurs["statut_validation"], valeurs["valide_le"])
+    ):
+        # #29 : même validation que le dépôt ; l'instance qui l'a saisie garde le vrai nom (le dépôt public n'a
+        # qu'un libellé). Une nouvelle validation (statut ou date différents) reprend le libellé du dépôt.
+        valeurs.pop("valide_par")
     if question is None:
         session.add(models.Question(**valeurs))
         rapport.crees["questions"] += 1
@@ -837,7 +845,13 @@ def _rapatriee(question: models.Question, valeurs: dict) -> bool:
     Seul le nom du validateur peut différer (pseudonyme dans le dépôt public) ; tout autre écart, même de difficulté
     ou de source, laisse la question protégée.
     """
-    return all(getattr(question, cle) == valeur for cle, valeur in valeurs.items() if cle != "valide_par")
+    def normal(cle, valeur):
+        if cle in ("correction", "gabarit"):
+            return _sans_vides(valeur) or None  # même normalisation que l'empreinte (anciens formats, clés nulles)
+        return valeur.strip() if cle == "enonce" and isinstance(valeur, str) else valeur
+
+    return all(normal(cle, getattr(question, cle)) == normal(cle, valeur)
+               for cle, valeur in valeurs.items() if cle != "valide_par")
 
 
 # --- Inventaire et matrice de couverture ---------------------------------------
