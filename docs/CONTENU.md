@@ -123,8 +123,9 @@ Chaque question peut porter, en plus des champs ci-dessus :
         adaptation: inspiree                      # originale | inspiree | adaptee | reproduite
         validation:
           statut: validee                         # a-valider (défaut) | validee | a-corriger
-          par: Mme Martin
+          par: Prof-maths-01                      # libellé publié (dépôt public), voir #29
           le: 2026-11-04
+          empreinte: '3f9c0a1b2c3d4e5f'           # contenu relu ; écrite par `app.validations rapatrier`
 ```
 
 | `adaptation` | Signification | Exigences vérifiées |
@@ -138,6 +139,9 @@ Une source **sans licence claire** (`licence_source` absente, « non clarifiée 
 ne peut servir que d'**inspiration** : la vérification refuse `adaptee` et `reproduite`.
 Une question `validee` doit indiquer **qui** l'a validée (`par`) et **quand** (`le`), son `auteur`
 (une autre personne que le relecteur) et une `correction` détaillée.
+Une validation du dépôt porte l'`empreinte` du contenu relu (#29) : si l'énoncé, la solution, la forme, le gabarit
+ou le corrigé changent ensuite, la vérification refuse le fichier. Les validations faites dans l'application se
+rapportent par `python -m app.validations` (procédure : `docs/VALIDATIONS-ENTRE-ENVIRONNEMENTS.md`).
 
 ### Référentiel officiel, méthodes, erreurs fréquentes et corrections
 

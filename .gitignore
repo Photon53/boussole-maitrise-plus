@@ -16,3 +16,7 @@ sources/
 # Sauf les textes officiels du BO, dont les référentiels ont besoin (vérifiés par empreinte SHA-256)
 !referentiels/sources/
 recette-francais-*/
+
+# Issue #29 : exports de validations (noms des validateurs), jamais versionnés
+validations*.csv
+noms-validateurs*.yaml
