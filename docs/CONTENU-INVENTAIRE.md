@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2050**
-- Validation pédagogique : 0 validée(s), 2050 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2074**
+- Validation pédagogique : 0 validée(s), 2074 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -116,8 +116,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 
 | Chapitre | Compétence | Cours | 1 | 2 | 3 | 4 | 5 | Total | À valider |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1. Arithmétique et calcul numérique | `3E-ARITHMETIQUE` Décomposer, simplifier et résoudre des problèmes de divisibilité | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 1. Arithmétique et calcul numérique | `3E-CALCUL-NUMERIQUE` Résoudre des problèmes avec fractions, racines et puissances | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 1. Arithmétique et calcul numérique | `3E-ARITHMETIQUE` Décomposer, simplifier et résoudre des problèmes de divisibilité | ✓ | 5 | 4 | 3 | 3 | 2 | 17 | 17 |
+| 1. Arithmétique et calcul numérique | `3E-CALCUL-NUMERIQUE` Résoudre des problèmes avec fractions, racines et puissances | ✓ | 4 | 5 | 4 | 2 | 2 | 17 | 17 |
 | 2. Calcul littéral, identités et équations | `3E-DEVELOPPER` Développer, factoriser et utiliser l’identité $a^2 - b^2$ | ✓ | 3 | 4 | 5 | 3 | 3 | 18 | 18 |
 | 2. Calcul littéral, identités et équations | `3E-EQUATIONS` Résoudre des équations du premier degré, produits et $x^2 = a$ | ✓ | 3 | 5 | 3 | 3 | 2 | 16 | 16 |
 | 3. Fonctions, fonctions linéaires et affines | `3E-NOTION-FONCTION` Utiliser le vocabulaire des fonctions, déterminer images et antécédents | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 1960 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 52 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 76 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
