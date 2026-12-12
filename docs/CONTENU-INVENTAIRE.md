@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2050**
-- Validation pédagogique : 0 validée(s), 2050 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2098**
+- Validation pédagogique : 0 validée(s), 2098 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -116,8 +116,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 
 | Chapitre | Compétence | Cours | 1 | 2 | 3 | 4 | 5 | Total | À valider |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1. Arithmétique et calcul numérique | `3E-ARITHMETIQUE` Décomposer, simplifier et résoudre des problèmes de divisibilité | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 1. Arithmétique et calcul numérique | `3E-CALCUL-NUMERIQUE` Résoudre des problèmes avec fractions, racines et puissances | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 1. Arithmétique et calcul numérique | `3E-ARITHMETIQUE` Décomposer, simplifier et résoudre des problèmes de divisibilité | ✓ | 5 | 4 | 3 | 3 | 2 | 17 | 17 |
+| 1. Arithmétique et calcul numérique | `3E-CALCUL-NUMERIQUE` Résoudre des problèmes avec fractions, racines et puissances | ✓ | 4 | 5 | 4 | 2 | 2 | 17 | 17 |
 | 2. Calcul littéral, identités et équations | `3E-DEVELOPPER` Développer, factoriser et utiliser l’identité $a^2 - b^2$ | ✓ | 3 | 4 | 5 | 3 | 3 | 18 | 18 |
 | 2. Calcul littéral, identités et équations | `3E-EQUATIONS` Résoudre des équations du premier degré, produits et $x^2 = a$ | ✓ | 3 | 5 | 3 | 3 | 2 | 16 | 16 |
 | 3. Fonctions, fonctions linéaires et affines | `3E-NOTION-FONCTION` Utiliser le vocabulaire des fonctions, déterminer images et antécédents | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
@@ -127,8 +127,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-ROTATION-HOMOTHETIE` Transformer une figure par rotation et par homothétie | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 5. Sphère, sections et grandeurs | `3E-SPHERE-BOULE` Se repérer sur une sphère, représenter des solides et calculer des volumes | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 5. Sphère, sections et grandeurs | `3E-GRANDEURS` Calculer avec des grandeurs composées et vérifier la cohérence des unités | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 6. Statistiques et probabilités | `3E-STATISTIQUES` Représenter des données, calculer effectifs, fréquences et étendue | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 6. Statistiques et probabilités | `3E-PROBABILITES` Calculer des probabilités pour une ou deux épreuves | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 6. Statistiques et probabilités | `3E-STATISTIQUES` Représenter des données, calculer effectifs, fréquences et étendue | ✓ | 4 | 5 | 3 | 4 | 1 | 17 | 17 |
+| 6. Statistiques et probabilités | `3E-PROBABILITES` Calculer des probabilités pour une ou deux épreuves | ✓ | 4 | 4 | 3 | 4 | 2 | 17 | 17 |
 | 7. Algorithmique et programmation | `3E-PROGRAMMES` Concevoir des programmes avec boucles, conditions, variables et blocs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 
 ### 3e — Diagnostic des acquis antérieurs
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 1960 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 52 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 100 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |

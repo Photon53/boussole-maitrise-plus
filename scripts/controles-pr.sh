@@ -12,8 +12,9 @@
 #   bash scripts/controles-pr.sh --base <réf>       # autre base
 #
 # Bilan : ${JOURNAUX:-${TMPDIR:-/tmp}/journaux}/controles-pr.md. Code de retour : 0 si tout passe, 1 sinon.
+# shellcheck disable=SC2016  # commandes passées telles quelles à bash -c, développées plus tard
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 2
 RACINE="$PWD"
 
 BASE=origin/develop; TOUT=0; RECETTE=0
@@ -108,6 +109,7 @@ if touche '^(infrastructure|scripts|deploy)/'; then
   etape banc-vm-dev-sync . bash deploy/vm/tests/test-boussole-dev-sync.sh
   etape banc-refus-deploiement . bash deploy/vm/tests/test-refus-deploiement-manuel.sh
   etape banc-acces-sauvegardes . bash scripts/tests/test-controle-acces-sauvegardes.sh
+  etape banc-exploitation . bash deploy/exploitation/tests/test-exploitation.sh
   if command -v age >/dev/null; then
     etape banc-sauvegardes . env EXIGER_AGE=1 bash deploy/sauvegarde/tests/test-sauvegarde-prod.sh
   else
