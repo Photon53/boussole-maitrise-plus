@@ -5,6 +5,7 @@ import { Erreur } from "../composants.jsx";
 import { useApi } from "../enseignant/useApi.js";
 import { DOMAINES_PAR_DEFAUT } from "./Qualifications.jsx";
 import RolesStructure from "./RolesStructure.jsx";
+import { formaterDate } from "../ui/Cadre.jsx";
 
 /** Code technique proposé à partir du nom : minuscules sans accent, chiffres et tirets (règle de l'API, #288). */
 export function codeDepuisNom(nom) {
@@ -156,8 +157,8 @@ function ListePurge({ titre, valeurs }) {
   );
 }
 
-/** Issue #288 : rapport de simulation de purge d'une structure. Rien n'est supprimé : la purge réelle attend la
- * décision du propriétaire sur ses règles (familles et professeurs partagés, délais). */
+/** Issue #288 : rapport de simulation de purge d'une structure. Rien n'est supprimé : la purge réelle se fait en deux
+ * temps (quarantaine de 30 jours, puis suppression définitive validée ; RGPD-5). */
 export function RapportPurge({ rapport }) {
   return (
     <div role="region" aria-label={`Simulation de purge de ${rapport.association.nom}`}>
@@ -257,6 +258,25 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
     modifier(s, { active: !s.active }, (maj) => `« ${maj.nom} » ${maj.active ? "est réactivée" : "est désactivée"}.`);
   }
 
+  // RGPD-5 : quarantaine (après l'export), levée, puis suppression définitive ; le code est ressaisi à chaque étape.
+  async function etapePurge(s, chemin, question, succes) {
+    const saisie = window.prompt(`${question}\n\nSaisissez le code de l'association (${s.code}) pour confirmer :`);
+    if (saisie === null) return;
+    setMessage(null);
+    try {
+      const reponse = await appeler(`/admin/structures/${s.code}/${chemin}`, { methode: "POST", corps: { confirmation: saisie.trim() } });
+      if (chemin === "purge") {
+        const liste = await appeler("/admin/structures");
+        setListe(liste);
+      } else {
+        remplacer(reponse);
+      }
+      setMessage(succes);
+    } catch {
+      // erreur déjà affichée (export manquant, délai non écoulé, code erroné)
+    }
+  }
+
   async function enregistrerOffre(s) {
     if (await modifier(s, { offre: versListe(edition.offre) }, (maj) => `Matières et niveaux de « ${maj.nom} » enregistrés.`)) {
       setEdition(null);
@@ -302,7 +322,13 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                     <td><ResumeOffre offre={s.offre ?? []} domaines={domaines} /></td>
                     <td className="nombre">{s.nb_membres}</td>
                     <td className="nombre">{s.nb_classes + s.nb_groupes_anglais}</td>
-                    <td>{s.active ? "Active" : "Désactivée"}</td>
+                    <td>
+                      {s.purgee_le
+                        ? `Données supprimées le ${formaterDate(s.purgee_le)}`
+                        : s.quarantaine_le
+                          ? `En quarantaine : suppression possible à partir du ${formaterDate(s.suppression_possible_le)}`
+                          : s.active ? "Active" : "Désactivée"}
+                    </td>
                     <td>
                       <button
                         className="secondaire"
@@ -329,15 +355,55 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                       <button className="secondaire" onClick={() => renommer(s)} aria-label={`Renommer ${s.nom}`}>
                         Renommer
                       </button>{" "}
-                      <button className="secondaire" onClick={() => basculer(s)} aria-label={`${s.active ? "Désactiver" : "Réactiver"} ${s.nom}`}>
-                        {s.active ? "Désactiver" : "Réactiver"}
-                      </button>{" "}
+                      {!s.quarantaine_le && !s.purgee_le && (
+                        <>
+                          <button className="secondaire" onClick={() => basculer(s)} aria-label={`${s.active ? "Désactiver" : "Réactiver"} ${s.nom}`}>
+                            {s.active ? "Désactiver" : "Réactiver"}
+                          </button>{" "}
+                        </>
+                      )}
                       <button className="secondaire" onClick={() => exporter(s)} aria-label={`Exporter les données de ${s.nom}`}>
                         Exporter
                       </button>{" "}
                       <button className="secondaire" onClick={() => simuler(s)} aria-label={`Simuler la purge de ${s.nom}`}>
                         Simuler la purge
                       </button>
+                      {!s.purgee_le && !s.quarantaine_le && (
+                        <>
+                          {" "}
+                          <button
+                            className="danger"
+                            onClick={() => etapePurge(s, "quarantaine",
+                              `Mettre « ${s.nom} » en quarantaine ? Ses classes et groupes sont archivés, ses comptes et familles suspendus. Rien n'est supprimé ; la suppression définitive pourra être validée dans 30 jours. Exportez d'abord ses données.`,
+                              `« ${s.nom} » est en quarantaine pour 30 jours.`)}
+                            aria-label={`Mettre ${s.nom} en quarantaine`}
+                          >
+                            Mettre en quarantaine
+                          </button>
+                        </>
+                      )}
+                      {s.quarantaine_le && !s.purgee_le && (
+                        <>
+                          {" "}
+                          <button
+                            className="secondaire"
+                            onClick={() => etapePurge(s, "quarantaine/levee", `Lever la quarantaine de « ${s.nom} » ? Tout est rétabli comme avant.`, `La quarantaine de « ${s.nom} » est levée.`)}
+                            aria-label={`Lever la quarantaine de ${s.nom}`}
+                          >
+                            Lever la quarantaine
+                          </button>{" "}
+                          <button
+                            className="danger"
+                            disabled={new Date(s.suppression_possible_le) > new Date()}
+                            onClick={() => etapePurge(s, "purge",
+                              `Supprimer DÉFINITIVEMENT les données de « ${s.nom} » ? Classes, élèves, travaux, familles et comptes qui n'appartiennent qu'à elle. Action irréversible.`,
+                              `Les données de « ${s.nom} » sont supprimées.`)}
+                            aria-label={`Supprimer définitivement les données de ${s.nom}`}
+                          >
+                            Supprimer définitivement
+                          </button>
+                        </>
+                      )}
                     </td>
                   </tr>,
                   enEdition && (

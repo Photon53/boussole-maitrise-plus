@@ -696,6 +696,16 @@ class StructureVue(BaseModel):
     nb_classes: int = 0
     nb_groupes_anglais: int = 0
     offre: list[OffreVue] = []  # Issue #296 : matières et niveaux proposés
+    # RGPD-5 : quarantaine, date à partir de laquelle la suppression définitive peut être validée, purge faite.
+    quarantaine_le: datetime | None = None
+    suppression_possible_le: datetime | None = None
+    purgee_le: datetime | None = None
+
+
+class ConfirmationStructure(BaseModel):
+    """RGPD-5 : le super administrateur ressaisit le code de l'association."""
+
+    confirmation: Annotated[str, Field(min_length=1, max_length=30)]
 
 
 class StructureCreation(BaseModel):

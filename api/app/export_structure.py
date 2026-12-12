@@ -4,8 +4,7 @@ Chaque association est responsable des données de ses membres (RGPD-4). Le supe
 - **exporter** toutes ses données (portabilité, fin de convention) : équipe, classes et élèves avec leur travail,
   groupes d'anglais, familles, chacune limitée à ce qui relève de l'association ;
 - **simuler** sa purge : ce qui serait supprimé et ce qui serait seulement détaché parce que partagé avec une
-  autre association. Rien n'est supprimé : la purge réelle attend la décision du propriétaire sur ses règles
-  (suppression irréversible de données réelles, AGENTS.md § 1).
+  autre association. Rien n'est supprimé ici : la purge réelle, en deux temps, est dans `app.purge_structure` (RGPD-5).
 
 Minimisation (RGPD-1) : un enfant n'a qu'un prénom et un identifiant ; aucun code personnel ni empreinte n'est exporté.
 """

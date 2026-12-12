@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, or_, select
 
-from app import archives, anglais_contenu, charte, correction, export_structure, inscriptions, journal, limitation, parents, permissions, ressources, statistiques, structures
+from app import archives, anglais_contenu, charte, correction, export_structure, inscriptions, journal, limitation, parents, permissions, purge_structure, ressources, statistiques, structures
 from app.auth import ADMIN, AdminAssociation, AdminCourant, FiltreDomaine, FiltreStructure, GestionCourante, SessionDB
 from app.config import settings
 from app.db import models
@@ -22,6 +22,7 @@ from app.routes import anglais
 from app.routes.enseignants import _attribuer_code, verifier_identifiants
 from app.schemas import CodeEleve, ConnexionEnseignant, ParentCree, ParentVue
 from app.schemas_admin import (
+    ConfirmationStructure,
     ResultatRecherche,
     SeanceAnglaisEdition,
     TAILLE_PAGE,
@@ -136,6 +137,7 @@ def _vue_structure(session: SessionDB, s: models.Structure) -> StructureVue:
         nb_groupes_anglais=compter(select(models.GroupeAnglais.id).where(
             models.GroupeAnglais.structure_code == s.code, models.GroupeAnglais.archivee_le.is_(None))),
         offre=[OffreVue(domaine=o.domaine_code, niveau=o.niveau, nb=occupees.get((o.domaine_code, o.niveau), 0)) for o in s.offre],
+        quarantaine_le=s.quarantaine_le, suppression_possible_le=purge_structure.suppression_possible_le(s), purgee_le=s.purgee_le,
     )
 
 
@@ -173,6 +175,8 @@ def modifier_structure(code: str, corps: StructureModification, admin: AdminCour
     if corps.nom is not None:
         s.nom = corps.nom.strip()
     if corps.active is not None:
+        if corps.active and (s.quarantaine_le is not None or s.purgee_le is not None):  # RGPD-5
+            raise HTTPException(status.HTTP_409_CONFLICT, "Association en quarantaine ou purgée : levez d'abord la quarantaine.")
         s.active = corps.active
     if corps.offre is not None:  # Issue #296
         structures.fixer_offre(session, s, [(o.domaine, o.niveau) for o in corps.offre])
@@ -204,10 +208,41 @@ def exporter_structure(code: str, admin: AdminCourant, session: SessionDB) -> JS
 @router.get("/structures/{code}/purge/simulation")
 def simuler_purge_structure(code: str, admin: AdminCourant, session: SessionDB) -> dict:
     """Ce que supprimerait la purge de l'association, et ce qu'elle ne ferait que détacher. Ne supprime rien : la
-    purge réelle attend la décision du propriétaire sur ses règles (#288)."""
+    purge réelle se fait en deux temps (quarantaine, puis suppression validée ; RGPD-5)."""
     rapport = export_structure.simuler_purge(session, _structure(session, code))
     journal.noter(session, admin, "simuler-purge", "structure", None, apres={"code": code})
     session.commit()
+    return rapport
+
+
+# --- Purge en deux temps (RGPD-5) : quarantaine, puis suppression définitive validée --------------------------------
+
+
+@router.post("/structures/{code}/quarantaine", response_model=StructureVue)
+def mettre_en_quarantaine(code: str, corps: ConfirmationStructure, admin: AdminCourant, session: SessionDB) -> StructureVue:
+    """Après l'export : classes et groupes archivés, comptes et familles de cette seule association suspendus.
+    Rien n'est supprimé ; la suppression définitive se valide au plus tôt 30 jours après."""
+    s = _structure(session, code)
+    purge_structure.mettre_en_quarantaine(session, s, admin, corps.confirmation)
+    session.commit()
+    return _vue_structure(session, s)
+
+
+@router.post("/structures/{code}/quarantaine/levee", response_model=StructureVue)
+def lever_quarantaine(code: str, corps: ConfirmationStructure, admin: AdminCourant, session: SessionDB) -> StructureVue:
+    s = _structure(session, code)
+    purge_structure.lever_quarantaine(session, s, admin, corps.confirmation)
+    session.commit()
+    return _vue_structure(session, s)
+
+
+@router.post("/structures/{code}/purge")
+def purger_structure(code: str, corps: ConfirmationStructure, admin: AdminCourant, session: SessionDB) -> dict:
+    """Suppression définitive et irréversible (RGPD-5), validée par le super administrateur après la quarantaine."""
+    rapport, fichiers = purge_structure.purger(session, _structure(session, code), admin, corps.confirmation)
+    session.commit()
+    for fichier in fichiers:
+        ressources.supprimer_fichier(fichier)
     return rapport
 
 

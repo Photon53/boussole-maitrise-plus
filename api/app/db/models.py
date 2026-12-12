@@ -1227,6 +1227,13 @@ class Structure(Base):
     nom: Mapped[str] = mapped_column(String(120))
     active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, server_default=func.now())
+    # RGPD-5 (#288) : quarantaine avant la suppression définitive (`app.purge_structure`). `quarantaine_etat` garde
+    # les identifiants des classes, groupes, comptes et enfants mis à l'écart, pour lever la quarantaine à l'identique.
+    quarantaine_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    quarantaine_par_id: Mapped[int | None] = mapped_column(ForeignKey("enseignant.id", ondelete="SET NULL"))
+    quarantaine_etat: Mapped[dict | None] = mapped_column(JSON)
+    # Données supprimées : la ligne reste (nom et code, sans donnée personnelle) pour le journal.
+    purgee_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     # Issue #296 : matières et niveaux proposés (une ligne par domaine × niveau).
     offre: Mapped[list["OffreStructure"]] = relationship(
