@@ -26,6 +26,8 @@ from app.export_structure import _ailleurs, _classes, _dans, _familles, _groupes
 from app.referentiel import Role
 
 DELAI_JOURS = 30
+# Export remis à l'association : récent, pour qu'il contienne bien ce qui sera supprimé.
+EXPORT_RECENT_JOURS = 7
 MOTIF = "Quarantaine de l'association (RGPD-5)"
 
 
@@ -61,7 +63,19 @@ def _parent_seulement_ici(parent: models.Parent, code: str) -> bool:
 
 
 def _seulement_ici(enseignant: models.Enseignant, code: str) -> bool:
-    return enseignant.role != Role.ADMIN and {m.structure_code for m in enseignant.appartenances} == {code}
+    """Compte qui n'appartient qu'à cette association : aucune autre appartenance, aucune classe ni aucun groupe
+    ailleurs (désactiver un professeur bloque aussi ses élèves), et jamais un super administrateur."""
+    return (
+        enseignant.role != Role.ADMIN
+        and {m.structure_code for m in enseignant.appartenances} == {code}
+        and all(c.structure_code == code for c in enseignant.classes)
+        and all(g.structure_code == code for g in enseignant.groupes_anglais)
+    )
+
+
+def _meme_instant(a: datetime | None, b: datetime | None) -> bool:
+    """Suspension posée par la quarantaine elle-même (même horodatage), et non par un administrateur ensuite."""
+    return a is not None and b is not None and abs(_aware(a) - _aware(b)) < timedelta(seconds=1)
 
 
 def _export_fait(session: Session, code: str) -> bool:
@@ -69,6 +83,7 @@ def _export_fait(session: Session, code: str) -> bool:
         select(models.JournalAdmin.id).where(
             models.JournalAdmin.action == "exporter", models.JournalAdmin.objet == "structure",
             models.JournalAdmin.structure_code == code,
+            models.JournalAdmin.le >= datetime.now(UTC) - timedelta(days=EXPORT_RECENT_JOURS),
         ).limit(1)
     ) is not None
 
@@ -82,7 +97,9 @@ def mettre_en_quarantaine(session: Session, structure: models.Structure, admin: 
     code = structure.code
     if not _export_fait(session, code):
         raise HTTPException(
-            status.HTTP_409_CONFLICT, "Exportez d'abord les données de l'association, pour les lui remettre (RGPD-5)."
+            status.HTTP_409_CONFLICT,
+            f"Exportez d'abord les données de l'association (export de moins de {EXPORT_RECENT_JOURS} jours), "
+            "pour les lui remettre (RGPD-5).",
         )
     maintenant = datetime.now(UTC)
     par = archives.par_admin(admin)
@@ -111,6 +128,19 @@ def mettre_en_quarantaine(session: Session, structure: models.Structure, admin: 
     return rapport
 
 
+def _debloquer(session: Session, structure: models.Structure) -> tuple[int, int]:
+    """Lève les suspensions posées par la quarantaine (pas celles décidées ensuite par un administrateur)."""
+    etat, compte = structure.quarantaine_etat or {}, []
+    for cle, modele in (("enfants", models.Enfant), ("parents", models.Parent)):
+        n = 0
+        for ident in etat.get(cle, []):
+            if (o := session.get(modele, ident)) is not None and _meme_instant(o.bloque_le, structure.quarantaine_le):
+                o.bloque_le = None
+                n += 1
+        compte.append(n)
+    return compte[0], compte[1]
+
+
 def lever_quarantaine(session: Session, structure: models.Structure, admin: models.Enseignant, confirmation: str) -> dict:
     """Rétablit exactement ce que la quarantaine avait mis à l'écart (et seulement cela)."""
     _confirmer(structure, confirmation)
@@ -128,11 +158,7 @@ def lever_quarantaine(session: Session, structure: models.Structure, admin: mode
         if (e := session.get(models.Enseignant, ident)) is not None and not e.actif:
             e.actif = True
             retablis["enseignants"] += 1
-    for cle, modele in (("enfants", models.Enfant), ("parents", models.Parent)):
-        for ident in etat.get(cle, []):
-            if (o := session.get(modele, ident)) is not None and o.bloque_le is not None:
-                o.bloque_le = None
-                retablis[cle] += 1
+    retablis["enfants"], retablis["parents"] = _debloquer(session, structure)
     structure.active = bool(etat.get("active", True))
     structure.quarantaine_le = structure.quarantaine_par_id = structure.quarantaine_etat = None
     journal.noter(session, admin, "lever-quarantaine", "structure", None, apres={"code": structure.code, **retablis})
@@ -161,7 +187,7 @@ def purger(
         "classes": len(classes), "groupes_anglais": len(groupes),
         "inscriptions": sum(len(c.eleves) for c in classes) + sum(len(g.eleves) for g in groupes),
         "enfants_supprimes": len(seulement_ici), "enfants_detaches": len(enfants) - len(seulement_ici),
-        "comptes_supprimes": 0, "comptes_conserves": 0, "membres_detaches": 0, "familles_supprimees": 0,
+        "comptes_supprimes": 0, "membres_detaches": 0, "familles_supprimees": 0,
     }
     # Pas de copie d'archive : le travail fait ici appartient à l'association et disparaît avec elle.
     for classe in classes:
@@ -176,21 +202,22 @@ def purger(
     session.expire_all()  # collections des comptes (classes, groupes) relues après les suppressions
     fichiers: list[str | None] = []
     for e in _membres(session, code):
-        if _seulement_ici(e, code) and e.id != admin.id and not e.classes and not e.groupes_anglais:
+        # Ses classes et groupes, tous ici, viennent d'être supprimés ; un super administrateur n'est jamais concerné.
+        if _seulement_ici(e, code):
             fichiers += [r.fichier for r in session.scalars(select(models.Ressource).where(models.Ressource.auteur_id == e.id))]
             session.delete(e)
             rapport["comptes_supprimes"] += 1
-        elif _seulement_ici(e, code):
-            e.actif = False  # encore titulaire d'une classe ailleurs, ou super administrateur : conservé, désactivé
-            for m in [m for m in e.appartenances if m.structure_code == code]:
-                e.appartenances.remove(m)
-            rapport["comptes_conserves"] += 1
         else:
             for m in [m for m in e.appartenances if m.structure_code == code]:
                 e.appartenances.remove(m)
             rapport["membres_detaches"] += 1
     rapport["familles_supprimees"] = parents.supprimer_orphelins(session)
     structure = session.get(models.Structure, code)
+    # Enfants et familles détachés (inscrits ailleurs, parfois depuis la quarantaine) : plus suspendus.
+    _debloquer(session, structure)
+    for ident in (structure.quarantaine_etat or {}).get("enseignants", []):
+        if (e := session.get(models.Enseignant, ident)) is not None and not _seulement_ici(e, code) and e.appartenances:
+            e.actif = True  # devenu membre d'une autre association pendant la quarantaine
     structure.offre.clear()
     structure.active = False
     structure.purgee_le = datetime.now(UTC)

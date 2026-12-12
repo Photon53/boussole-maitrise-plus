@@ -125,3 +125,39 @@ class TestSuppressionDefinitive:
         _quarantaine(client, monde)
         _vieillir(session, jours)
         assert client.post("/admin/structures/asso-b/purge", headers=monde["sup"], json=OK).status_code == 409
+
+
+class TestCasPartages:
+    def test_professeur_avec_une_classe_ailleurs_jamais_desactive(self, client, session, monde):
+        """Membre seulement de B, mais titulaire d'une classe de l'association de départ : ses élèves de A gardent
+        leur professeur actif ; à la purge, il est seulement détaché de B."""
+        prof = _compte(session, "prof-b@x.test")
+        classe_a = session.get(models.Classe, monde["classe_a"])
+        classe_a.enseignant_id = prof.id
+        session.commit()
+        _quarantaine(client, monde)
+        session.expire_all()
+        assert _compte(session, "prof-b@x.test").actif
+        _vieillir(session)
+        assert client.post("/admin/structures/asso-b/purge", headers=monde["sup"], json=OK).status_code == 200
+        session.expire_all()
+        prof = _compte(session, "prof-b@x.test")
+        assert prof is not None and prof.actif and session.get(models.Classe, monde["classe_a"]) is not None
+
+    def test_levee_ne_debloque_pas_une_suspension_posee_ensuite(self, client, session, monde):
+        _quarantaine(client, monde)
+        enfant = session.get(models.Enfant, monde["enfant_b"])
+        enfant.bloque_le = datetime.now(UTC) + timedelta(minutes=5)  # suspension décidée après, pour une autre raison
+        session.commit()
+        assert client.post("/admin/structures/asso-b/quarantaine/levee", headers=monde["sup"], json=OK).status_code == 200
+        session.expire_all()
+        assert session.get(models.Enfant, monde["enfant_b"]).bloque_le is not None
+        assert session.get(models.Parent, monde["parent_b"]).bloque_le is None
+
+    def test_export_ancien_refuse(self, client, session, monde):
+        _exporter(client, monde)
+        for entree in session.scalars(select(models.JournalAdmin).where(models.JournalAdmin.action == "exporter")):
+            entree.le = datetime.now(UTC) - timedelta(days=8)
+        session.commit()
+        r = client.post("/admin/structures/asso-b/quarantaine", headers=monde["sup"], json=OK)
+        assert r.status_code == 409 and "moins de 7 jours" in r.json()["detail"]
