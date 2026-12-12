@@ -6,6 +6,7 @@ import { Maths, formulesInvalides } from "../maths.jsx";
 import { Modale, Pagination, Vide, exporterCsv, pourcentage } from "../ui/Cadre.jsx";
 import Icone from "../ui/Icone.jsx";
 import { avecDomaine } from "./BandeauAdmin.jsx";
+import RelectureExterne from "./RelectureExterne.jsx";
 
 const STATUTS = {
   "a-valider": ["À valider", ""],
@@ -55,6 +56,7 @@ export default function Exercices({ jeton, onExpire, domaine = "", base = "/admi
   const [donnees, setDonnees] = useState(null);
   const [competences, setCompetences] = useState([]);
   const [edition, setEdition] = useState(null);
+  const [relecture, setRelecture] = useState(false); // #73 : lot Excel + PDF pour un relecteur extérieur
 
   const charger = useCallback(() => {
     const params = new URLSearchParams({ page: String(page), taille: String(taille), archivees: String(filtres.archivees) });
@@ -179,6 +181,11 @@ export default function Exercices({ jeton, onExpire, domaine = "", base = "/admi
               CSV
             </button>
             {administration && (
+              <button className="secondaire" onClick={() => setRelecture(true)}>
+                Relecture externe
+              </button>
+            )}
+            {administration && (
               <button onClick={() => setEdition(VIDE)}>
                 <Icone nom="plus" taille={18} /> Nouvelle question
               </button>
@@ -267,6 +274,18 @@ export default function Exercices({ jeton, onExpire, domaine = "", base = "/admi
         )}
       </section>
 
+      {relecture && (
+        <RelectureExterne
+          jeton={jeton}
+          onExpire={onExpire}
+          filtres={{
+            domaine: domaine || null, niveau: filtres.niveau || null, type: filtres.type || null,
+            statut: filtres.statut || null, q: filtres.q || null,
+          }}
+          onFermer={() => setRelecture(false)}
+          onApplique={charger}
+        />
+      )}
       {edition && (
         <EditionQuestion
           base={base}
