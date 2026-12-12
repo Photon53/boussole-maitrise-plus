@@ -116,6 +116,155 @@ competences:
           erreurs_frequentes:
           - Multiplier l'aire par $3$ au lieu de $9$ (confusion entre longueurs et aires).
           resultat: '36'
+      - code: 3E-THALES-SEMBLABLES-06
+        difficulte: 1
+        type: numerique
+        enonce: '$ABC$ est un triangle, $M$ est un point de $[AB]$ et $N$ un point de $[AC]$, avec $(MN) \parallel (BC)$. $AM = 2$, $AB = 8$ et $AC = 10$. Calculer $AN$.'
+        solution: '2,5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Théorème de Thalès : $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$.'
+          etapes:
+          - '$\dfrac{AN}{10} = \dfrac{2}{8}$, donc $AN = 10 \times \dfrac{2}{8} = 2{,}5$.'
+          - 'Vérification : $AN$ est le quart de $AC$, comme $AM$ est le quart de $AB$.'
+          resultat: '2,5'
+      - code: 3E-THALES-SEMBLABLES-07
+        difficulte: 2
+        type: numerique
+        enonce: '$ABC$ est un triangle, $M$ est un point de $[AB]$ et $N$ un point de $[AC]$, avec $(MN) \parallel (BC)$. $AM = 4$, $AB = 10$ et $AN = 6$. Calculer $AC$.'
+        solution: '15'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Théorème de Thalès : $\dfrac{AM}{AB} = \dfrac{AN}{AC}$.'
+          etapes:
+          - '$\dfrac{4}{10} = \dfrac{6}{AC}$.'
+          - 'Produit en croix : $AC = \dfrac{6 \times 10}{4} = 15$.'
+          - 'Vérification : $\dfrac{6}{15} = 0{,}4 = \dfrac{4}{10}$.'
+          erreurs_frequentes:
+          - 'Écrire $\dfrac{AM}{AB} = \dfrac{AC}{AN}$ : les rapports doivent être pris dans le même sens.'
+          resultat: '15'
+      - code: 3E-THALES-SEMBLABLES-08
+        difficulte: 2
+        type: qcm
+        enonce: '$ABC$ est un triangle, $M$ est un point de $[AB]$ et $N$ un point de $[AC]$, avec $(MN) \parallel (BC)$. Quelle égalité est vraie ? A) $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$  B) $\dfrac{AM}{MB} = \dfrac{MN}{BC}$  C) $\dfrac{AB}{AM} = \dfrac{AN}{AC}$  D) $\dfrac{AM}{AB} = \dfrac{AC}{AN}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les côtés du petit triangle $AMN$ sont proportionnels à ceux du grand triangle $ABC$.'
+          etapes:
+          - 'Petit triangle sur grand triangle, dans le même ordre : $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$.'
+          - 'C et D mélangent les deux sens ; B utilise $MB$, qui n''est pas un côté du grand triangle.'
+          erreurs_frequentes:
+          - 'Utiliser $MB$ au lieu de $AB$.'
+          resultat: 'A'
+      - code: 3E-THALES-SEMBLABLES-09
+        difficulte: 3
+        type: numerique
+        enonce: 'Les droites $(BM)$ et $(CN)$ se coupent en $A$, et $(BC) \parallel (MN)$. On sait que $AB = 2{,}5$, $AM = 7{,}5$ et $AN = 6$. Calculer $AC$.'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Configuration « papillon » : le théorème de Thalès s''applique aussi, $\dfrac{AB}{AM} = \dfrac{AC}{AN} = \dfrac{BC}{MN}$.'
+          etapes:
+          - '$\dfrac{2{,}5}{7{,}5} = \dfrac{AC}{6}$, et $\dfrac{2{,}5}{7{,}5} = \dfrac{1}{3}$.'
+          - '$AC = 6 \times \dfrac{1}{3} = 2$.'
+          - 'Vérification : $AN$ est le triple de $AC$, comme $AM$ est le triple de $AB$.'
+          erreurs_frequentes:
+          - 'Associer $AB$ et $AN$, qui ne sont pas sur la même droite.'
+          resultat: '2'
+      - code: 3E-THALES-SEMBLABLES-10
+        difficulte: 4
+        type: qcm
+        enonce: '$ABC$ est un triangle, $M$ est un point de $[AB]$ et $N$ un point de $[AC]$. $AM = 4$, $AB = 10$, $AN = 6$ et $AC = 16$. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ? A) oui  B) non'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Réciproque (ou contraposée) du théorème de Thalès : comparer $\dfrac{AM}{AB}$ et $\dfrac{AN}{AC}$.'
+          etapes:
+          - '$\dfrac{AM}{AB} = \dfrac{4}{10} = 0{,}4$.'
+          - '$\dfrac{AN}{AC} = \dfrac{6}{16} = 0{,}375$.'
+          - 'Les rapports sont différents : d''après la contraposée du théorème de Thalès, les droites ne sont pas parallèles.'
+          erreurs_frequentes:
+          - 'Conclure « parallèles » parce que les rapports sont proches.'
+          resultat: 'B'
+      - code: 3E-THALES-SEMBLABLES-11
+        difficulte: 5
+        type: numerique
+        enonce: 'Paul mesure $1{,}80$ m. Il se place de sorte que l''extrémité de son ombre coïncide avec celle de l''ombre d''un lampadaire. Il est à $4$ m du pied du lampadaire et son ombre mesure $2$ m. Quelle est la hauteur du lampadaire, en m ?'
+        solution: '5,4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Paul et le lampadaire sont verticaux, donc parallèles : on applique le théorème de Thalès avec pour sommet l''extrémité commune des ombres.'
+          etapes:
+          - 'Distance de l''extrémité des ombres au lampadaire : $2 + 4 = 6$ m.'
+          - '$\dfrac{h}{1{,}80} = \dfrac{6}{2}$, donc $h = 1{,}80 \times 3 = 5{,}4$ m.'
+          - 'Vérification : le lampadaire est trois fois plus loin de l''extrémité des ombres que Paul, il est donc trois fois plus haut.'
+          erreurs_frequentes:
+          - 'Utiliser $4$ m au lieu de $6$ m : la distance se mesure depuis l''extrémité des ombres.'
+          resultat: '5,4'
+      - code: 3E-THALES-SEMBLABLES-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {m: {entre: [2, 6]}, k: {entre: [2, 4]}, t: {entre: [2, 9]}}
+        enonce: '$ABC$ est un triangle, $M$ est un point de $[AB]$ et $N$ un point de $[AC]$, avec $(MN) \parallel (BC)$. $AM = [[m]]$, $AB = [[k*m]]$ et $BC = [[k*t]]$. Calculer $MN$.'
+        solution: '[[t]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Théorème de Thalès : $\dfrac{MN}{BC} = \dfrac{AM}{AB}$.'
+          etapes:
+          - '$\dfrac{AM}{AB} = \dfrac{[[m]]}{[[k*m]]} = \dfrac{1}{[[k]]}$.'
+          - '$MN = \dfrac{[[k*t]]}{[[k]]} = [[t]]$.'
+          resultat: '[[t]]'
+      - code: 3E-THALES-SEMBLABLES-V2
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {p: {entre: [2, 5]}, s: {entre: [6, 8]}, r: {entre: [9, 12]}, k: {entre: [2, 4]}}
+          conditions: ["p + s > r", "p != 5 or s != 7 or r != 9 or k != 3"]
+        enonce: 'Un triangle a pour côtés $[[p]]$, $[[s]]$ et $[[r]]$. Un triangle semblable a pour plus petit côté $[[k*p]]$. Combien mesure son plus grand côté ?'
+        solution: '[[k*r]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les longueurs de deux triangles semblables sont proportionnelles.'
+          etapes:
+          - 'Rapport d''agrandissement : $\dfrac{[[k*p]]}{[[p]]} = [[k]]$.'
+          - 'Plus grand côté : $[[r]] \times [[k]] = [[k*r]]$.'
+          erreurs_frequentes:
+          - 'Ajouter $[[k*p - p]]$ à chaque côté au lieu de multiplier par $[[k]]$.'
+          resultat: '[[k*r]]'
   - code: 3E-TRIGONOMETRIE
     libelle: Utiliser cosinus, sinus et tangente dans le triangle rectangle
     attendus: [3E-2020-GEOM-01, 3E-2020-GEOM-03]
@@ -229,6 +378,149 @@ competences:
           resultat: 4,8
           erreurs_frequentes:
           - Calculer $\tan\alpha = \dfrac{12}{1}$ en inversant, ou oublier la fonction inverse et répondre $0{,}083$.
+      - code: 3E-TRIGONOMETRIE-06
+        difficulte: 1
+        type: qcm
+        enonce: '$ABC$ est rectangle en $A$. Que vaut $\cos \widehat{B}$ ? A) $\dfrac{AB}{BC}$  B) $\dfrac{AC}{BC}$  C) $\dfrac{AB}{AC}$  D) $\dfrac{BC}{AB}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Cosinus = côté adjacent sur hypoténuse.'
+          etapes:
+          - 'L''hypoténuse est $[BC]$ ; le côté adjacent à $\widehat{B}$ est $[AB]$.'
+          - '$\cos \widehat{B} = \dfrac{AB}{BC}$.'
+          resultat: 'A'
+      - code: 3E-TRIGONOMETRIE-07
+        difficulte: 1
+        type: qcm
+        enonce: '$ABC$ est rectangle en $A$. Que vaut $\tan \widehat{B}$ ? A) $\dfrac{AC}{AB}$  B) $\dfrac{AB}{AC}$  C) $\dfrac{AC}{BC}$  D) $\dfrac{AB}{BC}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Tangente = côté opposé sur côté adjacent.'
+          etapes:
+          - 'Côté opposé à $\widehat{B}$ : $[AC]$ ; côté adjacent : $[AB]$.'
+          - '$\tan \widehat{B} = \dfrac{AC}{AB}$.'
+          erreurs_frequentes:
+          - 'Inverser opposé et adjacent.'
+          resultat: 'A'
+      - code: 3E-TRIGONOMETRIE-08
+        difficulte: 2
+        type: numerique
+        enonce: '$ABC$ est rectangle en $A$, $BC = 12$ cm et $\widehat{B} = 60°$. Calculer $AB$, en cm (on rappelle que $\cos 60° = 0{,}5$).'
+        solution: '6'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$[AB]$ est adjacent à $\widehat{B}$ et $[BC]$ est l''hypoténuse : on utilise le cosinus.'
+          etapes:
+          - '$\cos \widehat{B} = \dfrac{AB}{BC}$, donc $AB = 12 \times \cos 60° = 12 \times 0{,}5 = 6$ cm.'
+          - 'Vérification : $AB < BC$, normal pour un côté de l''angle droit.'
+          resultat: '6'
+      - code: 3E-TRIGONOMETRIE-09
+        difficulte: 2
+        type: numerique
+        enonce: '$ABC$ est rectangle en $A$ avec $AB = AC = 7$ cm. Quelle est la mesure de l''angle $\widehat{B}$, en degrés ?'
+        solution: '45'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les deux côtés de l''angle droit sont connus : on utilise la tangente.'
+          etapes:
+          - '$\tan \widehat{B} = \dfrac{AC}{AB} = \dfrac{7}{7} = 1$.'
+          - 'L''angle aigu dont la tangente vaut $1$ est $45°$.'
+          - 'Vérification : le triangle est isocèle rectangle, ses deux angles aigus sont égaux et font $\dfrac{90°}{2} = 45°$.'
+          resultat: '45'
+      - code: 3E-TRIGONOMETRIE-10
+        difficulte: 3
+        type: numerique
+        enonce: '$ABC$ est rectangle en $A$, $BC = 9$ cm et $\widehat{C} = 40°$. Calculer $AB$, arrondi au dixième de cm.'
+        solution: '5,8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$[AB]$ est opposé à $\widehat{C}$ et $[BC]$ est l''hypoténuse : on utilise le sinus.'
+          etapes:
+          - '$\sin \widehat{C} = \dfrac{AB}{BC}$, donc $AB = 9 \times \sin 40°$.'
+          - '$9 \times \sin 40° \approx 5{,}785$, soit $5{,}8$ cm au dixième.'
+          - 'Vérification : $AB < BC = 9$.'
+          erreurs_frequentes:
+          - 'Utiliser le cosinus : $[AB]$ est opposé à l''angle $\widehat{C}$, pas adjacent.'
+          resultat: '5,8'
+      - code: 3E-TRIGONOMETRIE-11
+        difficulte: 4
+        type: numerique
+        enonce: '$ABC$ est rectangle en $A$, $AB = 6$ cm et $BC = 10$ cm. Quelle est la mesure de l''angle $\widehat{B}$, arrondie au degré ?'
+        solution: '53'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'On connaît le côté adjacent et l''hypoténuse : on utilise le cosinus, puis la touche $\arccos$ (ou $\cos^{-1}$) de la calculatrice.'
+          etapes:
+          - '$\cos \widehat{B} = \dfrac{AB}{BC} = \dfrac{6}{10} = 0{,}6$.'
+          - '$\widehat{B} = \arccos(0{,}6) \approx 53{,}13°$, soit $53°$ au degré.'
+          - 'Vérification : $\cos 53° \approx 0{,}602$, proche de $0{,}6$.'
+          erreurs_frequentes:
+          - 'Calculer $\cos(0{,}6)$ au lieu de $\arccos(0{,}6)$.'
+          resultat: '53'
+      - code: 3E-TRIGONOMETRIE-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {h: {entre: [2, 15], sauf: [5]}}
+        enonce: '$ABC$ est rectangle en $A$, $BC = [[2*h]]$ cm et $\widehat{B} = 30°$. Calculer $AC$, en cm (on rappelle que $\sin 30° = 0{,}5$).'
+        solution: '[[h]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$[AC]$ est opposé à $\widehat{B}$ et $[BC]$ est l''hypoténuse : on utilise le sinus.'
+          etapes:
+          - '$AC = BC \times \sin 30° = [[2*h]] \times 0{,}5 = [[h]]$ cm.'
+          resultat: '[[h]]'
+      - code: 3E-TRIGONOMETRIE-V2
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 15]}}
+        enonce: '$ABC$ est rectangle en $A$, $AC = [[a]]$ cm et $\widehat{B} = 30°$. Calculer $BC$, en cm (on rappelle que $\sin 30° = 0{,}5$).'
+        solution: '[[2*a]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$[AC]$ est opposé à $\widehat{B}$ et $[BC]$ est l''hypoténuse : $\sin \widehat{B} = \dfrac{AC}{BC}$.'
+          etapes:
+          - '$0{,}5 = \dfrac{[[a]]}{BC}$.'
+          - '$BC = \dfrac{[[a]]}{0{,}5} = [[2*a]]$ cm.'
+          - 'Vérification : $[[2*a]] \times 0{,}5 = [[a]]$.'
+          erreurs_frequentes:
+          - 'Multiplier par $0{,}5$ au lieu de diviser : l''hypoténuse est le plus long côté.'
+          resultat: '[[2*a]]'
   - code: 3E-ROTATION-HOMOTHETIE
     libelle: Transformer une figure par rotation et par homothétie
     attendus: [3E-2020-GEOM-01, 3E-2020-GEOM-02, 3E-2020-TRANS-01, 3E-2020-TRANS-02]
@@ -342,3 +634,149 @@ competences:
           erreurs_frequentes:
           - 'Choisir « rotation de $90°$ » : le rapport $-1$ correspond à un demi-tour, pas à un quart de tour.'
           resultat: A
+      - code: 3E-ROTATION-HOMOTHETIE-06
+        difficulte: 1
+        type: numerique
+        enonce: '$OM = 8$ cm. $M''$ est l''image de $M$ par l''homothétie de centre $O$ et de rapport $0{,}5$. Combien mesure $OM''$, en cm ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Par une homothétie de rapport $k$, $OM'' = |k| \times OM$.'
+          etapes:
+          - '$OM'' = 0{,}5 \times 8 = 4$ cm : c''est une réduction.'
+          resultat: '4'
+      - code: 3E-ROTATION-HOMOTHETIE-07
+        difficulte: 1
+        type: qcm
+        enonce: 'Une rotation conserve : A) les longueurs et les angles  B) seulement les angles  C) seulement les longueurs  D) ni les longueurs ni les angles'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une rotation est une isométrie : elle « tourne » la figure sans la déformer.'
+          etapes:
+          - 'L''image d''une figure par une rotation est superposable à la figure de départ.'
+          - 'Les longueurs, les angles et les aires sont conservés.'
+          resultat: 'A'
+      - code: 3E-ROTATION-HOMOTHETIE-08
+        difficulte: 2
+        type: numerique
+        enonce: '$OM = 4$ cm. $M''$ est l''image de $M$ par une homothétie de centre $O$ ; $M''$ est sur la demi-droite $[OM)$ et $OM'' = 10$ cm. Quel est le rapport de l''homothétie ?'
+        solution: '2,5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$M''$ est du même côté que $M$ par rapport à $O$ : le rapport $k$ est positif et $OM'' = k \times OM$.'
+          etapes:
+          - '$k = \dfrac{OM''}{OM} = \dfrac{10}{4} = 2{,}5$.'
+          - 'Vérification : $2{,}5 \times 4 = 10$.'
+          erreurs_frequentes:
+          - 'Calculer $\dfrac{4}{10} = 0{,}4$ : c''est le rapport qui ramène l''image sur la figure de départ.'
+          resultat: '2,5'
+      - code: 3E-ROTATION-HOMOTHETIE-09
+        difficulte: 2
+        type: qcm
+        enonce: '$M''$ est l''image de $M$ par l''homothétie de centre $O$ et de rapport $-2$. Où se trouve $M''$ ? A) sur la demi-droite $[OM)$, avec $OM'' = 2\,OM$  B) de l''autre côté de $O$ par rapport à $M$, avec $OM'' = 2\,OM$  C) au milieu de $[OM]$  D) de l''autre côté de $O$, avec $OM'' = \dfrac{1}{2}\,OM$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un rapport négatif place l''image de l''autre côté du centre ; sa valeur absolue donne le coefficient des longueurs.'
+          etapes:
+          - '$-2 < 0$ : $O$, $M$ et $M''$ sont alignés, et $O$ est entre $M$ et $M''$.'
+          - '$|-2| = 2$ : $OM'' = 2\,OM$.'
+          erreurs_frequentes:
+          - 'Oublier le signe et placer $M''$ sur la demi-droite $[OM)$.'
+          resultat: 'B'
+      - code: 3E-ROTATION-HOMOTHETIE-10
+        difficulte: 3
+        type: numerique
+        enonce: 'Une figure d''aire $20$ cm² est réduite par une homothétie de rapport $0{,}5$. Quelle est l''aire de l''image, en cm² ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une homothétie de rapport $k$ multiplie les aires par $k^2$.'
+          etapes:
+          - '$k^2 = 0{,}5^2 = 0{,}25$.'
+          - 'Aire de l''image : $20 \times 0{,}25 = 5$ cm².'
+          - 'Vérification : un carré de côté $2$ (aire $4$) devient un carré de côté $1$ (aire $1$), aire divisée par $4$.'
+          erreurs_frequentes:
+          - 'Multiplier l''aire par $0{,}5$ au lieu de $0{,}5^2$.'
+          resultat: '5'
+      - code: 3E-ROTATION-HOMOTHETIE-11
+        difficulte: 4
+        type: numerique
+        enonce: 'Un triangle a un périmètre de $18$ cm. Son image par une homothétie de rapport positif a un périmètre de $12$ cm. Quel est le rapport de l''homothétie ? Donner sa valeur exacte, sous forme de fraction irréductible.'
+        solution: '2/3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les longueurs, donc le périmètre, sont multipliées par le rapport $k$ (ici positif).'
+          etapes:
+          - '$18 \times k = 12$, donc $k = \dfrac{12}{18} = \dfrac{2}{3}$.'
+          - '$k < 1$ : c''est une réduction, cohérent avec un périmètre plus petit.'
+          - 'Vérification : $18 \times \dfrac{2}{3} = 12$.'
+          erreurs_frequentes:
+          - 'Calculer $\dfrac{18}{12} = \dfrac{3}{2}$ : c''est le rapport qui transforme l''image en figure de départ.'
+          resultat: '2/3'
+      - code: 3E-ROTATION-HOMOTHETIE-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {d: {entre: [2, 9]}, k: {parmi: [-3, -2, 2, 3, 4]}}
+        enonce: '$OM = [[d]]$ cm. $M''$ est l''image de $M$ par l''homothétie de centre $O$ et de rapport $[[k]]$. Combien mesure $OM''$, en cm ?'
+        solution: '[[abs(k)*d]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Par une homothétie de rapport $k$, $OM'' = |k| \times OM$, même si $k$ est négatif.'
+          etapes:
+          - '$|[[k]]| = [[abs(k)]]$.'
+          - '$OM'' = [[abs(k)]] \times [[d]] = [[abs(k)*d]]$ cm.'
+          erreurs_frequentes:
+          - 'Donner une longueur négative : une longueur est toujours positive.'
+          resultat: '[[abs(k)*d]]'
+      - code: 3E-ROTATION-HOMOTHETIE-V2
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {A: {entre: [2, 9]}, k: {parmi: [-3, -2, 2, 3]}}
+          conditions: ["A != 6 or k != -2"]
+        enonce: 'Une figure d''aire $[[A]]$ cm² est transformée par une homothétie de rapport $[[k]]$. Quelle est l''aire de son image, en cm² ?'
+        solution: '[[k*k*A]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une homothétie de rapport $k$ multiplie les aires par $k^2$.'
+          etapes:
+          - '$k^2 = ([[k]])^2 = [[k*k]]$.'
+          - 'Aire de l''image : $[[A]] \times [[k*k]] = [[k*k*A]]$ cm².'
+          erreurs_frequentes:
+          - 'Multiplier l''aire par $[[k]]$ au lieu de $[[k*k]]$.'
+          resultat: '[[k*k*A]]'

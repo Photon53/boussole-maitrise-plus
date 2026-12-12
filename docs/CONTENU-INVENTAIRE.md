@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2120**
-- Validation pédagogique : 0 validée(s), 2120 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2144**
+- Validation pédagogique : 0 validée(s), 2144 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -122,9 +122,9 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 2. Calcul littéral, identités et équations | `3E-EQUATIONS` Résoudre des équations du premier degré, produits et $x^2 = a$ | ✓ | 3 | 5 | 3 | 3 | 2 | 16 | 16 |
 | 3. Fonctions, fonctions linéaires et affines | `3E-NOTION-FONCTION` Utiliser le vocabulaire des fonctions, déterminer images et antécédents | ✓ | 4 | 4 | 5 | 2 | 2 | 17 | 17 |
 | 3. Fonctions, fonctions linéaires et affines | `3E-FONCTIONS-AFFINES` Représenter et interpréter fonctions linéaires et affines | ✓ | 3 | 6 | 2 | 4 | 2 | 17 | 17 |
-| 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-THALES-SEMBLABLES` Utiliser Thalès (configuration papillon) et les triangles semblables | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-TRIGONOMETRIE` Utiliser cosinus, sinus et tangente dans le triangle rectangle | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-ROTATION-HOMOTHETIE` Transformer une figure par rotation et par homothétie | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-THALES-SEMBLABLES` Utiliser Thalès (configuration papillon) et les triangles semblables | ✓ | 2 | 4 | 3 | 2 | 2 | 13 | 13 |
+| 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-TRIGONOMETRIE` Utiliser cosinus, sinus et tangente dans le triangle rectangle | ✓ | 3 | 4 | 3 | 2 | 1 | 13 | 13 |
+| 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-ROTATION-HOMOTHETIE` Transformer une figure par rotation et par homothétie | ✓ | 3 | 4 | 3 | 2 | 1 | 13 | 13 |
 | 5. Sphère, sections et grandeurs | `3E-SPHERE-BOULE` Se repérer sur une sphère, représenter des solides et calculer des volumes | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 5. Sphère, sections et grandeurs | `3E-GRANDEURS` Calculer avec des grandeurs composées et vérifier la cohérence des unités | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 6. Statistiques et probabilités | `3E-STATISTIQUES` Représenter des données, calculer effectifs, fréquences et étendue | ✓ | 4 | 5 | 3 | 4 | 1 | 17 | 17 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 1960 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 122 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 146 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
