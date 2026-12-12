@@ -204,3 +204,172 @@ competences:
           erreurs_frequentes:
             - "Compter « du port » comme un adjectif : c’est un complément du nom."
             - Oublier « belles », séparé du nom par le verbe « sont ».
+      - code: FR6-NATURE-MOTS-10
+        difficulte: 1
+        type: qcm
+        enonce: "Dans la phrase « Le facteur distribue le courrier », quelle est la nature du mot « courrier » ? A) nom  B) verbe  C) adjectif"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Se demander si l’on peut placer un déterminant devant le mot."
+          etapes:
+            - "On dit « le courrier » : le mot est introduit par un déterminant et désigne une chose."
+            - "C’est un nom."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Confondre nature et fonction : « courrier » est COD, mais sa nature est nom."
+      - code: FR6-NATURE-MOTS-11
+        difficulte: 1
+        type: qcm
+        enonce: "Dans le groupe « un petit garçon », quelle est la nature du mot « un » ? A) déterminant  B) pronom  C) nom"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Regarder ce qui suit le mot : un nom ou un verbe."
+          etapes:
+            - "« Un » introduit le groupe nominal « petit garçon » : il se place devant l’adjectif et le nom."
+            - "C’est un déterminant (article indéfini)."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Le prendre pour un pronom parce qu’il est court."
+      - code: FR6-NATURE-MOTS-12
+        difficulte: 2
+        type: texte
+        enonce: "Dans la phrase « Elle chante souvent », quelle est la nature du mot « souvent » ? Réponds par un seul mot."
+        solution: "adverbe"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Un mot invariable qui précise le verbe est un adverbe."
+          etapes:
+            - "« Souvent » précise le verbe « chante » (à quelle fréquence ?)."
+            - "Il est invariable : c’est un adverbe."
+          resultat: "adverbe"
+          erreurs_frequentes:
+            - "Répondre « adjectif » : un adjectif précise un nom, pas un verbe."
+      - code: FR6-NATURE-MOTS-13
+        difficulte: 2
+        type: qcm
+        enonce: "Dans la phrase « Il pose le livre sur la table », quelle est la nature du mot « sur » ? A) adverbe  B) préposition  C) déterminant"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Une préposition est un mot invariable qui introduit un groupe de mots."
+          etapes:
+            - "« Sur » introduit le groupe « la table »."
+            - "Il est invariable : c’est une préposition."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Le prendre pour un adverbe parce qu’il est invariable."
+      - code: FR6-NATURE-MOTS-14
+        difficulte: 2
+        type: qcm
+        enonce: "Dans la phrase « Nous partons à la mer », quelle est la nature du mot « Nous » ? A) pronom personnel  B) déterminant  C) nom"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Un pronom personnel désigne la personne qui parle (je, nous) ou à qui l’on parle (tu, vous), ou remplace un nom ; il n’est jamais suivi d’un nom."
+          etapes:
+            - "« Nous » est placé devant le verbe « partons » et désigne des personnes."
+            - "C’est un pronom personnel."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Confondre nature (pronom) et fonction (sujet)."
+      - code: FR6-NATURE-MOTS-15
+        difficulte: 3
+        type: texte
+        enonce: "Combien de noms compte la phrase « Le boulanger vend du pain et des croissants » ? Réponds par un nombre."
+        solution: "3|trois|3 noms|trois noms"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Repérer les mots devant lesquels se trouve un déterminant."
+          etapes:
+            - "« Le » boulanger, « du » pain, « des » croissants."
+            - "Il y a trois noms : boulanger, pain, croissants."
+          resultat: "3"
+          erreurs_frequentes:
+            - "Compter « vend » parmi les noms."
+      - code: FR6-NATURE-MOTS-16
+        difficulte: 3
+        type: qcm
+        enonce: "Dans le groupe « ces enfants », quelle est la nature du mot « ces » ? A) déterminant démonstratif  B) pronom personnel  C) nom"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Regarder si le mot introduit un nom."
+          etapes:
+            - "« Ces » est placé devant le nom « enfants » et le montre."
+            - "C’est un déterminant démonstratif."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Confondre « ces » et « ses », ou le prendre pour un pronom."
+      - code: FR6-NATURE-MOTS-17
+        difficulte: 3
+        type: qcm
+        enonce: "Dans la phrase « J’ai mangé une pomme, mais j’ai encore faim », quelle est la nature du mot « mais » ? A) préposition  B) conjonction de coordination  C) adverbe"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Les conjonctions de coordination relient deux mots, deux groupes ou deux propositions de même fonction : mais, ou, et, or, ni, car."
+          etapes:
+            - "« Mais » relie deux propositions."
+            - "C’est une conjonction de coordination."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Le prendre pour une préposition parce qu’il est invariable."
+      - code: FR6-NATURE-MOTS-18
+        difficulte: 4
+        type: qcm
+        enonce: "Dans la phrase « Le rouge te va bien », quelle est la nature du mot « rouge » ? A) adjectif  B) nom  C) verbe"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Un mot qui est d’habitude adjectif devient nom quand il est précédé d’un déterminant et désigne une chose."
+          etapes:
+            - "« Le » rouge : le mot est introduit par un déterminant."
+            - "Il désigne une couleur, il ne qualifie aucun nom : c’est un nom."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Répondre « adjectif » parce que « rouge » est souvent adjectif."
+      - code: FR6-NATURE-MOTS-19
+        difficulte: 4
+        type: qcm
+        enonce: "Dans la phrase « Elle parle fort », quelle est la nature du mot « fort » ? A) adjectif  B) adverbe  C) nom"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Se demander si le mot précise un nom ou un verbe, et s’il varie."
+          etapes:
+            - "« Fort » précise la manière de parler : il porte sur le verbe."
+            - "Il reste invariable (« elles parlent fort ») : c’est un adverbe."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Répondre « adjectif » comme dans « un homme fort »."
+      - code: FR6-NATURE-MOTS-20
+        difficulte: 4
+        type: qcm
+        enonce: "Dans la phrase « Le dîner est prêt », quelle est la nature du mot « dîner » ? A) verbe  B) nom  C) adjectif"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Un infinitif peut devenir nom quand il est introduit par un déterminant."
+          etapes:
+            - "« Le » dîner : le mot est introduit par un déterminant."
+            - "Il désigne un repas : c’est un nom."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Répondre « verbe » parce que « dîner » se termine par -er."
+      - code: FR6-NATURE-MOTS-21
+        difficulte: 5
+        type: texte
+        enonce: "Combien de déterminants compte la phrase « Mon voisin a acheté une voiture et trois vélos » ? Réponds par un nombre."
+        solution: "3|trois|3 déterminants|trois déterminants"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher le mot qui introduit chaque nom."
+          etapes:
+            - "Noms : voisin, voiture, vélos."
+            - "Déterminants : « mon » (possessif), « une » (article), « trois » (numéral)."
+            - "Il y a trois déterminants."
+          resultat: "3"
+          erreurs_frequentes:
+            - "Oublier « trois », déterminant numéral."

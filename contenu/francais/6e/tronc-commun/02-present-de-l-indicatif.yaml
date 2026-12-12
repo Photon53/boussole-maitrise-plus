@@ -195,3 +195,171 @@ competences:
           resultat: apparaissent
           erreurs_frequentes:
             - Accorder avec « chemin », placé avant le verbe, et écrire « apparaît ».
+      - code: FR6-PRESENT-CONJ-10
+        difficulte: 1
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Je (parler) avec mon frère. »"
+        solution: "parle|je parle"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "1er groupe : -e, -es, -e, -ons, -ez, -ent."
+          etapes:
+            - "« Parler » est du 1er groupe."
+            - "Avec « je » : « je parle »."
+          resultat: "parle"
+          erreurs_frequentes:
+            - "Écrire « parles » avec un s."
+      - code: FR6-PRESENT-CONJ-11
+        difficulte: 2
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Vous (finir) l’exercice. »"
+        solution: "finissez|vous finissez"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "2e groupe : -is, -is, -it, -issons, -issez, -issent."
+          etapes:
+            - "« Finir » est du 2e groupe (finissant)."
+            - "Avec « vous » : « vous finissez »."
+          resultat: "finissez"
+          erreurs_frequentes:
+            - "Écrire « finisez » avec un seul s ou « finez »."
+      - code: FR6-PRESENT-CONJ-12
+        difficulte: 1
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Il (être) en retard. »"
+        solution: "est|il est"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Être » est un verbe irrégulier à connaître par cœur."
+          etapes:
+            - "Je suis, tu es, il est."
+            - "Avec « il » : « il est »."
+          resultat: "est"
+          erreurs_frequentes:
+            - "Confondre « est » (être) et « et » (conjonction)."
+      - code: FR6-PRESENT-CONJ-13
+        difficulte: 2
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Nous (avoir) un chat. »"
+        solution: "avons|nous avons"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Avoir » est un verbe irrégulier à connaître par cœur."
+          etapes:
+            - "J’ai, tu as, il a, nous avons, vous avez, ils ont."
+            - "Avec « nous » : « nous avons »."
+          resultat: "avons"
+          erreurs_frequentes:
+            - "Écrire « avont »."
+      - code: FR6-PRESENT-CONJ-14
+        difficulte: 3
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Nous (commencer) la leçon. »"
+        solution: "commençons|nous commençons"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Les verbes en -cer prennent une cédille devant o pour garder le son [s]."
+          etapes:
+            - "Terminaison pour « nous » : « -ons »."
+            - "Devant o, le c prend une cédille : « commençons »."
+          resultat: "commençons"
+          erreurs_frequentes:
+            - "Oublier la cédille : « commencons »."
+      - code: FR6-PRESENT-CONJ-15
+        difficulte: 3
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Ils (aller) au stade. »"
+        solution: "vont|ils vont"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Aller » est du 3e groupe, malgré son infinitif en -er."
+          etapes:
+            - "Je vais, tu vas, il va, nous allons, vous allez, ils vont."
+            - "Avec « ils » : « ils vont »."
+          resultat: "vont"
+          erreurs_frequentes:
+            - "Écrire « ils allent » sur le modèle du 1er groupe."
+      - code: FR6-PRESENT-CONJ-16
+        difficulte: 3
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Tu (dire) la vérité. »"
+        solution: "dis|tu dis"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Dire » est un verbe du 3e groupe."
+          etapes:
+            - "Je dis, tu dis, il dit, nous disons, vous dites, ils disent."
+            - "Avec « tu » : « tu dis »."
+          resultat: "dis"
+          erreurs_frequentes:
+            - "Écrire « tu dit » avec un t."
+      - code: FR6-PRESENT-CONJ-17
+        difficulte: 3
+        type: qcm
+        enonce: "Quel verbe est du 1er groupe ? A) aller  B) jouer  C) venir"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Le 1er groupe réunit les verbes en -er, sauf « aller »."
+          etapes:
+            - "« Jouer » se termine par -er : 1er groupe."
+            - "« Aller » est l’exception du 3e groupe ; « venir » est aussi du 3e groupe."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Classer « aller » dans le 1er groupe à cause de sa terminaison."
+      - code: FR6-PRESENT-CONJ-18
+        difficulte: 4
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Je (vouloir) un verre d’eau. »"
+        solution: "veux|je veux"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Vouloir » se termine par -x aux deux premières personnes du singulier."
+          etapes:
+            - "Je veux, tu veux, il veut."
+            - "Avec « je » : « je veux »."
+          resultat: "veux"
+          erreurs_frequentes:
+            - "Écrire « je veut » ou « je veus »."
+      - code: FR6-PRESENT-CONJ-19
+        difficulte: 4
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Elles (venir) avec nous. »"
+        solution: "viennent|elles viennent"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Venir » change de radical : vien-, ven-, vienn-."
+          etapes:
+            - "Je viens, nous venons, ils viennent."
+            - "Avec « elles » : « elles viennent », avec deux n."
+          resultat: "viennent"
+          erreurs_frequentes:
+            - "Écrire « venent » ou « vienent »."
+      - code: FR6-PRESENT-CONJ-20
+        difficulte: 5
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Les feuilles de cet arbre (jaunir) en automne. »"
+        solution: "jaunissent|elles jaunissent"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Trouver le noyau du sujet, puis conjuguer le verbe du 2e groupe."
+          etapes:
+            - "Qu’est-ce qui jaunit ? « Les feuilles de cet arbre » : le noyau est « feuilles », pluriel."
+            - "« Jaunir » est du 2e groupe : elles jaunissent."
+          resultat: "jaunissent"
+          erreurs_frequentes:
+            - "Accorder avec « arbre », le nom le plus proche : « jaunit »."
+      - code: FR6-PRESENT-CONJ-21
+        difficulte: 5
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Toi et moi (partir) demain. »"
+        solution: "partons|nous partons|toi et moi partons"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Un sujet formé de « toi et moi » équivaut à « nous »."
+          etapes:
+            - "« Toi et moi » peut être remplacé par « nous »."
+            - "« Partir » est du 3e groupe : nous partons."
+          resultat: "partons"
+          erreurs_frequentes:
+            - "Accorder à la 3e personne : « partent »."
