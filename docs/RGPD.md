@@ -73,7 +73,7 @@ Légende : ✅ assuré par le logiciel (et testé) · ☐ à faire par le respon
 | ☐ | Mentions d'information complètes (responsable, finalité, base légale, durée, droits, contact) : texte `web/src/charte/confidentialite.md`, lié depuis le pied de page et l'écran de connexion élève ; à faire relire |
 | ✅ | Charte d'utilisation et notice publiées sur la page publique `/charte` (textes : `web/src/charte/`) ; acceptation par chaque adulte à sa connexion, après le mot de passe provisoire, et à chaque nouvelle version : seules la **version et la date** sont gardées sur le compte, effacées avec lui ; le parent accepte pour lui et ses enfants, l'élève n'a rien à cocher ; routes refusées (403) tant qu'elle n'est pas acceptée (RGPD-6 bis) | `app/charte.py`, migration `0054`, `tests/test_charte.py` |
 | ☐ | Activer l'acceptation (`PKP_CHARTE_VERSION`) après approbation des textes, responsable et contact renseignés hors dépôt | `docs/DEPLOIEMENT.md` |
-| ☐ | Registre des activités de traitement : brouillon [`rgpd/registre-traitements.md`](rgpd/registre-traitements.md) ; AIPD courte à réaliser (RGPD-6) |
+| ☐ | Registre des activités de traitement : brouillon [`rgpd/registre-traitements.md`](rgpd/registre-traitements.md) ; AIPD courte : brouillon [`rgpd/aipd.md`](rgpd/aipd.md), à valider (RGPD-6) |
 | ☐ | Procédures des demandes et des violations : brouillon [`rgpd/procedure-droits-violations.md`](rgpd/procedure-droits-violations.md) |
 | ☐ | Information des familles (ENT, carnet de liaison…) |
 | ☐ | Base légale : exécution du contrat d'inscription (RGPD-6) pour Boussole, à confirmer par un conseil ; mission d'intérêt public pour un établissement PKP |
