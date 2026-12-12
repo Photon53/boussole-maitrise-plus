@@ -12,6 +12,7 @@ import PkpMath from "../pkpmath/PkpMath.jsx";
 import Questions from "./Questions.jsx";
 import Redactions from "./Redactions.jsx";
 import RessourcesEnseignant from "./RessourcesEnseignant.jsx";
+import AcceptationCharte from "../ui/AcceptationCharte.jsx";
 import Remarques from "../ui/Remarques.jsx";
 import VueEleve from "../ui/VueEleve.jsx";
 import Validation from "./Validation.jsx";
@@ -146,6 +147,13 @@ export default function EspaceEnseignant({ chemin = "/enseignant" }) {
     return (
       <PageSimple>
         <NouveauMotDePasse compte={compte} onChange={connecter} onAnnuler={deconnecter} />
+      </PageSimple>
+    );
+  }
+  if (compte.charte_a_accepter) {
+    return (
+      <PageSimple>
+        <AcceptationCharte compte={compte} chemin="/enseignants/charte" onChange={connecter} onAnnuler={deconnecter} />
       </PageSimple>
     );
   }

@@ -8,6 +8,7 @@ import {
   SelecteurMatiere,
 } from "../enseignant/EspaceEnseignant.jsx";
 import { ecrire, lire } from "../stockage.js";
+import AcceptationCharte from "../ui/AcceptationCharte.jsx";
 import { CadreApplication, EntetePage } from "../ui/Cadre.jsx";
 import Icone from "../ui/Icone.jsx";
 import GroupesAnglais from "./GroupesAnglais.jsx";
@@ -48,6 +49,13 @@ export default function EspaceAnglais({ chemin = "/anglais" }) {
     return (
       <PageSimple marque={MARQUE}>
         <NouveauMotDePasse compte={compte} onChange={connecter} onAnnuler={deconnecter} retour="/anglais" />
+      </PageSimple>
+    );
+  }
+  if (compte.charte_a_accepter) {
+    return (
+      <PageSimple marque={MARQUE}>
+        <AcceptationCharte compte={compte} chemin="/enseignants/charte" onChange={connecter} onAnnuler={deconnecter} />
       </PageSimple>
     );
   }

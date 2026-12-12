@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import archives, anglais_contenu, correction, enfants, journal, permissions, structures
+from app import archives, anglais_contenu, charte, correction, enfants, journal, permissions, structures
 from app.anglais_pdf import produire_pdf
 from app.anglais_pictos import image_svg
 from app.auth import EnseignantAnglais, EnseignantAuthentifie, SessionDB
@@ -92,6 +92,7 @@ def referent(enseignant: EnseignantAuthentifie) -> models.Enseignant:
     """Validateur d'Anglais collège, qu'il y enseigne ou non : la qualification suffit (EX.9-bis)."""
     if enseignant.mdp_provisoire:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.exiger(enseignant)  # issue #183
     if not any(permissions.MATIERES.get(d) == "anglais" for d in permissions.domaines_valides(enseignant)):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux validateurs d'anglais.")
     return enseignant

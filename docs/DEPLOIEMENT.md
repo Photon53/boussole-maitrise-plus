@@ -141,6 +141,13 @@ Sauvegardes : chiffrées, copiées hors du serveur, gardées 60 jours, restaurat
   modification (10 par défaut, 0 désactive, 30 au plus : au-delà, décision du propriétaire). Rien n'est stocké sur
   le serveur. Changer la valeur dans le `.env` puis redémarrer l'API ; une durée raccourcie efface les brouillons
   plus anciens à la visite suivante.
+- **Charte d'utilisation** (#183, RGPD-6 bis) : **non demandée par défaut** (`PKP_CHARTE_VERSION` vide). Pour
+  l'activer, après approbation des textes de `web/src/charte/` par le propriétaire : renseigner dans le `.env`
+  `PKP_CHARTE_VERSION` (par exemple `2027-01`), `PKP_CHARTE_RESPONSABLE` (nom commercial, statut, adresse, SIRET),
+  `PKP_CHARTE_CONTACT` et `PKP_CHARTE_HEBERGEMENT`, puis redémarrer l'API. En production, l'API refuse de démarrer
+  avec une version sans responsable ni contact. Chaque professeur, administrateur et parent accepte alors la charte
+  à sa connexion suivante (les administrateurs depuis l'espace enseignant) ; une nouvelle version la redemande à
+  tous. Ces valeurs sont publiques (page `/charte`) mais ne se versionnent pas : le dépôt est public.
 - **Candidatures et partenariats** (#171, « Enseigner ou collaborer avec nous ») : **fermés par défaut**
   (`PKP_COLLABORATION_ACTIVE=false` : le formulaire l'annonce, l'API répond 403, l'accueil n'affiche pas l'entrée).
   En production, l'API refuse de démarrer avec `PKP_COLLABORATION_ACTIVE=true` sans les durées « candidature » et

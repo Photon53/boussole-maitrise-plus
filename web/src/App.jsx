@@ -11,6 +11,8 @@ const EspaceEleve = lazy(() => import("./eleve/EspaceEleve.jsx"));
 const Methode = lazy(() => import("./Methode.jsx"));
 // Issue #171 : « Enseigner ou collaborer avec nous », formulaire public sans compte.
 const Collaborer = lazy(() => import("./Collaborer.jsx"));
+// Issue #183 : charte d'utilisation et notice de confidentialité, publiques.
+const Charte = lazy(() => import("./Charte.jsx"));
 // Issue #327 : présentation publique des enseignements (maths, anglais, français).
 const Enseignements = lazy(() => import("./Enseignements.jsx"));
 const EspaceEnseignant = lazy(() => import("./enseignant/EspaceEnseignant.jsx"));
@@ -68,6 +70,7 @@ export default function App() {
   const eleve = chemin === "/eleve" || chemin.startsWith("/eleve/");
   const methode = chemin === "/methode";
   const collaborer = chemin === "/collaborer";
+  const charte = chemin === "/charte";
   const enseignements = chemin === "/enseignements";
   // Issue #347 : espace facultatif (manifeste `src/<dossier>/extension.js`), dans la mise en page publique.
   const extension = extensionPour(chemin);
@@ -116,6 +119,10 @@ export default function App() {
           <Suspense fallback={<p className="doux">Chargement…</p>}>
             <Collaborer />
           </Suspense>
+        ) : charte ? (
+          <Suspense fallback={<p className="doux">Chargement…</p>}>
+            <Charte />
+          </Suspense>
         ) : (
           <Accueil />
         )}
@@ -124,7 +131,9 @@ export default function App() {
         <span>
           © {new Date().getFullYear()} {MARQUE.nom} {MARQUE.suffixe}
         </span>
-        <span>Aucun traceur publicitaire · Données des élèves réduites au prénom</span>
+        <span>
+          Aucun traceur publicitaire · Données des élèves réduites au prénom · <a href="/charte">Charte et confidentialité</a>
+        </span>
       </footer>
     </div>
   );

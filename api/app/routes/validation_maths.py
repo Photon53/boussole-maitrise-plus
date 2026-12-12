@@ -18,7 +18,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pkp_engine import TypeQuestion
 from sqlalchemy import and_, false, or_
 
-from app import permissions
+from app import charte, permissions
 from app.auth import EnseignantAuthentifie, SessionDB
 from app.db import models
 from app.referentiel import Niveau, Role, StatutValidation
@@ -38,6 +38,9 @@ from app.schemas_admin import (
 
 
 def validateur_maths(enseignant: EnseignantAuthentifie) -> models.Enseignant:
+    if enseignant.mdp_provisoire:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.exiger(enseignant)  # issue #183
     if not permissions.valide_des_questions(enseignant):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux validateurs de mathématiques ou de français.")
     return enseignant

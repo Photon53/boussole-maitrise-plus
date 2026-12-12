@@ -9,6 +9,7 @@ import { NIVEAUX, libelleNiveauParcours } from "../parcours.js";
 import PkpMath from "../pkpmath/PkpMath.jsx";
 import { ecrire, lire } from "../stockage.js";
 import { formaterDate, pourcentage } from "../ui/Cadre.jsx";
+import AcceptationCharte from "../ui/AcceptationCharte.jsx";
 import Remarques from "../ui/Remarques.jsx";
 import BilanFrancais from "./BilanFrancais.jsx";
 
@@ -55,6 +56,13 @@ export default function EspaceParent() {
           onChange={connecter}
           onAnnuler={deconnecter}
         />
+      </PageSimple>
+    );
+  }
+  if (compte.charte_a_accepter) {
+    return (
+      <PageSimple>
+        <AcceptationCharte compte={compte} chemin="/parents/charte" parent onChange={connecter} onAnnuler={deconnecter} />
       </PageSimple>
     );
   }

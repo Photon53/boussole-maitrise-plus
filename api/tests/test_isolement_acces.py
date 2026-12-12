@@ -43,6 +43,8 @@ ESPACES: list[tuple[str, set[str]]] = [
     (r"^/enfants/moi", {"enfant"}),
     (r"^/parents/", {"parent"}),
     (r"^/enseignants/mot-de-passe$", {"prof_maths", "prof_anglais"}),
+    # Issue #183 : charte acceptée par tout compte enseignant, quel que soit son espace.
+    (r"^/enseignants/charte$", {"prof_maths", "prof_anglais"}),
     # Issue #303 : ses associations, pour créer une classe (maths, français) ou un groupe d'anglais.
     (r"^/enseignants/associations$", {"prof_maths", "prof_anglais"}),
     (r"^/enseignants/", {"prof_maths"}),

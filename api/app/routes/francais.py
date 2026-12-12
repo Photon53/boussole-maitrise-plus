@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field, ValidationError, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import correction, francais, francais_pdf, journal, permissions
+from app import charte, correction, francais, francais_pdf, journal, permissions
 from app.auth import AdulteAuthentifie, SessionDB
 from app.db import models
 from app.config import settings
@@ -37,6 +37,7 @@ router = APIRouter(prefix="/francais", tags=["français"])
 def membre_francais(enseignant: AdulteAuthentifie, session: SessionDB) -> models.Enseignant:
     if enseignant.mdp_provisoire:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.exiger(enseignant)  # issue #183
     actifs = [code for code in francais.DOMAINES_FRANCAIS if francais.domaine_actif(session, code)]
     if not any(francais.peut_lire(enseignant, code, None) for code in actifs):
         raise HTTPException(status.HTTP_403_FORBIDDEN,
@@ -66,6 +67,7 @@ def etat(qui: AdulteAuthentifie, session: SessionDB, reponse: Response):
     seul, y compris quand aucun domaine français n'est actif. Les contrôles d'accès aux dossiers sont inchangés."""
     if qui.mdp_provisoire:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.exiger(qui)  # issue #183
     if qui.role != Role.ADMIN:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux administrateurs.")
     _sans_cache(reponse)
@@ -177,6 +179,7 @@ def validateur_francais(enseignant: AdulteAuthentifie, session: SessionDB) -> mo
     """Validateur d'un domaine de français actif, qu'il y enseigne ou non (EX.9-bis), ou administrateur (V2-D15)."""
     if enseignant.mdp_provisoire:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.exiger(enseignant)  # issue #183
     if not any(d in francais.DOMAINES_FRANCAIS and francais.domaine_actif(session, d)
                for d in permissions.domaines_valides(enseignant)):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux validateurs de français.")

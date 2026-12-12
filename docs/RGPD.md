@@ -70,8 +70,9 @@ Légende : ✅ assuré par le logiciel (et testé) · ☐ à faire par le respon
 | | Point |
 |---|-------|
 | ✅ | Mention à la connexion élève : « Seuls ton prénom et ta classe sont enregistrés. » |
-| ☐ | Page de mentions d'information complète (responsable, finalité, base légale, durée, droits, contact) : brouillon [`rgpd/notice-confidentialite.md`](rgpd/notice-confidentialite.md), à faire relire, puis à lier depuis l'écran de connexion |
-| ☐ | Charte d'utilisation et acceptation horodatée (compte, version, date) : brouillon [`rgpd/charte-utilisation.md`](rgpd/charte-utilisation.md) ; écran et acceptation à développer (#183) |
+| ☐ | Mentions d'information complètes (responsable, finalité, base légale, durée, droits, contact) : texte `web/src/charte/confidentialite.md`, lié depuis le pied de page et l'écran de connexion élève ; à faire relire |
+| ✅ | Charte d'utilisation et notice publiées sur la page publique `/charte` (textes : `web/src/charte/`) ; acceptation par chaque adulte à sa connexion, après le mot de passe provisoire, et à chaque nouvelle version : seules la **version et la date** sont gardées sur le compte, effacées avec lui ; le parent accepte pour lui et ses enfants, l'élève n'a rien à cocher ; routes refusées (403) tant qu'elle n'est pas acceptée (RGPD-6 bis) | `app/charte.py`, migration `0054`, `tests/test_charte.py` |
+| ☐ | Activer l'acceptation (`PKP_CHARTE_VERSION`) après approbation des textes, responsable et contact renseignés hors dépôt | `docs/DEPLOIEMENT.md` |
 | ☐ | Registre des activités de traitement : brouillon [`rgpd/registre-traitements.md`](rgpd/registre-traitements.md) ; AIPD courte à réaliser (RGPD-6) |
 | ☐ | Procédures des demandes et des violations : brouillon [`rgpd/procedure-droits-violations.md`](rgpd/procedure-droits-violations.md) |
 | ☐ | Information des familles (ENT, carnet de liaison…) |

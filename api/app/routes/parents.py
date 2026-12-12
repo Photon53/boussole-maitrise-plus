@@ -12,13 +12,14 @@ from functools import cache
 from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy import select
 
-from app import enfants as enfants_famille, inscriptions, limitation, parents
+from app import charte, enfants as enfants_famille, inscriptions, limitation, parents
 from app.auth import COMPTE_PARENT_BLOQUE, PARENT, ParentAuthentifie, ParentCourant, SessionDB
 from app.config import settings
 from app.db import models
 from app.progression import historique_reponses
 from app.routes.enseignants import _attribuer_identifiant
 from app.schemas import (
+    AcceptationCharte,
     ChangementMotDePasse,
     CodeChoisi,
     CodeEnfantModifie,
@@ -52,6 +53,7 @@ def _jeton(parent: models.Parent) -> JetonParent:
         jeton=creer_jeton(PARENT, parent.id, settings.duree_jeton_parent_h, version),
         email=parent.email,
         mdp_provisoire=parent.mdp_provisoire,
+        charte_a_accepter=charte.a_accepter(parent),
     )
 
 
@@ -87,6 +89,16 @@ def changer_mot_de_passe(corps: ChangementMotDePasse, parent: ParentAuthentifie,
         raise HTTPException(422, "Le nouveau mot de passe doit être différent de l'actuel.")
     parent.mot_de_passe_hash = hacher_mot_de_passe(corps.nouveau)
     parent.mdp_provisoire = False
+    session.commit()
+    return _jeton(parent)
+
+
+@router.post("/charte", response_model=JetonParent)
+def accepter_charte(corps: AcceptationCharte, parent: ParentAuthentifie, session: SessionDB) -> JetonParent:
+    """Issue #183 : le parent accepte la charte pour lui et pour ses enfants (version et date gardées)."""
+    if parent.mdp_provisoire:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
+    charte.accepter(parent, corps.version)
     session.commit()
     return _jeton(parent)
 
