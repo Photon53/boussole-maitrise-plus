@@ -13,7 +13,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | 6e | tronc-commun | 0 | 125 | 20 | 145 | 14 % |
 | 5e | tronc-commun | 0 | 121 | 30 | 151 | 20 % |
 | 4e | tronc-commun | 0 | 108 | 28 | 136 | 21 % |
-| 3e | tronc-commun | 0 | 214 | 51 | 265 | 19 % |
+| 3e | tronc-commun | 0 | 224 | 65 | 289 | 22 % |
 | 2nde | tronc-commun | 73 | 215 | 31 | 319 | 10 % |
 | 2nde | professionnel | 4 | 15 | 0 | 19 | 0 % |
 | 2nde | excellence | 21 | 39 | 0 | 60 | 0 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1428 | 197 | 2180 | 9 % |
+| **Total** | | 555 | 1438 | 211 | 2204 | 10 % |
 
 ## Par chapitre
 
@@ -967,11 +967,11 @@ FR4-RED-OPINION : 0 résultat seul, 0 à compléter, 1 complet(s).
 
 ### 3e · tronc-commun · Accords et réécriture : exercices associés au dossier brevet
 
-FR3-ACCORDS : 0 résultat seul, 5 à compléter, 4 complet(s).
+FR3-ACCORDS : 0 résultat seul, 12 à compléter, 9 complet(s).
 
 ### 3e · tronc-commun · Les outils de la langue pour comprendre un texte : exercices associés au dossier brevet
 
-FR3-LANGUE-TEXTE : 0 résultat seul, 2 à compléter, 7 complet(s).
+FR3-LANGUE-TEXTE : 0 résultat seul, 5 à compléter, 16 complet(s).
 
 ### 3e · tronc-commun · Rédaction : sujet de réflexion dans l’esprit du brevet
 
