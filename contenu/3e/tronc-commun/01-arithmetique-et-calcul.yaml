@@ -112,6 +112,228 @@ competences:
           - $21$ bouquets de $105 \div 21 = 5$ roses.
           resultat: '5'
 
+      - code: 3E-ARITHMETIQUE-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Lequel de ces nombres est premier ? A) $51$  B) $57$  C) $53$  D) $91$'
+        solution: 'C'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un nombre premier a exactement deux diviseurs : $1$ et lui-même.'
+          etapes:
+          - '$51 = 3 \times 17$, $57 = 3 \times 19$, $91 = 7 \times 13$ : ils ne sont pas premiers.'
+          - '$53$ n''est divisible ni par $2$, ni par $3$, ni par $5$, ni par $7$ (et $7^2 = 49$, $11^2 = 121 > 53$) : il est premier.'
+          erreurs_frequentes:
+          - 'Croire que $91$ est premier : $91 = 7 \times 13$.'
+          resultat: 'C'
+      - code: 3E-ARITHMETIQUE-07
+        difficulte: 1
+        type: qcm
+        enonce: 'Lequel de ces nombres est divisible par $9$ ? A) $2\,345$  B) $4\,059$  C) $1\,234$  D) $7\,001$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un nombre est divisible par $9$ si la somme de ses chiffres l''est.'
+          etapes:
+          - '$4 + 0 + 5 + 9 = 18$, divisible par $9$.'
+          - 'Vérification : $4\,059 = 9 \times 451$. Les autres sommes valent $14$, $10$ et $8$.'
+          resultat: 'B'
+      - code: 3E-ARITHMETIQUE-08
+        difficulte: 2
+        type: qcm
+        enonce: 'Quelle est la décomposition en facteurs premiers de $126$ ? A) $2 \times 3^2 \times 7$  B) $2 \times 63$  C) $2 \times 3 \times 7$  D) $6 \times 21$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Diviser successivement par les nombres premiers $2$, $3$, $5$, $7$…'
+          etapes:
+          - '$126 = 2 \times 63 = 2 \times 3 \times 21 = 2 \times 3 \times 3 \times 7$.'
+          - 'Vérification : $2 \times 9 \times 7 = 126$.'
+          erreurs_frequentes:
+          - 'Choisir $2 \times 63$ : $63$ n''est pas premier.'
+          resultat: 'A'
+      - code: 3E-ARITHMETIQUE-09
+        difficulte: 1
+        type: numerique
+        enonce: 'Rendre irréductible la fraction $\dfrac{18}{24}$.'
+        solution: '3/4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Diviser le numérateur et le dénominateur par leur plus grand diviseur commun.'
+          etapes:
+          - '$18 = 6 \times 3$ et $24 = 6 \times 4$, donc $\dfrac{18}{24} = \dfrac{3}{4}$.'
+          - 'Vérification : $3$ et $4$ n''ont pas d''autre diviseur commun que $1$.'
+          resultat: '3/4'
+      - code: 3E-ARITHMETIQUE-10
+        difficulte: 3
+        type: numerique
+        enonce: 'Combien le nombre $36$ a-t-il de diviseurs ?'
+        solution: '9'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Chercher les diviseurs par paires : si $a \times b = 36$, alors $a$ et $b$ sont des diviseurs.'
+          etapes:
+          - '$36 = 1 \times 36 = 2 \times 18 = 3 \times 12 = 4 \times 9 = 6 \times 6$.'
+          - 'Diviseurs : $1, 2, 3, 4, 6, 9, 12, 18, 36$, soit $9$ diviseurs ($6$ n''est compté qu''une fois).'
+          erreurs_frequentes:
+          - 'Compter $6$ deux fois et trouver $10$.'
+          resultat: '9'
+      - code: 3E-ARITHMETIQUE-11
+        difficulte: 3
+        type: numerique
+        enonce: 'Quel est le plus grand diviseur commun de $84$ et $120$ ?'
+        solution: '12'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Décomposer les deux nombres et garder les facteurs premiers communs, avec le plus petit exposant.'
+          etapes:
+          - '$84 = 2^2 \times 3 \times 7$ et $120 = 2^3 \times 3 \times 5$.'
+          - 'Facteurs communs : $2^2 \times 3 = 12$.'
+          - 'Vérification : $84 = 12 \times 7$ et $120 = 12 \times 10$, et $7$ et $10$ n''ont plus de diviseur commun autre que $1$.'
+          resultat: '12'
+      - code: 3E-ARITHMETIQUE-12
+        difficulte: 4
+        type: numerique
+        enonce: 'Le sol d''une pièce rectangulaire de $156$ cm sur $108$ cm est recouvert, sans découpe, de dalles carrées identiques dont le côté est un nombre entier de centimètres, le plus grand possible. Quel est le côté d''une dalle, en cm ?'
+        solution: '12'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le côté d''une dalle divise $156$ et $108$ : on cherche leur plus grand diviseur commun.'
+          etapes:
+          - '$156 = 2^2 \times 3 \times 13$ et $108 = 2^2 \times 3^3$.'
+          - 'Plus grand diviseur commun : $2^2 \times 3 = 12$, donc des dalles de $12$ cm de côté.'
+          - 'Vérification : $156 \div 12 = 13$ dalles dans la longueur et $108 \div 12 = 9$ dans la largeur, soit $117$ dalles.'
+          erreurs_frequentes:
+          - 'Répondre $13$ ou $9$, qui est le nombre de dalles sur un côté et non la taille d''une dalle.'
+          resultat: '12'
+      - code: 3E-ARITHMETIQUE-13
+        difficulte: 4
+        type: qcm
+        enonce: 'Le produit de deux nombres premiers différents, tous les deux plus grands que $2$, est toujours : A) pair  B) impair  C) premier  D) divisible par $3$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un nombre premier plus grand que $2$ est impair ; étudier la parité d''un produit.'
+          etapes:
+          - 'Les deux nombres sont premiers et différents de $2$, donc impairs.'
+          - 'Le produit de deux nombres impairs est impair. Il n''est pas premier, puisqu''il a deux facteurs différents de $1$.'
+          - 'Exemple : $5 \times 7 = 35$ est impair, non premier, et non divisible par $3$.'
+          erreurs_frequentes:
+          - 'Répondre « divisible par $3$ » à partir d''un seul exemple comme $3 \times 5$.'
+          resultat: 'B'
+      - code: 3E-ARITHMETIQUE-14
+        difficulte: 5
+        type: numerique
+        enonce: 'Deux bus partent ensemble du terminus à $7$ h. Le premier en repart toutes les $20$ min, le second toutes les $35$ min. Combien de fois partent-ils ensemble entre $7$ h et $19$ h, en comptant le départ de $7$ h ?'
+        solution: '6'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les départs communs ont lieu tous les « plus petit multiple commun » de $20$ et $35$ minutes.'
+          etapes:
+          - '$20 = 2^2 \times 5$ et $35 = 5 \times 7$ ; plus petit multiple commun : $2^2 \times 5 \times 7 = 140$ min.'
+          - 'De $7$ h à $19$ h, il y a $12 \times 60 = 720$ min.'
+          - 'Départs communs à $0, 140, 280, 420, 560, 700$ min ; le suivant ($840$) dépasse $720$.'
+          - 'Il y en a $6$, en comptant celui de $7$ h. Vérification : $700$ min après $7$ h, il est $18$ h $40$.'
+          erreurs_frequentes:
+          - 'Multiplier $20 \times 35 = 700$ : c''est un multiple commun, mais pas le plus petit.'
+          - 'Oublier le départ commun de $7$ h.'
+          resultat: '6'
+      - code: 3E-ARITHMETIQUE-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 9]}, b: {entre: [2, 12]}, k: {entre: [2, 9]}}
+          conditions: ["a != b", "pgcd(a, b) == 1"]
+        enonce: 'Rendre irréductible la fraction $\dfrac{[[a*k]]}{[[b*k]]}$.'
+        solution: '[[a]]/[[b]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Diviser le numérateur et le dénominateur par leur plus grand diviseur commun.'
+          etapes:
+          - '$[[a*k]] = [[a]] \times [[k]]$ et $[[b*k]] = [[b]] \times [[k]]$.'
+          - 'On simplifie par $[[k]]$ : $\dfrac{[[a]]}{[[b]]}$, irréductible car $[[a]]$ et $[[b]]$ n''ont pas d''autre diviseur commun que $1$.'
+          erreurs_frequentes:
+          - 'Simplifier seulement par $2$ ou par $3$ : la fraction obtenue n''est pas toujours irréductible.'
+          resultat: '[[a]]/[[b]]'
+      - code: 3E-ARITHMETIQUE-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 9]}, b: {entre: [2, 9]}, g: {entre: [2, 12]}}
+          conditions: ["a < b", "pgcd(a, b) == 1"]
+        enonce: 'Quel est le plus grand diviseur commun de $[[a*g]]$ et $[[b*g]]$ ?'
+        solution: '[[g]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire chaque nombre comme un produit et chercher le plus grand facteur commun.'
+          etapes:
+          - '$[[a*g]] = [[a]] \times [[g]]$ et $[[b*g]] = [[b]] \times [[g]]$.'
+          - '$[[a]]$ et $[[b]]$ n''ont pas d''autre diviseur commun que $1$ : le plus grand diviseur commun est $[[g]]$.'
+          - 'Vérification : $[[a*g]] \div [[g]] = [[a]]$ et $[[b*g]] \div [[g]] = [[b]]$.'
+          resultat: '[[g]]'
+      - code: 3E-ARITHMETIQUE-V3
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {d: {entre: [3, 9]}, n: {entre: [5, 30]}, r: {entre: [0, 8]}}
+          conditions: ["r < d"]
+        enonce: 'Quel est le reste de la division euclidienne de $[[d*n + r]]$ par $[[d]]$ ?'
+        solution: '[[r]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire $a = b \times q + r$ avec $0 \le r < b$.'
+          etapes:
+          - '$[[d*n + r]] = [[d]] \times [[n]] + [[r]]$.'
+          - '$[[r]] < [[d]]$ : le reste est $[[r]]$.'
+          resultat: '[[r]]'
   - code: 3E-CALCUL-NUMERIQUE
     libelle: Résoudre des problèmes avec fractions, racines et puissances
     attendus: [3E-2020-CALC-01, 3E-2020-CALC-02, 3E-2020-CALC-03, 3E-2020-NOMB-01]
@@ -215,3 +437,224 @@ competences:
           - $3 \times 10^5 \times 5 \times 10^2 = 15 \times 10^7 = 1{,}5 \times 10^8$ km.
           - Soit $150\,000\,000$ km.
           resultat: '150000000'
+      - code: 3E-CALCUL-NUMERIQUE-06
+        difficulte: 2
+        type: numerique
+        enonce: 'Calculer $\dfrac{2}{3} + \dfrac{5}{6}$ et donner le résultat sous forme irréductible.'
+        solution: '3/2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Mettre au même dénominateur.'
+          etapes:
+          - '$\dfrac{2}{3} = \dfrac{4}{6}$, donc $\dfrac{4}{6} + \dfrac{5}{6} = \dfrac{9}{6} = \dfrac{3}{2}$.'
+          - 'Vérification : $0{,}67 + 0{,}83 \approx 1{,}5$.'
+          erreurs_frequentes:
+          - 'Additionner numérateurs et dénominateurs : $\dfrac{7}{9}$ est faux.'
+          resultat: '3/2'
+      - code: 3E-CALCUL-NUMERIQUE-07
+        difficulte: 1
+        type: numerique
+        enonce: 'Donner l''écriture décimale de $10^{3} \times 10^{-5}$.'
+        solution: '0,01'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$10^m \times 10^n = 10^{m+n}$.'
+          etapes:
+          - '$10^{3} \times 10^{-5} = 10^{-2}$.'
+          - '$10^{-2} = \dfrac{1}{100} = 0{,}01$.'
+          resultat: '0,01'
+      - code: 3E-CALCUL-NUMERIQUE-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Calculer $\dfrac{3}{4} \times \dfrac{8}{9}$ et donner le résultat sous forme irréductible.'
+        solution: '2/3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Multiplier les numérateurs entre eux et les dénominateurs entre eux, en simplifiant avant de calculer.'
+          etapes:
+          - '$\dfrac{3 \times 8}{4 \times 9} = \dfrac{3 \times 4 \times 2}{4 \times 3 \times 3} = \dfrac{2}{3}$.'
+          - 'Vérification : $0{,}75 \times 0{,}888\ldots \approx 0{,}667$.'
+          resultat: '2/3'
+      - code: 3E-CALCUL-NUMERIQUE-09
+        difficulte: 2
+        type: qcm
+        enonce: 'Quelle est la notation scientifique de $0{,}000\,72$ ? A) $7{,}2 \times 10^{-4}$  B) $72 \times 10^{-5}$  C) $7{,}2 \times 10^{4}$  D) $0{,}72 \times 10^{-3}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Notation scientifique : $a \times 10^n$ avec $1 \le a < 10$.'
+          etapes:
+          - 'On déplace la virgule de $4$ rangs vers la droite pour obtenir $7{,}2$ : $0{,}000\,72 = 7{,}2 \times 10^{-4}$.'
+          - 'B et D sont égaux à $0{,}000\,72$, mais $72$ et $0{,}72$ ne sont pas entre $1$ et $10$.'
+          erreurs_frequentes:
+          - 'Choisir un exposant positif pour un nombre plus petit que $1$.'
+          resultat: 'A'
+      - code: 3E-CALCUL-NUMERIQUE-10
+        difficulte: 3
+        type: numerique
+        enonce: 'Calculer $\dfrac{5}{6} \div \dfrac{10}{9}$ et donner le résultat sous forme irréductible.'
+        solution: '3/4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Diviser par une fraction revient à multiplier par son inverse.'
+          etapes:
+          - '$\dfrac{5}{6} \times \dfrac{9}{10} = \dfrac{45}{60}$.'
+          - '$\dfrac{45}{60} = \dfrac{3}{4}$ (on divise par $15$).'
+          - 'Vérification : $\dfrac{3}{4} \times \dfrac{10}{9} = \dfrac{30}{36} = \dfrac{5}{6}$.'
+          erreurs_frequentes:
+          - 'Multiplier par $\dfrac{10}{9}$ au lieu de son inverse.'
+          resultat: '3/4'
+      - code: 3E-CALCUL-NUMERIQUE-11
+        difficulte: 3
+        type: numerique
+        enonce: 'Calculer $\dfrac{1 - \dfrac{1}{3}}{1 + \dfrac{1}{3}}$.'
+        solution: '1/2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Calculer séparément le numérateur et le dénominateur, puis diviser.'
+          etapes:
+          - 'Numérateur : $1 - \dfrac{1}{3} = \dfrac{2}{3}$. Dénominateur : $1 + \dfrac{1}{3} = \dfrac{4}{3}$.'
+          - '$\dfrac{2}{3} \div \dfrac{4}{3} = \dfrac{2}{3} \times \dfrac{3}{4} = \dfrac{2}{4} = \dfrac{1}{2}$.'
+          - 'Vérification : $\dfrac{0{,}666\ldots}{1{,}333\ldots} = 0{,}5$.'
+          resultat: '1/2'
+      - code: 3E-CALCUL-NUMERIQUE-12
+        difficulte: 3
+        type: numerique
+        enonce: 'Calculer $\dfrac{6 \times 10^{8}}{1{,}5 \times 10^{3}}$ et donner l''écriture décimale du résultat.'
+        solution: '400000'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Diviser les nombres entre eux et les puissances de $10$ entre elles.'
+          etapes:
+          - '$\dfrac{6}{1{,}5} = 4$ et $\dfrac{10^{8}}{10^{3}} = 10^{5}$.'
+          - 'Résultat : $4 \times 10^{5} = 400\,000$.'
+          - 'Vérification : $1{,}5 \times 10^{3} \times 4 \times 10^{5} = 6 \times 10^{8}$.'
+          erreurs_frequentes:
+          - 'Écrire $\dfrac{10^8}{10^3} = 10^{8 \div 3}$ : on soustrait les exposants.'
+          resultat: '400000'
+      - code: 3E-CALCUL-NUMERIQUE-13
+        difficulte: 4
+        type: numerique
+        enonce: 'Léa dépense les $\dfrac{2}{5}$ de son argent de poche, puis le tiers de ce qui lui reste. Quelle fraction de son argent de départ lui reste-t-il ?'
+        solution: '2/5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Calculer ce qui reste après chaque dépense, en fraction de la somme de départ.'
+          etapes:
+          - 'Après la première dépense : $1 - \dfrac{2}{5} = \dfrac{3}{5}$.'
+          - 'Le tiers du reste : $\dfrac{1}{3} \times \dfrac{3}{5} = \dfrac{1}{5}$.'
+          - 'Il reste $\dfrac{3}{5} - \dfrac{1}{5} = \dfrac{2}{5}$.'
+          - 'Vérification avec $50$ € : elle dépense $20$ €, puis $10$ € ; il reste $20$ €, soit $\dfrac{2}{5}$ de $50$.'
+          erreurs_frequentes:
+          - 'Calculer $\dfrac{1}{3}$ de la somme de départ au lieu de $\dfrac{1}{3}$ du reste.'
+          resultat: '2/5'
+      - code: 3E-CALCUL-NUMERIQUE-14
+        difficulte: 5
+        type: numerique
+        enonce: 'Un globule rouge a un diamètre d''environ $7 \times 10^{-6}$ m. Combien de globules rouges faudrait-il aligner pour couvrir $1{,}4$ cm ?'
+        solution: '2000'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Convertir dans la même unité, puis diviser en utilisant les puissances de $10$.'
+          etapes:
+          - '$1{,}4$ cm $= 1{,}4 \times 10^{-2}$ m.'
+          - '$\dfrac{1{,}4 \times 10^{-2}}{7 \times 10^{-6}} = 0{,}2 \times 10^{4} = 2\,000$.'
+          - 'Vérification : $2\,000 \times 7 \times 10^{-6} = 14 \times 10^{-3}$ m $= 1{,}4$ cm.'
+          erreurs_frequentes:
+          - 'Oublier de convertir les centimètres en mètres.'
+          resultat: '2000'
+      - code: 3E-CALCUL-NUMERIQUE-V1
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {n: {entre: [2, 9]}, p: {entre: [-6, 9], sauf: [0]}, q: {entre: [-6, 9], sauf: [0]}}
+        enonce: 'On écrit $[[n]]^{[[p]]} \times [[n]]^{[[q]]}$ sous la forme $[[n]]^{k}$. Donner $k$.'
+        solution: '[[p + q]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$a^m \times a^n = a^{m+n}$ : on additionne les exposants.'
+          etapes:
+          - '$k = [[p]] [[q:+]] = [[p + q]]$.'
+          erreurs_frequentes:
+          - 'Multiplier les exposants au lieu de les additionner.'
+          resultat: '[[p + q]]'
+      - code: 3E-CALCUL-NUMERIQUE-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [1, 5]}, b: {entre: [2, 6]}, m: {entre: [2, 4]}, c: {entre: [1, 9]}}
+          conditions: ["pgcd(a, b) == 1", "pgcd(c, b*m) == 1", "pgcd(a*m + c, b*m) == 1"]
+        enonce: 'Calculer $\dfrac{[[a]]}{[[b]]} + \dfrac{[[c]]}{[[b*m]]}$.'
+        solution: '[[(a*m + c)/(b*m)]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Mettre au même dénominateur $[[b*m]]$, puis simplifier si possible.'
+          etapes:
+          - '$\dfrac{[[a]]}{[[b]]} = \dfrac{[[a*m]]}{[[b*m]]}$.'
+          - '$\dfrac{[[a*m]]}{[[b*m]]} + \dfrac{[[c]]}{[[b*m]]} = \dfrac{[[a*m + c]]}{[[b*m]]}$, fraction irréductible.'
+          erreurs_frequentes:
+          - 'Additionner les dénominateurs.'
+          resultat: '[[(a*m + c)/(b*m)]]'
+      - code: 3E-CALCUL-NUMERIQUE-V3
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 4]}, b: {entre: [2, 4]}, p: {entre: [-8, 8], sauf: [0]}, q: {entre: [-8, 8], sauf: [0]}}
+          conditions: ["a*b < 10"]
+        enonce: 'Le produit $([[a]] \times 10^{[[p]]}) \times ([[b]] \times 10^{[[q]]})$ s''écrit $[[a*b]] \times 10^{n}$. Donner $n$.'
+        solution: '[[p + q]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Multiplier les nombres entre eux et les puissances de $10$ entre elles.'
+          etapes:
+          - '$[[a]] \times [[b]] = [[a*b]]$ et $10^{[[p]]} \times 10^{[[q]]} = 10^{[[p + q]]}$.'
+          - 'Donc $n = [[p + q]]$.'
+          resultat: '[[p + q]]'
