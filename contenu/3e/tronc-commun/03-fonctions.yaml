@@ -139,6 +139,212 @@ competences:
           - La balle retombe à $t = 4$ s.
           resultat: '4'
 
+      - code: 3E-NOTION-FONCTION-07
+        difficulte: 1
+        type: numerique
+        enonce: 'On considère $g(x) = 4x + 7$. Calculer $g(-2)$.'
+        solution: '-1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par $-2$.'
+          etapes:
+          - '$g(-2) = 4 \times (-2) + 7 = -8 + 7 = -1$.'
+          resultat: '-1'
+      - code: 3E-NOTION-FONCTION-08
+        difficulte: 1
+        type: numerique
+        enonce: 'Une fonction $f$ vérifie : $f(-1) = 4$ ; $f(0) = 1$ ; $f(2) = -3$ ; $f(5) = 4$. Quelle est l''image de $2$ par $f$ ?'
+        solution: '-3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'L''image de $2$ est la valeur $f(2)$.'
+          etapes:
+          - 'On lit $f(2) = -3$.'
+          erreurs_frequentes:
+          - 'Confondre image et antécédent : $2$ est un antécédent, son image est $-3$.'
+          resultat: '-3'
+      - code: 3E-NOTION-FONCTION-09
+        difficulte: 2
+        type: qcm
+        enonce: 'Une fonction $f$ vérifie : $f(-1) = 4$ ; $f(0) = 1$ ; $f(2) = -3$ ; $f(5) = 4$. Parmi les nombres $-1$, $0$, $2$ et $5$, lesquels ont pour image $4$ ? A) $-1$ et $5$  B) $4$ seulement  C) $1$  D) $-3$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un antécédent de $4$ est un nombre $x$ tel que $f(x) = 4$.'
+          etapes:
+          - 'On lit $f(-1) = 4$ et $f(5) = 4$.'
+          - 'Parmi ces nombres, ceux qui ont pour image $4$ sont $-1$ et $5$ : ce sont des antécédents de $4$.'
+          erreurs_frequentes:
+          - 'Répondre $4$ : c''est l''image, pas l''antécédent.'
+          resultat: 'A'
+      - code: 3E-NOTION-FONCTION-10
+        difficulte: 2
+        type: numerique
+        enonce: 'On considère $f(x) = x^2 - 3x$. Calculer $f(-2)$.'
+        solution: '10'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par $-2$ en mettant des parenthèses.'
+          etapes:
+          - '$f(-2) = (-2)^2 - 3 \times (-2) = 4 + 6 = 10$.'
+          - 'Vérification : $(-2)^2 = 4$, positif.'
+          erreurs_frequentes:
+          - 'Écrire $-2^2 = -4$ : sans parenthèses, on ne met au carré que le $2$.'
+          resultat: '10'
+      - code: 3E-NOTION-FONCTION-11
+        difficulte: 3
+        type: numerique
+        enonce: 'On considère $h(x) = 5 - 2x$. Déterminer l''antécédent de $2$ par $h$.'
+        solution: '3/2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Chercher $x$ tel que $h(x) = 2$ : résoudre une équation.'
+          etapes:
+          - '$5 - 2x = 2$, donc $-2x = -3$.'
+          - '$x = \dfrac{-3}{-2} = \dfrac{3}{2}$.'
+          - 'Vérification : $h\left(\dfrac{3}{2}\right) = 5 - 3 = 2$.'
+          erreurs_frequentes:
+          - 'Calculer $h(2) = 1$ : c''est l''image de $2$, pas son antécédent.'
+          resultat: '3/2'
+      - code: 3E-NOTION-FONCTION-12
+        difficulte: 3
+        type: qcm
+        competences_secondaires: [3E-EQUATIONS]
+        enonce: 'On considère $f(x) = (x - 1)(x + 4)$. Quels sont les antécédents de $0$ par $f$ ? A) $1$ et $-4$  B) $-1$ et $4$  C) $0$ seulement  D) $1$ et $4$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre $f(x) = 0$ avec la règle du produit nul.'
+          etapes:
+          - '$(x - 1)(x + 4) = 0$ donne $x - 1 = 0$ ou $x + 4 = 0$.'
+          - '$x = 1$ ou $x = -4$.'
+          - 'Vérification : $f(1) = 0 \times 5 = 0$ et $f(-4) = (-5) \times 0 = 0$.'
+          erreurs_frequentes:
+          - 'Garder les signes lus dans les parenthèses et répondre $-1$ et $4$.'
+          resultat: 'A'
+      - code: 3E-NOTION-FONCTION-13
+        difficulte: 4
+        type: numerique
+        competences_secondaires: [3E-EQUATIONS]
+        enonce: 'Programme de calcul : choisir un nombre $x$, lui soustraire $3$, puis multiplier le résultat par $x$. On note $f$ la fonction obtenue. Quels nombres ont pour image $0$ ? Donner le plus grand.'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire $f(x)$, puis résoudre $f(x) = 0$ avec le produit nul.'
+          etapes:
+          - '$f(x) = (x - 3) \times x$.'
+          - '$x(x - 3) = 0$ donne $x = 0$ ou $x = 3$.'
+          - 'Le plus grand est $3$. Vérification : $(3 - 3) \times 3 = 0$.'
+          erreurs_frequentes:
+          - 'Écrire $x - 3 \times x$ : il faut des parenthèses autour de $x - 3$.'
+          resultat: '3'
+      - code: 3E-NOTION-FONCTION-14
+        difficulte: 5
+        type: numerique
+        enonce: 'Un rectangle a un périmètre de $20$ cm et un de ses côtés mesure $x$ cm. Son aire est notée $A(x)$. Parmi les valeurs entières de $x$ comprises entre $1$ et $9$, laquelle donne l''aire la plus grande ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Exprimer la longueur, puis l''aire, en fonction de $x$, et faire un tableau de valeurs.'
+          etapes:
+          - 'Deux côtés consécutifs font la moitié du périmètre : $10$ cm, donc l''autre côté mesure $10 - x$.'
+          - '$A(x) = x(10 - x)$.'
+          - 'Tableau : $A(1) = 9$, $A(2) = 16$, $A(3) = 21$, $A(4) = 24$, $A(5) = 25$, $A(6) = 24$, $A(7) = 21$, $A(8) = 16$, $A(9) = 9$.'
+          - 'L''aire la plus grande est $25$ cm², pour $x = 5$ : le rectangle est alors un carré.'
+          erreurs_frequentes:
+          - 'Prendre $20 - x$ pour l''autre côté : on oublie que le périmètre compte chaque côté deux fois.'
+          resultat: '5'
+      - code: 3E-NOTION-FONCTION-V1
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [-9, 9], sauf: [-1, 0, 1]}, b: {entre: [-9, 9], sauf: [0]}, c: {entre: [-5, 5], sauf: [0]}}
+        enonce: 'On considère $f(x) = [[a:coef]]x [[b:+]]$. Calculer $f([[c]])$.'
+        solution: '[[a*c + b]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par $[[c]]$.'
+          etapes:
+          - '$f([[c]]) = [[a]] \times ([[c]]) [[b:+]] = [[a*c]] [[b:+]] = [[a*c + b]]$.'
+          resultat: '[[a*c + b]]'
+      - code: 3E-NOTION-FONCTION-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {b: {entre: [-9, 9], sauf: [0]}, c: {entre: [-6, -1]}}
+        enonce: 'On considère $f(x) = x^2 [[b:+]]$. Calculer $f([[c]])$.'
+        solution: '[[c*c + b]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par $[[c]]$, entre parenthèses.'
+          etapes:
+          - '$f([[c]]) = ([[c]])^2 [[b:+]] = [[c*c]] [[b:+]] = [[c*c + b]]$.'
+          - 'Un carré est toujours positif : $([[c]])^2 = [[c*c]]$.'
+          erreurs_frequentes:
+          - 'Écrire $[[c]]^2 = [[-c*c]]$ en oubliant les parenthèses.'
+          resultat: '[[c*c + b]]'
+      - code: 3E-NOTION-FONCTION-V3
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [-6, 6], sauf: [-1, 0, 1]}, b: {entre: [-9, 9], sauf: [0]}, x0: {entre: [-8, 8]}}
+          calculs: {y: "a*x0 + b"}
+        enonce: 'On considère $f(x) = [[a]]x [[b:+]]$. Déterminer l''antécédent de $[[y]]$ par $f$.'
+        solution: '[[x0]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre l''équation $f(x) = [[y]]$.'
+          etapes:
+          - '$[[a]]x [[b:+]] = [[y]]$, donc $[[a]]x = [[y - b]]$.'
+          - '$x = \dfrac{[[y - b]]}{[[a]]} = [[x0]]$.'
+          - 'Vérification : $f([[x0]]) = [[a]] \times ([[x0]]) [[b:+]] = [[y]]$.'
+          erreurs_frequentes:
+          - 'Calculer l''image $f([[y]])$ au lieu de l''antécédent.'
+          resultat: '[[x0]]'
   - code: 3E-FONCTIONS-AFFINES
     libelle: Représenter et interpréter fonctions linéaires et affines
     attendus: [3E-2020-FONC-06, 3E-2020-FONC-07, 3E-2020-FONC-09, 3E-2020-PROP-01, 3E-2020-PROP-02]
@@ -271,3 +477,210 @@ competences:
           erreurs_frequentes:
           - 'Additionner les pourcentages ($+20\,\% - 25\,\% = -5\,\%$) : les évolutions successives se composent en multipliant, elles ne s''ajoutent pas.'
           resultat: '0,9'
+      - code: 3E-FONCTIONS-AFFINES-07
+        difficulte: 1
+        type: numerique
+        enonce: 'On considère la fonction linéaire $f(x) = -3x$. Calculer $f(4)$.'
+        solution: '-12'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par $4$.'
+          etapes:
+          - '$f(4) = -3 \times 4 = -12$.'
+          resultat: '-12'
+      - code: 3E-FONCTIONS-AFFINES-08
+        difficulte: 1
+        type: qcm
+        enonce: 'Quel est le coefficient de la fonction affine $f(x) = 5x - 2$ ? A) $5$  B) $-2$  C) $3$  D) $\dfrac{2}{5}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Dans $f(x) = ax + b$, le coefficient est $a$, le nombre qui multiplie $x$.'
+          etapes:
+          - 'Ici $a = 5$ et $b = -2$.'
+          - 'Le coefficient est $5$.'
+          erreurs_frequentes:
+          - 'Confondre le coefficient $a$ et l''ordonnée à l''origine $b$.'
+          resultat: 'A'
+      - code: 3E-FONCTIONS-AFFINES-09
+        difficulte: 2
+        type: numerique
+        enonce: 'Quel est le coefficient multiplicateur associé à une hausse de $8\,\%$ ?'
+        solution: '1,08'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Augmenter de $t\,\%$ revient à multiplier par $1 + \dfrac{t}{100}$.'
+          etapes:
+          - '$1 + \dfrac{8}{100} = 1{,}08$.'
+          - 'Vérification : $100 \times 1{,}08 = 108$, soit $8$ de plus.'
+          resultat: '1,08'
+      - code: 3E-FONCTIONS-AFFINES-10
+        difficulte: 2
+        type: numerique
+        enonce: 'Un article coûte $60$ €. Son prix baisse de $30\,\%$. Quel est son nouveau prix, en euros ?'
+        solution: '42'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Baisser de $30\,\%$ revient à multiplier par $1 - 0{,}30 = 0{,}7$.'
+          etapes:
+          - '$60 \times 0{,}7 = 42$ €.'
+          - 'Vérification : la baisse vaut $60 \times 0{,}3 = 18$ € et $60 - 18 = 42$.'
+          erreurs_frequentes:
+          - 'Soustraire $30$ € au lieu de $30\,\%$ du prix.'
+          resultat: '42'
+      - code: 3E-FONCTIONS-AFFINES-11
+        difficulte: 2
+        type: expression
+        forme: reduite
+        enonce: '$f$ est une fonction linéaire telle que $f(5) = -15$. Donner l''expression de $f(x)$.'
+        solution: '-3x'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une fonction linéaire s''écrit $f(x) = ax$ ; on trouve $a$ avec la valeur connue.'
+          etapes:
+          - '$f(5) = 5a = -15$, donc $a = -3$.'
+          - '$f(x) = -3x$.'
+          - 'Vérification : $f(5) = -3 \times 5 = -15$.'
+          resultat: '-3x'
+      - code: 3E-FONCTIONS-AFFINES-12
+        difficulte: 3
+        type: qcm
+        enonce: 'Le point $M(2 ; 7)$ appartient-il à la droite qui représente $f(x) = 3x + 1$ ? A) oui  B) non, car $f(2) = 6$  C) non, car $f(7) = 22$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un point $M(x ; y)$ est sur la droite si et seulement si $f(x) = y$.'
+          etapes:
+          - '$f(2) = 3 \times 2 + 1 = 7$.'
+          - 'L''ordonnée de $M$ est $7$ : le point appartient à la droite.'
+          erreurs_frequentes:
+          - 'Calculer $f(7)$ : il faut remplacer $x$ par l''abscisse $2$, pas par l''ordonnée.'
+          resultat: 'A'
+      - code: 3E-FONCTIONS-AFFINES-13
+        difficulte: 4
+        type: numerique
+        competences_secondaires: [3E-EQUATIONS]
+        enonce: 'Pour imprimer des photos, la formule A coûte $0{,}15$ € par photo. La formule B coûte $6$ € d''abonnement plus $0{,}05$ € par photo. À partir de combien de photos la formule B est-elle strictement moins chère ?'
+        solution: '61'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Modéliser chaque formule par une fonction du nombre $n$ de photos, puis comparer.'
+          etapes:
+          - 'Formule A : $0{,}15n$ (linéaire). Formule B : $6 + 0{,}05n$ (affine).'
+          - 'Les deux formules coûtent autant quand $6 + 0{,}05n = 0{,}15n$, soit $6 = 0{,}1n$ et $n = 60$ (coût : $9$ €).'
+          - 'Au-delà, chaque photo coûte $0{,}10$ € de moins avec B : B devient moins chère à partir de $61$ photos.'
+          - 'Vérification : pour $61$ photos, A coûte $9{,}15$ € et B $9{,}05$ €.'
+          erreurs_frequentes:
+          - 'Répondre $60$ : à $60$ photos, les deux formules coûtent autant.'
+          resultat: '61'
+      - code: 3E-FONCTIONS-AFFINES-14
+        difficulte: 5
+        type: numerique
+        enonce: 'Un prix baisse de $20\,\%$. De quel pourcentage doit-il ensuite augmenter pour revenir à sa valeur de départ ? (Donner le nombre, sans le signe %.)'
+        solution: '25'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Enchaîner les coefficients multiplicateurs : leur produit doit valoir $1$.'
+          etapes:
+          - 'Baisse de $20\,\%$ : coefficient $0{,}8$.'
+          - 'Il faut un coefficient $c$ tel que $0{,}8 \times c = 1$, soit $c = \dfrac{1}{0{,}8} = 1{,}25$.'
+          - '$1{,}25$ correspond à une hausse de $25\,\%$.'
+          - 'Vérification : $100 \times 0{,}8 = 80$, puis $80 \times 1{,}25 = 100$.'
+          erreurs_frequentes:
+          - 'Répondre $20$ : une hausse de $20\,\%$ appliquée à $80$ ne donne que $96$.'
+          resultat: '25'
+      - code: 3E-FONCTIONS-AFFINES-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {P: {entre: [20, 200], pas: 20}, p: {entre: [5, 50], pas: 5}}
+          conditions: ["(P*p) % 100 == 0", "P != 100"]
+        enonce: 'Un article coûte $[[P]]$ €. Son prix augmente de $[[p]]\,\%$. Quel est son nouveau prix, en euros ?'
+        solution: '[[P*(100 + p)/100]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Augmenter de $[[p]]\,\%$ revient à ajouter $[[p]]\,\%$ du prix.'
+          etapes:
+          - 'Hausse : $[[P]] \times \dfrac{[[p]]}{100} = [[P*p/100]]$ €.'
+          - 'Nouveau prix : $[[P]] + [[P*p/100]] = [[P*(100 + p)/100]]$ €.'
+          erreurs_frequentes:
+          - 'Ajouter $[[p]]$ € au lieu de $[[p]]\,\%$ du prix.'
+          resultat: '[[P*(100 + p)/100]]'
+      - code: 3E-FONCTIONS-AFFINES-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {k: {entre: [2, 9]}, a: {entre: [-9, 9], sauf: [-1, 0, 1]}}
+        enonce: '$f$ est une fonction linéaire telle que $f([[k]]) = [[a*k]]$. Quel est son coefficient ?'
+        solution: '[[a]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une fonction linéaire s''écrit $f(x) = ax$.'
+          etapes:
+          - '$f([[k]]) = [[k]]a = [[a*k]]$.'
+          - '$a = \dfrac{[[a*k]]}{[[k]]} = [[a]]$.'
+          resultat: '[[a]]'
+      - code: 3E-FONCTIONS-AFFINES-V3
+        difficulte: 4
+        type: expression
+        forme: reduite
+        gabarit:
+          parametres: {a: {entre: [-5, 5], sauf: [-1, 0, 1]}, b: {entre: [-9, 9], sauf: [0]}, x1: {entre: [1, 3]}, x2: {entre: [4, 7]}}
+          calculs: {y1: "a*x1 + b", y2: "a*x2 + b"}
+        enonce: '$f$ est une fonction affine telle que $f([[x1]]) = [[y1]]$ et $f([[x2]]) = [[y2]]$. Donner l''expression de $f(x)$.'
+        solution: '[[a]]x [[b:+]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le coefficient est $a = \dfrac{f(x_2) - f(x_1)}{x_2 - x_1}$ ; on trouve ensuite $b$ avec un des deux points.'
+          etapes:
+          - '$a = \dfrac{[[y2]] [[-y1:+]]}{[[x2]] - [[x1]]} = \dfrac{[[y2 - y1]]}{[[x2 - x1]]} = [[a]]$.'
+          - '$f([[x1]]) = [[a]] \times [[x1]] + b = [[y1]]$, donc $b = [[b]]$.'
+          - '$f(x) = [[a]]x [[b:+]]$.'
+          - 'Vérification : $f([[x2]]) = [[a*x2]] [[b:+]] = [[y2]]$.'
+          erreurs_frequentes:
+          - 'Inverser le quotient : $\dfrac{x_2 - x_1}{f(x_2) - f(x_1)}$.'
+          resultat: '[[a]]x [[b:+]]'
