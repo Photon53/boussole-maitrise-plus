@@ -193,3 +193,173 @@ competences:
           resultat: vinrent
           erreurs_frequentes:
             - Écrire « venirent » ou « venèrent » en appliquant une terminaison régulière.
+      - code: FR5-RECIT-TEMPS-10
+        difficulte: 1
+        type: texte
+        enonce: "Conjugue le verbe à l’imparfait et écris seulement la forme verbale. « Tu (chanter) sous la douche. »"
+        solution: "chantais|tu chantais"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Radical de « nous » au présent + terminaison de l’imparfait."
+          etapes:
+            - "Nous chantons : radical « chant- »."
+            - "Terminaison pour « tu » : « -ais »."
+          resultat: "chantais"
+          erreurs_frequentes:
+            - "Écrire « chantait » avec un t."
+      - code: FR5-RECIT-TEMPS-11
+        difficulte: 1
+        type: texte
+        enonce: "Conjugue le verbe au passé simple et écris seulement la forme verbale. « Elle (parler) longtemps. »"
+        solution: "parla|elle parla"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Passé simple du 1er groupe : -ai, -as, -a, -âmes, -âtes, -èrent."
+          etapes:
+            - "« Parler » est du 1er groupe."
+            - "À la 3e personne du singulier : « elle parla »."
+          resultat: "parla"
+          erreurs_frequentes:
+            - "Écrire « parlat » avec un t."
+      - code: FR5-RECIT-TEMPS-12
+        difficulte: 2
+        type: texte
+        enonce: "Conjugue le verbe à l’imparfait et écris seulement la forme verbale. « Vous (finir) toujours les premiers. »"
+        solution: "finissiez|vous finissiez"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Radical de « nous » au présent + terminaison de l’imparfait."
+          etapes:
+            - "Nous finissons : radical « finiss- »."
+            - "Terminaison pour « vous » : « -iez »."
+          resultat: "finissiez"
+          erreurs_frequentes:
+            - "Oublier l’élément « -iss- » : « finiez »."
+      - code: FR5-RECIT-TEMPS-13
+        difficulte: 2
+        type: texte
+        enonce: "Conjugue le verbe au passé simple et écris seulement la forme verbale. « Les soldats (marcher) toute la nuit. »"
+        solution: "marchèrent|ils marchèrent"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Passé simple du 1er groupe à la 3e personne du pluriel : -èrent."
+          etapes:
+            - "« Marcher » est du 1er groupe ; le sujet est pluriel."
+            - "Terminaison « -èrent » : « marchèrent »."
+          resultat: "marchèrent"
+          erreurs_frequentes:
+            - "Écrire « marchairent » ou « marchirent »."
+      - code: FR5-RECIT-TEMPS-14
+        difficulte: 3
+        type: texte
+        enonce: "Conjugue le verbe à l’imparfait et écris seulement la forme verbale. « Nous (manger) ensemble le dimanche. »"
+        solution: "mangions|nous mangions"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Le e de « mange- » se garde seulement devant a et o."
+          etapes:
+            - "Radical : « mang- » ; terminaison pour « nous » : « -ions »."
+            - "Devant i, pas besoin de e : « mangions »."
+          resultat: "mangions"
+          erreurs_frequentes:
+            - "Écrire « mangeions »."
+      - code: FR5-RECIT-TEMPS-15
+        difficulte: 3
+        type: texte
+        enonce: "Conjugue le verbe au passé simple et écris seulement la forme verbale. « Soudain, il (voir) une ombre. »"
+        solution: "vit|il vit"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Voir » fait son passé simple en -is, -is, -it."
+          etapes:
+            - "Je vis, tu vis, il vit."
+            - "« Il vit » : même forme que « vivre » au présent, le contexte lève l’ambiguïté."
+          resultat: "vit"
+          erreurs_frequentes:
+            - "Écrire « il voya » sur le modèle du 1er groupe."
+      - code: FR5-RECIT-TEMPS-16
+        difficulte: 3
+        type: qcm
+        enonce: "Quel verbe complète la description ? « Le ciel était gris et, depuis le matin, une pluie fine … sur la ville. » A) tombait  B) tomba  C) tombe"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "La description, à l’arrière-plan, se met à l’imparfait."
+          etapes:
+            - "« Le ciel était gris » installe le décor à l’imparfait."
+            - "« Depuis le matin » indique une action qui dure, sans limite précise : imparfait, « tombait »."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Choisir le passé simple parce que le récit est au passé."
+      - code: FR5-RECIT-TEMPS-17
+        difficulte: 4
+        type: texte
+        enonce: "Conjugue le verbe au passé simple et écris seulement la forme verbale. « Nous (avancer) prudemment. »"
+        solution: "avançâmes|nous avançâmes"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Passé simple du 1er groupe pour « nous » : -âmes ; la cédille garde le son [s] devant a."
+          etapes:
+            - "Terminaison : « -âmes », avec un accent circonflexe."
+            - "Devant a, le c prend une cédille : « avançâmes »."
+          resultat: "avançâmes"
+          erreurs_frequentes:
+            - "Oublier la cédille ou l’accent circonflexe."
+      - code: FR5-RECIT-TEMPS-18
+        difficulte: 4
+        type: texte
+        enonce: "Conjugue le verbe au passé simple et écris seulement la forme verbale. « Elle (vouloir) répondre. »"
+        solution: "voulut|elle voulut"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Vouloir » fait son passé simple en -us, -us, -ut."
+          etapes:
+            - "Je voulus, tu voulus, elle voulut."
+            - "Terminaison « -ut » à la 3e personne du singulier."
+          resultat: "voulut"
+          erreurs_frequentes:
+            - "Écrire « voulit » sur le modèle en -is."
+      - code: FR5-RECIT-TEMPS-19
+        difficulte: 4
+        type: qcm
+        enonce: "Quel verbe complète le récit ? « Pendant que les invités dansaient, un cri … la musique. » A) interrompait  B) interrompit  C) interrompt"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Distinguer l’arrière-plan de l’action soudaine."
+          etapes:
+            - "« Dansaient » décrit l’action en cours, à l’arrière-plan."
+            - "Le cri est un événement soudain et unique : passé simple, « interrompit »."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Choisir l’imparfait pour l’accorder avec « dansaient »."
+      - code: FR5-RECIT-TEMPS-20
+        difficulte: 4
+        type: texte
+        enonce: "Conjugue le verbe au passé simple et écris seulement la forme verbale. « Les randonneurs (faire) demi-tour. »"
+        solution: "firent|ils firent"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« Faire » fait son passé simple en -is : je fis, ils firent."
+          etapes:
+            - "Le sujet est pluriel : 3e personne du pluriel."
+            - "Terminaison « -irent » : « firent »."
+          resultat: "firent"
+          erreurs_frequentes:
+            - "Écrire « fairent » ou « fisent »."
+      - code: FR5-RECIT-TEMPS-21
+        difficulte: 5
+        type: qcm
+        enonce: "Dans quel passage les temps sont-ils bien employés ? A) Il marchait depuis une heure quand il aperçut une lumière.  B) Il marcha depuis une heure quand il apercevait une lumière.  C) Il marche depuis une heure quand il aperçut une lumière."
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Action longue en cours à l’imparfait, action soudaine au passé simple, dans le même système de temps."
+          etapes:
+            - "« Marchait » : action en cours, arrière-plan."
+            - "« Aperçut » : événement soudain qui survient, premier plan."
+            - "B inverse les rôles ; C mélange le présent et le passé simple."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Inverser les deux temps."
+            - "Mélanger présent et passé dans une même phrase de récit."

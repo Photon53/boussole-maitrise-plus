@@ -196,3 +196,171 @@ competences:
           resultat: les bougies
           erreurs_frequentes:
             - Recopier « la table » ou « du salon », placés avant le verbe.
+      - code: FR5-FONCTIONS-ID-10
+        difficulte: 1
+        type: qcm
+        enonce: "Dans « Le chat mange la souris », quelle est la fonction de « Le chat » ? A) sujet  B) COD  C) COI"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Poser la question « qui est-ce qui ? » devant le verbe."
+          etapes:
+            - "Qui est-ce qui mange ? « Le chat »."
+            - "On peut encadrer : « C’est le chat qui mange la souris ». C’est le sujet."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Croire que le sujet est toujours un pronom."
+      - code: FR5-FONCTIONS-ID-11
+        difficulte: 1
+        type: qcm
+        enonce: "Dans « Paul lit un roman », quelle est la fonction de « un roman » ? A) sujet  B) COD  C) COI"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Poser la question « quoi ? » après le verbe."
+          etapes:
+            - "Paul lit quoi ? « un roman »."
+            - "Le groupe complète le verbe sans préposition : c’est un COD."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Confondre COD et COI, qui exige une préposition."
+      - code: FR5-FONCTIONS-ID-12
+        difficulte: 2
+        type: texte
+        enonce: "Recopie le complément d’objet direct (COD) de la phrase « Hier soir, mes parents ont repeint la cuisine »."
+        solution: "la cuisine"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Poser la question « quoi ? » après le verbe."
+          etapes:
+            - "Mes parents ont repeint quoi ? « la cuisine »."
+            - "« Hier soir » indique le moment : ce n’est pas un COD."
+          resultat: "la cuisine"
+          erreurs_frequentes:
+            - "Recopier « Hier soir », qui est un complément circonstanciel de temps."
+      - code: FR5-FONCTIONS-ID-13
+        difficulte: 2
+        type: qcm
+        enonce: "Dans « Il obéit à ses parents », quelle est la fonction de « à ses parents » ? A) COD  B) COI  C) complément du nom"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Repérer la préposition et ce que le groupe complète."
+          etapes:
+            - "On obéit à quelqu’un : le groupe complète le verbe avec la préposition « à »."
+            - "C’est un COI."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Répondre COD sans voir la préposition « à »."
+      - code: FR5-FONCTIONS-ID-14
+        difficulte: 3
+        type: texte
+        enonce: "Recopie le sujet du verbe « rangent » dans la phrase « Mon frère et ma sœur rangent leur chambre »."
+        solution: "Mon frère et ma sœur|Mon frère et ma soeur"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Poser la question « qui est-ce qui ? » devant le verbe."
+          etapes:
+            - "Qui est-ce qui range ? « Mon frère et ma sœur »."
+            - "Les deux noms coordonnés forment ensemble le sujet ; c’est pourquoi le verbe est au pluriel."
+          resultat: "Mon frère et ma sœur"
+          erreurs_frequentes:
+            - "Ne recopier que « ma sœur », le nom le plus proche du verbe."
+      - code: FR5-FONCTIONS-ID-15
+        difficulte: 3
+        type: qcm
+        enonce: "Dans « La porte du garage est ouverte », quelle est la fonction de « du garage » ? A) COI  B) complément du nom  C) COD"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher le mot que le groupe complète : un nom ou un verbe."
+          etapes:
+            - "« Du garage » précise de quelle porte il s’agit."
+            - "Il complète le nom « porte » : c’est un complément du nom."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Répondre COI à cause de la préposition « de »."
+      - code: FR5-FONCTIONS-ID-16
+        difficulte: 3
+        type: qcm
+        enonce: "Dans « Je leur ai écrit », quelle est la fonction du pronom « leur » ? A) COD  B) COI  C) sujet"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Remplacer le pronom par un groupe nominal."
+          etapes:
+            - "On écrit à quelqu’un : « J’ai écrit à mes amis »."
+            - "« Leur » remplace « à mes amis » : c’est un COI."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Confondre « leur » pronom (COI) et « les » (COD)."
+      - code: FR5-FONCTIONS-ID-17
+        difficulte: 3
+        type: texte
+        enonce: "Recopie le complément d’objet indirect (COI) de la phrase « Elle rêve de voyages lointains »."
+        solution: "de voyages lointains|voyages lointains"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Poser la question « de quoi ? » après le verbe."
+          etapes:
+            - "Elle rêve de quoi ? « de voyages lointains »."
+            - "Le groupe complète le verbe avec la préposition « de » : c’est un COI."
+          resultat: "de voyages lointains"
+          erreurs_frequentes:
+            - "Ne recopier que « lointains »."
+      - code: FR5-FONCTIONS-ID-18
+        difficulte: 4
+        type: qcm
+        enonce: "Dans « Ces fleurs, je les ai cueillies ce matin », quelle est la fonction du pronom « les » ? A) sujet  B) COD  C) COI"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Remplacer le pronom par ce qu’il reprend."
+          etapes:
+            - "J’ai cueilli quoi ? « ces fleurs », reprises par « les »."
+            - "« Les » complète le verbe sans préposition : c’est un COD."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Prendre « les » pour un déterminant."
+      - code: FR5-FONCTIONS-ID-19
+        difficulte: 4
+        type: qcm
+        enonce: "Dans « Elle y pense souvent », quelle est la fonction du pronom « y » ? A) COD  B) COI  C) sujet"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Remplacer le pronom par le groupe qu’il représente."
+          etapes:
+            - "On pense à quelque chose : « Elle pense souvent à ses vacances »."
+            - "« Y » remplace un groupe introduit par « à » : c’est un COI."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Répondre COD parce que « y » n’est pas précédé d’une préposition."
+      - code: FR5-FONCTIONS-ID-20
+        difficulte: 5
+        type: qcm
+        enonce: "Dans « L’histoire de ce pirate plaît aux enfants », quelle est la fonction de « aux enfants » ? A) complément du nom  B) COI  C) COD"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Distinguer ce qui complète le nom « histoire » de ce qui complète le verbe « plaît »."
+          etapes:
+            - "« De ce pirate » complète le nom « histoire » : complément du nom."
+            - "On plaît à quelqu’un : « aux enfants » (à + les enfants) complète le verbe. C’est un COI."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Analyser les deux groupes prépositionnels de la même façon."
+      - code: FR5-FONCTIONS-ID-21
+        difficulte: 5
+        type: texte
+        enonce: "Recopie le sujet du verbe « arrivèrent » dans la phrase « Au loin, dans la plaine, arrivèrent enfin les cavaliers du roi »."
+        solution: "les cavaliers du roi|cavaliers du roi"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Le sujet peut être placé après le verbe : poser la question « qui est-ce qui ? »."
+          etapes:
+            - "Qui est-ce qui arriva ? « les cavaliers du roi »."
+            - "Le sujet est inversé, placé après le verbe ; « Au loin » et « dans la plaine » indiquent le lieu."
+          resultat: "les cavaliers du roi"
+          erreurs_frequentes:
+            - "Recopier « la plaine », le groupe placé devant le verbe."

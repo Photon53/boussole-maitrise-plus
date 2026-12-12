@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2228**
-- Validation pédagogique : 0 validée(s), 2228 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2252**
+- Validation pédagogique : 0 validée(s), 2252 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -528,8 +528,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 
 | Chapitre | Compétence | Cours | 1 | 2 | 3 | 4 | 5 | Total | À valider |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1. Les fonctions : sujet, COD, COI et complément du nom | `FR5-FONCTIONS-ID` Identifier le sujet, le COD, le COI et le complément du nom | ✓ | 2 | 1 | 3 | 2 | 1 | 9 | 9 |
-| 2. L’imparfait et le passé simple | `FR5-RECIT-TEMPS` Conjuguer et employer l’imparfait et le passé simple dans un récit | ✓ | 2 | 1 | 3 | 2 | 1 | 9 | 9 |
+| 1. Les fonctions : sujet, COD, COI et complément du nom | `FR5-FONCTIONS-ID` Identifier le sujet, le COD, le COI et le complément du nom | ✓ | 4 | 3 | 7 | 4 | 3 | 21 | 21 |
+| 2. L’imparfait et le passé simple | `FR5-RECIT-TEMPS` Conjuguer et employer l’imparfait et le passé simple dans un récit | ✓ | 4 | 3 | 6 | 6 | 2 | 21 | 21 |
 | 3. Rédaction : raconter un événement passé | `FR5-RED-EVENEMENT-RECIT` Raconter un événement fictif à l’imparfait et au passé simple | ✓ | — | — | 1 | — | — | 1 | 1 |
 
 ### 4e — Tronc commun
@@ -556,7 +556,7 @@ Aucun.
 
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
-| PKP Math | — | originale | 2008 |
+| PKP Math | — | originale | 2032 |
 | MathALÉA | CC BY-SA 4.0 | inspiree | 182 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
