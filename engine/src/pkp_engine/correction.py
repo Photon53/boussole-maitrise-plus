@@ -108,6 +108,9 @@ def _verdict(juste: bool) -> Verdict:
 
 SEPARATEUR_REPONSES = "|"
 _APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "`": "'", "´": "'", "‐": "-", "‑": "-", "–": "-", "—": "-"})
+# Ligatures : un clavier sans « œ » ni « æ » fait écrire « oe » et « ae » (« soeur » = « sœur »).
+# Conséquence : une question ne peut pas évaluer l’écriture de la ligature elle-même (passer alors par un QCM).
+_LIGATURES = str.maketrans({"œ": "oe", "æ": "ae"})
 
 
 def reponses_acceptees(solution: str) -> list[str]:
@@ -124,8 +127,9 @@ def reponse_modele(question: Question) -> str:
 
 def normaliser_texte(texte: str) -> str:
     """Forme de comparaison d'une réponse courte : casse, espaces, apostrophes, tirets et ponctuation
-    finale neutralisés ; accents et cédilles conservés (forme Unicode composée)."""
-    texte = unicodedata.normalize("NFC", texte).translate(_APOSTROPHES).casefold()
+    finale neutralisés, ligatures œ et æ ramenées à « oe » et « ae » ; accents et cédilles conservés
+    (forme Unicode composée)."""
+    texte = unicodedata.normalize("NFC", texte).translate(_APOSTROPHES).casefold().translate(_LIGATURES)
     texte = re.sub(r"\s*([-'])\s*", r"\1", " ".join(texte.split()))  # « l ' arbre » = « l'arbre »
     return texte.rstrip(" .!?;:…")
 
