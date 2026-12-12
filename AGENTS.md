@@ -38,7 +38,7 @@ le travail qui n'en dépend pas.
 - `eval`, `exec`, `os.system`, `subprocess` dans `engine/` ou `api/`.
 - Renommer `pkp` / `PKP_*` (`MIGRATION.md`) ; versionner `sources/` (droit d'auteur).
 - Lancer un script d'exploitation (Cloud Shell, GCP, VM, IAM, sauvegardes) :
-  `deploy/*.sh`, `deploy/vm/boussole-dev-sync`, `scripts/audit-dev-compte-compute.sh`, `scripts/bootstrap-gcp-dev.sh`,
+  `deploy/*.sh` (dont `deploy/exploitation.sh`), `deploy/vm/boussole-dev-sync`, `scripts/audit-dev-compte-compute.sh`, `scripts/bootstrap-gcp-dev.sh`,
   `scripts/boussole-dev.sh`, `scripts/controle-acces-sauvegardes.sh`, `scripts/deployer-dev-iap.sh`,
   `scripts/dev-publier-version.sh`, `scripts/reprise-terraform-dev.sh`, `scripts/terraform-dev-cloudshell.sh`,
   `scripts/wif-dev-comptes-separes.sh`, `scripts/tester-ihm-gcp.ps1`, `scripts/troubleshooter_iam.py`,
@@ -46,7 +46,7 @@ le travail qui n'en dépend pas.
   Tout nouveau script de ce type s'ajoute à cette liste dans sa PR.
 
 **Autorisé** : `scripts/tests.sh`, `scripts/preparer-environnement.sh`, `scripts/synchroniser-branche.sh`,
-`scripts/resume-commande.sh`, `scripts/verifier-diff.sh`, `scripts/controles-pr.sh`, `scripts/preparer-pr.sh`, `scripts/decisions.py`, les bancs simulés (faux `gcloud`, GCS, `docker`) et la pile locale de recette listés
+`scripts/resume-commande.sh`, `scripts/verifier-diff.sh`, `scripts/controles-pr.sh`, `scripts/preparer-pr.sh`, `scripts/decisions.py`, les bancs simulés (faux `gcloud`, GCS, `docker`, dont `deploy/exploitation/tests/test-exploitation.sh`) et la pile locale de recette listés
 dans la skill `controles-ci`, `bash -n` sur tout script, `terraform fmt|validate` et `init -backend=false`,
 `scripts/charge_classe.py` et `scripts/mesure_import.py` contre une base locale de démonstration, `gh` en lecture,
 création d'issues et de PR. `scripts/installer-dev.sh` **supprime `api/pkp.db`** : seulement si cette base est
