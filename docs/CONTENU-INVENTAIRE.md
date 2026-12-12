@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2144**
-- Validation pédagogique : 0 validée(s), 2144 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2168**
+- Validation pédagogique : 0 validée(s), 2168 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -125,8 +125,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-THALES-SEMBLABLES` Utiliser Thalès (configuration papillon) et les triangles semblables | ✓ | 2 | 4 | 3 | 2 | 2 | 13 | 13 |
 | 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-TRIGONOMETRIE` Utiliser cosinus, sinus et tangente dans le triangle rectangle | ✓ | 3 | 4 | 3 | 2 | 1 | 13 | 13 |
 | 4. Thalès, triangles semblables, trigonométrie et transformations | `3E-ROTATION-HOMOTHETIE` Transformer une figure par rotation et par homothétie | ✓ | 3 | 4 | 3 | 2 | 1 | 13 | 13 |
-| 5. Sphère, sections et grandeurs | `3E-SPHERE-BOULE` Se repérer sur une sphère, représenter des solides et calculer des volumes | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 5. Sphère, sections et grandeurs | `3E-GRANDEURS` Calculer avec des grandeurs composées et vérifier la cohérence des unités | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 5. Sphère, sections et grandeurs | `3E-SPHERE-BOULE` Se repérer sur une sphère, représenter des solides et calculer des volumes | ✓ | 4 | 6 | 3 | 2 | 2 | 17 | 17 |
+| 5. Sphère, sections et grandeurs | `3E-GRANDEURS` Calculer avec des grandeurs composées et vérifier la cohérence des unités | ✓ | 4 | 4 | 5 | 2 | 2 | 17 | 17 |
 | 6. Statistiques et probabilités | `3E-STATISTIQUES` Représenter des données, calculer effectifs, fréquences et étendue | ✓ | 4 | 5 | 3 | 4 | 1 | 17 | 17 |
 | 6. Statistiques et probabilités | `3E-PROBABILITES` Calculer des probabilités pour une ou deux épreuves | ✓ | 4 | 4 | 3 | 4 | 2 | 17 | 17 |
 | 7. Algorithmique et programmation | `3E-PROGRAMMES` Concevoir des programmes avec boucles, conditions, variables et blocs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 1960 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 146 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 170 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
