@@ -13,7 +13,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | 6e | tronc-commun | 0 | 125 | 20 | 145 | 14 % |
 | 5e | tronc-commun | 0 | 121 | 30 | 151 | 20 % |
 | 4e | tronc-commun | 0 | 108 | 28 | 136 | 21 % |
-| 3e | tronc-commun | 0 | 204 | 49 | 253 | 19 % |
+| 3e | tronc-commun | 0 | 214 | 51 | 265 | 19 % |
 | 2nde | tronc-commun | 73 | 215 | 31 | 319 | 10 % |
 | 2nde | professionnel | 4 | 15 | 0 | 19 | 0 % |
 | 2nde | excellence | 21 | 39 | 0 | 60 | 0 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1418 | 195 | 2168 | 9 % |
+| **Total** | | 555 | 1428 | 197 | 2180 | 9 % |
 
 ## Par chapitre
 
@@ -197,7 +197,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 3e · tronc-commun · Algorithmique et programmation
 
-3E-ALGORITHMIQUE : 0 résultat seul, 4 à compléter, 1 complet(s).
+3E-ALGORITHMIQUE : 0 résultat seul, 14 à compléter, 3 complet(s).
 
 ### 3e · tronc-commun · Diagnostic d'entrée, acquis de 4e
 

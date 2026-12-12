@@ -116,3 +116,224 @@ competences:
           - $7 \to 22 \to 11 \to 34 \to 17 \to 52 \to 26 \to 13 \to 40 \to 20 \to 10 \to 5 \to 16 \to 8 \to 4 \to 2 \to 1$.
           - $16$ passages.
           resultat: '16'
+      - code: 3E-PROGRAMMES-06
+        difficulte: 1
+        type: numerique
+        enonce: '« mettre $x$ à $5$ ; mettre $x$ à $x + 3$ ; mettre $x$ à $2 \times x$ ». Que vaut $x$ à la fin ?'
+        solution: '16'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Exécuter les instructions une par une, dans l''ordre.'
+          etapes:
+          - '$x = 5$, puis $x = 5 + 3 = 8$, puis $x = 2 \times 8 = 16$.'
+          resultat: '16'
+      - code: 3E-PROGRAMMES-07
+        difficulte: 1
+        type: numerique
+        enonce: 'Pour tracer un hexagone régulier, on utilise « répéter $6$ fois : avancer de $50$ ; tourner de … degrés ». De combien faut-il tourner ?'
+        solution: '60'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le lutin fait un tour complet en $6$ rotations égales.'
+          etapes:
+          - '$360 \div 6 = 60°$.'
+          erreurs_frequentes:
+          - 'Tourner de l''angle intérieur ($120°$) au lieu de l''angle extérieur.'
+          resultat: '60'
+      - code: 3E-PROGRAMMES-08
+        difficulte: 2
+        type: numerique
+        enonce: '« mettre $s$ à $0$ ; mettre $i$ à $1$ ; répéter $4$ fois : [ ajouter $i$ à $s$ ; ajouter $1$ à $i$ ] ». Que vaut $s$ à la fin ?'
+        solution: '10'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Suivre les valeurs de $i$ et $s$ à chaque passage dans la boucle.'
+          etapes:
+          - 'Passages : $s = 1$, puis $3$, puis $6$, puis $10$ ($i$ vaut $1$, $2$, $3$, $4$).'
+          - 'Le programme calcule $1 + 2 + 3 + 4 = 10$.'
+          erreurs_frequentes:
+          - 'Ajouter $1$ à chaque passage au lieu d''ajouter $i$.'
+          resultat: '10'
+      - code: 3E-PROGRAMMES-09
+        difficulte: 2
+        type: qcm
+        enonce: '« si $x > 10$ alors dire « grand » sinon dire « petit » ». Que dit le lutin pour $x = 10$ ? A) grand  B) petit  C) rien  D) grand puis petit'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Tester la condition : si elle est vraie, on exécute « alors », sinon « sinon ».'
+          etapes:
+          - '$10 > 10$ est faux (l''inégalité est stricte).'
+          - 'On exécute la branche « sinon » : le lutin dit « petit ».'
+          erreurs_frequentes:
+          - 'Confondre $>$ et $\geqslant$.'
+          resultat: 'B'
+      - code: 3E-PROGRAMMES-10
+        difficulte: 3
+        type: numerique
+        enonce: '« mettre $n$ à $1$ ; répéter jusqu''à $n > 100$ : mettre $n$ à $n \times 3$ ». Que vaut $n$ à la fin ?'
+        solution: '243'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La boucle s''arrête dès que la condition « $n > 100$ » devient vraie.'
+          etapes:
+          - '$n$ prend les valeurs $1$, $3$, $9$, $27$, $81$, $243$.'
+          - '$81 > 100$ est faux, on continue ; $243 > 100$ est vrai, on s''arrête.'
+          - 'Valeur finale : $243$.'
+          erreurs_frequentes:
+          - 'Répondre $81$ en s''arrêtant à la dernière valeur inférieure à $100$.'
+          resultat: '243'
+      - code: 3E-PROGRAMMES-11
+        difficulte: 3
+        type: numerique
+        enonce: '« mettre $n$ à $50$ ; mettre $c$ à $0$ ; répéter jusqu''à $n < 0$ : [ retirer $7$ à $n$ ; ajouter $1$ à $c$ ] ». Que vaut $c$ à la fin ?'
+        solution: '8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Compter les passages jusqu''à ce que $n$ devienne négatif.'
+          etapes:
+          - '$n$ : $50 \to 43 \to 36 \to 29 \to 22 \to 15 \to 8 \to 1 \to -6$.'
+          - 'Il y a $8$ passages, donc $c = 8$.'
+          - 'Vérification : après $7$ passages, $n = 50 - 49 = 1 \geqslant 0$ ; après $8$, $n = 50 - 56 = -6 < 0$.'
+          erreurs_frequentes:
+          - 'S''arrêter à $n = 1$ et répondre $7$.'
+          resultat: '8'
+      - code: 3E-PROGRAMMES-12
+        difficulte: 4
+        type: numerique
+        enonce: '« mettre $a$ à $3$ ; mettre $b$ à $8$ ; mettre $a$ à $a + b$ ; mettre $b$ à $a - b$ ; mettre $a$ à $a - b$ ». Que vaut $a$ à la fin ?'
+        solution: '8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Faire un tableau des valeurs de $a$ et $b$ après chaque instruction.'
+          etapes:
+          - 'Après « $a \leftarrow a + b$ » : $a = 11$, $b = 8$.'
+          - 'Après « $b \leftarrow a - b$ » : $b = 11 - 8 = 3$.'
+          - 'Après « $a \leftarrow a - b$ » : $a = 11 - 3 = 8$.'
+          - 'Vérification : le programme a échangé les valeurs de départ ($a = 8$, $b = 3$).'
+          erreurs_frequentes:
+          - 'Utiliser l''ancienne valeur de $a$ ($3$) au lieu de la nouvelle ($11$).'
+          resultat: '8'
+      - code: 3E-PROGRAMMES-13
+        difficulte: 4
+        type: qcm
+        enonce: 'Le programme « répéter jusqu''à $x = 0$ : retirer $2$ à $x$ » s''arrête pour quelle valeur de départ de $x$ ? A) $7$  B) $10$  C) $-4$  D) $5$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La boucle ne s''arrête que si $x$ prend exactement la valeur $0$.'
+          etapes:
+          - 'En partant de $10$ : $10, 8, 6, 4, 2, 0$ : arrêt.'
+          - 'En partant de $7$ ou $5$ (impairs), $x$ reste impair et passe de $1$ à $-1$ sans valoir $0$.'
+          - 'En partant de $-4$, $x$ diminue ($-6$, $-8$…) et n''atteint jamais $0$.'
+          erreurs_frequentes:
+          - 'Choisir $-4$ en pensant que $x$ « remonte » vers $0$.'
+          resultat: 'B'
+      - code: 3E-PROGRAMMES-14
+        difficulte: 5
+        type: numerique
+        enonce: '« mettre $c$ à $0$ ; répéter $3$ fois : [ répéter $4$ fois : [ ajouter $1$ à $c$ ] ; mettre $c$ à $c \times 2$ ] ». Que vaut $c$ à la fin ?'
+        solution: '56'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Boucles imbriquées : à chaque passage de la grande boucle, la petite boucle s''exécute entièrement, puis on double.'
+          etapes:
+          - '1er passage : $c = 0 + 4 = 4$, puis $c = 8$.'
+          - '2e passage : $c = 8 + 4 = 12$, puis $c = 24$.'
+          - '3e passage : $c = 24 + 4 = 28$, puis $c = 56$.'
+          - 'Vérification : $((4 \times 2 + 4) \times 2 + 4) \times 2 = 56$.'
+          erreurs_frequentes:
+          - 'Doubler une seule fois, après la grande boucle : $3 \times 4 \times 2 = 24$.'
+          resultat: '56'
+      - code: 3E-PROGRAMMES-V1
+        difficulte: 1
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [1, 9]}, b: {entre: [1, 9]}, k: {entre: [2, 5]}}
+        enonce: '« mettre $x$ à $[[a]]$ ; mettre $x$ à $x + [[b]]$ ; mettre $x$ à $[[k]] \times x$ ». Que vaut $x$ à la fin ?'
+        solution: '[[k*(a + b)]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Exécuter les instructions une par une, dans l''ordre.'
+          etapes:
+          - '$x = [[a]]$, puis $x = [[a]] + [[b]] = [[a + b]]$, puis $x = [[k]] \times [[a + b]] = [[k*(a + b)]]$.'
+          resultat: '[[k*(a + b)]]'
+      - code: 3E-PROGRAMMES-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {n: {parmi: [3, 4, 5, 8, 9, 12]}}
+        enonce: 'Pour tracer un polygone régulier à $[[n]]$ côtés, on utilise « répéter $[[n]]$ fois : avancer de $40$ ; tourner de … degrés ». De combien faut-il tourner ?'
+        solution: '[[360/n]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le lutin fait un tour complet ($360°$) en $[[n]]$ rotations égales.'
+          etapes:
+          - '$360 \div [[n]] = [[360/n]]°$.'
+          resultat: '[[360/n]]'
+      - code: 3E-PROGRAMMES-V3
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {s: {entre: [10, 60]}, p: {entre: [3, 9]}}
+          conditions: ['s // p >= 2']
+        enonce: '« mettre $n$ à $[[s]]$ ; mettre $c$ à $0$ ; répéter jusqu''à $n < 0$ : [ retirer $[[p]]$ à $n$ ; ajouter $1$ à $c$ ] ». Que vaut $c$ à la fin ?'
+        solution: '[[s // p + 1]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Compter les passages : la boucle s''arrête au premier passage où $n$ devient négatif.'
+          etapes:
+          - 'Après $[[s // p]]$ passages, $n = [[s]] - [[p*(s // p)]] = [[s - p*(s // p)]]$, qui n''est pas négatif.'
+          - 'Un passage de plus donne $n = [[s - p*(s // p) - p]] < 0$ : la boucle s''arrête.'
+          - 'Donc $c = [[s // p + 1]]$.'
+          erreurs_frequentes:
+          - 'Répondre $[[s // p]]$ en s''arrêtant avant que $n$ devienne négatif.'
+          resultat: '[[s // p + 1]]'
