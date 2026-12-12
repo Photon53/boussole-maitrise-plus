@@ -10,7 +10,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 
 | Niveau | Parcours | Résultat seul | À compléter | Complet | Questions | Complets |
 |---|---|:-:|:-:|:-:|:-:|:-:|
-| 6e | tronc-commun | 0 | 125 | 20 | 145 | 14 % |
+| 6e | tronc-commun | 0 | 139 | 30 | 169 | 18 % |
 | 5e | tronc-commun | 0 | 134 | 41 | 175 | 23 % |
 | 4e | tronc-commun | 0 | 120 | 40 | 160 | 25 % |
 | 3e | tronc-commun | 0 | 224 | 65 | 289 | 22 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1463 | 234 | 2252 | 10 % |
+| **Total** | | 555 | 1477 | 244 | 2276 | 11 % |
 
 ## Par chapitre
 
@@ -931,11 +931,11 @@ TLE-DIAG-TECH : 0 résultat seul, 6 à compléter, 0 complet(s).
 
 ### 6e · tronc-commun · La nature des mots
 
-FR6-NATURE : 0 résultat seul, 4 à compléter, 5 complet(s).
+FR6-NATURE : 0 résultat seul, 7 à compléter, 14 complet(s).
 
 ### 6e · tronc-commun · Le présent de l’indicatif
 
-FR6-PRESENT : 0 résultat seul, 8 à compléter, 1 complet(s).
+FR6-PRESENT : 0 résultat seul, 19 à compléter, 2 complet(s).
 
 ### 6e · tronc-commun · Rédaction : raconter une aventure au présent
 
