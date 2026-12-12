@@ -12,8 +12,9 @@
 #   bash scripts/controles-pr.sh --base <réf>       # autre base
 #
 # Bilan : ${JOURNAUX:-${TMPDIR:-/tmp}/journaux}/controles-pr.md. Code de retour : 0 si tout passe, 1 sinon.
+# shellcheck disable=SC2016  # commandes passées telles quelles à bash -c, développées plus tard
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 2
 RACINE="$PWD"
 
 BASE=origin/develop; TOUT=0; RECETTE=0
