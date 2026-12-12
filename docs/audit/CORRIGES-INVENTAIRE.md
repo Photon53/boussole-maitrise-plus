@@ -11,7 +11,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Niveau | Parcours | Résultat seul | À compléter | Complet | Questions | Complets |
 |---|---|:-:|:-:|:-:|:-:|:-:|
 | 6e | tronc-commun | 0 | 125 | 20 | 145 | 14 % |
-| 5e | tronc-commun | 0 | 121 | 30 | 151 | 20 % |
+| 5e | tronc-commun | 0 | 134 | 41 | 175 | 23 % |
 | 4e | tronc-commun | 0 | 120 | 40 | 160 | 25 % |
 | 3e | tronc-commun | 0 | 224 | 65 | 289 | 22 % |
 | 2nde | tronc-commun | 73 | 215 | 31 | 319 | 10 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1450 | 223 | 2228 | 10 % |
+| **Total** | | 555 | 1463 | 234 | 2252 | 10 % |
 
 ## Par chapitre
 
@@ -943,11 +943,11 @@ FR6-RED-AVENTURE : 0 résultat seul, 0 à compléter, 1 complet(s).
 
 ### 5e · tronc-commun · Les fonctions : sujet, COD, COI et complément du nom
 
-FR5-FONCTIONS : 0 résultat seul, 3 à compléter, 6 complet(s).
+FR5-FONCTIONS : 0 résultat seul, 7 à compléter, 14 complet(s).
 
 ### 5e · tronc-commun · L’imparfait et le passé simple
 
-FR5-RECIT : 0 résultat seul, 7 à compléter, 2 complet(s).
+FR5-RECIT : 0 résultat seul, 16 à compléter, 5 complet(s).
 
 ### 5e · tronc-commun · Rédaction : raconter un événement passé
 
