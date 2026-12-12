@@ -180,3 +180,171 @@ competences:
           resultat: B
           erreurs_frequentes:
             - S’en tenir à ce que dit le personnage sans tenir compte du connecteur « pourtant ».
+      - code: FR3-LANGUE-LECTURE-10
+        difficulte: 1
+        type: qcm
+        enonce: "Dans « Paul a appelé sa grand-mère. Il lui a promis de venir », que reprend le pronom « lui » ? A) Paul  B) sa grand-mère  C) la promesse"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher à qui Paul fait la promesse."
+          etapes:
+            - "« Il » reprend Paul, celui qui promet."
+            - "On promet à quelqu’un : « lui » reprend « sa grand-mère »."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Confondre « lui » et « il », qui reprend Paul."
+      - code: FR3-LANGUE-LECTURE-11
+        difficulte: 1
+        type: qcm
+        enonce: "Dans « Je reste à la maison car je suis malade », quelle relation exprime « car » ? A) la cause  B) la conséquence  C) l’opposition"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Se demander laquelle des deux propositions explique l’autre."
+          etapes:
+            - "Être malade explique le fait de rester à la maison."
+            - "« Car » introduit donc la cause."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Confondre la cause et la conséquence."
+      - code: FR3-LANGUE-LECTURE-12
+        difficulte: 2
+        type: texte
+        enonce: "« Les randonneurs atteignirent le sommet. Épuisés, ils s’assirent sur un rocher. » Recopie le pronom qui reprend « Les randonneurs » dans la seconde phrase."
+        solution: "ils"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher le pronom sujet qui désigne les mêmes personnes."
+          etapes:
+            - "Qui s’assirent ? Les randonneurs."
+            - "Le pronom qui les reprend est « ils »."
+          resultat: "ils"
+          erreurs_frequentes:
+            - "Recopier « Épuisés », qui est un adjectif et non un pronom."
+      - code: FR3-LANGUE-LECTURE-13
+        difficulte: 2
+        type: qcm
+        enonce: "Quelle est la valeur du présent dans « Attention, je traverse la rue maintenant » ? A) présent d’énonciation  B) présent de vérité générale  C) présent de narration"
+        solution: "A"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Se demander si l’action a lieu au moment où l’on parle."
+          etapes:
+            - "« Maintenant » montre que l’action se déroule au moment où le locuteur parle."
+            - "C’est un présent d’énonciation."
+          resultat: "A"
+          erreurs_frequentes:
+            - "Penser au présent de vérité générale, qui vaut pour toujours."
+      - code: FR3-LANGUE-LECTURE-14
+        difficulte: 2
+        type: qcm
+        enonce: "Dans « Elle s’entraîne chaque jour afin de gagner la course », quelle relation exprime « afin de » ? A) la cause  B) le but  C) l’opposition"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Se demander si l’on exprime une raison passée ou un objectif à atteindre."
+          etapes:
+            - "Gagner la course est l’objectif visé par l’entraînement."
+            - "« Afin de » exprime le but."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Confondre le but (ce que l’on vise) et la cause (ce qui explique)."
+      - code: FR3-LANGUE-LECTURE-15
+        difficulte: 3
+        type: qcm
+        enonce: "Dans « Il semble que le musée soit fermé », quel est le degré de certitude du locuteur ? A) Il est certain.  B) Il n’est pas certain.  C) Il exprime un souhait."
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Repérer les mots qui modalisent l’affirmation."
+          etapes:
+            - "« Il semble que » atténue l’affirmation."
+            - "Le subjonctif « soit » confirme que le fait n’est pas présenté comme sûr."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Ne lire que « le musée est fermé » sans tenir compte de « il semble que »."
+      - code: FR3-LANGUE-LECTURE-16
+        difficulte: 3
+        type: texte
+        enonce: "« Victor Hugo publia Les Misérables en 1862. L’écrivain vivait alors en exil. » Recopie le groupe nominal qui reprend « Victor Hugo » dans la seconde phrase."
+        solution: "L’écrivain"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher un groupe nominal qui désigne la même personne."
+          etapes:
+            - "« L’écrivain » désigne Victor Hugo par son métier."
+            - "C’est une reprise nominale."
+          resultat: "L’écrivain"
+          erreurs_frequentes:
+            - "Recopier « l’exil » ou « Les Misérables », qui désignent autre chose."
+      - code: FR3-LANGUE-LECTURE-17
+        difficulte: 3
+        type: qcm
+        enonce: "Quelle est la valeur de l’imparfait dans « Chaque matin, il prenait le bus » ? A) une action unique  B) une habitude  C) une action future"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Repérer l’indice de répétition."
+          etapes:
+            - "« Chaque matin » indique que l’action se répète."
+            - "L’imparfait exprime ici une habitude dans le passé."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Croire que l’imparfait raconte toujours une action unique."
+      - code: FR3-LANGUE-LECTURE-18
+        difficulte: 4
+        type: qcm
+        enonce: "« Il n’avait pas révisé. Il a échoué à l’examen. » Aucun connecteur ne relie ces phrases. Quelle relation peut-on déduire ? A) l’opposition  B) la cause et la conséquence  C) le but"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Ajouter mentalement un connecteur et vérifier que le sens est conservé."
+          etapes:
+            - "On peut écrire : « Il n’avait pas révisé, donc il a échoué. »"
+            - "La première phrase donne la cause, la seconde la conséquence."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Penser qu’il n’y a aucune relation faute de connecteur."
+      - code: FR3-LANGUE-LECTURE-19
+        difficulte: 3
+        type: qcm
+        enonce: "Dans « Il lisait quand le téléphone sonna », quel verbe exprime l’action soudaine, au premier plan ? A) lisait  B) sonna  C) aucun des deux"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Distinguer l’arrière-plan (imparfait) de l’action ponctuelle (passé simple)."
+          etapes:
+            - "« Lisait », à l’imparfait, décrit une action en cours, à l’arrière-plan."
+            - "« Sonna », au passé simple, est l’action soudaine qui interrompt la lecture."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Choisir le premier verbe de la phrase."
+      - code: FR3-LANGUE-LECTURE-20
+        difficulte: 3
+        type: qcm
+        enonce: "« Bravo, dit-il en regardant le vase brisé, c’est du beau travail ! » Que comprend-on ? A) Il félicite sincèrement.  B) Il fait un reproche en disant le contraire de ce qu’il pense.  C) Il n’a pas vu le vase."
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Confronter les paroles à la situation décrite."
+          etapes:
+            - "Le vase est brisé : la situation n’a rien de réussi."
+            - "« Bravo » et « du beau travail » disent le contraire de ce que pense le personnage : c’est de l’ironie."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Prendre les paroles au pied de la lettre."
+      - code: FR3-LANGUE-LECTURE-21
+        difficulte: 4
+        type: texte
+        enonce: "« Ma sœur avait perdu ses clés. Heureusement, ma mère en avait un double. » Recopie le groupe nominal que reprend le pronom « en »."
+        solution: "ses clés|clés"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Remplacer le pronom par ce qu’il reprend et vérifier le sens."
+          etapes:
+            - "« Un double » de quoi ? Un double de ses clés."
+            - "« En » reprend donc « ses clés »."
+          resultat: "ses clés"
+          erreurs_frequentes:
+            - "Penser que « en » reprend « ma sœur »."

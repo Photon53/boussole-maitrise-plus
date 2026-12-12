@@ -194,3 +194,178 @@ competences:
           erreurs_frequentes:
             - Écrire « avons fermées » en accordant avec le sujet.
             - Oublier le s de « parties ».
+      - code: FR3-ACCORDS-REECRIRE-10
+        difficulte: 1
+        type: texte
+        enonce: "Conjugue le verbe au présent et écris seulement la forme verbale. « Les élèves de la classe (finir) leur devoir. »"
+        solution: "finissent"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Trouver le noyau du sujet, puis conjuguer le verbe du 2e groupe."
+          etapes:
+            - "Qui est-ce qui finit ? « Les élèves de la classe » : le noyau est « élèves », troisième personne du pluriel."
+            - "« Finir » est du 2e groupe : ils finissent."
+          resultat: "finissent"
+          erreurs_frequentes:
+            - "Accorder avec « classe », le nom le plus proche : « finit »."
+      - code: FR3-ACCORDS-REECRIRE-11
+        difficulte: 3
+        type: qcm
+        enonce: "Quelle forme complète la phrase « C’est toi qui … gagné la partie » ? A) a  B) as  C) ont"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Le pronom relatif « qui » transmet à son verbe la personne de son antécédent."
+          etapes:
+            - "« Qui » reprend « toi », deuxième personne du singulier."
+            - "Le verbe se conjugue donc à la 2e personne : « tu as », d’où « qui as gagné »."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Conjuguer à la 3e personne, comme si « qui » était toujours un sujet de 3e personne : « qui a »."
+      - code: FR3-ACCORDS-REECRIRE-12
+        difficulte: 1
+        type: texte
+        enonce: "Accorde l’adjectif entre parenthèses et écris seulement l’adjectif accordé. « Les chanteuses ont des voix (doux). »"
+        solution: "douces"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Chercher le nom que l’adjectif qualifie."
+          etapes:
+            - "« Doux » qualifie « voix », féminin pluriel."
+            - "Féminin de « doux » : « douce » ; au pluriel : « douces »."
+          resultat: "douces"
+          erreurs_frequentes:
+            - "Écrire « doux » au féminin, ou « douses » avec un s."
+      - code: FR3-ACCORDS-REECRIRE-13
+        difficulte: 2
+        type: qcm
+        enonce: "Quelle forme complète la phrase « Ma sœur et mon frère … en vacances » ? A) est parti  B) sont partis  C) sont parties"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Deux noyaux coordonnés forment un sujet pluriel ; avec être, le participe s’accorde avec le sujet."
+          etapes:
+            - "Le sujet « ma sœur et mon frère » est pluriel : « sont »."
+            - "Un masculin et un féminin réunis donnent le masculin pluriel : « partis »."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Accorder avec « frère » seul : « est parti »."
+            - "Accorder au féminin à cause de « sœur »."
+      - code: FR3-ACCORDS-REECRIRE-14
+        difficulte: 2
+        type: texte
+        enonce: "Réécris la phrase « La lettre est arrivée ce matin » en remplaçant « La lettre » par « Les colis ». Recopie la phrase entière."
+        solution: "Les colis sont arrivés ce matin"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Relever le verbe et le participe accordés avec le sujet, puis recopier."
+          etapes:
+            - "« Les colis » : masculin pluriel."
+            - "« est arrivée » devient « sont arrivés » (être, accord avec le sujet)."
+          resultat: "Les colis sont arrivés ce matin"
+          erreurs_frequentes:
+            - "Garder le e du féminin : « arrivées »."
+      - code: FR3-ACCORDS-REECRIRE-15
+        difficulte: 4
+        type: qcm
+        enonce: "Quelle forme complète la phrase « Après la course, elles se sont … sur un banc » ? A) assis  B) assises  C) assise"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "« S’asseoir » est un verbe pronominal : ici, le participe s’accorde avec le sujet."
+          etapes:
+            - "Le verbe « s’asseoir » se conjugue avec être."
+            - "Le sujet « elles » est féminin pluriel : « assises »."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Ne pas accorder parce que le participe se termine par s au masculin : « assis »."
+      - code: FR3-ACCORDS-REECRIRE-16
+        difficulte: 2
+        type: texte
+        enonce: "Réécris la phrase « Je finis mon exercice » à l’imparfait. Recopie la phrase entière."
+        solution: "Je finissais mon exercice"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Former l’imparfait sur le radical de « nous » au présent."
+          etapes:
+            - "Au présent : nous finissons, radical « finiss- »."
+            - "Terminaison de « je » à l’imparfait : « -ais »."
+          resultat: "Je finissais mon exercice"
+          erreurs_frequentes:
+            - "Écrire « je finisais » avec un seul s."
+      - code: FR3-ACCORDS-REECRIRE-17
+        difficulte: 4
+        type: texte
+        enonce: "Réécris la phrase « Il a pris son manteau et il est sorti » en remplaçant « il » par « nous » (le groupe est composé de garçons et de filles). Recopie la phrase entière."
+        solution: "Nous avons pris notre manteau et nous sommes sortis|Nous avons pris nos manteaux et nous sommes sortis"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Relever les auxiliaires, les participes et les possessifs liés au sujet."
+          etapes:
+            - "« a pris » devient « avons pris » (avoir, COD placé après, pas d’accord)."
+            - "« son manteau » devient « notre manteau » (ou « nos manteaux » si chacun a le sien)."
+            - "« est sorti » devient « sommes sortis » (être, accord avec « nous », groupe mixte : masculin pluriel)."
+          resultat: "Nous avons pris notre manteau et nous sommes sortis"
+          erreurs_frequentes:
+            - "Garder « son manteau » au lieu de « notre manteau »."
+            - "Oublier le s de « sortis »."
+      - code: FR3-ACCORDS-REECRIRE-18
+        difficulte: 3
+        type: qcm
+        enonce: "Quelle forme complète la phrase « Les efforts qu’il a … ont été récompensés » ? A) fourni  B) fournis  C) fournies"
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Avec avoir, chercher un COD placé avant le participe."
+          etapes:
+            - "Il a fourni quoi ? « que », qui reprend « les efforts »."
+            - "COD placé avant, masculin pluriel : « fournis »."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Accorder avec le sujet « il » : « fourni »."
+      - code: FR3-ACCORDS-REECRIRE-19
+        difficulte: 3
+        type: texte
+        enonce: "Réécris la phrase « Elle chante une chanson » au plus-que-parfait. Recopie la phrase entière."
+        solution: "Elle avait chanté une chanson"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Le plus-que-parfait se forme avec l’auxiliaire à l’imparfait et le participe passé."
+          etapes:
+            - "Auxiliaire avoir à l’imparfait : « elle avait »."
+            - "Participe passé « chanté », sans accord (COD placé après)."
+          resultat: "Elle avait chanté une chanson"
+          erreurs_frequentes:
+            - "Confondre avec le passé composé : « elle a chanté »."
+      - code: FR3-ACCORDS-REECRIRE-20
+        difficulte: 5
+        type: texte
+        enonce: "Réécris la phrase « La voisine est venue et elle nous a apporté des fleurs qu’elle avait cueillies » en remplaçant « La voisine » par « Les voisins ». Recopie la phrase entière."
+        solution: "Les voisins sont venus et ils nous ont apporté des fleurs qu’ils avaient cueillies"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Relever tous les mots liés au sujet, puis vérifier chaque participe."
+          etapes:
+            - "« Les voisins » : masculin pluriel, repris par « ils »."
+            - "« est venue » devient « sont venus » (être, accord avec le sujet)."
+            - "« a apporté » devient « ont apporté » (COD « des fleurs » placé après, pas d’accord)."
+            - "« avait cueillies » devient « avaient cueillies » : le COD « qu’ » (les fleurs) est placé avant, l’accord ne change pas."
+          resultat: "Les voisins sont venus et ils nous ont apporté des fleurs qu’ils avaient cueillies"
+          erreurs_frequentes:
+            - "Écrire « cueillis » en accordant avec le nouveau sujet."
+            - "Oublier de remplacer « elle » par « ils »."
+      - code: FR3-ACCORDS-REECRIRE-21
+        difficulte: 4
+        type: qcm
+        enonce: "Quelle phrase est correctement accordée ? A) Les lettres que j’ai reçu sont arrivées tard.  B) Les lettres que j’ai reçues sont arrivées tard.  C) Les lettres que j’ai reçues sont arrivés tard."
+        solution: "B"
+        auteur: Brouillon IA (Claude)
+        correction:
+          methode: "Vérifier chaque participe : avec avoir, le COD placé avant ; avec être, le sujet."
+          etapes:
+            - "« que j’ai reçues » : COD « que » (les lettres) placé avant, féminin pluriel."
+            - "« sont arrivées » : être, accord avec « les lettres », féminin pluriel."
+            - "Seule la phrase B respecte les deux accords."
+          resultat: "B"
+          erreurs_frequentes:
+            - "Contrôler un seul des deux participes."
