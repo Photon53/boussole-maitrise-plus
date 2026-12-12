@@ -18,7 +18,7 @@
     "@fontsource-variable/space-grotesk": "5.3.1",
     "dompurify": "3.5.1",
     "katex": "0.19.1",
-    "marked": "18.4.0",
+    "marked": "18.4.1",
     "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
