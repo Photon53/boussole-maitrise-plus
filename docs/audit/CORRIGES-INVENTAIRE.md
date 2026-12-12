@@ -13,7 +13,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | 6e | tronc-commun | 0 | 125 | 20 | 145 | 14 % |
 | 5e | tronc-commun | 0 | 121 | 30 | 151 | 20 % |
 | 4e | tronc-commun | 0 | 108 | 28 | 136 | 21 % |
-| 3e | tronc-commun | 0 | 164 | 41 | 205 | 20 % |
+| 3e | tronc-commun | 0 | 182 | 47 | 229 | 21 % |
 | 2nde | tronc-commun | 73 | 215 | 31 | 319 | 10 % |
 | 2nde | professionnel | 4 | 15 | 0 | 19 | 0 % |
 | 2nde | excellence | 21 | 39 | 0 | 60 | 0 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1378 | 187 | 2120 | 9 % |
+| **Total** | | 555 | 1396 | 193 | 2144 | 9 % |
 
 ## Par chapitre
 
@@ -185,7 +185,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 3e · tronc-commun · Thalès, triangles semblables, trigonométrie et transformations
 
-3E-GEOMETRIE : 0 résultat seul, 13 à compléter, 2 complet(s).
+3E-GEOMETRIE : 0 résultat seul, 31 à compléter, 8 complet(s).
 
 ### 3e · tronc-commun · Sphère, sections et grandeurs
 
