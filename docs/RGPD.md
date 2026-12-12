@@ -1,11 +1,12 @@
-# Checklist RGPD — PKP Math Lycée
+# Checklist RGPD — Boussole Maîtrise+ (et PKP Math Lycée)
 
-Les utilisateurs sont des **mineurs**. Cette checklist recense ce que le logiciel fait et
-ce qui reste à la charge de l'établissement. Elle ne remplace pas l'avis du **délégué à la
-protection des données (DPO)** de l'établissement ou de l'académie, à qui elle doit être
-soumise avant la mise en service.
+Les utilisateurs sont des **mineurs**. Cette checklist recense ce que le logiciel fait et ce qui reste à la
+charge du responsable du traitement. Pour Boussole, les rôles sont fixés par RGPD-4 et RGPD-6 : l'association est
+responsable des données de ses membres, Boussole (entrepreneur individuel) l'est pour les inscriptions directes
+et agit comme sous-traitant des associations. Documents (brouillons) : [`docs/rgpd/`](rgpd/README.md). Pour une
+installation PKP en établissement, le responsable reste l'établissement, avec son DPO ou celui de l'académie.
 
-Légende : ✅ assuré par le logiciel (et testé) · ☐ à faire par l'établissement / l'hébergeur
+Légende : ✅ assuré par le logiciel (et testé) · ☐ à faire par le responsable du traitement / l'hébergeur
 
 ## 1. Minimisation des données
 
@@ -43,7 +44,7 @@ Légende : ✅ assuré par le logiciel (et testé) · ☐ à faire par l'établi
 | ⚠️ | Rectification | Pas d'édition du prénom : supprimer puis l'élève se reconnecte (l'historique est perdu) |
 | ☐ | Procédure de traitement des demandes (qui reçoit, délai d'un mois) | — |
 | ✅ | Portabilité **par association** (RGPD-4, #288) | « Associations et établissements » › « Exporter » : équipe, classes et élèves avec leur travail, groupes d'anglais, familles (une famille partagée n'y montre que ses enfants inscrits dans l'association) ; super administrateur seulement, accès journalisé ; aucun code personnel ni empreinte (`app/export_structure.py`) |
-| ☐ | Effacement **par association** (RGPD-4, #288) | Seule la **simulation** existe (« Simuler la purge » : ce qui serait supprimé, détaché ou à décider) ; la purge réelle attend la décision RGPD-5 |
+| ☐ | Effacement **par association** (RGPD-4, #288) | Seule la **simulation** existe (« Simuler la purge » : ce qui serait supprimé, détaché ou à décider) ; la purge réelle reste à développer selon RGPD-5 : export, quarantaine de 30 jours, suppression définitive validée par un super administrateur |
 
 ## 4. Sécurité
 
@@ -69,10 +70,12 @@ Légende : ✅ assuré par le logiciel (et testé) · ☐ à faire par l'établi
 | | Point |
 |---|-------|
 | ✅ | Mention à la connexion élève : « Seuls ton prénom et ta classe sont enregistrés. » |
-| ☐ | Page de mentions d'information complète (responsable, finalité, base légale, durée, droits, contact DPO) — **à rédiger avec le DPO**, puis à lier depuis l'écran de connexion |
-| ☐ | Inscription du traitement au registre des activités de traitement de l'établissement |
+| ☐ | Page de mentions d'information complète (responsable, finalité, base légale, durée, droits, contact) : brouillon [`rgpd/notice-confidentialite.md`](rgpd/notice-confidentialite.md), à faire relire, puis à lier depuis l'écran de connexion |
+| ☐ | Charte d'utilisation et acceptation horodatée (compte, version, date) : brouillon [`rgpd/charte-utilisation.md`](rgpd/charte-utilisation.md) ; écran et acceptation à développer (#183) |
+| ☐ | Registre des activités de traitement : brouillon [`rgpd/registre-traitements.md`](rgpd/registre-traitements.md) ; AIPD courte à réaliser (RGPD-6) |
+| ☐ | Procédures des demandes et des violations : brouillon [`rgpd/procedure-droits-violations.md`](rgpd/procedure-droits-violations.md) |
 | ☐ | Information des familles (ENT, carnet de liaison…) |
-| ☐ | Base légale à confirmer par le DPO (vraisemblablement mission d'intérêt public de l'établissement) |
+| ☐ | Base légale : exécution du contrat d'inscription (RGPD-6) pour Boussole, à confirmer par un conseil ; mission d'intérêt public pour un établissement PKP |
 
 ## 6. Espace parents (lot 3) — à valider avant ouverture
 
@@ -160,6 +163,6 @@ familles relève de #170.
 | ✅ | **Droits** : export JSON du contact et de toutes ses demandes (accès) ; suppression d'une demande, ou du contact avec toutes ses demandes **et ses CV** (effacement) ; un contact sans demande est supprimé | `/admin/accueil/contacts/{id}/export`, `DELETE` |
 | ✅ | **Anti-abus** du formulaire public : 5 envois par heure et par adresse (refusés compris), 60 par heure au total, piège à robots, corps borné | `limitation.collaboration_*` |
 | ✅ | **Durées par finalité** : `PKP_ACCUEIL_CONSERVATION_JOURS` donne une durée par file, comptée depuis le dernier traitement ; la purge quotidienne supprime les demandes échues, leurs CV et les contacts restés sans demande. **Sans durée, une file ne collecte rien** (formulaire fermé, saisie refusée, démarrage refusé en production si le formulaire est activé) et n'est jamais purgée | `accueil.purger`, `app/purge.py` |
-| ☐ | **Durées de conservation** de chaque file, responsable de traitement et base légale : décision **RGPD-3**, en attente | propriétaire, avis spécialisé (#18) |
+| ☐ | **Durées de conservation** décidées (RGPD-3) : familles et questions 12 mois, candidatures 2 ans (supprimées si refus), partenariats 3 ans ; à régler dans `PKP_ACCUEIL_CONSERVATION_JOURS` à l'ouverture et à faire relire | propriétaire, avis spécialisé (#18) |
 | ☐ | **Exploitation** : volume persistant et sauvegarde du dossier des CV, réapplication des suppressions après une restauration (`docs/DEPLOIEMENT.md`) | PR d'exploitation |
 | ☐ | **Procédure** des demandes d'accès et d'effacement (qui reçoit, délai d'un mois) ; recette en DEV avec des données fictives | — |
