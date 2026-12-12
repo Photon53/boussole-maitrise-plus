@@ -161,6 +161,7 @@ def admin_courant(identifiants: Identifiants, session: SessionDB) -> models.Ense
     admin = _compte(identifiants, session, ADMIN)
     if admin.role != Role.ADMIN:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux administrateurs.")
+    charte.exiger(admin)  # issue #183 : nouvelle version pendant une session d'administration
     return admin
 
 
@@ -170,6 +171,7 @@ def _gestion(identifiants: Identifiants, session: Session, roles: tuple[str, ...
     compte = _compte(identifiants, session, ADMIN)
     if compte.role != Role.ADMIN and not structures.codes_actifs(compte, roles):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux administrateurs.")
+    charte.exiger(compte)  # issue #183
     return compte
 
 

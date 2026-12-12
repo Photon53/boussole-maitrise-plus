@@ -9,7 +9,8 @@ from sqlalchemy import select
 
 from app.config import Settings, settings
 from app.db import models
-from tests.conftest import connecter_admin, entete
+from app.db.seed import EMAIL_ANGLAIS_DEMO
+from tests.conftest import connecter_admin, connecter_enseignant, entete
 from tests.test_parents import EMAIL, connecter_parent
 
 PROF = {"email": "demo@pkp.test", "mot_de_passe": "demo-pkp-2026"}
@@ -96,6 +97,30 @@ def _prof_accepte(client) -> None:
     """Le professeur de démo, qui crée les comptes parents, accepte d'abord la charte."""
     h = entete(_prof(client)["jeton"])
     assert client.post("/enseignants/charte", headers=h, json={"version": "2027-01"}).status_code == 200
+
+
+class TestAutresEspaces:
+    def test_anglais_francais_et_validation_refuses(self, client, charte_v1):
+        anglais = connecter_enseignant(client, email=EMAIL_ANGLAIS_DEMO)
+        maths = connecter_enseignant(client)
+        for h, chemin in [
+            (anglais, "/anglais/seances"),
+            (maths, "/francais/dossiers"),
+            (maths, "/enseignants/validation/perimetre"),
+        ]:
+            r = client.get(chemin, headers=h)
+            assert r.status_code == 403 and "charte" in r.json()["detail"], (chemin, r.status_code, r.text)
+
+    def test_jeton_admin_refuse_apres_nouvelle_version(self, client, charte_v1, monkeypatch):
+        jeton = client.post("/enseignants/connexion", json=ADMIN).json()["jeton"]
+        assert client.post("/enseignants/charte", headers=entete(jeton), json={"version": "2027-01"}).status_code == 200
+        admin = connecter_admin(client)
+        assert client.get("/admin/moi", headers=admin).status_code == 200
+        monkeypatch.setattr(settings, "charte_version", "2027-09")
+        r = client.get("/admin/moi", headers=admin)
+        assert r.status_code == 403 and "charte" in r.json()["detail"]
+        r = client.get("/francais/etat", headers=admin)
+        assert r.status_code == 403
 
 
 class TestParent:

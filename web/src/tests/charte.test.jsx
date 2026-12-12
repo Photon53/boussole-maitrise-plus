@@ -53,3 +53,14 @@ describe("acceptation par le parent", () => {
     expect(screen.queryByRole("heading", { name: "Charte d'utilisation" })).not.toBeInTheDocument();
   });
 });
+
+describe("session ouverte avant une nouvelle version", () => {
+  it("se ferme au premier refus « charte », pour montrer l'acceptation à la reconnexion", async () => {
+    sessionStorage.setItem("pkp.parent", JSON.stringify({ jeton: "j", email: "parent@exemple.fr", mdp_provisoire: false }));
+    const refus = { status: 403, json: { detail: "Acceptez d'abord la charte d'utilisation." } };
+    fausseApi({ "GET /parents/famille": refus, "GET /parents/enfants": refus });
+    render(<EspaceParent />);
+    expect(await screen.findByRole("button", { name: "Se connecter" })).toBeInTheDocument();
+    expect(JSON.parse(sessionStorage.getItem("pkp.parent"))).toBeNull();
+  });
+});

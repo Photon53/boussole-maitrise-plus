@@ -38,6 +38,8 @@ from app.schemas_admin import (
 
 
 def validateur_maths(enseignant: EnseignantAuthentifie) -> models.Enseignant:
+    if enseignant.mdp_provisoire:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Choisissez d'abord un nouveau mot de passe.")
     charte.exiger(enseignant)  # issue #183
     if not permissions.valide_des_questions(enseignant):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux validateurs de mathématiques ou de français.")

@@ -17,7 +17,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import DateTime, func, select
 from sqlalchemy.orm import Session
 
-from app import journal, permissions
+from app import charte, journal, permissions
 from app.db import models
 from app.db.simulation import INCLURE
 from app.referentiel import Role
@@ -60,7 +60,7 @@ def refus_classe(acteur: models.Enseignant, role: str, classe: models.Classe) ->
 def refus_acteur(session: Session, eleve: models.Eleve) -> str | None:
     """Contrôle d'un élève fictif à chaque requête : acteur actif, mot de passe inchangé, droit sur la classe."""
     acteur = session.get(models.Enseignant, eleve.simulation_par_id)
-    if acteur is None or not acteur.actif or acteur.mdp_provisoire:
+    if acteur is None or not acteur.actif or acteur.mdp_provisoire or charte.a_accepter(acteur):  # charte : #183
         return "Simulation fermée."
     if not eleve.code_hash or eleve.code_hash.rsplit("$", 1)[-1] != version_mot_de_passe(acteur.mot_de_passe_hash):
         return "Simulation fermée."
