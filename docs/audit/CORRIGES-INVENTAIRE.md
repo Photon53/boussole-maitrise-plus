@@ -14,7 +14,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | 5e | tronc-commun | 0 | 121 | 30 | 151 | 20 % |
 | 4e | tronc-commun | 0 | 108 | 28 | 136 | 21 % |
 | 3e | tronc-commun | 0 | 105 | 30 | 135 | 22 % |
-| 2nde | tronc-commun | 73 | 200 | 22 | 295 | 7 % |
+| 2nde | tronc-commun | 73 | 215 | 31 | 319 | 10 % |
 | 2nde | professionnel | 4 | 15 | 0 | 19 | 0 % |
 | 2nde | excellence | 21 | 39 | 0 | 60 | 0 % |
 | 2nde | mise-a-niveau | 6 | 9 | 0 | 15 | 0 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1304 | 167 | 2026 | 8 % |
+| **Total** | | 555 | 1319 | 176 | 2050 | 9 % |
 
 ## Par chapitre
 
@@ -217,7 +217,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 2nde · tronc-commun · Intervalles, inégalités et inéquations
 
-2NDE-INEQ : 2 résultat seul, 5 à compléter, 3 complet(s).
+2NDE-INEQ : 2 résultat seul, 20 à compléter, 12 complet(s).
 
 À reprendre : 2NDE-INEQ1-01, 2NDE-INT-01.
 
