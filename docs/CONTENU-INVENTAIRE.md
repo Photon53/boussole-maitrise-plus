@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2398**
-- Validation pédagogique : 0 validée(s), 2398 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2422**
+- Validation pédagogique : 0 validée(s), 2422 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -164,7 +164,7 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 6. Vecteurs du plan | `2NDE-VEC-GEO` Construire et additionner des vecteurs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 6. Vecteurs du plan | `2NDE-VEC-PB` Résoudre un problème de géométrie avec les vecteurs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 7. Droites et systèmes d'équations | `2NDE-DROITE` Déterminer et utiliser l'équation réduite d'une droite | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
-| 7. Droites et systèmes d'équations | `2NDE-SYST` Résoudre un système de deux équations à deux inconnues | ✓ | 1 | 1 | 1 | 2 | 1 | 6 | 6 |
+| 7. Droites et systèmes d'équations | `2NDE-SYST` Résoudre un système de deux équations à deux inconnues | ✓ | 2 | 2 | 3 | 3 | 2 | 12 | 12 |
 | 7. Droites et systèmes d'équations | `2NDE-DROITE-CART` Utiliser un vecteur directeur et une équation cartésienne | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
 | 8. Généralités sur les fonctions | `2NDE-IMG` Calculer une image et rechercher un antécédent | ✓ | 2 | 4 | 2 | 2 | 2 | 12 | 12 |
 | 8. Généralités sur les fonctions | `2NDE-COURBE` Exploiter la courbe représentative d'une fonction | ✓ | 2 | 3 | 4 | 1 | 2 | 12 | 12 |
@@ -189,9 +189,9 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 13. Automatismes | `2NDE-AUTO-TRIANGLE` Utiliser Pythagore, Thalès et la trigonométrie | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
 | 13. Automatismes | `2NDE-AUTO-GRAPH` Lire et commenter des graphiques usuels | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 13. Automatismes | `2NDE-AUTO-REPERE` Se repérer sur une droite graduée et dans un repère | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 14. Algorithmique et programmation | `2NDE-PY-VAR` Utiliser variables, affectations et instructions conditionnelles | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 14. Algorithmique et programmation | `2NDE-PY-BOUCLE` Programmer une boucle bornée ou non bornée | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
-| 14. Algorithmique et programmation | `2NDE-PY-FONC` Écrire et utiliser des fonctions en Python | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 14. Algorithmique et programmation | `2NDE-PY-VAR` Utiliser variables, affectations et instructions conditionnelles | ✓ | 3 | 3 | 3 | 1 | 2 | 12 | 12 |
+| 14. Algorithmique et programmation | `2NDE-PY-BOUCLE` Programmer une boucle bornée ou non bornée | ✓ | 2 | 2 | 3 | 2 | 1 | 10 | 10 |
+| 14. Algorithmique et programmation | `2NDE-PY-FONC` Écrire et utiliser des fonctions en Python | ✓ | 2 | 3 | 3 | 2 | 2 | 12 | 12 |
 | 15. Ensembles, logique et raisonnement | `2NDE-ENS-LOG` Utiliser le vocabulaire des ensembles et les connecteurs logiques | ✓ | 2 | 3 | 3 | 2 | 1 | 11 | 11 |
 | 15. Ensembles, logique et raisonnement | `2NDE-RAISON` Raisonner avec implications, réciproques et contre-exemples | ✓ | 2 | 2 | 3 | 3 | 1 | 11 | 11 |
 
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 2056 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 304 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 328 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
