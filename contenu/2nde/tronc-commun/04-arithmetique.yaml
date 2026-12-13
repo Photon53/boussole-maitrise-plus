@@ -134,6 +134,120 @@ competences:
           - 'C''est toujours un multiple de $3$ (mais pas toujours de $2$ : $1 + 2 + 3 = 6$, $2 + 3 + 4 = 9$).'
           resultat: B
 
+      - code: 2NDE-MULT-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Lequel de ces nombres est un diviseur de $45$ ? A) $4$  B) $9$  C) $12$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$d$ divise $45$ si $45 = d \times k$ avec $k$ entier.'
+          etapes:
+          - '$45 = 9 \times 5$ : $9$ divise $45$.'
+          - '$45 \div 4 = 11{,}25$ et $45 \div 12 = 3{,}75$ ne sont pas entiers.'
+          erreurs_frequentes:
+          - 'Confondre diviseur et multiple.'
+          resultat: 'B'
+      - code: 2NDE-MULT-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Quel est le reste de la division euclidienne de $100$ par $7$ ?'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire $100 = 7q + r$ avec $0 \leqslant r < 7$.'
+          etapes:
+          - '$7 \times 14 = 98 \leqslant 100 < 105 = 7 \times 15$.'
+          - '$100 = 7 \times 14 + 2$, donc $r = 2$.'
+          erreurs_frequentes:
+          - 'Donner le quotient $14$ au lieu du reste.'
+          resultat: '2'
+      - code: 2NDE-MULT-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Pour tout entier $n$, le nombre $n(n+1)$ est : A) toujours pair  B) toujours impair  C) pair ou impair selon $n$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Raisonner selon la parité de $n$.'
+          etapes:
+          - 'Si $n$ est pair, $n(n+1)$ est pair (un facteur pair).'
+          - 'Si $n$ est impair, $n+1$ est pair, donc $n(n+1)$ est pair.'
+          - 'Dans tous les cas, le produit de deux entiers consécutifs est pair.'
+          erreurs_frequentes:
+          - 'Tester une seule valeur de $n$ et conclure.'
+          resultat: 'A'
+      - code: 2NDE-MULT-09
+        difficulte: 3
+        type: numerique
+        enonce: 'Combien y a-t-il de multiples de $7$ compris entre $1$ et $100$ (inclus) ?'
+        solution: '14'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les multiples cherchés sont $7k$ avec $1 \leqslant 7k \leqslant 100$.'
+          etapes:
+          - '$7k \leqslant 100 \iff k \leqslant \dfrac{100}{7} \approx 14{,}3$.'
+          - '$k$ va de $1$ à $14$ : il y a $14$ multiples (le dernier est $98$).'
+          erreurs_frequentes:
+          - 'Compter aussi $0$, qui n''est pas entre $1$ et $100$.'
+          - 'Arrondir $14{,}3$ à $15$.'
+          resultat: '14'
+      - code: 2NDE-MULT-10
+        difficulte: 5
+        type: numerique
+        enonce: 'Combien le nombre $72$ a-t-il de diviseurs positifs ?'
+        solution: '12'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Décomposer $72$ en facteurs premiers, puis lister les diviseurs par paires.'
+          etapes:
+          - '$72 = 2^3 \times 3^2$.'
+          - 'Paires de diviseurs : $1 \times 72$, $2 \times 36$, $3 \times 24$, $4 \times 18$, $6 \times 12$, $8 \times 9$.'
+          - 'Six paires, soit $12$ diviseurs : $1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72$.'
+          erreurs_frequentes:
+          - 'Oublier $1$ ou $72$ dans la liste.'
+          - 'S\''arrêter avant d\''avoir testé tous les diviseurs jusqu\''à $8$.'
+          resultat: '12'
+      - code: 2NDE-MULT-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [20, 99]}, b: {entre: [3, 9]}}
+        enonce: 'Quel est le reste de la division euclidienne de $[[a]]$ par $[[b]]$ ?'
+        solution: '[[a % b]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire $[[a]] = [[b]]q + r$ avec $0 \leqslant r < [[b]]$.'
+          etapes:
+          - '$[[a]] = [[b]] \times [[a // b]] + [[a % b]]$.'
+          - 'Le reste est $[[a % b]]$, qui est bien strictement inférieur à $[[b]]$.'
+          erreurs_frequentes:
+          - 'Donner le quotient $[[a // b]]$ au lieu du reste.'
+          resultat: '[[a % b]]'
   - code: 2NDE-PREM
     libelle: Utiliser les nombres premiers et la décomposition
     attendus: [2NDE-2026-ARITH-04]
@@ -263,3 +377,117 @@ competences:
           - '$12 = 2^2 \times 3$ : l''exposant de $3$ est impair.'
           - 'Avec $k = 3$ : $36 = 2^2 \times 3^2 = 6^2$.'
           resultat: 3
+      - code: 2NDE-PREM-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Lequel de ces nombres n''est pas premier ? A) $13$  B) $17$  C) $51$'
+        solution: 'C'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Chercher un diviseur autre que $1$ et le nombre lui-même.'
+          etapes:
+          - '$5 + 1 = 6$ est divisible par $3$, donc $51$ aussi : $51 = 3 \times 17$.'
+          - '$13$ et $17$ n''ont pas d''autre diviseur que $1$ et eux-mêmes.'
+          erreurs_frequentes:
+          - 'Croire qu''un nombre impair est toujours premier.'
+          resultat: 'C'
+      - code: 2NDE-PREM-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Quel est le plus petit facteur premier de $91$ ?'
+        solution: '7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Tester les nombres premiers dans l''ordre : $2, 3, 5, 7, \dots$'
+          etapes:
+          - '$91$ est impair, la somme de ses chiffres ($10$) n''est pas multiple de $3$, il ne finit pas par $0$ ou $5$.'
+          - '$91 = 7 \times 13$ : le plus petit facteur premier est $7$.'
+          erreurs_frequentes:
+          - 'Conclure que $91$ est premier sans tester $7$.'
+          resultat: '7'
+      - code: 2NDE-PREM-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Quelle est la décomposition de $150$ en produit de facteurs premiers ? A) $2 \times 3 \times 5^2$  B) $2 \times 3 \times 25$  C) $2^2 \times 3 \times 5$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Diviser successivement par les nombres premiers.'
+          etapes:
+          - '$150 = 2 \times 75 = 2 \times 3 \times 25 = 2 \times 3 \times 5^2$.'
+          - 'B contient $25$, qui n''est pas premier ; C vaut $60$.'
+          erreurs_frequentes:
+          - 'Laisser un facteur non premier, comme $25$.'
+          resultat: 'A'
+      - code: 2NDE-PREM-09
+        difficulte: 4
+        type: numerique
+        enonce: 'Quel est le plus grand diviseur commun (PGCD) de $84$ et $120$ ?'
+        solution: '12'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Décomposer les deux nombres et garder les facteurs communs avec le plus petit exposant.'
+          etapes:
+          - '$84 = 2^2 \times 3 \times 7$ et $120 = 2^3 \times 3 \times 5$.'
+          - 'Facteurs communs : $2^2 \times 3 = 12$.'
+          - 'Vérification : $84 = 12 \times 7$ et $120 = 12 \times 10$, et $7$ et $10$ n''ont pas de diviseur commun autre que $1$.'
+          erreurs_frequentes:
+          - 'Prendre le plus grand exposant, ce qui donne un multiple commun.'
+          resultat: '12'
+      - code: 2NDE-PREM-10
+        difficulte: 3
+        type: numerique
+        enonce: 'Combien y a-t-il de nombres premiers $p < 20$ tels que $p + 2$ soit aussi premier ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Lister les nombres premiers inférieurs à $20$ et tester $p + 2$.'
+          etapes:
+          - 'Premiers $< 20$ : $2, 3, 5, 7, 11, 13, 17, 19$.'
+          - '$p + 2$ premier pour $p = 3$ ($5$), $5$ ($7$), $11$ ($13$), $17$ ($19$).'
+          - '$2 + 2 = 4$, $7 + 2 = 9$, $13 + 2 = 15$, $19 + 2 = 21$ ne sont pas premiers : il y a $4$ solutions.'
+          erreurs_frequentes:
+          - 'Compter $p = 2$ ou oublier que $9$ n''est pas premier.'
+          resultat: '4'
+      - code: 2NDE-PREM-V1
+        difficulte: 3
+        type: numerique
+        gabarit:
+          parametres: {g: {parmi: [4, 6, 8, 9, 12, 14, 15, 18]}, m: {entre: [2, 9]}, n: {entre: [3, 10]}}
+          calculs: {a: "g*m", b: "g*n"}
+          conditions: ["m < n", "pgcd(m, n) == 1", "b <= 150"]
+        enonce: 'Quel est le PGCD de $[[a]]$ et $[[b]]$ ?'
+        solution: '[[g]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Chercher le plus grand diviseur commun, par exemple en décomposant les deux nombres.'
+          etapes:
+          - '$[[a]] = [[g]] \times [[m]]$ et $[[b]] = [[g]] \times [[n]]$.'
+          - '$[[m]]$ et $[[n]]$ n''ont pas d''autre diviseur commun que $1$, donc le PGCD est $[[g]]$.'
+          erreurs_frequentes:
+          - 'Donner un diviseur commun qui n''est pas le plus grand.'
+          resultat: '[[g]]'

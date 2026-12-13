@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2276**
-- Validation pédagogique : 0 validée(s), 2276 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2300**
+- Validation pédagogique : 0 validée(s), 2300 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -155,10 +155,10 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 2. Calcul littéral | `2NDE-EQQUOT` Résoudre une équation quotient | ✓ | 1 | 1 | 1 | 2 | 1 | 6 | 6 |
 | 3. Intervalles, inégalités et inéquations | `2NDE-INT` Utiliser les intervalles et la valeur absolue | ✓ | 4 | 5 | 4 | 2 | 2 | 17 | 17 |
 | 3. Intervalles, inégalités et inéquations | `2NDE-INEQ1` Résoudre une inéquation du premier degré | ✓ | 3 | 5 | 4 | 3 | 2 | 17 | 17 |
-| 4. Multiples, diviseurs et nombres premiers | `2NDE-MULT` Utiliser multiples, diviseurs et parité | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 4. Multiples, diviseurs et nombres premiers | `2NDE-PREM` Utiliser les nombres premiers et la décomposition | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 5. Proportions et évolutions | `2NDE-PROP` Calculer et utiliser une proportion | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
-| 5. Proportions et évolutions | `2NDE-EVO` Calculer des évolutions et des taux | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
+| 4. Multiples, diviseurs et nombres premiers | `2NDE-MULT` Utiliser multiples, diviseurs et parité | ✓ | 2 | 3 | 3 | 1 | 2 | 11 | 11 |
+| 4. Multiples, diviseurs et nombres premiers | `2NDE-PREM` Utiliser les nombres premiers et la décomposition | ✓ | 2 | 2 | 4 | 2 | 1 | 11 | 11 |
+| 5. Proportions et évolutions | `2NDE-PROP` Calculer et utiliser une proportion | ✓ | 2 | 3 | 2 | 3 | 2 | 12 | 12 |
+| 5. Proportions et évolutions | `2NDE-EVO` Calculer des évolutions et des taux | ✓ | 2 | 3 | 3 | 2 | 2 | 12 | 12 |
 | 6. Vecteurs du plan | `2NDE-VEC-COORD` Calculer avec les coordonnées de vecteurs | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 6. Vecteurs du plan | `2NDE-VEC-COL` Étudier la colinéarité de deux vecteurs | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 6. Vecteurs du plan | `2NDE-VEC-GEO` Construire et additionner des vecteurs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 2056 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 182 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 206 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
