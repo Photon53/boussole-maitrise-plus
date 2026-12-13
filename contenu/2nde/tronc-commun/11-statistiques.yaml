@@ -358,6 +358,117 @@ competences:
           - 'Les écarts à la moyenne ne changent pas : l''écart type non plus.'
           resultat: A
 
+      - code: 2NDE-DISP-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Calculer l''étendue de la série : $12$ ; $5$ ; $19$ ; $8$ ; $10$.'
+        solution: '14'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Étendue = plus grande valeur $-$ plus petite valeur.'
+          etapes:
+          - '$19 - 5 = 14$.'
+          erreurs_frequentes:
+          - 'Soustraire la première et la dernière valeur écrites, sans ranger la série.'
+          resultat: '14'
+      - code: 2NDE-DISP-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Déterminer le troisième quartile $Q_3$ de la série : $1$ ; $3$ ; $4$ ; $6$ ; $9$ ; $10$ ; $13$ ; $14$.'
+        solution: '10'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$Q_3$ est la plus petite valeur de la série rangée telle qu''au moins $75\,\%$ des valeurs lui soient inférieures ou égales.'
+          etapes:
+          - '$0{,}75 \times 8 = 6$ : on prend la $6^{e}$ valeur.'
+          - '$Q_3 = 10$.'
+          erreurs_frequentes:
+          - 'Prendre la $7^{e}$ valeur en arrondissant au-dessus un rang déjà entier.'
+          resultat: '10'
+      - code: 2NDE-DISP-08
+        difficulte: 4
+        type: numerique
+        enonce: 'Calculer l''écart interquartile de la série : $5$ ; $6$ ; $8$ ; $9$ ; $11$ ; $12$ ; $14$ ; $15$ ; $18$ ; $20$.'
+        solution: '7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écart interquartile = $Q_3 - Q_1$.'
+          etapes:
+          - '$0{,}25 \times 10 = 2{,}5$ : $Q_1$ est la $3^{e}$ valeur, $Q_1 = 8$.'
+          - '$0{,}75 \times 10 = 7{,}5$ : $Q_3$ est la $8^{e}$ valeur, $Q_3 = 15$.'
+          - '$Q_3 - Q_1 = 15 - 8 = 7$.'
+          erreurs_frequentes:
+          - 'Arrondir $2{,}5$ à $2$ au lieu de prendre le rang supérieur.'
+          resultat: '7'
+      - code: 2NDE-DISP-09
+        difficulte: 3
+        type: numerique
+        enonce: 'Calculer l''écart type de la série : $2$ ; $2$ ; $8$ ; $8$.'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$\sigma = \sqrt{\dfrac{\text{somme des carrés des écarts à la moyenne}}{\text{effectif}}}$.'
+          etapes:
+          - 'Moyenne : $\dfrac{2 + 2 + 8 + 8}{4} = 5$.'
+          - 'Écarts au carré : $9$ ; $9$ ; $9$ ; $9$, de moyenne $9$.'
+          - '$\sigma = \sqrt{9} = 3$.'
+          erreurs_frequentes:
+          - 'Oublier la racine carrée et répondre $9$.'
+          resultat: '3'
+      - code: 2NDE-DISP-10
+        difficulte: 2
+        type: qcm
+        enonce: 'Deux classes ont la même moyenne, $11$. L''écart type des notes vaut $2$ dans la première classe et $5$ dans la seconde. A) Les notes de la seconde classe sont plus dispersées.  B) Les notes de la première classe sont plus dispersées.  C) On ne peut rien dire.'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'L''écart type mesure la dispersion autour de la moyenne.'
+          etapes:
+          - 'Plus l''écart type est grand, plus les valeurs s''éloignent de la moyenne.'
+          - '$5 > 2$ : les notes de la seconde classe sont plus dispersées.'
+          erreurs_frequentes:
+          - 'Croire qu''à même moyenne, les séries sont identiques.'
+          resultat: 'A'
+      - code: 2NDE-DISP-11
+        difficulte: 5
+        type: qcm
+        enonce: 'On multiplie toutes les valeurs d''une série par $2$. A) La moyenne et l''écart type sont multipliés par $2$.  B) La moyenne est multipliée par $2$, l''écart type ne change pas.  C) La moyenne est multipliée par $2$, l''écart type par $4$.'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Multiplier toutes les valeurs par $k > 0$ multiplie aussi les écarts à la moyenne par $k$.'
+          etapes:
+          - 'La moyenne est multipliée par $2$.'
+          - 'Chaque écart à la moyenne est multiplié par $2$, chaque carré d''écart par $4$, donc la variance par $4$.'
+          - 'L''écart type, racine de la variance, est multiplié par $\sqrt{4} = 2$.'
+          erreurs_frequentes:
+          - 'Confondre avec l''ajout d''une constante, qui ne change pas l''écart type.'
+          - 'Confondre écart type et variance (multipliée par $4$).'
+          resultat: 'A'
   - code: 2NDE-CROISE
     libelle: Exploiter un tableau croisé et des fréquences conditionnelles
     attendus: [2NDE-2026-CROISE-01, 2NDE-2026-CROISE-02, 2NDE-2026-CROISE-03, 2NDE-2026-CROISE-04]

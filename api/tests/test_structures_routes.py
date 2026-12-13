@@ -38,7 +38,10 @@ def admin(client):
 
 class TestAssociations:
     def test_association_de_depart_listee_avec_ses_effectifs(self, client, admin):
-        (depart,) = client.get("/admin/structures", headers=admin).json()
+        listees = client.get("/admin/structures", headers=admin).json()
+        # RGPD-5 bis : la structure « online » des élèves sans professeur est listée à part.
+        assert [s["code"] for s in listees if s["type"] == "online"] == ["online"]
+        (depart,) = [s for s in listees if s["type"] != "online"]
         assert depart["code"] == STRUCTURE_PAR_DEFAUT and depart["active"]
         assert depart["nb_membres"] >= 3 and depart["nb_classes"] >= 1
 

@@ -41,6 +41,7 @@ from app.referentiel import (
     Parcours,
     PorteeRessource,
     PublicRessource,
+    STRUCTURE_ONLINE,
     STRUCTURE_PAR_DEFAUT,
     Role,
     RoleStructure,
@@ -357,6 +358,11 @@ class Enfant(Base):
     derniere_connexion: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Carte suspendue temporairement par l'administrateur, dans toutes les matières.
     bloque_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Décision RGPD-5 bis : structure de rattachement (association, établissement, professeur indépendant ou
+    # « online »). « online » tant qu'il n'est inscrit nulle part ; prend la structure de sa première classe.
+    structure_code: Mapped[str] = mapped_column(
+        ForeignKey("structure.code", ondelete="RESTRICT"), index=True, default=STRUCTURE_ONLINE, server_default=STRUCTURE_ONLINE
+    )
 
     parents: Mapped[list[Parent]] = relationship(secondary=enfants_de_famille, back_populates="famille")
     inscriptions: Mapped[list[Eleve]] = relationship(
@@ -1225,6 +1231,8 @@ class Structure(Base):
 
     code: Mapped[str] = mapped_column(String(30), primary_key=True)
     nom: Mapped[str] = mapped_column(String(120))
+    # Décision RGPD-5 bis : association, etablissement, independant ou online (`TypeStructure`).
+    type: Mapped[str] = mapped_column(String(20), default="association", server_default="association")
     active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, server_default=func.now())
     # RGPD-5 (#288) : quarantaine avant la suppression définitive (`app.purge_structure`). `quarantaine_etat` garde
@@ -1377,6 +1385,9 @@ class ArchiveInscription(Base):
     archivee_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_maintenant, index=True)
     par: Mapped[str] = mapped_column(String(120))
     motif: Mapped[str] = mapped_column(String(60))
+    # Décision RGPD-5 bis : structure où le travail a été fait, vide pour une archive d'avant la migration 0056
+    # (jamais supprimée par la purge d'une association). Sans clé étrangère : survit à la purge.
+    structure_code: Mapped[str | None] = mapped_column(String(30), index=True)
     resume: Mapped[dict] = mapped_column(JSON)
     contenu: Mapped[dict] = mapped_column(JSON)
 

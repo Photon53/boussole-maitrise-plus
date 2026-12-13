@@ -68,7 +68,7 @@ def archiver_maths(session: Session, eleve: models.Eleve, motif: str, par: str) 
     archive = models.ArchiveInscription(
         enfant_id=eleve.enfant_id, matiere="maths", domaine_code=classe.domaine_code, niveau=_valeur(classe.niveau),
         parcours=_valeur(classe.parcours), cours=classe.code, enseignant=classe.enseignant.nom,
-        inscrit_le=eleve.cree_le, par=par, motif=motif,
+        inscrit_le=eleve.cree_le, par=par, motif=motif, structure_code=classe.structure_code,
         resume={"seances": len(seances), "reponses": nb_reponses, "correctes": nb_correctes,
                 "derniere_activite": _iso(derniere)},
         contenu={"seances": seances},
@@ -93,7 +93,7 @@ def archiver_anglais(
     archive = models.ArchiveInscription(
         enfant_id=eleve.enfant_id, matiere="anglais", domaine_code=groupe.domaine_code, niveau=groupe.niveau,
         parcours=None, cours=groupe.nom, enseignant=groupe.enseignant.nom, inscrit_le=eleve.cree_le,
-        par=par, motif=motif,
+        par=par, motif=motif, structure_code=groupe.structure_code,
         resume={"seances": len(progression), "tentatives": sum(p["tentatives"] for p in progression),
                 "derniere_activite": _iso(derniere)},
         contenu={"progression": progression},
