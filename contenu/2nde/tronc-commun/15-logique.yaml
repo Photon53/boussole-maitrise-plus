@@ -145,6 +145,119 @@ competences:
           - Il suffit d'un élève sans la moyenne pour que la phrase soit fausse.
           resultat: B
 
+      - code: 2NDE-ENS-LOG-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Avec $E = \{1, 3, 5, 7\}$ et $F = \{3, 4, 5\}$, que vaut $E \cup F$ ? A) $\{1, 3, 4, 5, 7\}$  B) $\{3, 5\}$  C) $\{1, 7\}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La réunion $E \cup F$ contient les éléments qui sont dans $E$ ou dans $F$.'
+          etapes:
+          - 'On réunit les éléments des deux ensembles, sans répéter $3$ et $5$.'
+          - '$E \cup F = \{1, 3, 4, 5, 7\}$.'
+          erreurs_frequentes:
+          - 'Confondre réunion et intersection ($\{3, 5\}$).'
+          resultat: 'A'
+      - code: 2NDE-ENS-LOG-07
+        difficulte: 2
+        type: qcm
+        enonce: 'Quel intervalle correspond à « $x > -2$ et $x \leqslant 3$ » ? A) $]-2 ; 3]$  B) $[-2 ; 3[$  C) $]-2 ; +\infty[$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '« et » : les deux conditions à la fois ; crochet fermé pour une inégalité large, ouvert pour une inégalité stricte.'
+          etapes:
+          - '$x > -2$ : borne $-2$ exclue, crochet $]$.'
+          - '$x \leqslant 3$ : borne $3$ incluse, crochet $]$.'
+          - 'D''où $]-2 ; 3]$.'
+          erreurs_frequentes:
+          - 'Inverser le sens des crochets.'
+          resultat: 'A'
+      - code: 2NDE-ENS-LOG-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Combien d''entiers relatifs appartiennent à l''intervalle $[-2 ; 3[$ ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Lister les entiers en respectant les crochets.'
+          etapes:
+          - '$-2$ est inclus, $3$ est exclu.'
+          - 'Entiers : $-2, -1, 0, 1, 2$, soit $5$ entiers.'
+          erreurs_frequentes:
+          - 'Compter $3$ alors que le crochet l''exclut.'
+          resultat: '5'
+      - code: 2NDE-ENS-LOG-09
+        difficulte: 3
+        type: qcm
+        enonce: 'Quelle est la négation de « $x \leqslant 0$ ou $x \geqslant 1$ » ? A) « $x > 0$ et $x < 1$ »  B) « $x > 0$ ou $x < 1$ »  C) « $x \geqslant 0$ et $x \leqslant 1$ »'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La négation de « $P$ ou $Q$ » est « non $P$ et non $Q$ ».'
+          etapes:
+          - 'Non ($x \leqslant 0$) : $x > 0$. Non ($x \geqslant 1$) : $x < 1$.'
+          - 'Le « ou » devient « et » : « $x > 0$ et $x < 1$ ».'
+          erreurs_frequentes:
+          - 'Garder le « ou ».'
+          - 'Nier $\leqslant$ par $\geqslant$ au lieu de $>$.'
+          resultat: 'A'
+      - code: 2NDE-ENS-LOG-10
+        difficulte: 4
+        type: qcm
+        enonce: 'Que vaut $[-3 ; 5] \cap ]2 ; 7]$ ? A) $]2 ; 5]$  B) $[-3 ; 7]$  C) $[2 ; 5]$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'L''intersection contient les réels qui sont dans les deux intervalles ; on peut s''aider d''une droite graduée.'
+          etapes:
+          - 'Il faut $x \geqslant -3$ et $x > 2$, soit $x > 2$.'
+          - 'Il faut $x \leqslant 5$ et $x \leqslant 7$, soit $x \leqslant 5$.'
+          - 'Donc $]2 ; 5]$.'
+          erreurs_frequentes:
+          - 'Donner la réunion $[-3 ; 7]$.'
+          - 'Inclure $2$, qui est exclu du second intervalle.'
+          resultat: 'A'
+      - code: 2NDE-ENS-LOG-11
+        difficulte: 3
+        type: qcm
+        enonce: 'La proposition « il existe un réel $x$ tel que $x^2 < 0$ » est : A) vraie  B) fausse, car un carré est toujours positif ou nul  C) fausse, car $x = 0$ ne convient pas'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pour montrer qu''une proposition « il existe » est fausse, il faut prouver qu''aucun élément ne convient ; un seul cas ne suffit pas.'
+          etapes:
+          - 'Pour tout réel $x$, $x^2 \geqslant 0$.'
+          - 'Aucun réel ne vérifie $x^2 < 0$ : la proposition est fausse.'
+          - 'La réponse C ne prouve rien : un seul cas qui ne convient pas ne suffit pas à nier « il existe ».'
+          erreurs_frequentes:
+          - 'Croire qu''un seul cas qui ne convient pas suffit à réfuter « il existe ».'
+          resultat: 'B'
   - code: 2NDE-RAISON
     libelle: Raisonner avec implications, réciproques et contre-exemples
     attendus: [2NDE-2026-LOGIQUE-05, 2NDE-2026-LOGIQUE-06, 2NDE-2026-LOGIQUE-07, 2NDE-2026-LOGIQUE-09]
@@ -279,3 +392,115 @@ competences:
           - $x^2 = 4 \iff x^2 - 4 = 0 \iff (x - 2)(x + 2) = 0$.
           - Un produit est nul si l'un des facteurs l'est $:$ « ou ».
           resultat: B
+      - code: 2NDE-RAISON-06
+        difficulte: 1
+        type: qcm
+        enonce: 'L''implication « si un quadrilatère est un carré, alors c''est un rectangle » est-elle vraie ? A) oui  B) non'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Vérifier que tout objet qui satisfait l''hypothèse satisfait la conclusion.'
+          etapes:
+          - 'Un carré a quatre angles droits : c''est un rectangle.'
+          - 'L''implication est vraie (sa réciproque, elle, est fausse).'
+          erreurs_frequentes:
+          - 'Confondre l''implication avec sa réciproque, qui est fausse.'
+          resultat: 'A'
+      - code: 2NDE-RAISON-07
+        difficulte: 2
+        type: qcm
+        enonce: 'La réciproque de « si $n$ est multiple de $6$, alors $n$ est multiple de $3$ » est-elle vraie ? A) oui  B) non, $9$ est un contre-exemple  C) non, $12$ est un contre-exemple'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire la réciproque, puis chercher un nombre qui vérifie l''hypothèse mais pas la conclusion.'
+          etapes:
+          - 'Réciproque : « si $n$ est multiple de $3$, alors $n$ est multiple de $6$ ».'
+          - '$9$ est multiple de $3$ mais pas de $6$ : la réciproque est fausse.'
+          - '$12$ est multiple de $6$ : ce n''est pas un contre-exemple.'
+          erreurs_frequentes:
+          - 'Proposer un « contre-exemple » qui vérifie en fait la proposition ($12$).'
+          resultat: 'B'
+      - code: 2NDE-RAISON-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Quelle est la contraposée de « si $x > 2$, alors $x^2 > 4$ » ? A) « si $x^2 \leqslant 4$, alors $x \leqslant 2$ »  B) « si $x^2 > 4$, alors $x > 2$ »  C) « si $x \leqslant 2$, alors $x^2 \leqslant 4$ »'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ ».'
+          etapes:
+          - 'Non $Q$ : $x^2 \leqslant 4$. Non $P$ : $x \leqslant 2$.'
+          - 'Contraposée : « si $x^2 \leqslant 4$, alors $x \leqslant 2$ ». B est la réciproque.'
+          erreurs_frequentes:
+          - 'Confondre contraposée et réciproque.'
+          - 'Nier sans échanger hypothèse et conclusion (réponse C).'
+          resultat: 'A'
+      - code: 2NDE-RAISON-09
+        difficulte: 4
+        type: numerique
+        enonce: 'On affirme : « pour tout entier $n \geqslant 1$, $2^n > n^2$ ». Donner le plus petit entier $n \geqslant 1$ qui est un contre-exemple.'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Tester les entiers dans l''ordre jusqu''au premier qui ne vérifie pas l''inégalité.'
+          etapes:
+          - '$n = 1$ : $2 > 1$, vrai.'
+          - '$n = 2$ : $2^n = 4$ et $n^2 = 4$, donc $4 > 4$ est faux.'
+          - 'Le plus petit contre-exemple est $n = 2$ (il y en a d''autres : $3$ et $4$).'
+          erreurs_frequentes:
+          - 'Lire « $>$ » comme « $\geqslant$ » et passer à $n = 3$.'
+          resultat: '2'
+      - code: 2NDE-RAISON-10
+        difficulte: 3
+        type: qcm
+        enonce: 'La proposition « pour tout réel $x$, $(x + 1)^2 = x^2 + 1$ » est : A) vraie  B) fausse, $x = 1$ est un contre-exemple  C) fausse, $x = 0$ est un contre-exemple'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un contre-exemple est une valeur pour laquelle l''égalité est fausse.'
+          etapes:
+          - 'Pour $x = 1$ : $(1 + 1)^2 = 4$ et $1^2 + 1 = 2$ : l''égalité est fausse.'
+          - 'Pour $x = 0$ : $1 = 1$, l''égalité est vraie, ce n''est pas un contre-exemple.'
+          erreurs_frequentes:
+          - 'Oublier le double produit : $(x + 1)^2 = x^2 + 2x + 1$.'
+          resultat: 'B'
+      - code: 2NDE-RAISON-11
+        difficulte: 4
+        type: qcm
+        enonce: 'Pourquoi l''équivalence « $x^2 = x \iff x = 1$ » est-elle fausse ? A) $0$ vérifie $x^2 = x$ mais pas $x = 1$  B) $1$ ne vérifie pas $x^2 = x$  C) $-1$ vérifie $x^2 = x$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une équivalence est fausse dès que l''une des deux implications l''est.'
+          etapes:
+          - '$x = 1 \Rightarrow x^2 = x$ est vraie.'
+          - '$x^2 = x \iff x(x - 1) = 0 \iff x = 0$ ou $x = 1$ : $0$ vérifie $x^2 = x$ sans être égal à $1$.'
+          - '$(-1)^2 = 1 \neq -1$ : la réponse C est fausse.'
+          erreurs_frequentes:
+          - 'Diviser par $x$ et perdre la solution $0$.'
+          resultat: 'A'

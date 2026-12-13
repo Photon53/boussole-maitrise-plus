@@ -33,7 +33,7 @@ def _offre(vue):
 
 
 def test_l_association_de_depart_propose_tous_les_niveaux_de_tous_les_domaines(client, admin):
-    (depart,) = client.get("/admin/structures", headers=admin).json()
+    (depart,) = [s for s in client.get("/admin/structures", headers=admin).json() if s["type"] != "online"]
     assert _offre(depart) == {(d.code, n) for d in DOMAINES for n in d.niveaux}
     # Effectifs par niveau : la démonstration a des classes de maths en seconde.
     assert any(o["nb"] > 0 for o in depart["offre"] if o["domaine"] == "maths-lycee")

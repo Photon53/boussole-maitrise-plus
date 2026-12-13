@@ -107,8 +107,10 @@ def creer_famille(corps: FamilleNouvelle, admin: GestionCourante, session: Sessi
     if len(parent.famille) + len(corps.enfants) > enfants.MAX_ENFANTS_PAR_FAMILLE:
         raise HTTPException(422, f"Une famille compte au plus {enfants.MAX_ENFANTS_PAR_FAMILLE} enfants.")
     cartes = []
+    # RGPD-5 bis : un gestionnaire d'une seule association y rattache les enfants qu'il crée.
+    rattachement = next(iter(perimetre)) if perimetre is not None and len(perimetre) == 1 else None
     for saisi in corps.enfants:
-        enfant, code = enfants.creer(session, saisi.prenom, saisi.niveau)
+        enfant, code = enfants.creer(session, saisi.prenom, saisi.niveau, rattachement)
         parent.famille.append(enfant)
         cartes.append(enfants.carte(enfant, code))
     session.flush()
