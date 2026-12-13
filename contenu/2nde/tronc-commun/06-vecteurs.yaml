@@ -418,6 +418,78 @@ competences:
           - 'Donc $\overrightarrow{QS} = -\vec{u} + \vec{v} = \vec{v} - \vec{u}$ : réponse B.'
           resultat: B
 
+      - code: 2NDE-VEC-GEO-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Simplifier $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CD}$. A) $\overrightarrow{AD}$  B) $\overrightarrow{DA}$  C) $\overrightarrow{AC}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Relation de Chasles : $\overrightarrow{XY} + \overrightarrow{YZ} = \overrightarrow{XZ}$.'
+          etapes:
+          - '$\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$.'
+          - '$\overrightarrow{AC} + \overrightarrow{CD} = \overrightarrow{AD}$.'
+          erreurs_frequentes:
+          - 'Inverser le sens du vecteur obtenu.'
+          resultat: 'A'
+      - code: 2NDE-VEC-GEO-07
+        difficulte: 2
+        type: qcm
+        enonce: '$ABCD$ est un parallélogramme. Quel vecteur est égal à $\overrightarrow{AB}$ ? A) $\overrightarrow{DC}$  B) $\overrightarrow{CD}$  C) $\overrightarrow{BC}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AB} = \overrightarrow{DC}$ (attention à l''ordre des lettres).'
+          etapes:
+          - 'Les côtés $[AB]$ et $[DC]$ sont parallèles, de même longueur et de même sens.'
+          - 'Donc $\overrightarrow{AB} = \overrightarrow{DC}$ ; $\overrightarrow{CD}$ est son opposé.'
+          erreurs_frequentes:
+          - 'Choisir $\overrightarrow{CD}$, de sens contraire.'
+          resultat: 'A'
+      - code: 2NDE-VEC-GEO-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Simplifier $\overrightarrow{AB} - \overrightarrow{AC}$. A) $\overrightarrow{CB}$  B) $\overrightarrow{BC}$  C) $\vec{0}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Soustraire un vecteur, c''est ajouter son opposé : $-\overrightarrow{AC} = \overrightarrow{CA}$.'
+          etapes:
+          - '$\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CA} + \overrightarrow{AB}$.'
+          - 'Par la relation de Chasles : $\overrightarrow{CA} + \overrightarrow{AB} = \overrightarrow{CB}$.'
+          erreurs_frequentes:
+          - 'Répondre $\overrightarrow{BC}$ en se trompant de sens.'
+          resultat: 'A'
+      - code: 2NDE-VEC-GEO-09
+        difficulte: 2
+        type: qcm
+        enonce: '$I$ est le milieu de $[AB]$. Quelle égalité est vraie ? A) $\overrightarrow{AI} = \dfrac{1}{2}\overrightarrow{AB}$  B) $\overrightarrow{AI} = 2\overrightarrow{AB}$  C) $\overrightarrow{AI} = \overrightarrow{BI}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$I$ milieu de $[AB]$ : $\overrightarrow{AI} = \overrightarrow{IB} = \dfrac{1}{2}\overrightarrow{AB}$.'
+          etapes:
+          - '$\overrightarrow{AI}$ a la même direction et le même sens que $\overrightarrow{AB}$, avec une longueur deux fois plus petite.'
+          - '$\overrightarrow{BI}$ est l''opposé de $\overrightarrow{AI}$ : C est fausse.'
+          erreurs_frequentes:
+          - 'Confondre $\overrightarrow{IB}$ et $\overrightarrow{BI}$.'
+          resultat: 'A'
   - code: 2NDE-VEC-PB
     libelle: Résoudre un problème de géométrie avec les vecteurs
     attendus: [2NDE-2026-VEC-14, 2NDE-2026-VEC-15]
@@ -538,3 +610,76 @@ competences:
           - $E = D + 2\overrightarrow{DI}$ a pour coordonnées $(1 ; -1)$.
           - Comme $B(1 ; 0)$ et $C(1 ; 1)$, les points $B$, $C$, $E$ sont alignés.
           resultat: 1
+      - code: 2NDE-VEC-PB-06
+        difficulte: 2
+        type: numerique
+        enonce: 'Dans un repère, $A(2 ; 3)$ et $B(6 ; 1)$. Quelle est l''abscisse du milieu $I$ de $[AB]$ ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les coordonnées du milieu sont les moyennes des coordonnées des extrémités.'
+          etapes:
+          - '$x_I = \dfrac{2 + 6}{2} = 4$ (et $y_I = \dfrac{3 + 1}{2} = 2$).'
+          erreurs_frequentes:
+          - 'Calculer la demi-différence $\dfrac{6 - 2}{2} = 2$.'
+          resultat: '4'
+      - code: 2NDE-VEC-PB-07
+        difficulte: 3
+        type: numerique
+        enonce: 'Dans un repère, $A(1 ; 1)$, $B(4 ; 3)$ et $C(2 ; 5)$. Le point $D$ est défini par $\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{AC}$. Quelle est l''ordonnée de $D$ ?'
+        solution: '7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Calculer les coordonnées des vecteurs, les additionner, puis en déduire celles de $D$.'
+          etapes:
+          - '$\overrightarrow{AB}(3 ; 2)$ et $\overrightarrow{AC}(1 ; 4)$, donc $\overrightarrow{AD}(4 ; 6)$.'
+          - '$y_D - 1 = 6$, donc $y_D = 7$ (et $x_D = 5$).'
+          - 'Vérification : $D(5 ; 7)$ donne bien $\overrightarrow{AD}(4 ; 6)$.'
+          erreurs_frequentes:
+          - 'Donner l''ordonnée de $\overrightarrow{AD}$ ($6$) au lieu de celle du point $D$.'
+          resultat: '7'
+      - code: 2NDE-VEC-PB-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Dans un repère, les points $A(0 ; 1)$, $B(2 ; 5)$ et $C(4 ; 8)$ sont-ils alignés ? A) oui  B) non'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Trois points sont alignés si et seulement si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires.'
+          etapes:
+          - '$\overrightarrow{AB}(2 ; 4)$ et $\overrightarrow{AC}(4 ; 7)$.'
+          - '$\det = 2 \times 7 - 4 \times 4 = -2 \neq 0$ : les vecteurs ne sont pas colinéaires, les points ne sont pas alignés.'
+          erreurs_frequentes:
+          - 'Conclure à l''alignement parce que les points « montent » régulièrement sur une figure approximative.'
+          resultat: 'B'
+      - code: 2NDE-VEC-PB-09
+        difficulte: 4
+        type: numerique
+        enonce: 'Dans un repère, $A(-1 ; 2)$ et $B(3 ; 4)$. Le point $C(x ; 0)$ est aligné avec $A$ et $B$. Calculer $x$.'
+        solution: '-5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire la colinéarité de $\overrightarrow{AB}$ et $\overrightarrow{AC}$ avec le déterminant.'
+          etapes:
+          - '$\overrightarrow{AB}(4 ; 2)$ et $\overrightarrow{AC}(x + 1 ; -2)$.'
+          - '$4 \times (-2) - 2(x + 1) = 0 \iff -2x - 10 = 0 \iff x = -5$.'
+          - 'Vérification : $\overrightarrow{AC}(-4 ; -2) = -\overrightarrow{AB}$.'
+          erreurs_frequentes:
+          - 'Oublier le signe de l''ordonnée $-2$ de $\overrightarrow{AC}$.'
+          resultat: '-5'
