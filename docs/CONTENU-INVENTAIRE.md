@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2398**
-- Validation pédagogique : 0 validée(s), 2398 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2422**
+- Validation pédagogique : 0 validée(s), 2422 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -146,10 +146,10 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | Chapitre | Compétence | Cours | 1 | 2 | 3 | 4 | 5 | Total | À valider |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 1. Nombres et calculs | `2NDE-FRAC` Calculer avec des fractions | ✓ | 2 | 4 | 2 | 2 | 1 | 11 | 11 |
-| 1. Nombres et calculs | `2NDE-PUIS` Calculer avec des puissances | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
+| 1. Nombres et calculs | `2NDE-PUIS` Calculer avec des puissances | ✓ | 2 | 3 | 3 | 1 | 1 | 10 | 10 |
 | 1. Nombres et calculs | `2NDE-RAC` Calculer avec des racines carrées | ✓ | 2 | 2 | 4 | 2 | 1 | 11 | 11 |
-| 1. Nombres et calculs | `2NDE-ENSEMBLES` Reconnaître les ensembles de nombres | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 1. Nombres et calculs | `2NDE-ENCADR` Encadrer et arrondir un nombre réel | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 1. Nombres et calculs | `2NDE-ENSEMBLES` Reconnaître les ensembles de nombres | ✓ | 2 | 2 | 3 | 1 | 1 | 9 | 9 |
+| 1. Nombres et calculs | `2NDE-ENCADR` Encadrer et arrondir un nombre réel | ✓ | 2 | 2 | 2 | 2 | 1 | 9 | 9 |
 | 2. Calcul littéral | `2NDE-DEV` Développer une expression | ✓ | 1 | 3 | 1 | 1 | 1 | 7 | 7 |
 | 2. Calcul littéral | `2NDE-EQ1` Résoudre une équation du premier degré | ✓ | 1 | 2 | 2 | 1 | 1 | 7 | 7 |
 | 2. Calcul littéral | `2NDE-EQQUOT` Résoudre une équation quotient | ✓ | 2 | 2 | 2 | 3 | 1 | 10 | 10 |
@@ -171,9 +171,9 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 9. Fonctions de référence | `2NDE-CARRE` Utiliser la fonction carré | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
 | 9. Fonctions de référence | `2NDE-INV` Utiliser les fonctions inverse, racine carrée et cube | ✓ | 2 | 3 | 4 | 1 | 2 | 12 | 12 |
 | 10. Fonctions affines, variations et signe | `2NDE-AFF` Étudier une fonction affine | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
-| 10. Fonctions affines, variations et signe | `2NDE-SIGNE` Étudier le signe d'un produit ou d'un quotient | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
-| 10. Fonctions affines, variations et signe | `2NDE-VARIA` Décrire les variations et les extremums d'une fonction | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 10. Fonctions affines, variations et signe | `2NDE-OPTIM` Modéliser par une fonction et optimiser | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 10. Fonctions affines, variations et signe | `2NDE-SIGNE` Étudier le signe d'un produit ou d'un quotient | ✓ | 2 | 2 | 3 | 2 | 1 | 10 | 10 |
+| 10. Fonctions affines, variations et signe | `2NDE-VARIA` Décrire les variations et les extremums d'une fonction | ✓ | 2 | 2 | 2 | 2 | 1 | 9 | 9 |
+| 10. Fonctions affines, variations et signe | `2NDE-OPTIM` Modéliser par une fonction et optimiser | ✓ | 2 | 2 | 3 | 1 | 1 | 9 | 9 |
 | 11. Statistiques descriptives | `2NDE-MOY` Calculer une moyenne et une médiane | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
 | 11. Statistiques descriptives | `2NDE-DISP` Mesurer la dispersion d'une série | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
 | 11. Statistiques descriptives | `2NDE-CROISE` Exploiter un tableau croisé et des fréquences conditionnelles | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 2056 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 304 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 328 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
