@@ -145,6 +145,118 @@ competences:
           - '$[[t/100]] \times [[N]] = [[r]]$.'
           resultat: '[[r]]'
 
+      - code: 2NDE-PROP-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Dans un groupe de $60$ personnes, $15$ portent des lunettes. Quelle est la proportion de personnes portant des lunettes (écriture décimale ou fraction) ?'
+        solution: '1/4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Proportion = effectif de la sous-population $\div$ effectif total.'
+          etapes:
+          - '$\dfrac{15}{60} = \dfrac{1}{4} = 0{,}25$.'
+          erreurs_frequentes:
+          - 'Calculer $\dfrac{60}{15} = 4$.'
+          resultat: '1/4'
+      - code: 2NDE-PROP-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Calculer $12\,\%$ de $450$.'
+        solution: '54'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Prendre $t\,\%$ d''une quantité, c''est la multiplier par $\dfrac{t}{100}$.'
+          etapes:
+          - '$450 \times 0{,}12 = 54$.'
+          erreurs_frequentes:
+          - 'Multiplier par $1{,}2$ au lieu de $0{,}12$.'
+          resultat: '54'
+      - code: 2NDE-PROP-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Une solution de $240$ g contient $18$ g de sel. Quel est le pourcentage de sel dans la solution ? (Donner le nombre sans le symbole %.)'
+        solution: '7.5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pourcentage = proportion $\times 100$.'
+          etapes:
+          - '$\dfrac{18}{240} = 0{,}075$.'
+          - '$0{,}075 \times 100 = 7{,}5$ : il y a $7{,}5\,\%$ de sel.'
+          erreurs_frequentes:
+          - 'Diviser $240$ par $18$.'
+          resultat: '7.5'
+      - code: 2NDE-PROP-09
+        difficulte: 4
+        type: numerique
+        enonce: 'Dans une classe, $60\,\%$ des élèves sont des garçons et $25\,\%$ des garçons sont gauchers. Il y a $6$ garçons gauchers. Combien la classe compte-t-elle d''élèves ?'
+        solution: '40'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une proportion de proportion se calcule par un produit, puis on remonte à l''effectif total.'
+          etapes:
+          - 'Proportion d''élèves qui sont des garçons gauchers : $0{,}6 \times 0{,}25 = 0{,}15$.'
+          - '$0{,}15N = 6$ donc $N = 40$.'
+          - 'Vérification : $60\,\%$ de $40$ font $24$ garçons, et $25\,\%$ de $24$ font $6$.'
+          erreurs_frequentes:
+          - 'Ajouter les pourcentages au lieu de les multiplier.'
+          resultat: '40'
+      - code: 2NDE-PROP-10
+        difficulte: 5
+        type: numerique
+        enonce: 'Dans un club, la proportion de filles est $0{,}4$. Après l''arrivée de $10$ nouvelles filles, elle devient $0{,}5$. Combien le club comptait-il de membres au départ ?'
+        solution: '50'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Traduire les deux proportions par une équation sur l''effectif initial $N$.'
+          etapes:
+          - 'Au départ : $0{,}4N$ filles. Après : $0{,}4N + 10$ filles sur $N + 10$ membres.'
+          - '$0{,}4N + 10 = 0{,}5(N + 10) \iff 0{,}4N + 10 = 0{,}5N + 5 \iff N = 50$.'
+          - 'Vérification : $20$ filles sur $50$, puis $30$ filles sur $60$, soit $0{,}5$.'
+          erreurs_frequentes:
+          - 'Oublier que l''effectif total augmente aussi de $10$.'
+          resultat: '50'
+      - code: 2NDE-PROP-V2
+        difficulte: 4
+        type: numerique
+        gabarit:
+          parametres: {t: {parmi: [10, 20, 25, 40, 50]}, N: {entre: [200, 1000], pas: 20}}
+          calculs: {p: "N*t/100"}
+        enonce: '$[[p]]$ élèves représentent $[[t]]\,\%$ des élèves d''un lycée. Combien le lycée compte-t-il d''élèves ?'
+        solution: '[[N]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Si $\dfrac{t}{100} \times N = p$, alors $N = p \div \dfrac{t}{100}$.'
+          etapes:
+          - '$[[t / 100:frac]] \times N = [[p]]$.'
+          - '$N = [[p]] \div [[t / 100:frac]] = [[N]]$.'
+          - 'Vérification : $[[t]]\,\%$ de $[[N]]$ font bien $[[p]]$.'
+          erreurs_frequentes:
+          - 'Calculer $[[t]]\,\%$ de $[[p]]$.'
+          resultat: '[[N]]'
   - code: 2NDE-EVO
     libelle: Calculer des évolutions et des taux
     attendus: [2NDE-2026-AUTO-15, 2NDE-2026-STAT-02, 2NDE-2026-STAT-03, 2NDE-2026-STAT-12, 2NDE-2026-STAT-13]
@@ -295,3 +407,115 @@ competences:
           - 'Coefficient global : $[[1 + t1/100]] \times [[1 + t2/100]] = [[(1 + t1/100)*(1 + t2/100)]]$.'
           - 'Taux global : $([[(1 + t1/100)*(1 + t2/100)]] - 1) \times 100 = [[g]]\,\%$.'
           resultat: '[[g]]'
+      - code: 2NDE-EVO-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Quel est le coefficient multiplicateur associé à une baisse de $30\,\%$ ?'
+        solution: '0.7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une évolution de $t\,\%$ correspond au coefficient $1 + \dfrac{t}{100}$, avec $t < 0$ pour une baisse.'
+          etapes:
+          - '$1 - \dfrac{30}{100} = 0{,}7$.'
+          erreurs_frequentes:
+          - 'Répondre $0{,}3$ ou $1{,}3$.'
+          resultat: '0.7'
+      - code: 2NDE-EVO-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Un prix passe de $50$ € à $60$ €. Quel est le taux d''évolution, en pourcentage ? (Donner le nombre sans le symbole %.)'
+        solution: '20'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Taux = $\dfrac{V_f - V_i}{V_i}$.'
+          etapes:
+          - '$\dfrac{60 - 50}{50} = \dfrac{10}{50} = 0{,}2$.'
+          - 'Soit une hausse de $20\,\%$.'
+          erreurs_frequentes:
+          - 'Diviser par la valeur finale : $\dfrac{10}{60}$.'
+          resultat: '20'
+      - code: 2NDE-EVO-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Après une hausse de $8\,\%$, un prix vaut $54$ €. Quel était le prix initial, en euros ?'
+        solution: '50'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Retrouver la valeur initiale en divisant par le coefficient multiplicateur.'
+          etapes:
+          - '$P \times 1{,}08 = 54$.'
+          - '$P = \dfrac{54}{1{,}08} = 50$ €.'
+          - 'Vérification : $50 \times 1{,}08 = 54$.'
+          erreurs_frequentes:
+          - 'Retirer $8\,\%$ de $54$ : $54 \times 0{,}92 = 49{,}68$.'
+          resultat: '50'
+      - code: 2NDE-EVO-09
+        difficulte: 4
+        type: numerique
+        enonce: 'Un prix subit trois baisses successives de $10\,\%$. Quel est le taux d''évolution global, en pourcentage ? (Nombre négatif pour une baisse, sans le symbole %.)'
+        solution: '-27.1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Des évolutions successives se composent en multipliant les coefficients.'
+          etapes:
+          - 'Coefficient global : $0{,}9^3 = 0{,}729$.'
+          - 'Taux global : $0{,}729 - 1 = -0{,}271$, soit $-27{,}1\,\%$.'
+          erreurs_frequentes:
+          - 'Additionner les taux : $-30\,\%$.'
+          resultat: '-27.1'
+      - code: 2NDE-EVO-10
+        difficulte: 5
+        type: numerique
+        enonce: 'Un prix baisse de $t\,\%$, puis augmente de $t\,\%$. L''évolution globale est une baisse de $9\,\%$. Donner $t$.'
+        solution: '30'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Multiplier les coefficients, puis résoudre l''équation obtenue.'
+          etapes:
+          - '$\left(1 - \dfrac{t}{100}\right)\left(1 + \dfrac{t}{100}\right) = 0{,}91$.'
+          - '$1 - \left(\dfrac{t}{100}\right)^2 = 0{,}91 \iff \left(\dfrac{t}{100}\right)^2 = 0{,}09 \iff \dfrac{t}{100} = 0{,}3$ (car $t > 0$).'
+          - 'Donc $t = 30$. Vérification : $0{,}7 \times 1{,}3 = 0{,}91$.'
+          erreurs_frequentes:
+          - 'Croire qu''une baisse puis une hausse de même taux se compensent.'
+          resultat: '30'
+      - code: 2NDE-EVO-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {P: {entre: [20, 200], pas: 10}, t: {parmi: [10, 20, 25, 30, 40, 50]}}
+          conditions: ["(P*t) % 100 == 0"]
+        enonce: 'Un article coûte $[[P]]$ €. Son prix baisse de $[[t]]\,\%$. Quel est son nouveau prix, en euros ?'
+        solution: '[[P*(100 - t)/100]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une baisse de $t\,\%$ revient à multiplier par $1 - \dfrac{t}{100}$.'
+          etapes:
+          - 'Coefficient multiplicateur : $1 - [[t / 100:frac]] = [[(100 - t)/100:frac]]$.'
+          - '$[[P]] \times [[(100 - t)/100:frac]] = [[P*(100 - t)/100]]$ €.'
+          erreurs_frequentes:
+          - 'Soustraire $[[t]]$ € au lieu de $[[t]]\,\%$.'
+          resultat: '[[P*(100 - t)/100]]'
