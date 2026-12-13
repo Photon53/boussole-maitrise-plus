@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 // Catégories affichées ; « Élèves » réunit les enfants de famille et les élèves sans carte (maths, anglais).
 const GROUPES = [
   ["professeurs", "Professeurs et équipe", ["professeurs"], "gardés : ils deviennent professeurs indépendants"],
-  ["eleves", "Élèves", ["enfants", "eleves", "eleves_anglais"], "gardés : rattachés à « online », leur travail d'ici dans leurs archives ; un élève sans carte reçoit une carte à imprimer"],
+  ["eleves", "Élèves", ["enfants", "eleves", "eleves_anglais"], "gardés : rattachés à « online », leur travail d'ici dans leurs archives ; un élève sans carte reçoit une carte à imprimer. Un élève gardé sans ses parents reste sans famille"],
   ["parents", "Parents", ["parents"], "gardés : avec leurs enfants gardés (un parent sans enfant gardé est supprimé)"],
 ];
 const CLES = GROUPES.flatMap(([, , cles]) => cles);

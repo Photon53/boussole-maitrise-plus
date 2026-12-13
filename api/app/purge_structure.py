@@ -23,7 +23,7 @@ réappliquer la purge (`docs/rgpd/procedure-droits-violations.md`).
 from datetime import UTC, datetime, timedelta
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app import archives, enfants as enfants_famille, inscriptions, journal, parents
@@ -56,8 +56,14 @@ def _confirmer(structure: models.Structure, confirmation: str) -> None:
         raise HTTPException(422, "Saisissez le code de l'association pour confirmer.")
 
 
+def _ici(enfant: models.Enfant, code: str) -> bool:
+    """Inscrit dans l'association, ou rattaché à elle sans être encore inscrit nulle part (RGPD-5 bis)."""
+    return _dans(enfant, code) or enfant.structure_code == code
+
+
 def _enfants_ici(session: Session, code: str) -> dict[int, models.Enfant]:
-    enfants = {f.id: f for p in _familles(session, code) for f in p.famille if _dans(f, code)}
+    enfants = {f.id: f for p in _familles(session, code) for f in p.famille if _ici(f, code)}
+    enfants.update({f.id: f for f in session.scalars(select(models.Enfant).where(models.Enfant.structure_code == code))})
     for c in _classes(session, code):
         enfants.update({e.enfant.id: e.enfant for e in c.eleves if e.enfant is not None})
     for g in _groupes(session, code):
@@ -66,7 +72,9 @@ def _enfants_ici(session: Session, code: str) -> dict[int, models.Enfant]:
 
 
 def _parent_seulement_ici(parent: models.Parent, code: str) -> bool:
-    return not any(_ailleurs(f, code) for f in parent.famille) and all(
+    """Tous ses enfants relèvent de cette seule association (un enfant inscrit nulle part et rattaché ailleurs,
+    « online » par exemple, garde sa famille)."""
+    return all(_ici(f, code) and not _ailleurs(f, code) for f in parent.famille) and all(
         e.classe.structure_code == code for e in parent.enfants
     )
 
@@ -128,8 +136,8 @@ def mettre_en_quarantaine(session: Session, structure: models.Structure, admin: 
         if not _ailleurs(f, code) and f.bloque_le is None:
             f.bloque_le = maintenant
             etat["enfants"].append(f.id)
-    for p in _familles(session, code):
-        if _parent_seulement_ici(p, code) and p.bloque_le is None:
+    for p in _parents_ici(session, code):
+        if p.bloque_le is None:
             p.bloque_le = maintenant
             etat["parents"].append(p.id)
     structure.active = False
@@ -184,21 +192,41 @@ def _candidats(session: Session, code: str) -> dict[str, list]:
     return {
         "professeurs": [e for e in _membres(session, code) if _seulement_ici(e, code)],
         "enfants": sorted((f for f in _enfants_ici(session, code).values() if not _ailleurs(f, code)), key=lambda f: f.id),
-        "eleves": [e for c in _classes(session, code) for e in c.eleves if e.enfant_id is None],
+        "eleves": _eleves_sans_carte(session, code),
         "eleves_anglais": [e for g in _groupes(session, code) for e in g.eleves if e.enfant_id is None],
-        "parents": [p for p in _familles(session, code) if _parent_seulement_ici(p, code)]
-                   + [p for p in _parents_de_classe(session, code)],
+        "parents": _parents_ici(session, code),
     }
+
+
+def _eleves_sans_carte(session: Session, code: str) -> list[models.Eleve]:
+    """Un seul par élève : des inscriptions reliées (même `groupe_id`) sont le même élève, représenté par la plus
+    ancienne."""
+    vus, retenus = set(), []
+    for e in sorted((e for c in _classes(session, code) for e in c.eleves), key=lambda e: e.id):
+        if e.enfant_id is None and (e.groupe_id is None or e.groupe_id not in vus):
+            retenus.append(e)
+            if e.groupe_id is not None:
+                vus.add(e.groupe_id)
+    return retenus
+
+
+def _parents_ici(session: Session, code: str) -> list[models.Parent]:
+    """Parents dont tous les enfants relèvent de cette seule association."""
+    parents = {p.id: p for p in _familles(session, code)}
+    for f in _enfants_ici(session, code).values():
+        parents.update({p.id: p for p in f.parents})
+    retenus = [p for p in parents.values() if _parent_seulement_ici(p, code)]
+    return sorted(retenus, key=lambda p: p.id) + _parents_de_classe(session, code)
 
 
 def _parents_de_classe(session: Session, code: str) -> list[models.Parent]:
     """Parents rattachés seulement à des élèves sans carte de famille de cette association."""
-    vus = {p.id for p in _familles(session, code)}
+    vus = {p.id for p in _familles(session, code)} | {p.id for f in _enfants_ici(session, code).values() for p in f.parents}
     trouves: dict[int, models.Parent] = {}
     for c in _classes(session, code):
         for e in c.eleves:
             for p in e.parents:
-                if p.id not in vus and not p.famille and all(x.classe.structure_code == code for x in p.enfants):
+                if p.id not in vus and p.id not in trouves and not p.famille and all(x.classe.structure_code == code for x in p.enfants):
                     trouves[p.id] = p
     return sorted(trouves.values(), key=lambda p: p.id)
 
@@ -267,28 +295,34 @@ def _rendre_independant(session: Session, e: models.Enseignant, structure: model
 
 def _identifiant(session: Session, inscription) -> str:
     pris = inscription.identifiant and session.scalar(
-        select(models.Enfant.id).where(models.Enfant.identifiant.ilike(inscription.identifiant))
+        select(models.Enfant.id).where(func.lower(models.Enfant.identifiant) == inscription.identifiant.lower())
     )
     if inscription.identifiant and not pris:
         return inscription.identifiant
     return enfants_famille.identifiant_libre(session, inscription.prenom)
 
 
-def _convertir(session: Session, inscription, niveau, parents_gardes: set[int], par: str) -> models.Enfant:
+def _convertir(session: Session, inscription, niveau, parents_gardes: set[int], par: str, code: str) -> models.Enfant:
     """Élève sans carte gardé : devient un enfant « online » ; son travail d'ici passe dans ses archives. Il garde
     son code personnel ; il lui faut une carte (identifiant) pour se connecter sans sa classe."""
     enfant = models.Enfant(prenom=inscription.prenom[:50], niveau=niveau, identifiant=_identifiant(session, inscription),
                            code_hash=inscription.code_hash, structure_code=STRUCTURE_ONLINE)
     session.add(enfant)
     session.flush()
-    inscription.enfant_id = enfant.id
-    session.flush()
     if isinstance(inscription, models.Eleve):
-        archives.archiver_maths(session, inscription, MOTIF_PURGE, par)
-        for p in inscription.parents:
-            if p.id in parents_gardes:
-                p.famille.append(enfant)
+        # Ses inscriptions reliées de l'association (même élève, autre classe) rejoignent le même enfant.
+        groupe = [inscription] + [x for x in inscriptions.liees(session, inscription) if x.classe.structure_code == code]
+        for x in groupe:
+            x.enfant_id = enfant.id
+        session.flush()
+        for x in groupe:
+            archives.archiver_maths(session, x, MOTIF_PURGE, par)
+            for p in x.parents:
+                if p.id in parents_gardes and enfant not in p.famille:
+                    p.famille.append(enfant)
     else:
+        inscription.enfant_id = enfant.id
+        session.flush()
         archives.archiver_anglais(session, inscription, MOTIF_PURGE, par)
     return enfant
 
@@ -359,7 +393,7 @@ def purger(
     for cle, niveau in (("eleves", lambda e: e.classe.niveau), ("eleves_anglais", lambda e: Niveau(e.groupe.niveau))):
         for inscription in candidats[cle]:
             if inscription.id in gardes[cle]:
-                _convertir(session, inscription, niveau(inscription), parents_gardes, par)
+                _convertir(session, inscription, niveau(inscription), parents_gardes, par, code)
                 rapport["eleves_gardes"] += 1
                 rapport["archives"] += 1
     for p in candidats["parents"]:

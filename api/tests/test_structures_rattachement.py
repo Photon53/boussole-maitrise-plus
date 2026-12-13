@@ -149,3 +149,51 @@ class TestPurgeAvecChoix:
         assert amandine.structure_code == "principale"
         archives = session.scalars(select(models.ArchiveInscription).where(models.ArchiveInscription.enfant_id == amandine.id)).all()
         assert [a.structure_code for a in archives] == ["asso-b"]
+
+
+class TestCasLimites:
+    """Suites de la relecture indépendante."""
+
+    def test_parent_d_un_enfant_non_inscrit_ailleurs_jamais_supprime(self, client, session, monde):
+        """La famille de B a aussi un enfant inscrit nulle part (« online ») : elle n'est pas candidate et reste."""
+        r = client.post(f"/admin/parents/{monde['parent_b']}/famille", headers=monde["sup"], json={"prenom": "Hugo", "niveau": "2nde"})
+        hugo = r.json()["id"]
+        assert session.get(models.Enfant, hugo).structure_code == "online"
+        _quarantaine(client, monde)
+        assert monde["parent_b"] not in _ids(client.get(CHOIX, headers=monde["sup"]).json(), "parents")
+        rapport = _purger(client, session, monde)
+        assert rapport["parents_supprimes"] == 0
+        parent = session.get(models.Parent, monde["parent_b"])
+        assert parent is not None and [f.id for f in parent.famille] == [hugo] and parent.bloque_le is None
+
+    def test_enfant_rattache_sans_classe_purge_avec_l_association(self, client, session, monde):
+        r = client.post("/admin/familles", headers=monde["gestion_b"],
+                        json={"email": "sans-classe-b@x.test", "enfants": [{"prenom": "Noé", "niveau": "2nde"}]})
+        noe = r.json()["cartes"][0]["id"]
+        _quarantaine(client, monde)
+        vue = client.get(CHOIX, headers=monde["sup"]).json()
+        assert noe in _ids(vue, "enfants") and r.json()["parent_id"] in _ids(vue, "parents")
+        session.expire_all()
+        assert session.get(models.Enfant, noe).bloque_le is not None
+        _purger(client, session, monde)
+        assert session.get(models.Enfant, noe) is None
+        assert session.get(models.Parent, r.json()["parent_id"]) is None
+
+    def test_eleve_inscrit_dans_deux_classes_reliees_converti_une_fois(self, client, session, monde):
+        celia, _, code = _eleve_sans_carte(session, monde)
+        r = client.post("/admin/classes", headers=monde["sup"],
+                        json={"niveau": "2nde", "enseignant_id": monde["prof_b"], "structure": "asso-b", "parcours": "excellence"})
+        assert r.status_code == 201, r.text
+        autre = models.Eleve(prenom="Célia", classe_id=r.json()["id"], code_hash=session.get(models.Eleve, celia).code_hash,
+                             groupe_id=celia)
+        session.get(models.Eleve, celia).groupe_id = celia
+        session.add(autre)
+        session.commit()
+        _quarantaine(client, monde)
+        vue = client.get(CHOIX, headers=monde["sup"]).json()
+        assert _ids(vue, "eleves") == {celia}
+        assert client.put(CHOIX, headers=monde["sup"], json={"eleves": [celia]}).status_code == 200
+        _purger(client, session, monde)
+        (enfant,) = session.scalars(select(models.Enfant).where(models.Enfant.prenom == "Célia")).all()
+        archives = session.scalars(select(models.ArchiveInscription).where(models.ArchiveInscription.enfant_id == enfant.id)).all()
+        assert len(archives) == 2
