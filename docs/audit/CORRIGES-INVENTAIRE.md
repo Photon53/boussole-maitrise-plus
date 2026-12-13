@@ -14,7 +14,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | 5e | tronc-commun | 0 | 134 | 41 | 175 | 23 % |
 | 4e | tronc-commun | 0 | 120 | 40 | 160 | 25 % |
 | 3e | tronc-commun | 0 | 224 | 65 | 289 | 22 % |
-| 2nde | tronc-commun | 73 | 235 | 35 | 343 | 10 % |
+| 2nde | tronc-commun | 73 | 254 | 42 | 369 | 11 % |
 | 2nde | professionnel | 4 | 15 | 0 | 19 | 0 % |
 | 2nde | excellence | 21 | 39 | 0 | 60 | 0 % |
 | 2nde | mise-a-niveau | 6 | 9 | 0 | 15 | 0 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1497 | 248 | 2300 | 11 % |
+| **Total** | | 555 | 1516 | 255 | 2326 | 11 % |
 
 ## Par chapitre
 
@@ -247,13 +247,13 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 2nde · tronc-commun · Généralités sur les fonctions
 
-2NDE-FONCTIONS : 4 résultat seul, 7 à compléter, 0 complet(s).
+2NDE-FONCTIONS : 4 résultat seul, 17 à compléter, 3 complet(s).
 
 À reprendre : 2NDE-COURBE-02, 2NDE-IMG-02, 2NDE-COURBE-01, 2NDE-IMG-01.
 
 ### 2nde · tronc-commun · Fonctions de référence
 
-2NDE-REFERENCE : 4 résultat seul, 6 à compléter, 0 complet(s).
+2NDE-REFERENCE : 4 résultat seul, 15 à compléter, 4 complet(s).
 
 À reprendre : 2NDE-CARRE-02, 2NDE-INV-02, 2NDE-CARRE-01, 2NDE-INV-01.
 

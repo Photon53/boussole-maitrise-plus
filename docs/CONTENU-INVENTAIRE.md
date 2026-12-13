@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2300**
-- Validation pédagogique : 0 validée(s), 2300 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2326**
+- Validation pédagogique : 0 validée(s), 2326 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -166,10 +166,10 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 7. Droites et systèmes d'équations | `2NDE-DROITE` Déterminer et utiliser l'équation réduite d'une droite | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 7. Droites et systèmes d'équations | `2NDE-SYST` Résoudre un système de deux équations à deux inconnues | ✓ | 1 | 1 | 1 | 2 | 1 | 6 | 6 |
 | 7. Droites et systèmes d'équations | `2NDE-DROITE-CART` Utiliser un vecteur directeur et une équation cartésienne | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 8. Généralités sur les fonctions | `2NDE-IMG` Calculer une image et rechercher un antécédent | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
-| 8. Généralités sur les fonctions | `2NDE-COURBE` Exploiter la courbe représentative d'une fonction | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 9. Fonctions de référence | `2NDE-CARRE` Utiliser la fonction carré | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 9. Fonctions de référence | `2NDE-INV` Utiliser les fonctions inverse, racine carrée et cube | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 8. Généralités sur les fonctions | `2NDE-IMG` Calculer une image et rechercher un antécédent | ✓ | 2 | 4 | 2 | 2 | 2 | 12 | 12 |
+| 8. Généralités sur les fonctions | `2NDE-COURBE` Exploiter la courbe représentative d'une fonction | ✓ | 2 | 3 | 4 | 1 | 2 | 12 | 12 |
+| 9. Fonctions de référence | `2NDE-CARRE` Utiliser la fonction carré | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
+| 9. Fonctions de référence | `2NDE-INV` Utiliser les fonctions inverse, racine carrée et cube | ✓ | 2 | 3 | 4 | 1 | 2 | 12 | 12 |
 | 10. Fonctions affines, variations et signe | `2NDE-AFF` Étudier une fonction affine | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 10. Fonctions affines, variations et signe | `2NDE-SIGNE` Étudier le signe d'un produit ou d'un quotient | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 10. Fonctions affines, variations et signe | `2NDE-VARIA` Décrire les variations et les extremums d'une fonction | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 2056 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 206 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 232 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
