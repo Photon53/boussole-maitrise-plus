@@ -14,7 +14,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | 5e | tronc-commun | 0 | 134 | 41 | 175 | 23 % |
 | 4e | tronc-commun | 0 | 120 | 40 | 160 | 25 % |
 | 3e | tronc-commun | 0 | 224 | 65 | 289 | 22 % |
-| 2nde | tronc-commun | 73 | 277 | 43 | 393 | 11 % |
+| 2nde | tronc-commun | 73 | 287 | 57 | 417 | 14 % |
 | 2nde | professionnel | 4 | 15 | 0 | 19 | 0 % |
 | 2nde | excellence | 21 | 39 | 0 | 60 | 0 % |
 | 2nde | mise-a-niveau | 6 | 9 | 0 | 15 | 0 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1539 | 256 | 2350 | 11 % |
+| **Total** | | 555 | 1549 | 270 | 2374 | 11 % |
 
 ## Par chapitre
 
@@ -241,7 +241,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 2nde · tronc-commun · Droites et systèmes d'équations
 
-2NDE-DROITES : 5 résultat seul, 15 à compléter, 3 complet(s).
+2NDE-DROITES : 5 résultat seul, 19 à compléter, 5 complet(s).
 
 À reprendre : 2NDE-DROITE-02, 2NDE-DROITE-CART-02, 2NDE-DROITE-01, 2NDE-DROITE-CART-01, 2NDE-SYST-01.
 
@@ -259,7 +259,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 2nde · tronc-commun · Statistiques descriptives
 
-2NDE-STATS : 3 résultat seul, 14 à compléter, 0 complet(s).
+2NDE-STATS : 3 résultat seul, 18 à compléter, 2 complet(s).
 
 À reprendre : 2NDE-DISP-02, 2NDE-DISP-01, 2NDE-MOY-01.
 
@@ -283,7 +283,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 2nde · tronc-commun · Ensembles, logique et raisonnement
 
-2NDE-LOGIQUE : 4 résultat seul, 6 à compléter, 0 complet(s).
+2NDE-LOGIQUE : 4 résultat seul, 8 à compléter, 10 complet(s).
 
 À reprendre : 2NDE-ENS-LOG-02, 2NDE-RAISON-02, 2NDE-ENS-LOG-01, 2NDE-RAISON-01.
 

@@ -22,7 +22,9 @@ from app.routes import anglais
 from app.routes.enseignants import _attribuer_code, verifier_identifiants
 from app.schemas import CodeEleve, ConnexionEnseignant, ParentCree, ParentVue
 from app.schemas_admin import (
+    ChoixPurge,
     ConfirmationStructure,
+    GardesStructure,
     ResultatRecherche,
     SeanceAnglaisEdition,
     TAILLE_PAGE,
@@ -131,7 +133,7 @@ def _vue_structure(session: SessionDB, s: models.Structure) -> StructureVue:
     occupees = structures.occupation(session, s.code)
 
     return StructureVue(
-        code=s.code, nom=s.nom, active=s.active,
+        code=s.code, nom=s.nom, type=s.type, active=s.active,
         nb_membres=compter(select(models.MembreStructure.enseignant_id).distinct().where(models.MembreStructure.structure_code == s.code)),
         nb_classes=compter(select(models.Classe.id).where(models.Classe.structure_code == s.code, models.Classe.archivee_le.is_(None))),
         nb_groupes_anglais=compter(select(models.GroupeAnglais.id).where(
@@ -156,7 +158,7 @@ def lister_structures(admin: GestionCourante, session: SessionDB) -> list[Struct
 def creer_structure(corps: StructureCreation, admin: AdminCourant, session: SessionDB) -> StructureVue:
     if session.get(models.Structure, corps.code) is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, f"Une association a déjà le code {corps.code}.")
-    s = models.Structure(code=corps.code, nom=corps.nom.strip(), active=True)
+    s = models.Structure(code=corps.code, nom=corps.nom.strip(), active=True, type=corps.type)
     structures.fixer_offre(session, s, [(o.domaine, o.niveau) for o in corps.offre])  # Issue #296
     session.add(s)
     session.flush()
@@ -234,6 +236,20 @@ def lever_quarantaine(code: str, corps: ConfirmationStructure, admin: AdminCoura
     purge_structure.lever_quarantaine(session, s, admin, corps.confirmation)
     session.commit()
     return _vue_structure(session, s)
+
+
+@router.get("/structures/{code}/quarantaine/choix", response_model=ChoixPurge)
+def choix_purge(code: str, _: AdminCourant, session: SessionDB) -> dict:
+    """RGPD-5 bis : professeurs, élèves et parents qui n'appartiennent qu'à l'association, et ceux à garder."""
+    return purge_structure.decrire_choix(session, _structure(session, code))
+
+
+@router.put("/structures/{code}/quarantaine/choix", response_model=ChoixPurge)
+def fixer_choix_purge(code: str, corps: GardesStructure, admin: AdminCourant, session: SessionDB) -> dict:
+    """Qui garder à la purge (tout, rien ou une partie, par catégorie) ; modifiable jusqu'à la purge, journalisé."""
+    vue = purge_structure.fixer_choix(session, _structure(session, code), admin, corps.model_dump())
+    session.commit()
+    return vue
 
 
 @router.post("/structures/{code}/purge")

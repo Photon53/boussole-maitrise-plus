@@ -4,6 +4,7 @@ import { ApiError, telechargerFichier } from "../api.js";
 import { Erreur } from "../composants.jsx";
 import { useApi } from "../enseignant/useApi.js";
 import { DOMAINES_PAR_DEFAUT } from "./Qualifications.jsx";
+import ChoixGardes from "./ChoixGardes.jsx";
 import RolesStructure from "./RolesStructure.jsx";
 import { formaterDate } from "../ui/Cadre.jsx";
 
@@ -29,6 +30,8 @@ const versListe = (ensemble) =>
     const [domaine, niveau] = k.split("|");
     return { domaine, niveau };
   });
+// RGPD-5 bis : type de structure, affiché sous le code (« association » par défaut, non répété).
+const TYPES = { etablissement: "établissement", independant: "professeur indépendant", online: "élèves sans professeur" };
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
 /** Matières et niveaux : une ligne par domaine pédagogique, une case par niveau. Les domaines viennent de l'API :
@@ -183,6 +186,7 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
   const [edition, setEdition] = useState(null); // { code, offre: Set }
   const [roles, setRoles] = useState(null); // Issue #313 : code de la structure dont l'équipe est ouverte
   const [simulation, setSimulation] = useState(null); // Issue #288 : rapport de simulation de purge affiché
+  const [choixGardes, setChoixGardes] = useState(null); // RGPD-5 bis : code de la structure dont le choix est ouvert
 
   // Issue #288 (RGPD-4) : toutes les données de la structure, en JSON ; accès journalisé par l'API.
   async function exporter(s) {
@@ -317,7 +321,7 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                   <tr key={s.code} className={s.active ? "" : "estompe"}>
                     <td>
                       <strong>{s.nom}</strong>
-                      <div className="doux"><code>{s.code}</code></div>
+                      <div className="doux"><code>{s.code}</code>{TYPES[s.type] ? ` · ${TYPES[s.type]}` : ""}</div>
                     </td>
                     <td><ResumeOffre offre={s.offre ?? []} domaines={domaines} /></td>
                     <td className="nombre">{s.nb_membres}</td>
@@ -368,7 +372,7 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                       <button className="secondaire" onClick={() => simuler(s)} aria-label={`Simuler la purge de ${s.nom}`}>
                         Simuler la purge
                       </button>
-                      {!s.purgee_le && !s.quarantaine_le && (
+                      {!s.purgee_le && !s.quarantaine_le && s.type !== "online" && (
                         <>
                           {" "}
                           <button
@@ -387,6 +391,14 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                           {" "}
                           <button
                             className="secondaire"
+                            onClick={() => setChoixGardes(choixGardes === s.code ? null : s.code)}
+                            aria-expanded={choixGardes === s.code}
+                            aria-label={`Choisir qui garder de ${s.nom}`}
+                          >
+                            Qui garder ?
+                          </button>{" "}
+                          <button
+                            className="secondaire"
                             onClick={() => etapePurge(s, "quarantaine/levee", `Lever la quarantaine de « ${s.nom} » ? Tout est rétabli comme avant.`, `La quarantaine de « ${s.nom} » est levée.`)}
                             aria-label={`Lever la quarantaine de ${s.nom}`}
                           >
@@ -396,7 +408,7 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                             className="danger"
                             disabled={new Date(s.suppression_possible_le) > new Date()}
                             onClick={() => etapePurge(s, "purge",
-                              `Supprimer DÉFINITIVEMENT les données de « ${s.nom} » ? Classes, élèves, travaux, familles et comptes qui n'appartiennent qu'à elle. Action irréversible.`,
+                              `Supprimer DÉFINITIVEMENT les données de « ${s.nom} » ? Ses classes et groupes, et les élèves, familles et comptes qui n'appartiennent qu'à elle, sauf ceux choisis dans « Qui garder ? ». Action irréversible.`,
                               `Les données de « ${s.nom} » sont supprimées.`)}
                             aria-label={`Supprimer définitivement les données de ${s.nom}`}
                           >
@@ -428,6 +440,14 @@ export default function Structures({ jeton, onExpire, domaines = DOMAINES_PAR_DE
                       <td colSpan={6}>
                         <RapportPurge rapport={simulation} />
                         <button className="secondaire" onClick={() => setSimulation(null)}>Fermer</button>
+                      </td>
+                    </tr>
+                  ),
+                  choixGardes === s.code && s.quarantaine_le && !s.purgee_le && (
+                    <tr key={`${s.code}-gardes`}>
+                      <td colSpan={6}>
+                        <ChoixGardes structure={s} appeler={appeler} onMessage={setMessage} />
+                        <button className="secondaire" onClick={() => setChoixGardes(null)}>Fermer</button>
                       </td>
                     </tr>
                   ),

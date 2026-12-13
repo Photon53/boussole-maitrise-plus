@@ -181,3 +181,38 @@ def test_0039_efface_le_nom_des_enfants(db_url):
         assert set(c.exec_driver_sql("select nom from enfant").scalars()) == {""}
     moteur.dispose()
     command.upgrade(config, "head")
+
+
+def test_rattachement_des_enfants_0056(db_url):
+    """RGPD-5 bis : un enfant inscrit prend la structure de sa dernière inscription, sinon « online » ; les archives
+    existantes restent sans structure (origine inconnue)."""
+    config = config_alembic(db_url)
+    command.downgrade(config, "0055")
+    moteur = creer_moteur(db_url)
+    with moteur.begin() as c:
+        c.exec_driver_sql("insert into structure (code, nom) values ('asso-x', 'X')")
+        c.exec_driver_sql("insert into enfant (prenom, niveau, identifiant) values ('Lina', '2nde', 'lina-0056')")
+        c.exec_driver_sql("insert into enfant (prenom, niveau, identifiant) values ('Inès', '2nde', 'ines-0056')")
+        lina = c.exec_driver_sql("select id from enfant where identifiant = 'lina-0056'").scalar()
+        prof = c.exec_driver_sql("select id from enseignant order by id limit 1").scalar()
+        if prof is None:
+            c.exec_driver_sql("insert into enseignant (nom, email, mot_de_passe_hash) values ('P', 'p@x.test', 'x')")
+            prof = c.exec_driver_sql("select id from enseignant").scalar()
+        for code, structure, le in (("A-0056", "principale", "2026-09-01"), ("X-0056", "asso-x", "2026-10-01")):
+            c.exec_driver_sql("insert into classe (code, niveau, enseignant_id, structure_code) "
+                              "values (?, '2nde', ?, ?)", (code, prof, structure))
+            classe = c.exec_driver_sql("select id from classe where code = ?", (code,)).scalar()
+            c.exec_driver_sql("insert into eleve (prenom, classe_id, enfant_id, cree_le) values ('Lina', ?, ?, ?)", (classe, lina, le))
+        c.exec_driver_sql(
+            "insert into archive_inscription (enfant_id, matiere, domaine_code, niveau, cours, enseignant, archivee_le,"
+            " par, motif, resume, contenu) values (?, 'maths', 'maths-lycee', '2nde', '2NDE-X', 'Prof', '2026-11-05',"
+            " 'Administrateur : A', 'classe supprimée', '{}', '{}')", (lina,))
+    moteur.dispose()
+    command.upgrade(config, "head")
+    moteur = creer_moteur(db_url)
+    with moteur.connect() as c:
+        rattachements = dict(c.exec_driver_sql("select identifiant, structure_code from enfant where identifiant like '%-0056'").all())
+        assert rattachements == {"lina-0056": "asso-x", "ines-0056": "online"}
+        assert c.exec_driver_sql("select type from structure where code = 'online'").scalar() == "online"
+        assert c.exec_driver_sql("select structure_code from archive_inscription").scalars().all() == [None]
+    moteur.dispose()

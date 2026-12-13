@@ -541,3 +541,110 @@ competences:
           - 'Donc $2a = 6$ et $a = 3$.'
           - 'Contrôle : la droite $3x + 2y - 8 = 0$ contient bien $P$, car $3 \times 2 + 2 \times 1 - 8 = 0$.'
           resultat: 3
+      - code: 2NDE-DROITE-CART-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Quel vecteur dirige la droite d''équation $x + 3y - 2 = 0$ ? A) $\vec{u}(-3 ; 1)$  B) $\vec{u}(1 ; 3)$  C) $\vec{u}(3 ; 1)$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La droite d''équation $ax + by + c = 0$ a pour vecteur directeur $\vec{u}(-b ; a)$.'
+          etapes:
+          - '$a = 1$ et $b = 3$ : $\vec{u}(-3 ; 1)$.'
+          - 'Vérification : $1 \times (-3) + 3 \times 1 = 0$.'
+          erreurs_frequentes:
+          - 'Prendre $(a ; b)$ comme vecteur directeur : c''est $(-b ; a)$ qui dirige la droite.'
+          resultat: 'A'
+      - code: 2NDE-DROITE-CART-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Le point $A(2 ; k)$ appartient à la droite d''équation $3x - y + 1 = 0$. Calculer $k$.'
+        solution: '7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer les coordonnées du point dans l''équation.'
+          etapes:
+          - '$3 \times 2 - k + 1 = 0 \iff 7 - k = 0 \iff k = 7$.'
+          erreurs_frequentes:
+          - 'Écrire $6 + k + 1 = 0$ et trouver $-7$.'
+          resultat: '7'
+      - code: 2NDE-DROITE-CART-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Les droites d''équations $2x + y - 1 = 0$ et $4x + 2y + 3 = 0$ sont : A) parallèles  B) sécantes  C) confondues'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Comparer des vecteurs directeurs, puis tester un point.'
+          etapes:
+          - 'Vecteurs directeurs : $(-1 ; 2)$ et $(-2 ; 4)$, colinéaires : les droites sont parallèles.'
+          - 'Le point $(0 ; 1)$ de la première droite vérifie $0 + 2 + 3 = 5 \neq 0$ : elles ne sont pas confondues.'
+          erreurs_frequentes:
+          - 'Conclure « confondues » parce que les coefficients sont proportionnels, sans regarder la constante.'
+          resultat: 'A'
+      - code: 2NDE-DROITE-CART-09
+        difficulte: 2
+        type: expression
+        enonce: 'La droite $d$ a pour équation $2x - y + 5 = 0$. Donner son équation réduite sous la forme $y = \ldots$'
+        solution: '2x + 5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Isoler $y$.'
+          etapes:
+          - '$2x - y + 5 = 0 \iff y = 2x + 5$.'
+          erreurs_frequentes:
+          - 'Oublier de changer les signes : $y = -2x - 5$.'
+          resultat: '2x + 5'
+      - code: 2NDE-DROITE-CART-10
+        difficulte: 4
+        type: numerique
+        enonce: 'La droite passant par $A(1 ; -1)$ et de vecteur directeur $\vec{u}(2 ; 3)$ a une équation de la forme $3x - 2y + c = 0$. Calculer $c$.'
+        solution: '-5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le vecteur $\vec{u}(-b ; a) = (2 ; 3)$ donne $a = 3$, $b = -2$ ; on trouve $c$ avec le point $A$.'
+          etapes:
+          - '$3 \times 1 - 2 \times (-1) + c = 0 \iff 5 + c = 0 \iff c = -5$.'
+          - 'Équation : $3x - 2y - 5 = 0$.'
+          erreurs_frequentes:
+          - 'Écrire $-2 \times (-1) = -2$ et trouver $c = -1$.'
+          resultat: '-5'
+      - code: 2NDE-DROITE-CART-11
+        difficulte: 5
+        type: numerique
+        enonce: 'Pour quelle valeur de $m$ les droites d''équations $mx + 2y - 1 = 0$ et $3x + y + 4 = 0$ sont-elles parallèles ?'
+        solution: '6'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Deux droites sont parallèles si et seulement si leurs vecteurs directeurs sont colinéaires.'
+          etapes:
+          - 'Vecteurs directeurs : $\vec{u}(-2 ; m)$ et $\vec{v}(-1 ; 3)$.'
+          - 'Colinéarité : $(-2) \times 3 - m \times (-1) = 0 \iff -6 + m = 0 \iff m = 6$.'
+          - 'Vérification : $6x + 2y - 1 = 0$ a pour coefficient directeur $-3$, comme $3x + y + 4 = 0$.'
+          erreurs_frequentes:
+          - 'Égaler les coefficients de $x$ ($m = 3$) sans tenir compte de ceux de $y$.'
+          resultat: '6'

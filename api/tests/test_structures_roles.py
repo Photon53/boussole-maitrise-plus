@@ -197,6 +197,6 @@ class TestAdministrateurDAssociation:
 
 def test_le_super_administrateur_voit_toujours_tout(client, monde):
     sup = monde["sup"]
-    assert {s["code"] for s in client.get("/admin/structures", headers=sup).json()} == {STRUCTURE_PAR_DEFAUT, "asso-b"}
+    assert {s["code"] for s in client.get("/admin/structures", headers=sup).json()} == {STRUCTURE_PAR_DEFAUT, "asso-b", "online"}
     classes = {c["id"] for c in client.get("/admin/classes", headers=sup).json()}
     assert {monde["classe_a"], monde["classe_b"]} <= classes
