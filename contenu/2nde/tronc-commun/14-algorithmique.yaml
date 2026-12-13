@@ -174,6 +174,136 @@ competences:
           - Le programme a échangé les valeurs de `a` et `b`.
           resultat: 8
 
+      - code: 2NDE-PY-VAR-06
+        difficulte: 1
+        type: numerique
+        enonce: 'On exécute `x = 7`, puis `x = x - 2`. Que vaut `x` à la fin ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une affectation calcule d''abord le membre de droite avec l''ancienne valeur, puis remplace la valeur de la variable.'
+          etapes:
+          - '`x - 2` vaut $7 - 2 = 5$.'
+          - '`x` prend la valeur $5$.'
+          erreurs_frequentes:
+          - 'Lire `x = x - 2` comme une équation sans solution.'
+          resultat: '5'
+      - code: 2NDE-PY-VAR-07
+        difficulte: 1
+        type: qcm
+        enonce: 'Quel est le type de la variable `t` après l''instruction `t = ''12''` ? A) entier (int)  B) flottant (float)  C) chaîne de caractères (str)'
+        solution: 'C'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Des guillemets délimitent une chaîne de caractères, même si elle ne contient que des chiffres.'
+          etapes:
+          - '`''12''` est écrit entre guillemets : c''est le texte « 12 », de type `str`.'
+          erreurs_frequentes:
+          - 'Répondre « entier » parce que le texte contient des chiffres.'
+          resultat: 'C'
+      - code: 2NDE-PY-VAR-08
+        difficulte: 3
+        type: numerique
+        enonce: 'On exécute `a = 2`, `b = 3`, puis `a = b`, puis `b = a`. Que vaut `b` à la fin ?'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Suivre les valeurs instruction par instruction, dans un tableau.'
+          etapes:
+          - 'Après `a = b` : `a` vaut $3$ (l''ancienne valeur $2$ est perdue).'
+          - 'Après `b = a` : `b` vaut $3$.'
+          - 'Ces deux instructions n''échangent donc pas les valeurs.'
+          erreurs_frequentes:
+          - 'Croire que les deux instructions échangent `a` et `b` et répondre $2$.'
+          resultat: '3'
+      - code: 2NDE-PY-VAR-09
+        difficulte: 2
+        type: numerique
+        enonce: 'On exécute `n = 17`, puis `if n % 2 == 0: r = 0` suivi de `else: r = 1`. Que vaut `r` à la fin ?'
+        solution: '1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '`n % 2` est le reste de la division de `n` par $2$ : il vaut $0$ si `n` est pair.'
+          etapes:
+          - '$17 = 2 \times 8 + 1$, donc `n % 2` vaut $1$.'
+          - 'La condition `n % 2 == 0` est fausse : on exécute `r = 1`.'
+          erreurs_frequentes:
+          - 'Confondre `%` (reste) et `/` (division).'
+          resultat: '1'
+      - code: 2NDE-PY-VAR-10
+        difficulte: 3
+        type: numerique
+        enonce: 'On exécute `x = 5`, puis `if x > 3: x = x * 2`, puis `if x > 8: x = x - 4`. Que vaut `x` à la fin ?'
+        solution: '6'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les deux tests sont indépendants : le second utilise la valeur de `x` modifiée par le premier.'
+          etapes:
+          - '$5 > 3$ : `x` devient $10$.'
+          - '$10 > 8$ : `x` devient $10 - 4 = 6$.'
+          erreurs_frequentes:
+          - 'Tester la seconde condition avec l''ancienne valeur $5$ et répondre $10$.'
+          resultat: '6'
+      - code: 2NDE-PY-VAR-11
+        difficulte: 5
+        type: numerique
+        enonce: 'On exécute `a = 4`, puis `b = a ** 2`, puis `a = b - a`, puis `b = b // a`. Que vaut `b` à la fin ?'
+        solution: '1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '`**` est la puissance et `//` le quotient de la division euclidienne.'
+          etapes:
+          - '`b = 4 ** 2 = 16`.'
+          - '`a = 16 - 4 = 12`.'
+          - '`b = 16 // 12 = 1` (quotient entier).'
+          erreurs_frequentes:
+          - 'Lire `**` comme une multiplication par $2$.'
+          - 'Calculer $16 / 12 \approx 1{,}33$ au lieu du quotient entier.'
+          resultat: '1'
+      - code: 2NDE-PY-VAR-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 12]}, k: {entre: [2, 6]}}
+        enonce: 'On exécute `x = [[a]]`, puis `y = x * [[k]]`, puis `x = y - x`. Que vaut `x` à la fin ?'
+        solution: '[[(k - 1)*a]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Calculer chaque membre de droite avec les valeurs du moment.'
+          etapes:
+          - '`y` vaut $[[a]] \times [[k]] = [[a*k]]$.'
+          - '`x` devient $[[a*k]] - [[a]] = [[(k - 1)*a]]$.'
+          erreurs_frequentes:
+          - 'Répondre la valeur de `y` au lieu de celle de `x`.'
+          resultat: '[[(k - 1)*a]]'
   - code: 2NDE-PY-BOUCLE
     libelle: Programmer une boucle bornée ou non bornée
     attendus: [2NDE-2026-ALGOVAR-05, 2NDE-2026-ALGOVAR-09, 2NDE-2026-ALGOVAR-10]
@@ -347,6 +477,78 @@ competences:
           - 'Total : $[[s]]$.'
           resultat: '[[s]]'
 
+      - code: 2NDE-PY-BOUCLE-06
+        difficulte: 2
+        type: numerique
+        enonce: 'Combien de fois le corps de la boucle `for i in range(2, 6):` est-il exécuté ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '`range(a, b)` parcourt les entiers de `a` inclus à `b` exclu.'
+          etapes:
+          - '`i` prend les valeurs $2, 3, 4, 5$.'
+          - 'Le corps est exécuté $6 - 2 = 4$ fois.'
+          erreurs_frequentes:
+          - 'Inclure $6$ et répondre $5$.'
+          resultat: '4'
+      - code: 2NDE-PY-BOUCLE-07
+        difficulte: 1
+        type: numerique
+        enonce: 'On exécute `s = 0`, puis `for i in range(1, 6): s = s + 2`. Que vaut `s` à la fin ?'
+        solution: '10'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Compter les passages, puis ce que chaque passage ajoute.'
+          etapes:
+          - '`i` prend $5$ valeurs ($1$ à $5$).'
+          - 'À chaque passage, `s` augmente de $2$ : $5 \times 2 = 10$.'
+          erreurs_frequentes:
+          - 'Ajouter `i` au lieu de $2$ et répondre $15$.'
+          resultat: '10'
+      - code: 2NDE-PY-BOUCLE-08
+        difficulte: 3
+        type: numerique
+        enonce: 'On exécute `s = 0`, puis `for i in range(5): s = s + i * i`. Que vaut `s` à la fin ?'
+        solution: '30'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Suivre la valeur de `s` à chaque passage.'
+          etapes:
+          - '`i` prend les valeurs $0, 1, 2, 3, 4$.'
+          - '$s = 0 + 1 + 4 + 9 + 16 = 30$.'
+          erreurs_frequentes:
+          - 'Faire commencer `i` à $1$ et aller jusqu''à $5$ : $55$.'
+          resultat: '30'
+      - code: 2NDE-PY-BOUCLE-09
+        difficulte: 4
+        type: numerique
+        enonce: 'On exécute `n = 1`, `k = 0`, puis `while n < 50:` avec, dans la boucle, `n = 2 * n + 1` et `k = k + 1`. Que vaut `k` à la fin ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Tester la condition avant chaque passage et tenir un tableau des valeurs.'
+          etapes:
+          - '`n` prend les valeurs $3, 7, 15, 31, 63$.'
+          - 'Après le 5e passage, $63 < 50$ est faux : la boucle s''arrête avec `k` égal à $5$.'
+          erreurs_frequentes:
+          - 'S''arrêter à $31$ et répondre $4$.'
+          resultat: '5'
   - code: 2NDE-PY-FONC
     libelle: Écrire et utiliser des fonctions en Python
     attendus: [2NDE-2026-ALGOFCT-01, 2NDE-2026-ALGOFCT-02, 2NDE-2026-ALGOFCT-03, 2NDE-2026-ALGOFCT-04, 2NDE-2026-ALGOFCT-05]
@@ -509,3 +711,130 @@ competences:
           - La fonction renvoie une fréquence de succès sur $10\,000$ répétitions.
           - D'après la loi des grands nombres, elle est proche de $0{,}3$, sans être exactement égale.
           resultat: B
+      - code: 2NDE-PY-FONC-06
+        difficulte: 1
+        type: numerique
+        enonce: 'On définit `def g(x): return x * x - 1`. Que renvoie `g(3)` ?'
+        solution: '8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer le paramètre par l''argument dans l''expression renvoyée.'
+          etapes:
+          - '`g(3)` renvoie $3 \times 3 - 1 = 8$.'
+          erreurs_frequentes:
+          - 'Calculer $3 \times (3 - 1) = 6$.'
+          resultat: '8'
+      - code: 2NDE-PY-FONC-07
+        difficulte: 2
+        type: numerique
+        enonce: 'On définit `def g(x): return x * x - 1`. Que renvoie `g(-4)` ?'
+        solution: '15'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer `x` par $-4$, avec des parenthèses.'
+          etapes:
+          - '$(-4) \times (-4) - 1 = 16 - 1 = 15$.'
+          erreurs_frequentes:
+          - 'Écrire $-4 \times 4 = -16$ et trouver $-17$.'
+          resultat: '15'
+      - code: 2NDE-PY-FONC-08
+        difficulte: 4
+        type: numerique
+        enonce: 'On définit `h(n)` qui renvoie `n // 3` si `n % 3 == 0`, et `n + 1` sinon. Que renvoie `h(h(8))` ?'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Calculer d''abord l''appel intérieur, puis l''appel extérieur, en testant la condition à chaque fois.'
+          etapes:
+          - '$8$ n''est pas multiple de $3$ : `h(8)` renvoie $9$.'
+          - '$9$ est multiple de $3$ : `h(9)` renvoie $9 // 3 = 3$.'
+          erreurs_frequentes:
+          - 'Calculer `h(8)` une seule fois et répondre $9$.'
+          resultat: '3'
+      - code: 2NDE-PY-FONC-09
+        difficulte: 3
+        type: numerique
+        enonce: 'On définit `def aire(l, L): return l * L` et `def perimetre(l, L): return 2 * (l + L)`. Que vaut `perimetre(3, 5) - aire(2, 4)` ?'
+        solution: '8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Évaluer chaque appel séparément, puis faire la différence.'
+          etapes:
+          - '`perimetre(3, 5)` renvoie $2 \times 8 = 16$.'
+          - '`aire(2, 4)` renvoie $8$.'
+          - '$16 - 8 = 8$.'
+          erreurs_frequentes:
+          - 'Utiliser les mêmes arguments pour les deux appels.'
+          resultat: '8'
+      - code: 2NDE-PY-FONC-10
+        difficulte: 3
+        type: numerique
+        enonce: 'On définit `def f(x): return 3 * x - 4`. Pour quel nombre `x` a-t-on `f(x) == 11` ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre l''équation $3x - 4 = 11$.'
+          etapes:
+          - '$3x = 15$, donc $x = 5$.'
+          - 'Vérification : `f(5)` renvoie $15 - 4 = 11$.'
+          erreurs_frequentes:
+          - 'Calculer `f(11)` au lieu de résoudre l''équation.'
+          resultat: '5'
+      - code: 2NDE-PY-FONC-11
+        difficulte: 5
+        type: numerique
+        enonce: 'On définit `compte(n)` qui part de `c = 0`, parcourt `for i in range(1, n + 1):` et ajoute $1$ à `c` quand `n % i == 0`, puis renvoie `c`. Que renvoie `compte(12)` ?'
+        solution: '6'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Comprendre ce que compte la fonction : les entiers `i` de $1$ à `n` qui divisent `n`.'
+          etapes:
+          - '`compte(n)` renvoie le nombre de diviseurs positifs de `n`.'
+          - 'Diviseurs de $12$ : $1, 2, 3, 4, 6, 12$.'
+          - 'La fonction renvoie $6$.'
+          erreurs_frequentes:
+          - 'Oublier $12$ lui-même, car `range(1, n + 1)` va bien jusqu''à `n`.'
+          resultat: '6'
+      - code: 2NDE-PY-FONC-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {entre: [2, 9]}, b: {entre: [-9, 9], sauf: [0]}, t: {entre: [-5, -1]}}
+        enonce: 'On définit `def f(x): return [[a]] * x [[b:+]]`. Que renvoie `f([[t]])` ?'
+        solution: '[[a*t + b]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer `x` par l''argument, avec des parenthèses s''il est négatif.'
+          etapes:
+          - '`f([[t]])` renvoie $[[a]] \times ([[t]]) [[b:+]] = [[a*t]] [[b:+]] = [[a*t + b]]$.'
+          erreurs_frequentes:
+          - 'Oublier la règle des signes quand l''argument est négatif.'
+          resultat: '[[a*t + b]]'
