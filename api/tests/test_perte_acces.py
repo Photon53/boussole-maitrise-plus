@@ -123,8 +123,10 @@ class TestParent:
         r = client.post("/parents/connexion", json={"email": EMAIL, "mot_de_passe": r.json()["mot_de_passe_provisoire"]})
         assert r.status_code == 200 and r.json()["mdp_provisoire"]
         assert client.get("/parents/enfants", headers=entete(r.json()["jeton"])).status_code == 403
-        # Limite relevée : cette réinitialisation n'est pas inscrite au journal d'administration.
-        assert _journal(session, "reinitialiser-mot-de-passe", "parent", parent_id) == 0
+        # Tracée au journal, dans l'association des élèves du professeur.
+        assert _journal(session, "reinitialiser-mot-de-passe", "parent", parent_id) == 1
+        entree = session.scalar(select(models.JournalAdmin).where(models.JournalAdmin.objet == "parent"))
+        assert entree.admin_id == _id_prof(session) and entree.structure_code == "principale"
 
 
 class TestProfesseur:
@@ -167,9 +169,7 @@ class TestAdministrateur:
         assert client.post("/admin/connexion", json=corps | {"code_totp": code_totp(ancien)}).status_code == 401
         assert client.post("/admin/connexion", json=corps | {"code_totp": None}).status_code == 401
         assert client.post("/admin/connexion", json=corps | {"code_totp": code_totp(nouveau)}).status_code == 200
-        # Limite relevée : la session déjà ouverte reste valide ; l'exploitant change aussi le mot de passe.
-        assert client.get("/admin/enseignants", headers=ouverte).status_code == 200
-        cli.changer_mot_de_passe(session, ADMIN, "un-autre-mot-de-passe-solide")
+        # La session ouverte avec l'ancien second facteur est fermée.
         assert client.get("/admin/enseignants", headers=ouverte).status_code == 401
 
 
