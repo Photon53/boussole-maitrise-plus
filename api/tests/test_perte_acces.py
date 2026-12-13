@@ -6,6 +6,7 @@ journal quand elle est prévue. Aucun courriel n'est envoyé : tout passe par un
 from sqlalchemy import select
 
 from app import admin as cli
+from app.security import code_totp
 from app.db import models
 from app.db.seed import CODES_DEMO
 from tests.conftest import connecter_admin, connecter_eleve, connecter_enseignant, corps_connexion, entete
@@ -24,7 +25,7 @@ def _journal(session, action: str, objet: str, objet_id: int) -> int:
 
 def _famille(client) -> dict:
     r = client.post("/admin/familles", headers=connecter_admin(client),
-                    json={"email": "famille.fictive@exemple.fr", "enfants": [{"prenom": "Zélie", "niveau": "2nde"}]})
+                    json={"email": "famille.fictive@example.org", "enfants": [{"prenom": "Zélie", "niveau": "2nde"}]})
     assert r.status_code == 201, r.text
     return r.json()
 
@@ -118,8 +119,12 @@ class TestParent:
         r = client.post(f"/enseignants/parents/{parent_id}/mot-de-passe", headers=connecter_enseignant(client))
         assert r.status_code == 200, r.text
         assert client.get("/parents/enfants", headers=ancienne).status_code == 401
+        assert client.post("/parents/connexion", json={"email": EMAIL, "mot_de_passe": NOUVEAU_MDP}).status_code == 401
         r = client.post("/parents/connexion", json={"email": EMAIL, "mot_de_passe": r.json()["mot_de_passe_provisoire"]})
         assert r.status_code == 200 and r.json()["mdp_provisoire"]
+        assert client.get("/parents/enfants", headers=entete(r.json()["jeton"])).status_code == 403
+        # Limite relevée : cette réinitialisation n'est pas inscrite au journal d'administration.
+        assert _journal(session, "reinitialiser-mot-de-passe", "parent", parent_id) == 0
 
 
 class TestProfesseur:
@@ -149,11 +154,23 @@ class TestAdministrateur:
         assert client.post("/admin/connexion", json={"email": ADMIN, "mot_de_passe": MDP_DEMO, "code_totp": None}).status_code == 401
         assert client.get("/admin/enseignants", headers=connecter_admin(client, mot_de_passe="un-autre-mot-de-passe-solide")).status_code == 200
 
-    def test_l_exploitant_reconfigure_le_second_facteur(self, client, session):  # client : charge la démo
-        secret = cli.configurer_totp(session, ADMIN)
+    def test_l_exploitant_reconfigure_le_second_facteur(self, client, session):
+        cli.configurer_totp(session, ADMIN)
         session.expire_all()
-        compte = session.scalar(select(models.Enseignant).where(models.Enseignant.email == ADMIN))
-        assert secret and compte.totp_secret
+        ancien = session.scalar(select(models.Enseignant.totp_secret).where(models.Enseignant.email == ADMIN))
+        ouverte = connecter_admin(client, code_totp=code_totp(ancien))
+        cli.configurer_totp(session, ADMIN)  # téléphone perdu : nouveau secret
+        session.expire_all()
+        nouveau = session.scalar(select(models.Enseignant.totp_secret).where(models.Enseignant.email == ADMIN))
+        assert nouveau != ancien
+        corps = {"email": ADMIN, "mot_de_passe": MDP_DEMO}
+        assert client.post("/admin/connexion", json=corps | {"code_totp": code_totp(ancien)}).status_code == 401
+        assert client.post("/admin/connexion", json=corps | {"code_totp": None}).status_code == 401
+        assert client.post("/admin/connexion", json=corps | {"code_totp": code_totp(nouveau)}).status_code == 200
+        # Limite relevée : la session déjà ouverte reste valide ; l'exploitant change aussi le mot de passe.
+        assert client.get("/admin/enseignants", headers=ouverte).status_code == 200
+        cli.changer_mot_de_passe(session, ADMIN, "un-autre-mot-de-passe-solide")
+        assert client.get("/admin/enseignants", headers=ouverte).status_code == 401
 
 
 class TestCompteDesactive:
@@ -163,7 +180,8 @@ class TestCompteDesactive:
         admin = connecter_admin(client)
         assert client.post(f"/admin/enseignants/{prof_id}/activation", headers=admin, json={"actif": False}).status_code == 200
         assert client.get("/enseignants/classes", headers=ancienne).status_code == 401
-        assert client.post("/enseignants/connexion", json={"email": PROF, "mot_de_passe": MDP_DEMO}).status_code != 200
+        assert client.post("/enseignants/connexion", json={"email": PROF, "mot_de_passe": MDP_DEMO}).status_code == 403
+        assert client.post("/eleves/connexion", json=corps_connexion("Lina")).status_code == 403  # ses élèves aussi
         assert client.post(f"/admin/enseignants/{prof_id}/activation", headers=admin, json={"actif": True}).status_code == 200
         assert client.get("/enseignants/classes", headers=connecter_enseignant(client)).status_code == 200
         assert _journal(session, "desactiver", "enseignant", prof_id) == 1

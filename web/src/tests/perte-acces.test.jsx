@@ -18,7 +18,7 @@ describe("perte d'accès (#156)", () => {
   it("l'élève sait à qui demander un nouveau code", () => {
     fausseApi({});
     render(<EspaceEleve />);
-    expect(screen.getByText(/Code oublié ou carte perdue : demande un nouveau code à ton\s+professeur ou à tes parents/)).toBeInTheDocument();
+    expect(screen.getByText(/Code oublié ou carte perdue : demande un nouveau code à ton\s+professeur \(ou à tes parents si tu as une carte de famille\)/)).toBeInTheDocument();
     sansLienLibre();
   });
 
