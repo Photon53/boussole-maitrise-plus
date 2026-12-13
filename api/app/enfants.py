@@ -11,7 +11,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, object_session
 
 from app.db import models
-from app.referentiel import LIBELLES_PARCOURS, est_principal
+from app.referentiel import LIBELLES_PARCOURS, STRUCTURE_ONLINE, est_principal
 from app.security import LONGUEUR_IDENTIFIANT, base_identifiant, cle_identifiant, generer_code_eleve, hacher_code_eleve
 
 MAX_ENFANTS_PAR_FAMILLE = 8
@@ -109,8 +109,10 @@ def nouveau_code(enfant: models.Enfant) -> str:
     return code
 
 
-def creer(session: Session, prenom: str, niveau) -> tuple[models.Enfant, str]:
-    enfant = models.Enfant(prenom=prenom, niveau=niveau, identifiant=identifiant_libre(session, prenom))
+def creer(session: Session, prenom: str, niveau, structure_code: str | None = None) -> tuple[models.Enfant, str]:
+    """Structure de rattachement (RGPD-5 bis) : celle qui crée l'enfant si elle est connue, sinon « online »."""
+    enfant = models.Enfant(prenom=prenom, niveau=niveau, identifiant=identifiant_libre(session, prenom),
+                           structure_code=structure_code or STRUCTURE_ONLINE)
     code = nouveau_code(enfant)
     session.add(enfant)
     session.flush()  # deux enfants créés ensemble ne tirent pas le même identifiant
@@ -160,6 +162,13 @@ def renommer_inscription(inscription: models.Eleve | models.EleveAnglais, prenom
     renommer(enfant, prenom=prenom)
 
 
+def _rattacher(enfant: models.Enfant, code: str) -> None:
+    """RGPD-5 bis : l'enfant « online » rejoint la structure de sa première classe ou de son premier groupe ; déjà
+    rattaché ailleurs, il y reste (une inscription de plus ne change pas sa structure)."""
+    if enfant.structure_code in (None, STRUCTURE_ONLINE):
+        enfant.structure_code = code
+
+
 def inscrire_maths(session: Session, enfant: models.Enfant, classe: models.Classe) -> models.Eleve:
     if classe.archivee_le is not None:
         raise InscriptionImpossible(f"La classe {classe.code} est archivée : rétablissez-la avant d'y inscrire un élève.")
@@ -173,6 +182,7 @@ def inscrire_maths(session: Session, enfant: models.Enfant, classe: models.Class
         prenom=_nom_dans(enfant, {e.prenom for e in classe.eleves}), classe=classe, enfant=enfant,
         code_hash=enfant.code_hash,
     )
+    _rattacher(enfant, classe.structure_code)
     session.add(eleve)
     session.flush()
     return eleve
@@ -191,6 +201,7 @@ def inscrire_anglais(session: Session, enfant: models.Enfant, groupe: models.Gro
         prenom=_nom_dans(enfant, {e.prenom for e in groupe.eleves}), groupe=groupe, enfant=enfant,
         code_hash=enfant.code_hash,
     )
+    _rattacher(enfant, groupe.structure_code)
     session.add(eleve)
     session.flush()
     return eleve

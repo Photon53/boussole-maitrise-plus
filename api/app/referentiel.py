@@ -174,6 +174,17 @@ class Role(str, Enum):
 
 # Issue #288 : association de départ, qui reçoit toutes les classes, tous les groupes et tous les professeurs existants.
 STRUCTURE_PAR_DEFAUT = "principale"
+# Décision RGPD-5 bis : structure unique de l'élève sans professeur ; tout enfant y est rattaché par défaut.
+STRUCTURE_ONLINE = "online"
+
+
+class TypeStructure(str, Enum):
+    """Décision RGPD-5 bis : chaque élève appartient à une structure de l'un de ces types."""
+
+    ASSOCIATION = "association"
+    ETABLISSEMENT = "etablissement"
+    INDEPENDANT = "independant"  # un professeur indépendant, seul membre de sa structure
+    ONLINE = "online"  # élève sans professeur (une seule structure de ce type)
 
 
 class RoleStructure(str, Enum):

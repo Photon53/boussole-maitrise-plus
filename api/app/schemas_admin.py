@@ -691,6 +691,7 @@ class StructureVue(BaseModel):
 
     code: str
     nom: str
+    type: str = "association"  # RGPD-5 bis : association, etablissement, independant ou online
     active: bool
     nb_membres: int = 0
     nb_classes: int = 0
@@ -708,8 +709,40 @@ class ConfirmationStructure(BaseModel):
     confirmation: Annotated[str, Field(min_length=1, max_length=30)]
 
 
+class ChoixElement(BaseModel):
+    id: int
+    libelle: str
+
+
+class GardesStructure(BaseModel):
+    """RGPD-5 bis : identifiants gardés à la purge, par catégorie (liste vide : tous supprimés)."""
+
+    professeurs: list[int] = []
+    enfants: list[int] = []
+    eleves: list[int] = []
+    eleves_anglais: list[int] = []
+    parents: list[int] = []
+
+
+class CandidatsStructure(BaseModel):
+    professeurs: list[ChoixElement] = []
+    enfants: list[ChoixElement] = []
+    eleves: list[ChoixElement] = []
+    eleves_anglais: list[ChoixElement] = []
+    parents: list[ChoixElement] = []
+
+
+class ChoixPurge(BaseModel):
+    """RGPD-5 bis : qui n'appartient qu'à l'association en quarantaine, et qui sera gardé à la purge."""
+
+    candidats: CandidatsStructure
+    gardes: GardesStructure
+
+
 class StructureCreation(BaseModel):
     code: Annotated[str, Field(min_length=2, max_length=30, pattern=r"^[a-z0-9][a-z0-9-]*$")]
+    # RGPD-5 bis : « online » est unique et créée par la migration ; « independant » à la purge, ou ici.
+    type: Literal["association", "etablissement", "independant"] = "association"
     nom: Annotated[str, Field(min_length=1, max_length=120)]
     offre: Annotated[list[OffreVue], Field(min_length=1, max_length=200)]  # Issue #296 ; `nb` ignoré
 
