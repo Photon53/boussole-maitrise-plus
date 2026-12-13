@@ -198,6 +198,23 @@ class TestTexte:
         assert corriger(q(TypeQuestion.TEXTE, "peut-être"), "peut – être")
         assert not corriger(q(TypeQuestion.TEXTE, "peut-être"), "peut être")
 
+    @pytest.mark.parametrize("saisie", ["sœur", "soeur", "SOEUR", "Sœur", "SŒUR"])
+    def test_ligature_oe(self, saisie):
+        # Un élève sans touche « œ » écrit « oe » : la réponse reste juste, dans les deux sens.
+        assert corriger(q(TypeQuestion.TEXTE, "sœur"), saisie)
+        assert corriger(q(TypeQuestion.TEXTE, "soeur"), saisie)
+
+    def test_ligature_ae(self):
+        assert corriger(q(TypeQuestion.TEXTE, "curriculum vitæ"), "curriculum vitae")
+        assert corriger(q(TypeQuestion.TEXTE, "Lætitia"), "laetitia")
+        assert corriger(q(TypeQuestion.TEXTE, "LÆTITIA"), "laetitia")
+        assert corriger(q(TypeQuestion.TEXTE, "SŒUR"), "soeur")
+
+    def test_ligature_ne_rend_pas_juste_une_autre_reponse(self):
+        assert not corriger(q(TypeQuestion.TEXTE, "sœur"), "seur")
+        assert not corriger(q(TypeQuestion.TEXTE, "sœur"), "soeurr")
+        assert not corriger(q(TypeQuestion.TEXTE, "vœu"), "veu")
+
     def test_verdict_texte(self):
         assert verifier(q(TypeQuestion.TEXTE, "COD"), "cod") is Verdict.JUSTE
         assert verifier(q(TypeQuestion.TEXTE, "COD"), "COI") is Verdict.FAUX
