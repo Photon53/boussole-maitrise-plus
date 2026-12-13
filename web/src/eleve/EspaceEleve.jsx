@@ -574,7 +574,10 @@ export function ConnexionEleve({ onConnexion }) {
         maxLength={20}
         required
       />
-      <p className="aide">Ne le donne à personne : il protège ton compte.</p>
+      <p className="aide">
+        Ne le donne à personne : il protège ton compte. Code oublié ou carte perdue : demande un nouveau code à ton
+        professeur (ou à tes parents si tu as une carte de famille).
+      </p>
       {mode === "identifiant" && (
         <label className="case">
           <input type="checkbox" checked={resterConnecte} onChange={(e) => setResterConnecte(e.target.checked)} />
