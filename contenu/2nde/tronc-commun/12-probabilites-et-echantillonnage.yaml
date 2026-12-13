@@ -150,6 +150,78 @@ competences:
           - '$P = \dfrac{[[r]]}{[[r + v + j]]} = [[p:frac]]$.'
           resultat: '[[p]]'
 
+      - code: 2NDE-PROBA-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Une urne contient $3$ boules rouges et $7$ boules bleues. On tire une boule au hasard. Quelle est la probabilité qu''elle soit bleue ?'
+        solution: '7/10'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'En situation d''équiprobabilité : $P = \dfrac{\text{nombre d''issues favorables}}{\text{nombre total d''issues}}$.'
+          etapes:
+          - '$\dfrac{7}{3 + 7} = \dfrac{7}{10}$.'
+          erreurs_frequentes:
+          - 'Diviser par le nombre de boules rouges : $\dfrac{7}{3}$.'
+          resultat: '7/10'
+      - code: 2NDE-PROBA-07
+        difficulte: 2
+        type: numerique
+        enonce: 'On tire une carte au hasard dans un jeu de $32$ cartes (quatre couleurs de $8$ cartes). Quelle est la probabilité de tirer un cœur ?'
+        solution: '1/4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Compter les issues favorables et les issues possibles.'
+          etapes:
+          - 'Il y a $8$ cœurs sur $32$ cartes.'
+          - '$P = \dfrac{8}{32} = \dfrac{1}{4}$.'
+          erreurs_frequentes:
+          - 'Répondre $\dfrac{1}{8}$ en confondant le nombre de cartes d''une couleur et une probabilité.'
+          resultat: '1/4'
+      - code: 2NDE-PROBA-08
+        difficulte: 3
+        type: numerique
+        enonce: '$A$ et $B$ sont deux événements tels que $P(A) = 0{,}6$, $P(B) = 0{,}5$ et $P(A \cup B) = 0{,}8$. Calculer $P(A \cap B)$.'
+        solution: '3/10'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$P(A \cup B) = P(A) + P(B) - P(A \cap B)$.'
+          etapes:
+          - '$0{,}8 = 0{,}6 + 0{,}5 - P(A \cap B)$.'
+          - '$P(A \cap B) = 1{,}1 - 0{,}8 = 0{,}3$.'
+          erreurs_frequentes:
+          - 'Ajouter $P(A)$ et $P(B)$ et trouver $1{,}1$, qui dépasse $1$.'
+          resultat: '3/10'
+      - code: 2NDE-PROBA-09
+        difficulte: 4
+        type: numerique
+        enonce: 'On lance deux dés équilibrés à six faces. Quelle est la probabilité que le produit des deux faces soit pair ?'
+        solution: '3/4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Passer par l''événement contraire : le produit est impair si et seulement si les deux faces sont impaires.'
+          etapes:
+          - 'Issues où les deux faces sont impaires : $3 \times 3 = 9$ sur $36$.'
+          - '$P(\text{produit impair}) = \dfrac{9}{36} = \dfrac{1}{4}$.'
+          - '$P(\text{produit pair}) = 1 - \dfrac{1}{4} = \dfrac{3}{4}$.'
+          erreurs_frequentes:
+          - 'Répondre $\dfrac{1}{2}$ par analogie avec un seul dé.'
+          resultat: '3/4'
   - code: 2NDE-ECH
     libelle: Utiliser la fluctuation d'échantillonnage
     attendus: [2NDE-2026-PROBA-01, 2NDE-2026-PROBA-04]
@@ -281,6 +353,77 @@ competences:
           - 'Fréquence observée : $0{,}62$, hors de l''intervalle.'
           resultat: B
 
+      - code: 2NDE-ECH-06
+        difficulte: 1
+        type: numerique
+        enonce: 'On observe $42$ succès sur $120$ essais. Calculer la fréquence observée.'
+        solution: '7/20'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Fréquence = nombre de succès $\div$ nombre d''essais.'
+          etapes:
+          - '$\dfrac{42}{120} = \dfrac{7}{20} = 0{,}35$.'
+          erreurs_frequentes:
+          - 'Diviser $120$ par $42$.'
+          resultat: '7/20'
+      - code: 2NDE-ECH-07
+        difficulte: 2
+        type: numerique
+        enonce: 'On suppose $p = 0{,}2$ et $n = 625$. Calculer la borne supérieure de l''intervalle $\left[p - \dfrac{1}{\sqrt n} ; p + \dfrac{1}{\sqrt n}\right]$.'
+        solution: '6/25'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Calculer d''abord $\dfrac{1}{\sqrt n}$, puis l''ajouter à $p$.'
+          etapes:
+          - '$\sqrt{625} = 25$ donc $\dfrac{1}{\sqrt n} = 0{,}04$.'
+          - '$0{,}2 + 0{,}04 = 0{,}24$.'
+          erreurs_frequentes:
+          - 'Calculer $\dfrac{1}{625}$ en oubliant la racine.'
+          resultat: '6/25'
+      - code: 2NDE-ECH-08
+        difficulte: 3
+        type: qcm
+        enonce: 'On suppose $p = 0{,}3$ et on prélève un échantillon de taille $n = 100$. La fréquence observée est $0{,}37$. Est-elle dans l''intervalle $\left[p - \dfrac{1}{\sqrt n} ; p + \dfrac{1}{\sqrt n}\right]$ ? A) oui  B) non'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Calculer les bornes de l''intervalle, puis comparer.'
+          etapes:
+          - '$\dfrac{1}{\sqrt{100}} = 0{,}1$ : l''intervalle est $[0{,}2 ; 0{,}4]$.'
+          - '$0{,}2 \leqslant 0{,}37 \leqslant 0{,}4$ : oui.'
+          erreurs_frequentes:
+          - 'Utiliser $\dfrac{1}{n} = 0{,}01$ au lieu de $\dfrac{1}{\sqrt n}$.'
+          resultat: 'A'
+      - code: 2NDE-ECH-09
+        difficulte: 4
+        type: numerique
+        enonce: 'Quelle est la plus petite taille $n$ d''échantillon pour laquelle l''amplitude de l''intervalle $\left[p - \dfrac{1}{\sqrt n} ; p + \dfrac{1}{\sqrt n}\right]$ est au plus $0{,}1$ ?'
+        solution: '400'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'L''amplitude de l''intervalle vaut $\dfrac{2}{\sqrt n}$.'
+          etapes:
+          - '$\dfrac{2}{\sqrt n} \leqslant 0{,}1 \iff \sqrt n \geqslant 20 \iff n \geqslant 400$.'
+          - 'La plus petite taille est $400$.'
+          erreurs_frequentes:
+          - 'Oublier le facteur $2$ de l''amplitude et trouver $100$.'
+          resultat: '400'
   - code: 2NDE-PCOND
     libelle: Calculer une probabilité conditionnelle
     attendus: [2NDE-2026-PROBA-02, 2NDE-2026-PROBA-06, 2NDE-2026-PROBA-09]

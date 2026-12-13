@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2398**
-- Validation pédagogique : 0 validée(s), 2398 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2422**
+- Validation pédagogique : 0 validée(s), 2422 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -161,8 +161,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 5. Proportions et évolutions | `2NDE-EVO` Calculer des évolutions et des taux | ✓ | 2 | 3 | 3 | 2 | 2 | 12 | 12 |
 | 6. Vecteurs du plan | `2NDE-VEC-COORD` Calculer avec les coordonnées de vecteurs | ✓ | 2 | 3 | 2 | 2 | 1 | 10 | 10 |
 | 6. Vecteurs du plan | `2NDE-VEC-COL` Étudier la colinéarité de deux vecteurs | ✓ | 2 | 2 | 3 | 2 | 1 | 10 | 10 |
-| 6. Vecteurs du plan | `2NDE-VEC-GEO` Construire et additionner des vecteurs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 6. Vecteurs du plan | `2NDE-VEC-PB` Résoudre un problème de géométrie avec les vecteurs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 6. Vecteurs du plan | `2NDE-VEC-GEO` Construire et additionner des vecteurs | ✓ | 2 | 3 | 2 | 1 | 1 | 9 | 9 |
+| 6. Vecteurs du plan | `2NDE-VEC-PB` Résoudre un problème de géométrie avec les vecteurs | ✓ | 1 | 2 | 3 | 2 | 1 | 9 | 9 |
 | 7. Droites et systèmes d'équations | `2NDE-DROITE` Déterminer et utiliser l'équation réduite d'une droite | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 7. Droites et systèmes d'équations | `2NDE-SYST` Résoudre un système de deux équations à deux inconnues | ✓ | 2 | 2 | 3 | 3 | 2 | 12 | 12 |
 | 7. Droites et systèmes d'équations | `2NDE-DROITE-CART` Utiliser un vecteur directeur et une équation cartésienne | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
@@ -174,11 +174,11 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 10. Fonctions affines, variations et signe | `2NDE-SIGNE` Étudier le signe d'un produit ou d'un quotient | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 10. Fonctions affines, variations et signe | `2NDE-VARIA` Décrire les variations et les extremums d'une fonction | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 10. Fonctions affines, variations et signe | `2NDE-OPTIM` Modéliser par une fonction et optimiser | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 11. Statistiques descriptives | `2NDE-MOY` Calculer une moyenne et une médiane | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
+| 11. Statistiques descriptives | `2NDE-MOY` Calculer une moyenne et une médiane | ✓ | 2 | 3 | 2 | 2 | 1 | 10 | 10 |
 | 11. Statistiques descriptives | `2NDE-DISP` Mesurer la dispersion d'une série | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
-| 11. Statistiques descriptives | `2NDE-CROISE` Exploiter un tableau croisé et des fréquences conditionnelles | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
-| 12. Probabilités et échantillonnage | `2NDE-PROBA` Calculer des probabilités | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
-| 12. Probabilités et échantillonnage | `2NDE-ECH` Utiliser la fluctuation d'échantillonnage | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 11. Statistiques descriptives | `2NDE-CROISE` Exploiter un tableau croisé et des fréquences conditionnelles | ✓ | 2 | 2 | 3 | 2 | 1 | 10 | 10 |
+| 12. Probabilités et échantillonnage | `2NDE-PROBA` Calculer des probabilités | ✓ | 2 | 3 | 2 | 2 | 1 | 10 | 10 |
+| 12. Probabilités et échantillonnage | `2NDE-ECH` Utiliser la fluctuation d'échantillonnage | ✓ | 2 | 2 | 2 | 2 | 1 | 9 | 9 |
 | 12. Probabilités et échantillonnage | `2NDE-PCOND` Calculer une probabilité conditionnelle | ✓ | 2 | 2 | 4 | 2 | 1 | 11 | 11 |
 | 12. Probabilités et échantillonnage | `2NDE-ARBRE` Construire et exploiter un arbre pondéré | ✓ | 1 | 1 | 3 | 2 | 1 | 8 | 8 |
 | 13. Automatismes | `2NDE-AUTO-ECRIT` Changer d'écriture, estimer un ordre de grandeur, contrôler un résultat | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 2056 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 304 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 328 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |

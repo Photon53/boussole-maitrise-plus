@@ -162,6 +162,77 @@ competences:
           - 'Moyenne : $\dfrac{[[a + b + c + d + e]]}{5} = [[m]]$.'
           resultat: '[[m]]'
 
+      - code: 2NDE-MOY-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Calculer la moyenne de la série : $14$ ; $9$ ; $11$ ; $6$.'
+        solution: '10'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Moyenne = somme des valeurs $\div$ effectif.'
+          etapes:
+          - '$\dfrac{14 + 9 + 11 + 6}{4} = \dfrac{40}{4} = 10$.'
+          erreurs_frequentes:
+          - 'Diviser par $5$ au lieu de $4$.'
+          resultat: '10'
+      - code: 2NDE-MOY-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Déterminer la médiane de la série : $4$ ; $9$ ; $2$ ; $7$ ; $5$.'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Ranger la série, puis prendre la valeur du milieu (effectif impair).'
+          etapes:
+          - 'Série rangée : $2$ ; $4$ ; $5$ ; $7$ ; $9$.'
+          - 'La $3^{e}$ valeur est $5$.'
+          erreurs_frequentes:
+          - 'Prendre la valeur du milieu sans ranger la série ($2$).'
+          resultat: '5'
+      - code: 2NDE-MOY-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Dans une classe, $3$ élèves ont $8$, $5$ élèves ont $12$ et $2$ élèves ont $15$. Calculer la moyenne de la classe.'
+        solution: '57/5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Moyenne pondérée par les effectifs : $\dfrac{\sum n_i x_i}{\sum n_i}$.'
+          etapes:
+          - '$3 \times 8 + 5 \times 12 + 2 \times 15 = 24 + 60 + 30 = 114$.'
+          - 'Effectif total : $10$. Moyenne : $\dfrac{114}{10} = 11{,}4$.'
+          erreurs_frequentes:
+          - 'Faire la moyenne de $8$, $12$ et $15$ sans tenir compte des effectifs.'
+          resultat: '57/5'
+      - code: 2NDE-MOY-09
+        difficulte: 4
+        type: numerique
+        enonce: 'Un élève a $12$ de moyenne sur $4$ devoirs de même coefficient. Quelle note doit-il obtenir au $5^{e}$ devoir pour avoir $13$ de moyenne ?'
+        solution: '17'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Raisonner sur la somme des notes.'
+          etapes:
+          - 'Somme actuelle : $4 \times 12 = 48$. Somme visée : $5 \times 13 = 65$.'
+          - 'Note nécessaire : $65 - 48 = 17$.'
+          erreurs_frequentes:
+          - 'Répondre $14$ en pensant qu''il suffit de dépasser $13$ d''un point.'
+          resultat: '17'
   - code: 2NDE-DISP
     libelle: Mesurer la dispersion d'une série
     attendus: [2NDE-2026-STAT-05, 2NDE-2026-STAT-15, 2NDE-2026-AUTO-26]
@@ -568,3 +639,73 @@ competences:
           resultat: 4/13
           erreurs_frequentes:
           - 'Répondre $40\,\%$ en lisant l''énoncé : c''est la part des télétravailleurs parmi les cadres, pas l''inverse.'
+      - code: 2NDE-CROISE-07
+        difficulte: 1
+        type: numerique
+        enonce: 'Sur $250$ personnes interrogées, $100$ lisent un journal chaque jour. Quelle est la fréquence des lecteurs ?'
+        solution: '2/5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Fréquence = effectif de la catégorie $\div$ effectif total.'
+          etapes:
+          - '$\dfrac{100}{250} = \dfrac{2}{5} = 0{,}4$.'
+          erreurs_frequentes:
+          - 'Diviser $250$ par $100$.'
+          resultat: '2/5'
+      - code: 2NDE-CROISE-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Un lycée compte $120$ élèves de Seconde, dont $30$ sont externes. Quelle est la fréquence des externes parmi les élèves de Seconde ?'
+        solution: '1/4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Fréquence = effectif de la catégorie $\div$ effectif de la population de référence.'
+          etapes:
+          - '$\dfrac{30}{120} = \dfrac{1}{4} = 0{,}25$.'
+          erreurs_frequentes:
+          - 'Diviser par le nombre d''élèves non externes ($90$).'
+          resultat: '1/4'
+      - code: 2NDE-CROISE-09
+        difficulte: 3
+        type: numerique
+        enonce: 'Un groupe de $150$ élèves compte $80$ garçons, dont $20$ gauchers, et $70$ filles, dont $10$ gauchères. Quelle est la fréquence des gauchers parmi tous les élèves ?'
+        solution: '1/5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Compléter le tableau croisé, puis diviser par l''effectif total.'
+          etapes:
+          - 'Gauchers : $20 + 10 = 30$.'
+          - '$\dfrac{30}{150} = \dfrac{1}{5}$.'
+          erreurs_frequentes:
+          - 'Calculer la fréquence des gauchers parmi les garçons, $\dfrac{20}{80}$.'
+          resultat: '1/5'
+      - code: 2NDE-CROISE-10
+        difficulte: 4
+        type: numerique
+        enonce: 'Un groupe de $150$ élèves compte $80$ garçons, dont $20$ gauchers, et $70$ filles, dont $10$ gauchères. Quelle est la fréquence des filles parmi les gauchers ?'
+        solution: '1/3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La population de référence est celle des gauchers.'
+          etapes:
+          - 'Gauchers : $30$, dont $10$ filles.'
+          - '$\dfrac{10}{30} = \dfrac{1}{3}$.'
+          erreurs_frequentes:
+          - 'Calculer la fréquence des gauchères parmi les filles, $\dfrac{10}{70}$.'
+          resultat: '1/3'
