@@ -149,6 +149,115 @@ competences:
           - '$= [[a*t*t]] [[b*t:+]] [[c:+]] = [[v]]$.'
           resultat: '[[v]]'
 
+      - code: 2NDE-IMG-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Soit $f(x) = 5 - 2x$. Calculer $f(3)$.'
+        solution: '-1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par la valeur donnée.'
+          etapes:
+          - '$f(3) = 5 - 2 \times 3 = 5 - 6 = -1$.'
+          erreurs_frequentes:
+          - 'Calculer $(5 - 2) \times 3 = 9$.'
+          resultat: '-1'
+      - code: 2NDE-IMG-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Soit $f(x) = x^2 + 3$. Calculer $f(-2)$.'
+        solution: '7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par $-2$, avec des parenthèses.'
+          etapes:
+          - '$f(-2) = (-2)^2 + 3 = 4 + 3 = 7$.'
+          erreurs_frequentes:
+          - 'Écrire $-2^2 = -4$ et trouver $-1$.'
+          resultat: '7'
+      - code: 2NDE-IMG-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Soit $f(x) = -3x + 7$. Quel est l''antécédent de $-8$ par $f$ ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre l''équation $f(x) = -8$.'
+          etapes:
+          - '$-3x + 7 = -8 \iff -3x = -15 \iff x = 5$.'
+          - 'Vérification : $f(5) = -15 + 7 = -8$.'
+          erreurs_frequentes:
+          - 'Calculer l''image $f(-8) = 31$ au lieu de l''antécédent.'
+          resultat: '5'
+      - code: 2NDE-IMG-09
+        difficulte: 4
+        type: qcm
+        enonce: 'Soit $f(x) = (x - 1)(x + 4)$. Quels sont les antécédents de $0$ par $f$ ? A) $1$ et $-4$  B) $-1$ et $4$  C) $1$ seulement'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un produit est nul si et seulement si l''un de ses facteurs est nul.'
+          etapes:
+          - '$f(x) = 0 \iff x - 1 = 0$ ou $x + 4 = 0$.'
+          - '$x = 1$ ou $x = -4$.'
+          erreurs_frequentes:
+          - 'Se tromper de signe : $x + 4 = 0$ donne $x = -4$, pas $4$.'
+          resultat: 'A'
+      - code: 2NDE-IMG-10
+        difficulte: 5
+        type: numerique
+        enonce: 'Soit $f(x) = x^2 - 4x$. Le nombre $-4$ a un seul antécédent par $f$. Lequel ?'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre $f(x) = -4$ en reconnaissant une identité remarquable.'
+          etapes:
+          - '$x^2 - 4x = -4 \iff x^2 - 4x + 4 = 0 \iff (x - 2)^2 = 0$.'
+          - 'Donc $x = 2$. Vérification : $f(2) = 4 - 8 = -4$.'
+          erreurs_frequentes:
+          - 'Factoriser $x(x - 4) = -4$ et conclure à tort $x = -4$ ou $x - 4 = -4$.'
+          resultat: '2'
+      - code: 2NDE-IMG-V2
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {a: {parmi: [-5, -4, -3, -2, 2, 3, 4, 5]}, b: {entre: [-9, 9], sauf: [0]}, x0: {entre: [-6, 6]}}
+          calculs: {y: "a*x0 + b"}
+        enonce: 'Soit $f(x) = [[a:coef]]x [[b:+]]$. Quel est l''antécédent de $[[y]]$ par $f$ ?'
+        solution: '[[x0]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre l''équation $f(x) = [[y]]$.'
+          etapes:
+          - '$[[a:coef]]x [[b:+]] = [[y]] \iff [[a:coef]]x = [[y - b]] \iff x = [[x0]]$.'
+          - 'Vérification : $f([[x0]]) = [[a*x0]] [[b:+]] = [[y]]$.'
+          erreurs_frequentes:
+          - 'Calculer l''image de $[[y]]$ au lieu de son antécédent.'
+          resultat: '[[x0]]'
   - code: 2NDE-COURBE
     libelle: Exploiter la courbe représentative d'une fonction
     attendus: [2NDE-2026-FREP-03, 2NDE-2026-FREP-06, 2NDE-2026-FREP-09, 2NDE-2026-FREP-11, 2NDE-2026-FVAR-05, 2NDE-2026-FVAR-06]
@@ -274,3 +383,132 @@ competences:
           - '$x - 3 = 0 \iff x = 3$ : la seule valeur interdite est $3$.'
           - 'L''ensemble de définition est donc $\mathbb{R} \setminus \{3\} = ]-\infty ; 3[ \cup ]3 ; +\infty[$ : réponse B. La réponse C oublie tous les réels inférieurs à $3$.'
           resultat: B
+      - code: 2NDE-COURBE-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Le point $C(-1 ; 4)$ appartient-il à la courbe de $f(x) = 2x + 5$ ? A) oui  B) non'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un point $(x ; y)$ est sur la courbe de $f$ si et seulement si $y = f(x)$.'
+          etapes:
+          - '$f(-1) = -2 + 5 = 3$.'
+          - '$3 \neq 4$ : $C$ n''est pas sur la courbe.'
+          erreurs_frequentes:
+          - 'Calculer $f(3)$ en inversant abscisse et ordonnée.'
+          resultat: 'B'
+      - code: 2NDE-COURBE-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Quelle est l''ordonnée du point d''intersection de la courbe de $f(x) = x^2 - 3x + 4$ avec l''axe des ordonnées ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Sur l''axe des ordonnées, l''abscisse vaut $0$ : on calcule $f(0)$.'
+          etapes:
+          - '$f(0) = 0 - 0 + 4 = 4$.'
+          erreurs_frequentes:
+          - 'Résoudre $f(x) = 0$, ce qui donne l''intersection avec l''axe des abscisses.'
+          resultat: '4'
+      - code: 2NDE-COURBE-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Les courbes de $f(x) = 3x - 2$ et $g(x) = x + 6$ se coupent en un point. Quelle est son abscisse ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les abscisses des points d''intersection sont les solutions de $f(x) = g(x)$.'
+          etapes:
+          - '$3x - 2 = x + 6 \iff 2x = 8 \iff x = 4$.'
+          - 'Vérification : $f(4) = 10$ et $g(4) = 10$.'
+          erreurs_frequentes:
+          - 'Donner l''ordonnée $10$ au lieu de l''abscisse.'
+          resultat: '4'
+      - code: 2NDE-COURBE-09
+        difficulte: 3
+        type: qcm
+        enonce: 'Combien de points communs ont la courbe de $f(x) = x^2$ et la droite d''équation $y = -1$ ? A) aucun  B) un  C) deux'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre $f(x) = -1$.'
+          etapes:
+          - '$x^2 = -1$ n''a pas de solution réelle, car un carré est positif ou nul.'
+          - 'La courbe est située au-dessus de l''axe des abscisses ou sur cet axe ; elle ne rencontre pas la droite $y = -1$.'
+          erreurs_frequentes:
+          - 'Répondre « deux » par analogie avec $x^2 = 1$.'
+          resultat: 'A'
+      - code: 2NDE-COURBE-10
+        difficulte: 3
+        type: numerique
+        enonce: 'La courbe de $f(x) = x^2 - 2x - 3$ coupe l''axe des abscisses en deux points. On admet que $f(x) = (x - 3)(x + 1)$. Quelle est la plus petite de leurs abscisses ?'
+        solution: '-1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Résoudre $f(x) = 0$ avec la forme factorisée.'
+          etapes:
+          - '$(x - 3)(x + 1) = 0 \iff x = 3$ ou $x = -1$.'
+          - 'La plus petite abscisse est $-1$.'
+          - 'Vérification : $f(-1) = 1 + 2 - 3 = 0$.'
+          erreurs_frequentes:
+          - 'Répondre $1$ en se trompant de signe.'
+          resultat: '-1'
+      - code: 2NDE-COURBE-11
+        difficulte: 5
+        type: numerique
+        enonce: 'Le point $M(a ; a)$, avec $a > 0$, appartient à la courbe de $f(x) = x^2 - 6$. Donner $a$. (On pourra développer $(a - 3)(a + 2)$.)'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Traduire l''appartenance par l''équation $f(a) = a$, puis factoriser.'
+          etapes:
+          - '$a^2 - 6 = a \iff a^2 - a - 6 = 0$.'
+          - 'Or $(a - 3)(a + 2) = a^2 - a - 6$, donc $a = 3$ ou $a = -2$.'
+          - 'Comme $a > 0$, $a = 3$. Vérification : $f(3) = 9 - 6 = 3$.'
+          erreurs_frequentes:
+          - 'Garder la solution $-2$ sans tenir compte de la condition $a > 0$.'
+          resultat: '3'
+      - code: 2NDE-COURBE-V1
+        difficulte: 2
+        type: numerique
+        gabarit:
+          parametres: {u: {entre: [-5, -1]}, c: {entre: [-9, 9], sauf: [0]}}
+          calculs: {y: "u*u + c"}
+        enonce: 'Soit $f(x) = x^2 [[c:+]]$. Quelle est l''ordonnée du point de la courbe de $f$ d''abscisse $[[u]]$ ?'
+        solution: '[[y]]'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le point de la courbe d''abscisse $x$ a pour ordonnée $f(x)$.'
+          etapes:
+          - '$f([[u]]) = ([[u]])^2 [[c:+]] = [[u*u]] [[c:+]] = [[y]]$.'
+          erreurs_frequentes:
+          - 'Écrire $[[u]]^2 = [[-u*u]]$ en oubliant les parenthèses.'
+          resultat: '[[y]]'

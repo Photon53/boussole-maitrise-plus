@@ -140,6 +140,113 @@ competences:
           - 'Donc $x^2 < 9 \iff -3 < x < 3$, soit $]-3 ; 3[$ : réponse A. La réponse B oublie que $(-4)^2 = 16 > 9$.'
           resultat: A
 
+      - code: 2NDE-CARRE-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Calculer le carré de $-6$.'
+        solution: '36'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le carré d''un nombre négatif est positif.'
+          etapes:
+          - '$(-6)^2 = (-6) \times (-6) = 36$.'
+          erreurs_frequentes:
+          - 'Répondre $-36$.'
+          resultat: '36'
+      - code: 2NDE-CARRE-07
+        difficulte: 2
+        type: qcm
+        enonce: 'Quelles sont les solutions de $x^2 = 0$ ? A) $0$  B) aucune  C) $0$ et $1$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Seul $0$ a pour carré $0$.'
+          etapes:
+          - '$x^2 = 0 \iff x = 0$ : une seule solution.'
+          erreurs_frequentes:
+          - 'Répondre « aucune » en pensant au cas $x^2 < 0$.'
+          resultat: 'A'
+      - code: 2NDE-CARRE-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Comparer $(-2{,}5)^2$ et $(-3)^2$. A) $(-2{,}5)^2 < (-3)^2$  B) $(-2{,}5)^2 > (-3)^2$  C) ils sont égaux'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La fonction carré est décroissante sur $]-\infty ; 0]$ : elle inverse l''ordre.'
+          etapes:
+          - '$-3 < -2{,}5 \leqslant 0$, donc $(-3)^2 > (-2{,}5)^2$.'
+          - 'Vérification : $(-2{,}5)^2 = 6{,}25$ et $(-3)^2 = 9$.'
+          erreurs_frequentes:
+          - 'Conserver l''ordre comme pour des nombres positifs.'
+          resultat: 'A'
+      - code: 2NDE-CARRE-09
+        difficulte: 2
+        type: qcm
+        enonce: 'Si $1 \leqslant x \leqslant 4$, à quel intervalle appartient $x^2$ ? A) $[1 ; 16]$  B) $[0 ; 16]$  C) $[1 ; 4]$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Sur $[0 ; +\infty[$, la fonction carré est croissante : elle conserve l''ordre.'
+          etapes:
+          - '$1 \leqslant x \leqslant 4$ avec $x \geqslant 0$, donc $1 \leqslant x^2 \leqslant 16$.'
+          erreurs_frequentes:
+          - 'Prendre $0$ comme minimum alors que l''intervalle ne contient pas $0$.'
+          resultat: 'A'
+      - code: 2NDE-CARRE-10
+        difficulte: 4
+        type: qcm
+        enonce: 'Quel est l''ensemble des solutions de $x^2 \geqslant 4$ ? A) $[-2 ; 2]$  B) $]-\infty ; -2] \cup [2 ; +\infty[$  C) $[2 ; +\infty[$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Lire sur la parabole les abscisses des points d''ordonnée supérieure ou égale à $4$.'
+          etapes:
+          - '$x^2 = 4 \iff x = -2$ ou $x = 2$.'
+          - 'La parabole est au-dessus de la droite $y = 4$ à gauche de $-2$ et à droite de $2$.'
+          erreurs_frequentes:
+          - 'Oublier les solutions négatives.'
+          - 'Confondre avec $x^2 \leqslant 4$.'
+          resultat: 'B'
+      - code: 2NDE-CARRE-11
+        difficulte: 5
+        type: numerique
+        enonce: 'Combien d''entiers relatifs $n$ vérifient $n^2 \leqslant 10$ ?'
+        solution: '7'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Encadrer $n$ à l''aide de $\sqrt{10} \approx 3{,}16$.'
+          etapes:
+          - '$n^2 \leqslant 10 \iff -\sqrt{10} \leqslant n \leqslant \sqrt{10}$.'
+          - 'Les entiers de $-3$ à $3$ conviennent : $-3, -2, -1, 0, 1, 2, 3$.'
+          - 'Il y en a $7$. Vérification : $(\pm 4)^2 = 16 > 10$.'
+          erreurs_frequentes:
+          - 'Ne compter que les entiers positifs ($4$).'
+          resultat: '7'
   - code: 2NDE-INV
     libelle: Utiliser les fonctions inverse, racine carrée et cube
     attendus: [2NDE-2026-FREP-12, 2NDE-2026-FVAR-11]
@@ -273,3 +380,128 @@ competences:
           - '$2^3 = 8$, donc $(-2)^3 = -8$ : $-2$ est solution.'
           - 'La fonction cube est strictement croissante sur $\mathbb{R}$ : deux nombres différents ont des cubes différents, donc $-2$ est la seule solution.'
           resultat: -2
+      - code: 2NDE-INV-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Quelle est l''image de $5$ par la fonction inverse ?'
+        solution: '1/5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La fonction inverse associe à $x \neq 0$ le nombre $\dfrac{1}{x}$.'
+          etapes:
+          - '$\dfrac{1}{5} = 0{,}2$.'
+          erreurs_frequentes:
+          - 'Répondre $-5$ en confondant inverse et opposé.'
+          resultat: '1/5'
+      - code: 2NDE-INV-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Quelle est l''image de $0{,}04$ par la fonction racine carrée ?'
+        solution: '0.2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$\sqrt{a}$ est le nombre positif dont le carré vaut $a$.'
+          etapes:
+          - '$0{,}2^2 = 0{,}04$ et $0{,}2 \geqslant 0$.'
+          - 'Donc $\sqrt{0{,}04} = 0{,}2$.'
+          erreurs_frequentes:
+          - 'Répondre $0{,}02$.'
+          resultat: '0.2'
+      - code: 2NDE-INV-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Comparer $\dfrac{1}{0{,}3}$ et $\dfrac{1}{0{,}4}$. A) $\dfrac{1}{0{,}3} > \dfrac{1}{0{,}4}$  B) $\dfrac{1}{0{,}3} < \dfrac{1}{0{,}4}$  C) ils sont égaux'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La fonction inverse est décroissante sur $]0 ; +\infty[$ : elle inverse l''ordre.'
+          etapes:
+          - '$0 < 0{,}3 < 0{,}4$, donc $\dfrac{1}{0{,}3} > \dfrac{1}{0{,}4}$.'
+          - 'Vérification : $\dfrac{1}{0{,}3} \approx 3{,}33$ et $\dfrac{1}{0{,}4} = 2{,}5$.'
+          erreurs_frequentes:
+          - 'Conserver l''ordre.'
+          resultat: 'A'
+      - code: 2NDE-INV-09
+        difficulte: 3
+        type: numerique
+        enonce: 'Résoudre $\dfrac{1}{x} = -0{,}5$.'
+        solution: '-2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$\dfrac{1}{x} = k$ avec $k \neq 0$ équivaut à $x = \dfrac{1}{k}$.'
+          etapes:
+          - '$x = \dfrac{1}{-0{,}5} = -2$.'
+          - 'Vérification : $\dfrac{1}{-2} = -0{,}5$.'
+          erreurs_frequentes:
+          - 'Répondre $2$ en oubliant le signe.'
+          resultat: '-2'
+      - code: 2NDE-INV-10
+        difficulte: 3
+        type: qcm
+        enonce: 'Si $x \geqslant 9$, à quel intervalle appartient $\sqrt{x}$ ? A) $[3 ; +\infty[$  B) $[81 ; +\infty[$  C) $[0 ; 3]$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La fonction racine carrée est croissante sur $[0 ; +\infty[$ : elle conserve l''ordre.'
+          etapes:
+          - '$x \geqslant 9 \geqslant 0$ donc $\sqrt{x} \geqslant \sqrt{9} = 3$.'
+          erreurs_frequentes:
+          - 'Élever au carré au lieu de prendre la racine : $81$.'
+          resultat: 'A'
+      - code: 2NDE-INV-11
+        difficulte: 5
+        type: qcm
+        enonce: 'Pour $x > 1$, comment se rangent $x$, $x^2$ et $\sqrt{x}$ ? A) $\sqrt{x} < x < x^2$  B) $x^2 < x < \sqrt{x}$  C) $x < \sqrt{x} < x^2$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Comparer chaque nombre à $x$ en utilisant $x > 1$.'
+          etapes:
+          - '$x^2 = x \times x > x \times 1 = x$ car $x > 1$.'
+          - '$x = \sqrt{x} \times \sqrt{x} > \sqrt{x} \times 1 = \sqrt{x}$ car $\sqrt{x} > 1$.'
+          - 'Vérification avec $x = 4$ : $2 < 4 < 16$.'
+          erreurs_frequentes:
+          - 'Utiliser l''ordre valable sur $]0 ; 1[$, qui est inversé.'
+          resultat: 'A'
+      - code: 2NDE-INV-12
+        difficulte: 2
+        type: numerique
+        enonce: 'Résoudre $x^3 = 27$.'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La fonction cube est strictement croissante sur $\mathbb{R}$ : l''équation $x^3 = k$ a une unique solution.'
+          etapes:
+          - '$3^3 = 27$ et la fonction cube est strictement croissante sur $\mathbb{R}$ : $3$ est l''unique solution.'
+          erreurs_frequentes:
+          - 'Répondre $9$ en divisant par $3$.'
+          - 'Ajouter $-3$ comme pour $x^2 = 9$.'
+          resultat: '3'
