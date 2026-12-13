@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2350**
-- Validation pédagogique : 0 validée(s), 2350 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2374**
+- Validation pédagogique : 0 validée(s), 2374 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -165,7 +165,7 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 6. Vecteurs du plan | `2NDE-VEC-PB` Résoudre un problème de géométrie avec les vecteurs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 7. Droites et systèmes d'équations | `2NDE-DROITE` Déterminer et utiliser l'équation réduite d'une droite | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 7. Droites et systèmes d'équations | `2NDE-SYST` Résoudre un système de deux équations à deux inconnues | ✓ | 1 | 1 | 1 | 2 | 1 | 6 | 6 |
-| 7. Droites et systèmes d'équations | `2NDE-DROITE-CART` Utiliser un vecteur directeur et une équation cartésienne | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 7. Droites et systèmes d'équations | `2NDE-DROITE-CART` Utiliser un vecteur directeur et une équation cartésienne | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
 | 8. Généralités sur les fonctions | `2NDE-IMG` Calculer une image et rechercher un antécédent | ✓ | 2 | 4 | 2 | 2 | 2 | 12 | 12 |
 | 8. Généralités sur les fonctions | `2NDE-COURBE` Exploiter la courbe représentative d'une fonction | ✓ | 2 | 3 | 4 | 1 | 2 | 12 | 12 |
 | 9. Fonctions de référence | `2NDE-CARRE` Utiliser la fonction carré | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
@@ -175,7 +175,7 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 10. Fonctions affines, variations et signe | `2NDE-VARIA` Décrire les variations et les extremums d'une fonction | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 10. Fonctions affines, variations et signe | `2NDE-OPTIM` Modéliser par une fonction et optimiser | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 11. Statistiques descriptives | `2NDE-MOY` Calculer une moyenne et une médiane | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
-| 11. Statistiques descriptives | `2NDE-DISP` Mesurer la dispersion d'une série | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 11. Statistiques descriptives | `2NDE-DISP` Mesurer la dispersion d'une série | ✓ | 2 | 3 | 2 | 2 | 2 | 11 | 11 |
 | 11. Statistiques descriptives | `2NDE-CROISE` Exploiter un tableau croisé et des fréquences conditionnelles | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 12. Probabilités et échantillonnage | `2NDE-PROBA` Calculer des probabilités | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
 | 12. Probabilités et échantillonnage | `2NDE-ECH` Utiliser la fluctuation d'échantillonnage | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
@@ -192,8 +192,8 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 14. Algorithmique et programmation | `2NDE-PY-VAR` Utiliser variables, affectations et instructions conditionnelles | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 14. Algorithmique et programmation | `2NDE-PY-BOUCLE` Programmer une boucle bornée ou non bornée | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 14. Algorithmique et programmation | `2NDE-PY-FONC` Écrire et utiliser des fonctions en Python | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 15. Ensembles, logique et raisonnement | `2NDE-ENS-LOG` Utiliser le vocabulaire des ensembles et les connecteurs logiques | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 15. Ensembles, logique et raisonnement | `2NDE-RAISON` Raisonner avec implications, réciproques et contre-exemples | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
+| 15. Ensembles, logique et raisonnement | `2NDE-ENS-LOG` Utiliser le vocabulaire des ensembles et les connecteurs logiques | ✓ | 2 | 3 | 3 | 2 | 1 | 11 | 11 |
+| 15. Ensembles, logique et raisonnement | `2NDE-RAISON` Raisonner avec implications, réciproques et contre-exemples | ✓ | 2 | 2 | 3 | 3 | 1 | 11 | 11 |
 
 ### 2nde — Voie professionnelle
 
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 2056 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 256 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 280 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |
