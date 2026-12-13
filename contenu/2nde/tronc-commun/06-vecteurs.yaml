@@ -147,6 +147,79 @@ competences:
           - '$AB = \sqrt{[[dx]]^2 + [[dy]]^2} = \sqrt{[[L*L]]} = [[L]]$.'
           resultat: '[[L]]'
 
+      - code: 2NDE-VEC-COORD-06
+        difficulte: 1
+        type: qcm
+        enonce: 'On donne $A(3 ; -1)$ et $B(5 ; 4)$. Quelles sont les coordonnées du vecteur $\overrightarrow{BA}$ ? A) $(-2 ; -5)$  B) $(2 ; 5)$  C) $(-2 ; 3)$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Les coordonnées de $\overrightarrow{BA}$ sont $(x_A - x_B ; y_A - y_B)$ : extrémité moins origine.'
+          etapes:
+          - '$x_A - x_B = 3 - 5 = -2$.'
+          - '$y_A - y_B = -1 - 4 = -5$.'
+          - '$\overrightarrow{BA}(-2 ; -5)$.'
+          erreurs_frequentes:
+          - 'Calculer les coordonnées de $\overrightarrow{AB}$ au lieu de $\overrightarrow{BA}$.'
+          - 'Mal gérer le signe : $-1 - 4 = 3$.'
+          resultat: 'A'
+      - code: 2NDE-VEC-COORD-07
+        difficulte: 2
+        type: numerique
+        enonce: 'On donne $A(-1 ; 4)$ et $B(5 ; 0)$. Quelle est l''abscisse du milieu $I$ de $[AB]$ ?'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le milieu a pour coordonnées les moyennes des coordonnées : $x_I = \dfrac{x_A + x_B}{2}$.'
+          etapes:
+          - '$x_I = \dfrac{-1 + 5}{2} = \dfrac{4}{2} = 2$.'
+          erreurs_frequentes:
+          - 'Calculer la demi-différence $\dfrac{5 - (-1)}{2} = 3$.'
+          resultat: '2'
+      - code: 2NDE-VEC-COORD-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Dans un repère orthonormé, on donne $\vec u(3 ; -2)$. Calculer la norme $\|\vec u\|$ (valeur exacte).'
+        solution: 'sqrt(13)'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Dans un repère orthonormé, $\|\vec u\| = \sqrt{x^2 + y^2}$.'
+          etapes:
+          - '$\|\vec u\| = \sqrt{3^2 + (-2)^2} = \sqrt{9 + 4}$.'
+          - '$\|\vec u\| = \sqrt{13}$.'
+          erreurs_frequentes:
+          - 'Écrire $(-2)^2 = -4$ et obtenir $\sqrt{5}$.'
+          resultat: 'sqrt(13)'
+      - code: 2NDE-VEC-COORD-09
+        difficulte: 4
+        type: numerique
+        enonce: 'On donne $A(2 ; 1)$ et $B(5 ; 3)$. Le point $C$ vérifie $\overrightarrow{AC} = 2\,\overrightarrow{AB}$. Quelle est l''ordonnée de $C$ ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Calculer les coordonnées de $\overrightarrow{AB}$, puis traduire l''égalité vectorielle coordonnée par coordonnée.'
+          etapes:
+          - '$\overrightarrow{AB}(3 ; 2)$, donc $2\,\overrightarrow{AB}(6 ; 4)$.'
+          - '$y_C - y_A = 4$, donc $y_C = 1 + 4 = 5$.'
+          erreurs_frequentes:
+          - 'Répondre $4$, l''ordonnée du vecteur $\overrightarrow{AC}$, sans ajouter celle de $A$.'
+          resultat: '5'
   - code: 2NDE-VEC-COL
     libelle: Étudier la colinéarité de deux vecteurs
     attendus: [2NDE-2026-VEC-03, 2NDE-2026-VEC-07, 2NDE-2026-VEC-13, 2NDE-2026-VEC-16]
@@ -288,6 +361,80 @@ competences:
           - '$[[a]]y [[-b*c:+]] = 0 \iff y = \dfrac{[[b*c]]}{[[a]]} = [[y]]$.'
           resultat: '[[y]]'
 
+      - code: 2NDE-VEC-COL-06
+        difficulte: 1
+        type: qcm
+        enonce: 'On donne $\vec u(2 ; -1)$ et $\vec v = -3\vec u$. Quelles sont les coordonnées de $\vec v$ ? A) $(-6 ; 3)$  B) $(6 ; -3)$  C) $(-6 ; -3)$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Multiplier chaque coordonnée de $\vec u$ par $-3$.'
+          etapes:
+          - '$-3 \times 2 = -6$ et $-3 \times (-1) = 3$.'
+          - '$\vec v(-6 ; 3)$ : $\vec v$ est colinéaire à $\vec u$.'
+          erreurs_frequentes:
+          - 'Oublier la règle des signes sur la seconde coordonnée.'
+          - 'Oublier le signe de $-3$ et calculer $3\vec u(6 ; -3)$.'
+          resultat: 'A'
+      - code: 2NDE-VEC-COL-07
+        difficulte: 2
+        type: qcm
+        enonce: 'Les vecteurs $\vec u(5 ; 2)$ et $\vec v(10 ; 3)$ sont-ils colinéaires ? A) oui  B) non'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$\vec u(x ; y)$ et $\vec v(x'' ; y'')$ sont colinéaires si et seulement si $xy'' - yx'' = 0$.'
+          etapes:
+          - '$5 \times 3 - 2 \times 10 = 15 - 20 = -5$.'
+          - 'Le déterminant n''est pas nul : les vecteurs ne sont pas colinéaires.'
+          erreurs_frequentes:
+          - 'Conclure « oui » parce que les abscisses sont proportionnelles ($10 = 2 \times 5$), sans vérifier les ordonnées.'
+          resultat: 'B'
+      - code: 2NDE-VEC-COL-08
+        difficulte: 3
+        type: qcm
+        enonce: 'On donne $A(0 ; 0)$, $B(2 ; 3)$, $C(1 ; 1)$ et $D(5 ; 7)$. Les droites $(AB)$ et $(CD)$ sont-elles parallèles ? A) oui  B) non'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Deux droites sont parallèles si et seulement si leurs vecteurs directeurs sont colinéaires.'
+          etapes:
+          - '$\overrightarrow{AB}(2 ; 3)$ et $\overrightarrow{CD}(4 ; 6)$.'
+          - '$2 \times 6 - 3 \times 4 = 0$ : les vecteurs sont colinéaires, les droites sont parallèles.'
+          - 'De plus, $\overrightarrow{AC}(1 ; 1)$ et $2 \times 1 - 3 \times 1 = -1 \neq 0$ : $C$ n''est pas sur $(AB)$, les droites sont strictement parallèles.'
+          erreurs_frequentes:
+          - 'Comparer les coordonnées des points au lieu de celles des vecteurs.'
+          resultat: 'A'
+      - code: 2NDE-VEC-COL-09
+        difficulte: 4
+        type: numerique
+        enonce: 'Pour quelle valeur strictement positive de $m$ les vecteurs $\vec u(m ; 2)$ et $\vec v(8 ; m)$ sont-ils colinéaires ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Écrire que le déterminant est nul, puis résoudre l''équation obtenue.'
+          etapes:
+          - '$m \times m - 2 \times 8 = 0$, soit $m^2 = 16$.'
+          - '$m = 4$ ou $m = -4$ ; la valeur strictement positive est $m = 4$.'
+          erreurs_frequentes:
+          - 'Répondre $16$ en oubliant de prendre la racine carrée.'
+          resultat: '4'
   - code: 2NDE-VEC-GEO
     libelle: Construire et additionner des vecteurs
     attendus: [2NDE-2026-VEC-01, 2NDE-2026-VEC-02, 2NDE-2026-VEC-04, 2NDE-2026-VEC-08, 2NDE-2026-VEC-09]
