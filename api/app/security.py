@@ -163,6 +163,14 @@ def version_mot_de_passe(empreinte_stockee: str) -> str:
     return hashlib.sha256(empreinte_stockee.encode()).hexdigest()[:16]
 
 
+def version_compte(mot_de_passe_hash: str, totp_secret: str | None) -> str:
+    """Version des jetons d'un compte enseignant ou administrateur : change avec le mot de passe et avec le second
+    facteur (issue #156 : un nouveau secret TOTP, après la perte d'un téléphone, ferme les sessions ouvertes).
+    Sans second facteur, identique à `version_mot_de_passe` ; au déploiement, les comptes qui ont un second facteur se
+    reconnectent une fois (espaces enseignant et administration)."""
+    return version_mot_de_passe(mot_de_passe_hash if totp_secret is None else f"{mot_de_passe_hash}|{totp_secret}")
+
+
 def creer_jeton(role: str, sujet_id: int, duree_h: float, version: str = "") -> str:
     """Jeton `charge.signature` où charge = « role:id:expiration:version »."""
     charge = f"{role}:{sujet_id}:{int(time.time() + duree_h * 3600)}:{version}".encode()

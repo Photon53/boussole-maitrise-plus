@@ -591,6 +591,78 @@ competences:
           - '$P_M(T) = [[p]]$.'
           resultat: '[[p]]'
 
+      - code: 2NDE-PCOND-07
+        difficulte: 1
+        type: numerique
+        enonce: 'Parmi les $50$ élèves d''un niveau, $20$ sont externes, et $5$ de ces externes prennent le bus. On choisit au hasard un élève externe. Quelle est la probabilité qu''il prenne le bus ?'
+        solution: '1/4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'On restreint l''univers aux $20$ élèves externes.'
+          etapes:
+          - '$5$ externes prennent le bus sur $20$ externes.'
+          - '$\dfrac{5}{20} = \dfrac{1}{4}$.'
+          erreurs_frequentes:
+          - 'Diviser par $50$, l''effectif total, au lieu de $20$.'
+          resultat: '1/4'
+      - code: 2NDE-PCOND-08
+        difficulte: 2
+        type: numerique
+        enonce: 'Une urne contient $3$ boules rouges et $2$ boules vertes. On tire une boule sans la remettre, puis une seconde. Sachant que la première boule est rouge, quelle est la probabilité que la seconde soit rouge ?'
+        solution: '1/2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Après le premier tirage, on compte ce qui reste dans l''urne.'
+          etapes:
+          - 'Il reste $2$ boules rouges et $2$ boules vertes, soit $4$ boules.'
+          - 'La probabilité cherchée vaut $\dfrac{2}{4} = \dfrac{1}{2}$.'
+          erreurs_frequentes:
+          - 'Répondre $\dfrac{3}{5}$ comme si la boule avait été remise.'
+          resultat: '1/2'
+      - code: 2NDE-PCOND-09
+        difficulte: 3
+        type: numerique
+        enonce: 'On sait que $P(A) = 0{,}5$ et $P_A(B) = 0{,}6$. Calculer $P(A \cap B)$.'
+        solution: '0.3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$P_A(B) = \dfrac{P(A \cap B)}{P(A)}$, donc $P(A \cap B) = P(A) \times P_A(B)$.'
+          etapes:
+          - '$P(A \cap B) = 0{,}5 \times 0{,}6$.'
+          - '$P(A \cap B) = 0{,}3$.'
+          erreurs_frequentes:
+          - 'Diviser au lieu de multiplier : $\dfrac{0{,}6}{0{,}5} = 1{,}2$, qui n''est pas une probabilité.'
+          resultat: '0.3'
+      - code: 2NDE-PCOND-10
+        difficulte: 4
+        type: numerique
+        enonce: 'Un lycée compte $800$ élèves, dont $480$ demi-pensionnaires. Parmi les demi-pensionnaires, $120$ sont en seconde ; parmi les autres élèves, $128$ sont en seconde. On choisit au hasard un élève de seconde. Quelle est la probabilité qu''il soit demi-pensionnaire ?'
+        solution: '15/31'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Compter d''abord tous les élèves de seconde, qui forment le nouvel univers.'
+          etapes:
+          - 'Élèves de seconde : $120 + 128 = 248$.'
+          - 'Parmi eux, $120$ sont demi-pensionnaires : $\dfrac{120}{248} = \dfrac{15}{31}$.'
+          erreurs_frequentes:
+          - 'Calculer $\dfrac{120}{480}$, la probabilité d''être en seconde sachant qu''on est demi-pensionnaire.'
+          resultat: '15/31'
   - code: 2NDE-ARBRE
     libelle: Construire et exploiter un arbre pondéré
     attendus: [2NDE-2026-PROBA-03, 2NDE-2026-PROBA-05, 2NDE-2026-PROBA-07, 2NDE-2026-PROBA-08]
