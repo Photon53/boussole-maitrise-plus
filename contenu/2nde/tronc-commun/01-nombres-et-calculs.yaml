@@ -323,6 +323,76 @@ competences:
           - '$\dfrac{10^{[[m + n]]}}{10^{[[p]]}} = 10^{[[m + n]] - ([[p]])} = 10^{[[e]]}$.'
           resultat: '[[e]]'
 
+      - code: 2NDE-PUIS-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Calculer $5^{-2}$.'
+        solution: '1/25'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pour $a \neq 0$, $a^{-n} = \dfrac{1}{a^n}$.'
+          etapes:
+          - '$5^{-2} = \dfrac{1}{5^2} = \dfrac{1}{25}$.'
+          erreurs_frequentes:
+          - 'Répondre $-25$ ou $-10$ en croyant que l''exposant négatif rend le nombre négatif.'
+          resultat: '1/25'
+      - code: 2NDE-PUIS-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Calculer $-2^4$.'
+        solution: '-16'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La puissance est prioritaire sur le signe moins : $-2^4 = -(2^4)$.'
+          etapes:
+          - '$2^4 = 16$.'
+          - 'Donc $-2^4 = -16$, alors que $(-2)^4 = 16$.'
+          erreurs_frequentes:
+          - 'Répondre $16$ en confondant $-2^4$ et $(-2)^4$.'
+          resultat: '-16'
+      - code: 2NDE-PUIS-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Calculer $2^7 \times 2^{-4}$.'
+        solution: '8'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$a^m \times a^n = a^{m + n}$.'
+          etapes:
+          - '$2^7 \times 2^{-4} = 2^{7 - 4} = 2^3 = 8$.'
+          erreurs_frequentes:
+          - 'Multiplier les exposants : $2^{-28}$.'
+          resultat: '8'
+      - code: 2NDE-PUIS-09
+        difficulte: 3
+        type: numerique
+        enonce: 'On écrit $0{,}000\,42$ en notation scientifique $a \times 10^n$, avec $1 \leqslant a < 10$. Donner $n$.'
+        solution: '-4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Déplacer la virgule jusqu''à obtenir un nombre entre $1$ et $10$, et compter les rangs.'
+          etapes:
+          - '$0{,}000\,42 = 4{,}2 \times 10^{-4}$.'
+          - 'La virgule s''est déplacée de $4$ rangs vers la droite : $n = -4$.'
+          erreurs_frequentes:
+          - 'Écrire $42 \times 10^{-5}$, qui n''est pas une notation scientifique.'
+          resultat: '-4'
   - code: 2NDE-RAC
     libelle: Calculer avec des racines carrées
     attendus: [2NDE-2026-ALG-01, 2NDE-2026-ALG-09, 2NDE-2026-ALG-15]
@@ -608,6 +678,78 @@ competences:
           - On écrit ensuite $p = 2k$ et on montre que $q$ est pair aussi, ce qui contredit l'irréductibilité.
           resultat: A
 
+      - code: 2NDE-ENSEMBLES-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Quel est le plus petit ensemble qui contient $\dfrac{12}{4}$ ? A) $\mathbb{N}$  B) $\mathbb{Z}$  C) $\mathbb{Q}$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Simplifier l''écriture avant de classer le nombre.'
+          etapes:
+          - '$\dfrac{12}{4} = 3$, qui est un entier naturel.'
+          - 'Le plus petit ensemble est $\mathbb{N}$.'
+          erreurs_frequentes:
+          - 'Répondre $\mathbb{Q}$ à cause de l''écriture fractionnaire.'
+          resultat: 'A'
+      - code: 2NDE-ENSEMBLES-07
+        difficulte: 2
+        type: qcm
+        enonce: 'Le nombre $\dfrac{21}{6}$ est : A) un entier  B) un décimal  C) un rationnel non décimal'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Simplifier la fraction, puis chercher une écriture $\dfrac{a}{10^n}$ avec $a$ entier.'
+          etapes:
+          - '$\dfrac{21}{6} = \dfrac{7}{2}$.'
+          - '$\dfrac{7}{2} = \dfrac{35}{10} = 3{,}5$ : c''est un décimal, non entier.'
+          erreurs_frequentes:
+          - 'Répondre « rationnel non décimal » parce que $6$ contient le facteur $3$, sans simplifier d''abord.'
+          resultat: 'B'
+      - code: 2NDE-ENSEMBLES-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Le nombre $\dfrac{5}{6}$ est : A) un décimal  B) un rationnel non décimal  C) un irrationnel'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une fraction irréductible est décimale si et seulement si son dénominateur n''a pas d''autres facteurs premiers que $2$ et $5$.'
+          etapes:
+          - '$\dfrac{5}{6}$ est irréductible et $6 = 2 \times 3$ contient le facteur $3$.'
+          - '$\dfrac{5}{6} = 0{,}8333\dots$ : rationnel non décimal.'
+          erreurs_frequentes:
+          - 'Répondre « irrationnel » parce que l''écriture décimale est illimitée, alors qu''elle est périodique.'
+          resultat: 'B'
+      - code: 2NDE-ENSEMBLES-09
+        difficulte: 3
+        type: qcm
+        enonce: 'Lequel de ces nombres est rationnel ? A) $\sqrt{8}$  B) $\sqrt{0{,}49}$  C) $\sqrt{0{,}9}$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Chercher si le nombre sous la racine est le carré d''un rationnel.'
+          etapes:
+          - '$0{,}49 = 0{,}7^2$, donc $\sqrt{0{,}49} = 0{,}7$, rationnel.'
+          - '$\sqrt{8} = 2\sqrt{2}$ est irrationnel ; $0{,}9 = \dfrac{9}{10}$ et $\sqrt{0{,}9} = \dfrac{3}{\sqrt{10}}$ est irrationnel.'
+          erreurs_frequentes:
+          - 'Croire qu''une racine carrée est toujours irrationnelle.'
+          resultat: 'B'
   - code: 2NDE-ENCADR
     libelle: Encadrer et arrondir un nombre réel
     attendus: [2NDE-2026-REELS-09, 2NDE-2026-REELS-10]
@@ -733,3 +875,75 @@ competences:
           - $4{,}23 \leqslant 3\sqrt{2} \leqslant 4{,}26$.
           - $5{,}23 \leqslant 3\sqrt{2} + 1 \leqslant 5{,}26$ ; l'amplitude a été multipliée par $3$.
           resultat: A
+      - code: 2NDE-ENCADR-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Quel est l''arrondi au dixième de $3{,}46$ ? A) $3{,}4$  B) $3{,}5$  C) $3{,}46$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Regarder le chiffre des centièmes : s''il vaut $5$ ou plus, on arrondit au dixième supérieur.'
+          etapes:
+          - 'Le chiffre des centièmes est $6 \geqslant 5$.'
+          - 'L''arrondi au dixième est $3{,}5$.'
+          erreurs_frequentes:
+          - 'Tronquer au lieu d''arrondir : $3{,}4$.'
+          resultat: 'B'
+      - code: 2NDE-ENCADR-07
+        difficulte: 2
+        type: qcm
+        enonce: 'Quelle est la valeur approchée par défaut à $10^{-2}$ près de $2{,}718$ ? A) $2{,}71$  B) $2{,}72$  C) $2{,}7$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une valeur approchée par défaut est inférieure ou égale au nombre : on coupe après le chiffre des centièmes.'
+          etapes:
+          - '$2{,}71 \leqslant 2{,}718 < 2{,}72$.'
+          - 'La valeur par défaut à $10^{-2}$ près est $2{,}71$ ; $2{,}72$ est l''arrondi.'
+          erreurs_frequentes:
+          - 'Confondre valeur approchée par défaut et arrondi.'
+          resultat: 'A'
+      - code: 2NDE-ENCADR-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Une longueur mesurée est notée $4{,}050$ m. Combien de chiffres significatifs cette mesure comporte-t-elle ?'
+        solution: '4'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'On compte à partir du premier chiffre non nul ; les zéros placés après lui comptent, y compris un zéro final après la virgule.'
+          etapes:
+          - 'Chiffres significatifs : $4$, $0$, $5$, $0$.'
+          - 'Dans une mesure, le zéro final indique une précision au millième de mètre : il y en a $4$.'
+          erreurs_frequentes:
+          - 'Ignorer le zéro final et répondre $3$.'
+          resultat: '4'
+      - code: 2NDE-ENCADR-09
+        difficulte: 4
+        type: qcm
+        enonce: 'On sait que $2{,}23 \leqslant \sqrt{5} \leqslant 2{,}24$. Quel encadrement de $\dfrac{1}{\sqrt{5}}$ en déduit-on ? A) $\dfrac{1}{2{,}24} \leqslant \dfrac{1}{\sqrt{5}} \leqslant \dfrac{1}{2{,}23}$  B) $\dfrac{1}{2{,}23} \leqslant \dfrac{1}{\sqrt{5}} \leqslant \dfrac{1}{2{,}24}$  C) $2{,}23 \leqslant \dfrac{1}{\sqrt{5}} \leqslant 2{,}24$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'La fonction inverse est décroissante sur $]0 ; +\infty[$ : elle inverse l''ordre.'
+          etapes:
+          - 'Les trois nombres sont strictement positifs.'
+          - 'En passant à l''inverse, l''ordre change : $\dfrac{1}{2{,}24} \leqslant \dfrac{1}{\sqrt{5}} \leqslant \dfrac{1}{2{,}23}$.'
+          erreurs_frequentes:
+          - 'Conserver l''ordre en passant à l''inverse.'
+          resultat: 'A'

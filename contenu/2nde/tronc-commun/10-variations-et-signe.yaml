@@ -343,6 +343,77 @@ competences:
           - 'Soit $x = [[r:frac]]$.'
           resultat: '[[r]]'
 
+      - code: 2NDE-SIGNE-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Quel est le signe de $-5x + 10$ pour $x = 3$ ? A) positif  B) négatif  C) nul'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par la valeur donnée.'
+          etapes:
+          - '$-5 \times 3 + 10 = -15 + 10 = -5 < 0$.'
+          erreurs_frequentes:
+          - 'Ne regarder que le terme constant $10$, positif.'
+          resultat: 'B'
+      - code: 2NDE-SIGNE-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Quelle est la valeur interdite de l''expression $\dfrac{x + 1}{2x - 6}$ ?'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une valeur est interdite quand elle annule le dénominateur.'
+          etapes:
+          - '$2x - 6 = 0 \iff x = 3$.'
+          erreurs_frequentes:
+          - 'Annuler le numérateur et répondre $-1$.'
+          resultat: '3'
+      - code: 2NDE-SIGNE-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Résoudre $(x + 4)(x - 1) < 0$. A) $]-4 ; 1[$  B) $]-\infty ; -4[ \cup ]1 ; +\infty[$  C) $]-1 ; 4[$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Dresser un tableau de signes : un produit est négatif quand ses facteurs sont de signes contraires.'
+          etapes:
+          - '$x + 4$ s''annule en $-4$, $x - 1$ en $1$.'
+          - 'Le produit est négatif entre les deux racines : $]-4 ; 1[$ (bornes exclues car l''inégalité est stricte).'
+          erreurs_frequentes:
+          - 'Se tromper de signe sur les racines : $]-1 ; 4[$.'
+          resultat: 'A'
+      - code: 2NDE-SIGNE-09
+        difficulte: 4
+        type: qcm
+        enonce: 'Résoudre $\dfrac{3 - x}{x + 2} \geqslant 0$. A) $]-2 ; 3]$  B) $[-2 ; 3]$  C) $]-\infty ; -2[ \cup [3 ; +\infty[$'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Tableau de signes du quotient, sans oublier la valeur interdite.'
+          etapes:
+          - '$3 - x$ est positif pour $x \leqslant 3$ ; $x + 2$ est positif pour $x > -2$.'
+          - 'Le quotient est positif ou nul sur $]-2 ; 3]$.'
+          - '$-2$ est exclu (valeur interdite), $3$ est inclus (le quotient vaut $0$).'
+          erreurs_frequentes:
+          - 'Inclure la valeur interdite $-2$.'
+          resultat: 'A'
   - code: 2NDE-VARIA
     libelle: Décrire les variations et les extremums d'une fonction
     attendus: [2NDE-2026-FVAR-01, 2NDE-2026-FVAR-02, 2NDE-2026-FVAR-07, 2NDE-2026-FVAR-13]
@@ -474,7 +545,7 @@ competences:
       - code: 2NDE-VARIA-05
         difficulte: 5
         type: qcm
-        enonce: 'Une fonction est croissante sur $[0 ; 2]$ et décroissante sur $[2 ; 5]$, avec $f(0) = 1$, $f(2) = 6$ et $f(5) = 0$. Combien de solutions l''équation $f(x) = 3$ a-t-elle sur $[0 ; 5]$ ? A) $1$  B) $2$  C) $3$'
+        enonce: 'Une fonction $f$, dont la courbe se trace sans lever le crayon, est strictement croissante sur $[0 ; 2]$ et strictement décroissante sur $[2 ; 5]$, avec $f(0) = 1$, $f(2) = 6$ et $f(5) = 0$. Combien de solutions l''équation $f(x) = 3$ a-t-elle sur $[0 ; 5]$ ? A) $1$  B) $2$  C) $3$'
         solution: B
         auteur: Brouillon IA (Claude)
         correction:
@@ -483,6 +554,78 @@ competences:
           - Sur $[2 ; 5]$, $f$ passe de $6$ à $0$ $:$ elle la prend encore une fois.
           resultat: B
 
+      - code: 2NDE-VARIA-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Une fonction $f$ est croissante sur $[0 ; 4]$. Que peut-on affirmer à coup sûr ? A) $f(1) \leqslant f(3)$  B) $f(1) \geqslant f(3)$  C) on ne peut pas savoir'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une fonction croissante conserve l''ordre.'
+          etapes:
+          - '$1 \leqslant 3$ et $f$ est croissante sur $[0 ; 4]$.'
+          - 'Donc $f(1) \leqslant f(3)$.'
+          erreurs_frequentes:
+          - 'Confondre croissante et décroissante.'
+          resultat: 'A'
+      - code: 2NDE-VARIA-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Une fonction $f$ est décroissante sur $[-3 ; 2]$, avec $f(-3) = 5$ et $f(2) = -4$. Quel est le maximum de $f$ sur $[-3 ; 2]$ ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Une fonction décroissante sur un intervalle atteint son maximum à la borne de gauche.'
+          etapes:
+          - 'Le maximum est $f(-3) = 5$.'
+          erreurs_frequentes:
+          - 'Répondre $-3$, l''abscisse, au lieu de la valeur du maximum.'
+          resultat: '5'
+      - code: 2NDE-VARIA-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Quel est le minimum sur $\mathbb{R}$ de la fonction $f(x) = (x - 2)^2 + 3$ ?'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Un carré est positif ou nul.'
+          etapes:
+          - '$(x - 2)^2 \geqslant 0$ donc $f(x) \geqslant 3$.'
+          - '$f(2) = 3$ : le minimum vaut $3$, atteint en $x = 2$.'
+          erreurs_frequentes:
+          - 'Répondre $2$, la valeur de $x$ où le minimum est atteint.'
+          resultat: '3'
+      - code: 2NDE-VARIA-09
+        difficulte: 4
+        type: qcm
+        enonce: 'Une fonction $f$, dont la courbe se trace sans lever le crayon, est strictement croissante sur $[-4 ; 1]$ et strictement décroissante sur $[1 ; 6]$, avec $f(-4) = -2$, $f(1) = 5$ et $f(6) = 0$. Combien de solutions l''équation $f(x) = -1$ a-t-elle sur $[-4 ; 6]$ ? A) $0$  B) $1$  C) $2$'
+        solution: 'B'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Étudier chaque intervalle de monotonie séparément.'
+          etapes:
+          - 'Sur $[-4 ; 1]$, $f$ croît strictement et sans saut de $-2$ à $5$ : elle prend une seule fois la valeur $-1$.'
+          - 'Sur $[1 ; 6]$, $f$ décroît de $5$ à $0$ : elle reste supérieure ou égale à $0$, donc ne vaut jamais $-1$.'
+          - 'Il y a une seule solution.'
+          erreurs_frequentes:
+          - 'Compter une solution par intervalle sans vérifier les valeurs atteintes.'
+          resultat: 'B'
   - code: 2NDE-OPTIM
     libelle: Modéliser par une fonction et optimiser
     attendus: [2NDE-2026-FREP-07, 2NDE-2026-FVAR-09]
@@ -606,3 +749,76 @@ competences:
           - $A(x) = 200 - 2(x - 10)^2$.
           - Maximum $200$ m² pour $x = 10$ m.
           resultat: 10
+      - code: 2NDE-OPTIM-06
+        difficulte: 1
+        type: expression
+        enonce: 'Un champ rectangulaire a une largeur de $x$ m et une longueur égale au double de sa largeur. Exprimer son périmètre en fonction de $x$.'
+        solution: '6x'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Périmètre d''un rectangle : $2 \times (\text{longueur} + \text{largeur})$.'
+          etapes:
+          - 'Longueur : $2x$.'
+          - '$P = 2(2x + x) = 6x$.'
+          erreurs_frequentes:
+          - 'Calculer l''aire $2x^2$ au lieu du périmètre.'
+          resultat: '6x'
+      - code: 2NDE-OPTIM-07
+        difficulte: 2
+        type: numerique
+        enonce: 'L''aire d''une figure, en cm², est donnée pour $x \in [0 ; 6]$ par $A(x) = 16 - (x - 3)^2$. Pour quelle valeur de $x$ l''aire est-elle maximale ?'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: '$A(x)$ est maximale quand le carré retranché est nul.'
+          etapes:
+          - '$(x - 3)^2 \geqslant 0$, donc $A(x) \leqslant 16$.'
+          - 'L''égalité a lieu pour $x = 3$.'
+          erreurs_frequentes:
+          - 'Donner la valeur maximale $16$ au lieu de $x$.'
+          resultat: '3'
+      - code: 2NDE-OPTIM-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Deux nombres positifs ont pour somme $12$. Quel est leur produit maximal ? (On pourra vérifier que $x(12 - x) = 36 - (x - 6)^2$.)'
+        solution: '36'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Exprimer le produit en fonction d''un des nombres, puis utiliser la forme donnée.'
+          etapes:
+          - 'Si l''un vaut $x$, l''autre vaut $12 - x$ et le produit est $x(12 - x) = 36 - (x - 6)^2$.'
+          - 'Il est maximal pour $x = 6$ et vaut $36$.'
+          erreurs_frequentes:
+          - 'Répondre $6$, la valeur de $x$, au lieu du produit $36$.'
+          resultat: '36'
+      - code: 2NDE-OPTIM-09
+        difficulte: 3
+        type: numerique
+        enonce: 'Le bénéfice d''un artisan, en centaines d''euros, pour $x$ objets fabriqués est $B(x) = -x^2 + 8x - 7$. On admet que $B(x) = 9 - (x - 4)^2$. Quel est le bénéfice maximal, en centaines d''euros ?'
+        solution: '9'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Utiliser la forme admise : un carré est positif ou nul.'
+          etapes:
+          - '$(x - 4)^2 \geqslant 0$ donc $B(x) \leqslant 9$.'
+          - '$B(4) = 9$ : le bénéfice maximal vaut $9$ centaines d''euros, atteint pour $4$ objets.'
+          - 'Vérification : $-16 + 32 - 7 = 9$.'
+          erreurs_frequentes:
+          - 'Répondre $4$, le nombre d''objets, au lieu du bénéfice.'
+          resultat: '9'
