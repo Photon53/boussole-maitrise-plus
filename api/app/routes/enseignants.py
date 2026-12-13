@@ -27,7 +27,7 @@ from app.progression import (
     progression_eleve,
     resume_eleve,
 )
-from app import enfants, inscriptions, parents, permissions, structures
+from app import enfants, inscriptions, journal, parents, permissions, structures
 from app.referentiel import ABREVIATIONS_PARCOURS, domaine_de, matiere_du_domaine
 from app.schemas import (
     AcceptationCharte,
@@ -64,7 +64,7 @@ from app.security import (
     hacher_code_eleve,
     hacher_mot_de_passe,
     verifier_mot_de_passe,
-    version_mot_de_passe,
+    version_compte,
 )
 
 router = APIRouter(prefix="/enseignants", tags=["enseignant"])
@@ -111,7 +111,7 @@ def verifier_identifiants(corps: ConnexionEnseignant, request: Request, session:
 
 
 def _jeton(enseignant: models.Enseignant) -> JetonEnseignant:
-    version = version_mot_de_passe(enseignant.mot_de_passe_hash)
+    version = version_compte(enseignant.mot_de_passe_hash, enseignant.totp_secret)
     return JetonEnseignant(
         jeton=creer_jeton(ENSEIGNANT, enseignant.id, settings.duree_jeton_enseignant_h, version),
         nom=enseignant.nom,
@@ -473,6 +473,11 @@ def reinitialiser_parent(parent_id: int, enseignant: EnseignantCourant, session:
             "demandez la réinitialisation à l'administrateur.",
         )
     provisoire = parents.reinitialiser(parent)
+    # Issue #156 : tracé comme la même action d'un administrateur, dans le journal de l'association de ses élèves.
+    # Association seulement si elle est unique ; sinon, journal du super administrateur seulement.
+    associations = {e.classe.structure_code for e in parent.enfants}
+    journal.noter(session, enseignant, "reinitialiser-mot-de-passe", "parent", parent.id, apres={"par": "professeur"},
+                  structure=next(iter(associations)) if len(associations) == 1 else None)
     session.commit()
     return ParentCree(parent=parents.vue(parent, enseignant.id), mot_de_passe_provisoire=provisoire)
 

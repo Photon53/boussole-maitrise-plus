@@ -11,7 +11,7 @@ from app import charte
 from app.db import models
 from app.db.session import get_session
 from app.referentiel import Role
-from app.security import lire_jeton, version_mot_de_passe
+from app.security import lire_jeton, version_compte, version_mot_de_passe
 
 ELEVE, ENSEIGNANT, ADMIN = "eleve", "enseignant", "admin"
 # Jeton distinct : un élève d'anglais n'ouvre jamais l'espace de maths, et inversement.
@@ -108,7 +108,7 @@ def _compte(identifiants: Identifiants, session: Session, role_jeton: str) -> mo
     if (
         not enseignant
         or not enseignant.actif
-        or not hmac.compare_digest(lu[1], version_mot_de_passe(enseignant.mot_de_passe_hash))
+        or not hmac.compare_digest(lu[1], version_compte(enseignant.mot_de_passe_hash, enseignant.totp_secret))
     ):
         raise _non_authentifie()
     return enseignant
