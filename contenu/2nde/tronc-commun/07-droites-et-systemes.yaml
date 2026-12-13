@@ -302,6 +302,117 @@ competences:
           - 'En remplaçant, on trouve $y = [[y]]$.'
           resultat: '[[x]]'
 
+      - code: 2NDE-SYST-06
+        difficulte: 1
+        type: numerique
+        enonce: 'Résoudre le système $x + y = 10$ et $x - 3y = 2$. Donner $y$.'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Soustraire les deux équations élimine $x$.'
+          etapes:
+          - 'En soustrayant : $4y = 8$, donc $y = 2$.'
+          - '$x = 10 - 2 = 8$ ; vérification : $8 - 6 = 2$.'
+          erreurs_frequentes:
+          - 'Donner $x$ au lieu de $y$.'
+          resultat: '2'
+      - code: 2NDE-SYST-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Résoudre le système $x = 2y$ et $x + y = 9$. Donner $x$.'
+        solution: '6'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Substituer l''expression de $x$ dans la seconde équation.'
+          etapes:
+          - '$2y + y = 9 \iff 3y = 9 \iff y = 3$.'
+          - '$x = 2 \times 3 = 6$.'
+          erreurs_frequentes:
+          - 'Donner $y = 3$ au lieu de $x$.'
+          resultat: '6'
+      - code: 2NDE-SYST-08
+        difficulte: 3
+        type: qcm
+        enonce: 'Combien de solutions a le système $2x - y = 1$ et $4x - 2y = 2$ ? A) une seule  B) aucune  C) une infinité'
+        solution: 'C'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Comparer les deux équations : sont-elles proportionnelles, constantes comprises ?'
+          etapes:
+          - 'La seconde équation est la première multipliée par $2$.'
+          - 'Les deux droites sont confondues : le système a une infinité de solutions.'
+          erreurs_frequentes:
+          - 'Répondre « aucune » en ne regardant que les coefficients de $x$ et de $y$.'
+          resultat: 'C'
+      - code: 2NDE-SYST-09
+        difficulte: 3
+        type: numerique
+        enonce: 'Résoudre le système $3x + y = 11$ et $2x - y = 4$. Donner $y$.'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Additionner les deux équations élimine $y$.'
+          etapes:
+          - '$5x = 15$, donc $x = 3$.'
+          - '$9 + y = 11$, donc $y = 2$.'
+          - 'Vérification : $6 - 2 = 4$.'
+          erreurs_frequentes:
+          - 'Soustraire les équations au lieu de les additionner.'
+          resultat: '2'
+      - code: 2NDE-SYST-10
+        difficulte: 4
+        type: numerique
+        enonce: 'Au cinéma, un billet adulte coûte $8$ € et un billet enfant $5$ €. Une famille paie $75$ € pour $12$ billets. Combien a-t-elle acheté de billets adulte ?'
+        solution: '5'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Choisir deux inconnues, traduire l''énoncé par deux équations, puis résoudre.'
+          etapes:
+          - '$a + e = 12$ et $8a + 5e = 75$.'
+          - '$e = 12 - a$ donc $8a + 60 - 5a = 75 \iff 3a = 15 \iff a = 5$.'
+          - 'Vérification : $5 \times 8 + 7 \times 5 = 40 + 35 = 75$.'
+          erreurs_frequentes:
+          - 'Donner le nombre de billets enfant ($7$).'
+          resultat: '5'
+      - code: 2NDE-SYST-11
+        difficulte: 5
+        type: numerique
+        enonce: 'Pour quelle valeur de $m$ le système $x + my = 2$ et $2x + 6y = 4$ a-t-il une infinité de solutions ?'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Le système a une infinité de solutions quand les deux équations sont proportionnelles, constantes comprises.'
+          etapes:
+          - 'La seconde équation divisée par $2$ donne $x + 3y = 2$.'
+          - 'Elle coïncide avec la première si et seulement si $m = 3$.'
+          - 'Pour $m \neq 3$, les vecteurs directeurs ne sont pas colinéaires : une seule solution.'
+          erreurs_frequentes:
+          - 'Répondre $6$ en comparant directement les coefficients de $y$.'
+          resultat: '3'
   - code: 2NDE-DROITE-CART
     libelle: Utiliser un vecteur directeur et une équation cartésienne
     attendus: [2NDE-2026-DROITE-01, 2NDE-2026-DROITE-06, 2NDE-2026-DROITE-07, 2NDE-2026-DROITE-10]
