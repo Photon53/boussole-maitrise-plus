@@ -67,7 +67,7 @@ from app.security import (
     generer_mot_de_passe_provisoire,
     hacher_mot_de_passe,
     verifier_totp,
-    version_mot_de_passe,
+    version_compte,
 )
 
 router = APIRouter(prefix="/admin", tags=["administration"])
@@ -109,7 +109,7 @@ def connexion(corps: ConnexionAdmin, request: Request, session: SessionDB) -> Je
             limitation.echecs_enseignant.enregistrer(compte)
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Code de l'application d'authentification incorrect.")
         limitation.echecs_enseignant.effacer(compte)
-    version = version_mot_de_passe(admin.mot_de_passe_hash)
+    version = version_compte(admin.mot_de_passe_hash, admin.totp_secret)
     jeton = creer_jeton(ADMIN, admin.id, settings.duree_jeton_admin_min / 60, version)
     return JetonAdmin(jeton=jeton, nom=admin.nom, expire_dans_min=settings.duree_jeton_admin_min)
 
@@ -211,7 +211,9 @@ def exporter_structure(code: str, admin: AdminCourant, session: SessionDB) -> JS
 def simuler_purge_structure(code: str, admin: AdminCourant, session: SessionDB) -> dict:
     """Ce que supprimerait la purge de l'association, et ce qu'elle ne ferait que détacher. Ne supprime rien : la
     purge réelle se fait en deux temps (quarantaine, puis suppression validée ; RGPD-5)."""
-    rapport = export_structure.simuler_purge(session, _structure(session, code))
+    s = _structure(session, code)
+    rapport = export_structure.simuler_purge(session, s)
+    rapport["choix"] = purge_structure.bilan_choix(session, s)  # RGPD-5 bis : selon « Qui garder ? »
     journal.noter(session, admin, "simuler-purge", "structure", None, apres={"code": code})
     session.commit()
     return rapport

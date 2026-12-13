@@ -21,7 +21,7 @@ from app import charte, journal, permissions
 from app.db import models
 from app.db.simulation import INCLURE
 from app.referentiel import Role
-from app.security import version_mot_de_passe
+from app.security import version_compte
 
 ENSEIGNANT, ADMIN = "enseignant", "admin"
 ROLES = (ENSEIGNANT, ADMIN)
@@ -35,7 +35,7 @@ _PREFIXE = "simulation"
 def _empreinte(acteur: models.Enseignant) -> str:
     """Tient lieu de `code_hash` : jamais un code saisissable (connexion impossible), et liée au mot de passe de
     l'acteur, qui révoque la simulation en changeant."""
-    return f"{_PREFIXE}${secrets.token_urlsafe(16)}${version_mot_de_passe(acteur.mot_de_passe_hash)}"
+    return f"{_PREFIXE}${secrets.token_urlsafe(16)}${version_compte(acteur.mot_de_passe_hash, acteur.totp_secret)}"
 
 
 def est_fictif(eleve: models.Eleve) -> bool:
@@ -62,7 +62,7 @@ def refus_acteur(session: Session, eleve: models.Eleve) -> str | None:
     acteur = session.get(models.Enseignant, eleve.simulation_par_id)
     if acteur is None or not acteur.actif or acteur.mdp_provisoire or charte.a_accepter(acteur):  # charte : #183
         return "Simulation fermée."
-    if not eleve.code_hash or eleve.code_hash.rsplit("$", 1)[-1] != version_mot_de_passe(acteur.mot_de_passe_hash):
+    if not eleve.code_hash or eleve.code_hash.rsplit("$", 1)[-1] != version_compte(acteur.mot_de_passe_hash, acteur.totp_secret):
         return "Simulation fermée."
     return refus_classe(acteur, eleve.simulation_role, eleve.classe)
 

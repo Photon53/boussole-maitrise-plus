@@ -197,3 +197,14 @@ class TestCasLimites:
         (enfant,) = session.scalars(select(models.Enfant).where(models.Enfant.prenom == "Célia")).all()
         archives = session.scalars(select(models.ArchiveInscription).where(models.ArchiveInscription.enfant_id == enfant.id)).all()
         assert len(archives) == 2
+
+
+def test_la_simulation_tient_compte_du_choix(client, session, monde):
+    _quarantaine(client, monde)
+    simulation = "/admin/structures/asso-b/purge/simulation"
+    avant = client.get(simulation, headers=monde["sup"]).json()["choix"]
+    assert avant["professeurs"] == {"gardes": 0, "supprimes": 3} and avant["eleves"] == {"gardes": 0, "supprimes": 1}
+    client.put(CHOIX, headers=monde["sup"], json={"enfants": [monde["enfant_b"]]})
+    apres = client.get(simulation, headers=monde["sup"]).json()["choix"]
+    assert apres["eleves"] == {"gardes": 1, "supprimes": 0} and apres["parents"] == {"gardes": 0, "supprimes": 1}
+    assert _purger(client, session, monde)["enfants_gardes"] == 1  # la purge fait ce que la simulation annonçait
