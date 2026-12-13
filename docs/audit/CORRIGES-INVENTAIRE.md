@@ -14,7 +14,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | 5e | tronc-commun | 0 | 134 | 41 | 175 | 23 % |
 | 4e | tronc-commun | 0 | 120 | 40 | 160 | 25 % |
 | 3e | tronc-commun | 0 | 224 | 65 | 289 | 22 % |
-| 2nde | tronc-commun | 73 | 264 | 56 | 393 | 14 % |
+| 2nde | tronc-commun | 73 | 283 | 61 | 417 | 15 % |
 | 2nde | professionnel | 4 | 15 | 0 | 19 | 0 % |
 | 2nde | excellence | 21 | 39 | 0 | 60 | 0 % |
 | 2nde | mise-a-niveau | 6 | 9 | 0 | 15 | 0 % |
@@ -31,7 +31,7 @@ Gabarit et règles de rédaction : `docs/CONTENU.md`, section « Corrigés ».
 | Tle | excellence | 65 | 15 | 0 | 80 | 0 % |
 | Tle | mise-a-niveau | 13 | 2 | 0 | 15 | 0 % |
 | Tle | examens | 29 | 1 | 0 | 30 | 0 % |
-| **Total** | | 555 | 1526 | 269 | 2350 | 11 % |
+| **Total** | | 555 | 1545 | 274 | 2374 | 12 % |
 
 ## Par chapitre
 
@@ -205,13 +205,13 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 2nde · tronc-commun · Nombres et calculs
 
-2NDE-NOMBRES : 6 résultat seul, 19 à compléter, 5 complet(s).
+2NDE-NOMBRES : 6 résultat seul, 27 à compléter, 5 complet(s).
 
 À reprendre : 2NDE-ENCADR-02, 2NDE-ENSEMBLES-02, 2NDE-ENCADR-01, 2NDE-ENSEMBLES-01, 2NDE-PUIS-01, 2NDE-RAC-01.
 
 ### 2nde · tronc-commun · Calcul littéral
 
-2NDE-LITTERAL : 2 résultat seul, 18 à compléter, 0 complet(s).
+2NDE-LITTERAL : 2 résultat seul, 21 à compléter, 1 complet(s).
 
 À reprendre : 2NDE-EQQUOT-02, 2NDE-EQQUOT-01.
 
@@ -235,7 +235,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 2nde · tronc-commun · Vecteurs du plan
 
-2NDE-VECTEURS : 5 résultat seul, 16 à compléter, 1 complet(s).
+2NDE-VECTEURS : 5 résultat seul, 20 à compléter, 5 complet(s).
 
 À reprendre : 2NDE-VEC-GEO-02, 2NDE-VEC-COL-01, 2NDE-VEC-COORD-01, 2NDE-VEC-GEO-01, 2NDE-VEC-PB-01.
 
@@ -265,7 +265,7 @@ Chapitres pilotes (fonctions affines) en tête, puis par niveau. Codes « résul
 
 ### 2nde · tronc-commun · Probabilités et échantillonnage
 
-2NDE-PROBAS : 7 résultat seul, 19 à compléter, 0 complet(s).
+2NDE-PROBAS : 7 résultat seul, 23 à compléter, 0 complet(s).
 
 À reprendre : 2NDE-ARBRE-02, 2NDE-ECH-02, 2NDE-PROBA-02, 2NDE-ARBRE-01, 2NDE-ECH-01, 2NDE-PCOND-01, 2NDE-PROBA-01.
 

@@ -518,3 +518,79 @@ competences:
           - 'Pour $x \neq [[-b]]$ : $x [[a:+]] = [[k]](x [[b:+]])$, soit $x [[a:+]] = [[k]]x [[k*b:+]]$.'
           - '$[[1 - k]]x = [[k*b - a]]$, donc $x = [[x:frac]]$, qui n''est pas la valeur interdite.'
           resultat: '[[x]]'
+      - code: 2NDE-EQQUOT-06
+        difficulte: 1
+        type: qcm
+        enonce: 'Le nombre $2$ est-il solution de l''équation $\dfrac{x + 4}{x + 1} = 2$ ? A) oui  B) non'
+        solution: 'A'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Remplacer $x$ par $2$ et comparer les deux membres.'
+          etapes:
+          - '$\dfrac{2 + 4}{2 + 1} = \dfrac{6}{3} = 2$.'
+          - 'L''égalité est vraie : $2$ est solution.'
+          erreurs_frequentes:
+          - 'Simplifier à tort par $x$ : $\dfrac{x + 4}{x + 1} = \dfrac{4}{1} = 4 \neq 2$, et conclure « non ».'
+          resultat: 'A'
+      - code: 2NDE-EQQUOT-07
+        difficulte: 2
+        type: numerique
+        enonce: 'Résoudre $\dfrac{4}{x - 1} = 2$.'
+        solution: '3'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pour $x \neq 1$, multiplier les deux membres par $x - 1$.'
+          etapes:
+          - 'Valeur interdite : $x = 1$.'
+          - '$4 = 2(x - 1)$, soit $x - 1 = 2$.'
+          - '$x = 3$, qui est bien différent de $1$.'
+          erreurs_frequentes:
+          - 'Écrire $x - 1 = \dfrac{2}{4}$ et trouver $x = \dfrac{3}{2}$.'
+          resultat: '3'
+      - code: 2NDE-EQQUOT-08
+        difficulte: 3
+        type: numerique
+        enonce: 'Résoudre $\dfrac{1}{x} = \dfrac{3}{x + 4}$.'
+        solution: '2'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pour $x \neq 0$ et $x \neq -4$, utiliser l''égalité des produits en croix.'
+          etapes:
+          - 'Valeurs interdites : $0$ et $-4$.'
+          - '$1 \times (x + 4) = 3x$, soit $2x = 4$.'
+          - '$x = 2$, qui n''est pas une valeur interdite.'
+          erreurs_frequentes:
+          - 'Écrire $x + 4 = 3$ en oubliant de multiplier $3$ par $x$.'
+          resultat: '2'
+      - code: 2NDE-EQQUOT-09
+        difficulte: 4
+        type: numerique
+        enonce: 'Résoudre $\dfrac{x + 2}{x - 4} = \dfrac{x + 1}{x - 3}$.'
+        solution: '1'
+        auteur: Brouillon IA (Claude)
+        source: MathALÉA
+        source_url: https://coopmaths.fr/alea/
+        licence_source: CC BY-SA 4.0
+        adaptation: inspiree
+        correction:
+          methode: 'Pour $x \neq 4$ et $x \neq 3$, utiliser les produits en croix puis développer.'
+          etapes:
+          - 'Valeurs interdites : $3$ et $4$.'
+          - '$(x + 2)(x - 3) = (x + 1)(x - 4)$.'
+          - '$x^2 - x - 6 = x^2 - 3x - 4$.'
+          - '$2x = 2$, donc $x = 1$, qui n''est pas une valeur interdite.'
+          erreurs_frequentes:
+          - 'Se tromper de signe en développant $(x + 2)(x - 3)$.'
+          resultat: '1'
