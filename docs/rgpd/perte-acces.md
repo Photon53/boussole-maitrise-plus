@@ -36,23 +36,23 @@ sont déjà rejoués par `api/tests/test_securite_comptes_tiers.py`. Les écrans
 |---|---|---|
 | Élève d'une classe | nouveau code par le professeur ; un autre professeur refusé (404) | conforme |
 | Enfant d'une famille | carte refaite par l'administrateur (identifiant inchangé, journal « nouvelle-carte ») ; code redonné par le parent ; un autre parent refusé (404) | conforme |
-| Parent | réinitialisation par l'administrateur (journalisée) et par le professeur de tous ses enfants ; ancien mot de passe refusé ; le provisoire n'ouvre rien avant changement | conforme, sauf trace (limite 1) |
+| Parent | réinitialisation par l'administrateur (journalisée) et par le professeur de tous ses enfants ; ancien mot de passe refusé ; le provisoire n'ouvre rien avant changement | conforme ; la réinitialisation par un professeur est journalisée dans l'association de ses élèves (13/12) |
 | Professeur | réinitialisation par l'administrateur, journalisée ; provisoire à changer avant tout accès | conforme |
-| Administrateur | `python -m app.admin mot-de-passe` ferme les sessions ; `totp` : l'ancien code est refusé, le nouveau exigé | conforme pour le mot de passe ; `totp` ne ferme pas les sessions ouvertes (limite 5) ; testé par les fonctions, pas par le terminal |
+| Administrateur | `python -m app.admin mot-de-passe` ferme les sessions ; `totp` : l'ancien code est refusé, le nouveau exigé | conforme ; `totp` ferme aussi les sessions ouvertes (13/12) ; testé par les fonctions, pas par le terminal |
 | Compte désactivé (professeur) | désactivation : session refusée, connexion refusée (403), ses élèves aussi ; réactivation : accès rétabli ; les deux journalisés | conforme ; comptes parent et administrateur non testés ici |
 
 ## Limites relevées
-1. La réinitialisation d'un parent **par un professeur** n'est pas inscrite au journal d'administration (seules
-   les actions d'administrateur le sont). Risque limité par #114 (le professeur ne peut le faire que si le parent
-   ne suit que ses élèves). À trancher : journaliser aussi cette action, ou la réserver à l'administrateur.
+1. *(Corrigé le 13/12)* La réinitialisation d'un parent par un professeur est inscrite au journal, dans
+   l'association de ses élèves (auteur : le professeur). Elle reste limitée par #114.
 2. Le nouveau code choisi par un parent pour son enfant n'est pas journalisé (action du titulaire de l'autorité
    parentale sur son propre enfant, comme un changement de mot de passe) : choix assumé.
 3. La vérification d'identité avant réinitialisation reste humaine (§ Règles) : aucun test ne la prouve ; elle est
    à rappeler aux professeurs et administrateurs du pilote.
 4. Désactiver un professeur coupe aussi la connexion de ses élèves : avant de désactiver, transférer ses
    classes (« Transfert ») si les élèves doivent continuer.
-5. `python -m app.admin totp` (téléphone perdu) remet un nouveau secret sans fermer les sessions ouvertes :
-   l'exploitant lance aussi `python -m app.admin mot-de-passe`, qui les ferme. Ces deux commandes ne laissent
-   aucune trace au journal d'administration : l'exploitant les note dans le registre d'exploitation.
+5. `python -m app.admin totp` (téléphone perdu) remet un nouveau secret et ferme les sessions ouvertes du compte
+   (corrigé le 13/12 ; au déploiement, les administrateurs qui ont un second facteur se reconnectent une fois).
+   Cette commande et `mot-de-passe` ne laissent aucune trace au journal d'administration : l'exploitant les note
+   dans le registre d'exploitation.
 6. Recette faite sur le code (`develop`), pas sur une instance déployée : à rejouer à la main sur l'environnement
    du pilote avant janvier, avec des comptes fictifs, en suivant le tableau ci-dessus.

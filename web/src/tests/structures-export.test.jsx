@@ -13,6 +13,7 @@ const RAPPORT = {
   detaches: { enfants_aussi_ailleurs: 1, familles_aussi_ailleurs: 1, membres_aussi_ailleurs: 0 },
   a_decider: { membres_seulement_ici: 3, professeurs_seulement_ici: 3 },
   conserve: ["journal des actions (traçabilité)", "contenus pédagogiques communs"],
+  choix: { professeurs: { gardes: 1, supprimes: 2 }, eleves: { gardes: 0, supprimes: 1 }, parents: { gardes: 0, supprimes: 1 } },
 };
 const rendre = () => render(<Structures jeton="j" onExpire={vi.fn()} domaines={[]} />);
 
@@ -28,6 +29,8 @@ describe("export et simulation de purge d'une structure (#288)", () => {
     expect(rapport).toHaveTextContent("Simulation : rien n'a été supprimé.");
     expect(rapport).toHaveTextContent("2 inscriptions d'élèves");
     expect(rapport).toHaveTextContent("1 familles présentes aussi ailleurs");
+    // RGPD-5 bis : la simulation tient compte du choix « Qui garder ? ».
+    expect(rapport).toHaveTextContent("Professeurs et équipe : 1 gardé, 2 supprimés");
     expect(appels.map((a) => a.cle)).not.toContain("DELETE /admin/structures/asso-b");
   });
 

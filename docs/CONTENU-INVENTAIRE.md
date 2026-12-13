@@ -2,8 +2,8 @@
 
 Fichier **généré** par `python -m app.contenu inventaire` (depuis `api/`) : ne pas modifier à la main.
 
-- Chapitres : **176** · compétences : **379** · questions actives : **2374**
-- Validation pédagogique : 0 validée(s), 2374 à valider, 0 à corriger
+- Chapitres : **176** · compétences : **379** · questions actives : **2398**
+- Validation pédagogique : 0 validée(s), 2398 à valider, 0 à corriger
 
 ## Matrice de couverture
 
@@ -145,22 +145,22 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 
 | Chapitre | Compétence | Cours | 1 | 2 | 3 | 4 | 5 | Total | À valider |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1. Nombres et calculs | `2NDE-FRAC` Calculer avec des fractions | ✓ | 1 | 3 | 1 | 1 | 1 | 7 | 7 |
+| 1. Nombres et calculs | `2NDE-FRAC` Calculer avec des fractions | ✓ | 2 | 4 | 2 | 2 | 1 | 11 | 11 |
 | 1. Nombres et calculs | `2NDE-PUIS` Calculer avec des puissances | ✓ | 2 | 3 | 3 | 1 | 1 | 10 | 10 |
-| 1. Nombres et calculs | `2NDE-RAC` Calculer avec des racines carrées | ✓ | 1 | 1 | 3 | 1 | 1 | 7 | 7 |
+| 1. Nombres et calculs | `2NDE-RAC` Calculer avec des racines carrées | ✓ | 2 | 2 | 4 | 2 | 1 | 11 | 11 |
 | 1. Nombres et calculs | `2NDE-ENSEMBLES` Reconnaître les ensembles de nombres | ✓ | 2 | 2 | 3 | 1 | 1 | 9 | 9 |
 | 1. Nombres et calculs | `2NDE-ENCADR` Encadrer et arrondir un nombre réel | ✓ | 2 | 2 | 2 | 2 | 1 | 9 | 9 |
 | 2. Calcul littéral | `2NDE-DEV` Développer une expression | ✓ | 1 | 3 | 1 | 1 | 1 | 7 | 7 |
 | 2. Calcul littéral | `2NDE-EQ1` Résoudre une équation du premier degré | ✓ | 1 | 2 | 2 | 1 | 1 | 7 | 7 |
-| 2. Calcul littéral | `2NDE-EQQUOT` Résoudre une équation quotient | ✓ | 1 | 1 | 1 | 2 | 1 | 6 | 6 |
+| 2. Calcul littéral | `2NDE-EQQUOT` Résoudre une équation quotient | ✓ | 2 | 2 | 2 | 3 | 1 | 10 | 10 |
 | 3. Intervalles, inégalités et inéquations | `2NDE-INT` Utiliser les intervalles et la valeur absolue | ✓ | 4 | 5 | 4 | 2 | 2 | 17 | 17 |
 | 3. Intervalles, inégalités et inéquations | `2NDE-INEQ1` Résoudre une inéquation du premier degré | ✓ | 3 | 5 | 4 | 3 | 2 | 17 | 17 |
 | 4. Multiples, diviseurs et nombres premiers | `2NDE-MULT` Utiliser multiples, diviseurs et parité | ✓ | 2 | 3 | 3 | 1 | 2 | 11 | 11 |
 | 4. Multiples, diviseurs et nombres premiers | `2NDE-PREM` Utiliser les nombres premiers et la décomposition | ✓ | 2 | 2 | 4 | 2 | 1 | 11 | 11 |
 | 5. Proportions et évolutions | `2NDE-PROP` Calculer et utiliser une proportion | ✓ | 2 | 3 | 2 | 3 | 2 | 12 | 12 |
 | 5. Proportions et évolutions | `2NDE-EVO` Calculer des évolutions et des taux | ✓ | 2 | 3 | 3 | 2 | 2 | 12 | 12 |
-| 6. Vecteurs du plan | `2NDE-VEC-COORD` Calculer avec les coordonnées de vecteurs | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
-| 6. Vecteurs du plan | `2NDE-VEC-COL` Étudier la colinéarité de deux vecteurs | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
+| 6. Vecteurs du plan | `2NDE-VEC-COORD` Calculer avec les coordonnées de vecteurs | ✓ | 2 | 3 | 2 | 2 | 1 | 10 | 10 |
+| 6. Vecteurs du plan | `2NDE-VEC-COL` Étudier la colinéarité de deux vecteurs | ✓ | 2 | 2 | 3 | 2 | 1 | 10 | 10 |
 | 6. Vecteurs du plan | `2NDE-VEC-GEO` Construire et additionner des vecteurs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 6. Vecteurs du plan | `2NDE-VEC-PB` Résoudre un problème de géométrie avec les vecteurs | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 7. Droites et systèmes d'équations | `2NDE-DROITE` Déterminer et utiliser l'équation réduite d'une droite | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
@@ -179,7 +179,7 @@ Nombre de questions actives par difficulté (1 = application directe … 5 = niv
 | 11. Statistiques descriptives | `2NDE-CROISE` Exploiter un tableau croisé et des fréquences conditionnelles | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
 | 12. Probabilités et échantillonnage | `2NDE-PROBA` Calculer des probabilités | ✓ | 1 | 2 | 1 | 1 | 1 | 6 | 6 |
 | 12. Probabilités et échantillonnage | `2NDE-ECH` Utiliser la fluctuation d'échantillonnage | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
-| 12. Probabilités et échantillonnage | `2NDE-PCOND` Calculer une probabilité conditionnelle | ✓ | 1 | 1 | 3 | 1 | 1 | 7 | 7 |
+| 12. Probabilités et échantillonnage | `2NDE-PCOND` Calculer une probabilité conditionnelle | ✓ | 2 | 2 | 4 | 2 | 1 | 11 | 11 |
 | 12. Probabilités et échantillonnage | `2NDE-ARBRE` Construire et exploiter un arbre pondéré | ✓ | 1 | 1 | 3 | 2 | 1 | 8 | 8 |
 | 13. Automatismes | `2NDE-AUTO-ECRIT` Changer d'écriture, estimer un ordre de grandeur, contrôler un résultat | ✓ | 1 | 1 | 1 | 1 | 1 | 5 | 5 |
 | 13. Automatismes | `2NDE-AUTO-UNITES` Convertir des unités | ✓ | 1 | 1 | 2 | 1 | 1 | 6 | 6 |
@@ -557,7 +557,7 @@ Aucun.
 | Source | Licence de la source | Adaptation | Questions |
 |---|---|---|:-:|
 | PKP Math | — | originale | 2056 |
-| MathALÉA | CC BY-SA 4.0 | inspiree | 280 |
+| MathALÉA | CC BY-SA 4.0 | inspiree | 304 |
 | math.ma | non clarifiée | inspiree | 33 |
 | STACK | à vérifier | inspiree | 3 |
 | APMEP (annales du bac) | non clarifiée | inspiree | 2 |

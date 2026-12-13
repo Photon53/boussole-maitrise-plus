@@ -257,6 +257,18 @@ def decrire_choix(session: Session, structure: models.Structure) -> dict:
     }
 
 
+def bilan_choix(session: Session, structure: models.Structure) -> dict[str, dict[str, int]]:
+    """Pour la simulation : par catégorie, combien seraient gardés et combien supprimés selon le choix actuel
+    (avant tout choix, ou hors quarantaine : personne n'est gardé)."""
+    c, gardes = _candidats(session, structure.code), choix_actuel(structure)
+    bilan = {}
+    for nom, cles in (("professeurs", ("professeurs",)), ("eleves", ("enfants", "eleves", "eleves_anglais")), ("parents", ("parents",))):
+        total = sum(len(c[k]) for k in cles)
+        n = sum(1 for k in cles for o in c[k] if o.id in gardes[k])
+        bilan[nom] = {"gardes": n, "supprimes": total - n}
+    return bilan
+
+
 def fixer_choix(session: Session, structure: models.Structure, admin: models.Enseignant, gardes: dict[str, list[int]]) -> dict:
     """Enregistre qui garder (journalisé) ; modifiable jusqu'à la purge. Seuls des candidats peuvent être gardés."""
     _en_quarantaine(structure)

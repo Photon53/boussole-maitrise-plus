@@ -149,6 +149,9 @@ const LIBELLES_PURGE = {
   membres_seulement_ici: "membres de l'équipe seulement ici", professeurs_seulement_ici: "dont professeurs",
 };
 
+// RGPD-5 bis : catégories du choix « Qui garder ? » (ChoixGardes.jsx).
+const LIBELLES_CHOIX = { professeurs: "Professeurs et équipe", eleves: "Élèves", parents: "Parents" };
+
 function ListePurge({ titre, valeurs }) {
   return (
     <>
@@ -169,6 +172,16 @@ export function RapportPurge({ rapport }) {
       <ListePurge titre="Serait supprimé" valeurs={rapport.supprimes} />
       <ListePurge titre="Serait seulement détaché (partagé avec une autre structure)" valeurs={rapport.detaches} />
       <ListePurge titre="À décider" valeurs={rapport.a_decider} />
+      {rapport.choix && (
+        <>
+          <h4>Selon le choix « Qui garder ? »</h4>
+          <ul>
+            {Object.entries(rapport.choix).map(([cle, { gardes, supprimes }]) => (
+              <li key={cle}>{LIBELLES_CHOIX[cle] ?? cle} : {gardes} gardé{gardes > 1 ? "s" : ""}, {supprimes} supprimé{supprimes > 1 ? "s" : ""}</li>
+            ))}
+          </ul>
+        </>
+      )}
       <p className="aide">Conservé : {rapport.conserve.join(", ")}.</p>
     </div>
   );
